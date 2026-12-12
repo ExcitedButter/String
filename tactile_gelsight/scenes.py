@@ -83,19 +83,19 @@ def pusht():
     occ[:] = False; occ[:, 9:12] = True; occ[4:8, 0:9] = True                    # bar 120 x 30, stem 40 x 90 (10 mm cells)
     V, T = grid_tets(occ, cell, np.array([-0.06, -0.075, 0.0])); top = 0.02; c0 = np.array([-0.035, 0.335]); yaw0 = 10.0
     X0 = V @ rotz(yaw0).T + [c0[0], c0[1], 0.00005]
-    move, turn, press, lift = np.array([0.055, 0.035]), 35.0, 0.00022, 0.012
+    move, turn, press, lift = np.array([0.055, 0.035]), 35.0, 0.00032, 0.012
     def w(local):                                                               # a point of the T (its own frame) at rest and at the goal, as waypoints of a pad
         a = rotz(yaw0)[:2, :2] @ local + c0; way = [(0.0, a[0], a[1], top + lift, yaw0), (0.7, a[0], a[1], top - press, yaw0), (1.1, a[0], a[1], top - press, yaw0)]
         for k in range(1, 9):
             u = k / 8; b = rotz(yaw0 + turn * u)[:2, :2] @ local + c0 + move * u; way.append((1.1 + 4.0 * u, b[0], b[1], top - press, yaw0 + turn * u))
         b = way[-1]; way += [(5.5, b[1], b[2], top - press, b[4]), (6.1, b[1], b[2], top + lift, b[4]), (6.4, b[1], b[2], top + lift, b[4])]; return way
-    ways = {"L": w(np.array([-0.038, 0.030])), "R": w(np.array([0.014, -0.040]))}      # left pad on the middle of the bar's left arm; right pad on the stem, 6 mm from its right edge: the edge crosses the pad
+    ways = {"L": w(np.array([-0.024, 0.011])), "R": w(np.array([0.020, -0.040]))}      # as in the real frames, edges of the T cross the pads: left pad over the inner corner of bar and stem, right pad half over the stem's right edge
     return dict(name="pusht", cell=0.0005, T=6.4, ways=ways, bodies=[dict(name="tee", V=X0, T=T, mat={"model": "SNH", "E": 5e7, "nu": 0.35, "density": 700}, colour=(0.10, 0.30, 0.85))],
                 colliders=[], table=True, goal=dict(local_V=V, c=(c0 + move).tolist(), yaw=yaw0 + turn), extra=dict(tee_centre=c0.tolist(), tee_yaw=yaw0, move=move.tolist(), turn=turn))
 
 
-def rope():
-    """The left pad holds the rope down near one end; the right pad presses near the other end and drags it forward round the first."""
+def rope_stiff():
+    """(Earlier version, E 3 MPa, 16 mm: stays nearly straight.) The left pad holds the rope down near one end; the right pad presses near the other end and drags it forward round the first."""
     L, r = 0.30, 0.008; V, T = rope_tets(L, r); zc = r * 1.14 + 0.00005; c0 = np.array([0.0, 0.30]); X0 = V + [c0[0], c0[1], zc]; top = zc + r * 1.14; press, lift = 0.0018, 0.012
     a = np.array([-0.085, 0.30]); wl = [(0.0, a[0], a[1], top + lift, 0), (0.7, a[0], a[1], top - press, 0), (6.6, a[0], a[1], top - press, 0), (7.2, a[0], a[1], top + lift, 0), (7.5, a[0], a[1], top + lift, 0)]
     piv = np.array([-0.07, 0.30]); R0 = 0.165; wr = [(0.0, piv[0] + R0, piv[1], top + lift, 0), (0.7, piv[0] + R0, piv[1], top - press, 0), (1.1, piv[0] + R0, piv[1], top - press, 0)]
@@ -103,6 +103,30 @@ def rope():
         u = k / 10; ang = 32.0 * u; b = piv + R0 * np.array([np.cos(np.deg2rad(ang)), np.sin(np.deg2rad(ang))]); wr.append((1.1 + 5.0 * u, b[0], b[1], top - press, ang))
     b = wr[-1]; wr += [(6.6, b[1], b[2], top - press, b[4]), (7.2, b[1], b[2], top + lift, b[4]), (7.5, b[1], b[2], top + lift, b[4])]
     return dict(name="rope", cell=0.0004, T=7.5, ways={"L": wl, "R": wr}, bodies=[dict(name="rope", V=X0, T=T, mat={"model": "SNH", "E": 3e6, "nu": 0.35, "density": 600}, colour=(0.60, 0.45, 0.28))],
+                colliders=[], table=True, extra=dict(radius=r, length=L))
+
+
+def bend_s(V, amp, lam):
+    """Lay a rope meshed along x onto the S curve y = amp sin(2 pi x / lam) on the table: each section keeps its shape, turned to the curve."""
+    x = V[:, 0]; k = 2 * np.pi / lam; ty = amp * k * np.cos(k * x); nn = np.hypot(1, ty)
+    return np.stack([x - V[:, 1] * ty / nn, amp * np.sin(k * x) + V[:, 1] / nn, V[:, 2]], 1)
+
+
+def rope():
+    """A soft rope after the React rope recordings: 24 mm thick (the sensors' gel centre sits 24 mm above the table when they press
+    on it), about 0.62 m long, lying in an S on the table. The left pad holds it down near its left end; the right pad presses on its
+    right part and pushes it 0.12 m back along the rope towards the left pad, so the rope between them buckles on the table. (Dragged
+    across its axis instead, the round rope rolled out from under the flat pad.)"""
+    L, r = 0.62, 0.012; V, T = rope_tets(L, r, pitch=0.070, m=8, ds=0.0025); lobe = 1.14; zc = r * lobe + 0.00005; c0 = np.array([0.0, 0.40])
+    X0 = bend_s(V, 0.030, 0.40) + [c0[0], c0[1], zc]; top = zc + r * lobe; press, lift = 0.0050, 0.015
+    on = lambda x: np.array([c0[0] + x, c0[1] + 0.030 * np.sin(2 * np.pi * x / 0.40)])
+    a = on(-0.24); wl = [(0.0, a[0], a[1], top + lift, 0), (0.7, a[0], a[1], top - press, 0), (6.6, a[0], a[1], top - press, 0), (7.2, a[0], a[1], top + lift, 0), (7.5, a[0], a[1], top + lift, 0)]
+    b0 = on(0.20); wr = [(0.0, b0[0], b0[1], top + lift, 0), (0.7, b0[0], b0[1], top - press, 0), (1.1, b0[0], b0[1], top - press, 0)]
+    for k in range(1, 11):
+        u = k / 10; b = b0 + np.array([-0.10, 0.06]) * (1 - np.cos(np.pi * u)) / 2; wr.append((1.1 + 5.0 * u, b[0], b[1], top - press, 15.0 * u))
+    b = wr[-1]; wr += [(6.6, b[1], b[2], top - press, b[4]), (7.2, b[1], b[2], top + lift, b[4]), (7.5, b[1], b[2], top + lift, b[4])]
+    return dict(name="rope", cell=0.0004, T=7.5, ways={"L": wl, "R": wr}, mu_table=0.3,
+                bodies=[dict(name="rope", V=X0, T=T, mat={"model": "SNH", "E": 3e5, "nu": 0.35, "density": 770}, colour=(0.60, 0.45, 0.28))],
                 colliders=[], table=True, extra=dict(radius=r, length=L))
 
 
@@ -144,6 +168,25 @@ def calib(flat=True):
     return dict(name="calib", T=t + 0.4, ways={"L": way}, bodies=[], colliders=[("plate", V, F, (0.5, 0.5, 0.5))], table=False, extra={})
 
 
+def sphere_mesh(c, r, n=24):
+    th = np.linspace(0, np.pi, n + 1); ph = np.linspace(0, 2 * np.pi, 2 * n, endpoint=False); V = [[c[0], c[1], c[2] + r]]
+    for t in th[1:-1]: V += [[c[0] + r * np.sin(t) * np.cos(p), c[1] + r * np.sin(t) * np.sin(p), c[2] + r * np.cos(t)] for p in ph]
+    V.append([c[0], c[1], c[2] - r]); m = 2 * n; F = [[0, 1 + j, 1 + (j + 1) % m] for j in range(m)]
+    for i in range(n - 2):
+        for j in range(m):
+            a, b = 1 + i * m + j, 1 + i * m + (j + 1) % m; F += [[a, a + m, b], [b, a + m, b + m]]
+    last = len(V) - 1; base = 1 + (n - 2) * m; F += [[last, base + (j + 1) % m, base + j] for j in range(m)]; return np.array(V), np.array(F)
+
+
+def probe(kind):
+    """Like calib, the pad pressed in 0.1 mm steps, on a 4 mm radius ball (probe_ball) or on the edge of a block that covers half
+    the pad (probe_edge): the same tests are run in MuJoCo by mujoco_compare.py."""
+    sc = calib(); z = 0.01
+    if kind == "ball": V, F = sphere_mesh((0, 0.3, z - 0.004), 0.004)
+    else: V, F = gel.box_mesh([0.0, 0.27, 0], [0.03, 0.33, z])
+    sc.update(name=f"probe_{kind}", colliders=[(kind, V, F, (0.5, 0.5, 0.5))]); return sc
+
+
 def write(sc):
     name = sc["name"]; A = f"{HERE}/assets"; os.makedirs(A, exist_ok=True); os.makedirs(f"{HERE}/configs", exist_ok=True); PADS = dict(PAD, cell=sc.get("cell", PAD["cell"])); pad = gel.Pad(**PADS)
     n = int(round(sc["T"] / DT / SUB)) * SUB; cfg = gel.solver_blocks(DT, n, f"gs_{name}", save_every=SUB); cfg["linear_solver"].update(rigid_coarse=False, rel_tol=1e-4)   # a soft pad against a free body: the per-body coarse correction costs more than it saves
@@ -177,4 +220,4 @@ def write(sc):
 
 
 if __name__ == "__main__":
-    for nm in sys.argv[1:]: write({"pusht": pusht, "rope": rope, "board": board, "calib": calib}[nm]())
+    for nm in sys.argv[1:]: write({"pusht": pusht, "rope": rope, "rope_stiff": rope_stiff, "board": board, "calib": calib, "probe_ball": lambda: probe("ball"), "probe_edge": lambda: probe("edge")}[nm]())

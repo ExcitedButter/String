@@ -3,6 +3,7 @@
 The pad is a block nx x ny x nz cells in its own frame: x, y across the pad, z from the sensing face (z = 0, k = 0) to the back
 (z = thick, k = nz), which is bonded to the sensor's window: the back layer is a Dirichlet set that follows the sensor's pose.
 Vertex id = (i * (ny + 1) + j) * (nz + 1) + k. Units m."""
+import os
 import numpy as np
 
 
@@ -54,25 +55,35 @@ def run_order(x0, rest, tol=1e-6):
 
 
 # ---- the picture a GelSight camera takes of the pad ------------------------------------------------------------------------
-LIGHTS = [((-0.92, 0.05, 0.38), (1.00, 0.16, 0.10)), ((0.10, 0.93, 0.36), (0.20, 1.00, 0.22)), ((0.86, -0.42, 0.30), (0.25, 0.42, 1.00))]   # direction to the light (pad frame), colour
-BASE = np.array([0.40, 0.47, 0.25])                                              # the untouched membrane under the three lights: the olive of the ACTS frames
+# Appearance read from the real tactile frames on the ACTS page (ref/bg_<side>.png = the untouched gel of each sensor, median of a clip).
+# In those frames a slope that falls away toward the image's lower left turns red, toward the right green, toward the top blue,
+# and the opposite slope loses that colour; the change is faint (a sharp edge under a few newtons moves a channel by 25 to 80 of 255).
+LIGHTS = [((-0.71, 0.71), (1.0, 0.0, 0.0)), ((0.97, 0.26), (0.0, 1.0, 0.0)), ((-0.26, -0.97), (0.0, 0.0, 1.0))]   # image direction (x right, y down), channel
+AMP, SLOPE0 = 90.0, 0.9                                                           # levels at saturation; slope at which the response bends over
+_BG = {}
 
 
-def gelsight_image(h, size, px=320, lights=LIGHTS, gain=1.0, seed=0):
-    """h: indentation of the sensing face on its node grid (m); size: pad extent (m). Returns uint8 [px, px, 3].
-    Lambertian membrane lit by three coloured lights at grazing angles, seen from behind; then the lens blur and sensor noise."""
+def background(side, px):
+    if (side, px) not in _BG:
+        from PIL import Image
+        _BG[side, px] = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref", f"bg_{side}.png")).convert("RGB").resize((px, px), Image.BICUBIC), float)
+    return _BG[side, px]
+
+
+VIEW = 0.0143                                                                     # side of the square the image shows (m): a GelSight Mini's 18.6 x 14.3 mm sensing area, centre-cropped as ACTS does
+
+
+def gelsight_image(h, size, px=320, side="L", seed=0, view=VIEW):
+    """h: indentation of the sensing face on its node grid (m); size: pad extent (m). Returns uint8 [px, px, 3]:
+    the real untouched-gel frame of that sensor plus the colour change the slope of the solved indentation would give."""
     from scipy.ndimage import zoom, gaussian_filter
-    H = zoom(np.asarray(h, float), (px / h.shape[0], px / h.shape[1]), order=3); H = gaussian_filter(H, 1.2); d = size[0] / px
-    gx, gy = np.gradient(H, d); n = np.stack([-gx, -gy, np.ones_like(H)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    yy, xx = np.mgrid[0:px, 0:px] / (px - 1.0); im = np.zeros((px, px, 3))
-    for L, c in lights:
-        L = np.array(L, float); L /= np.linalg.norm(L); flat = L[2]; s = np.clip(n @ L, 0, None) / flat                     # 1 on the flat membrane
-        fall = 1.0 + 0.35 * ((0.5 - xx) * L[1] + (0.5 - yy) * L[0])                                                           # brighter near its light
-        im += np.array(c)[None, None] * (s * fall)[..., None] / 3.0
-    tint = BASE / np.array([sum(c[i] for _, c in lights) / 3.0 for i in range(3)])
-    im = im * tint * (1.0 - 0.9 * np.clip(H / 0.004, 0, 1))[..., None] * gain                                                 # deep presses darken a little
-    rng = np.random.default_rng(seed); im = gaussian_filter(im, (1.0, 1.0, 0)) + rng.normal(0, 0.006, im.shape)
-    return (np.clip(im, 0, 1) * 255).astype(np.uint8).transpose(1, 0, 2)[::-1]
+    pf = int(round(px * size[0] / view)); o = (pf - px) // 2
+    H = zoom(np.asarray(h, float), (pf / h.shape[0], pf / h.shape[1]), order=3); H = gaussian_filter(H, 1.5).T[::-1]          # image: x right, y down
+    gy, gx = np.gradient(H, size[0] / pf); gy, gx = gy[o:o + px, o:o + px], gx[o:o + px, o:o + px]; im = background(side, px).copy()
+    for (dx, dy), c in LIGHTS:
+        im += AMP * np.tanh(-(gx * dx + gy * dy) / SLOPE0)[..., None] * np.array(c)                                             # falls away toward the light: brighter
+    im = gaussian_filter(im, (1.2, 1.2, 0)) + np.random.default_rng(seed).normal(0, 1.0, im.shape)
+    return np.clip(im, 0, 255).astype(np.uint8)
 
 
 def write_mesh(path, V, T):

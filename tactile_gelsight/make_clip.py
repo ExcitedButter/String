@@ -46,7 +46,7 @@ def main(name, views=True):
         except IndexError: break
         im.paste(fr["robot"], (4, 22)); im.paste(fr["top"], (736, 22)); im.paste(fr["wrist_L"], (4, 453)); im.paste(fr["wrist_R"], (324, 453))
         for s, x in (("L", 644), ("R", 964)):
-            if s in sc["sides"]: im.paste(Image.fromarray(gel.gelsight_image(D[f"height_{s}"][k], pad_size, px=312, seed=k)), (x, 453)); d.text((x + 6, 453 + 292), "%.2f N" % max(fn[s][k], 0), fill=(255, 255, 255), font=f12)
+            if s in sc["sides"]: im.paste(Image.fromarray(gel.gelsight_image(D[f"height_{s}"][k], pad_size, px=312, side=s, seed=k)), (x, 453)); d.text((x + 6, 453 + 292), "%.2f N" % max(fn[s][k], 0), fill=(255, 255, 255), font=f12)
         x = px0 + (px1 - px0) * t[k] / t[-1]; d.line([x, py0, x, py1], fill=(255, 255, 255)); d.text((W - 190, 4), "%s   t = %.2f s" % (TITLE.get(name, name), t[k]), fill=(230, 230, 230), font=f12)
         w.append_data(np.asarray(im))
         if i in SHEET.get(name, []): sheet.append(im.copy())

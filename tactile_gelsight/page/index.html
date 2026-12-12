@@ -14,15 +14,15 @@ table{border-collapse:collapse;margin:12px 0;font-size:14px;width:100%}th,td{bor
 </style></head><body><main>
 <h1>Touch scenes with a handheld GelSight-type sensor</h1>
 <p class="mut">String World FEM solver. A Unitree G1 with Sharpa hands holds one sensor in each hand. Three tasks after the ACTS / React data: PushT, Rope, Motherboard.</p>
-<p>The gel pad of each sensor is a soft body inside the solver. The tactile image is drawn from the solved shape of the gel face, and the force on the sensor comes from the gel's elastic stress with the solver's own material law. The robot and the sensor housing are drawn, not simulated; the motions are scripted.</p>
+<p>The gel pad of each sensor is a soft body inside the solver. The tactile image is drawn from the solved shape of the gel face, on the real sensor's untouched-gel frame and with its colours, and the force on the sensor comes from the gel's elastic stress with the solver's own material law. The robot and the sensor housing are drawn, not simulated; the motions are scripted.</p>
 <p class="mut">Each clip: robot view, top view, the two wrist cameras, the two tactile images, and the normal and shear force on each sensor.</p>
 
 <h2>1. PushT</h2>
-<p>Both pads press on top of the T and carry it by friction to the green outline. The T ends 54.4 mm right, 34.4 mm forward and turned 34.9&deg; (goal 55, 35, 35&deg;). Normal force about 3.7 N on each pad, shear up to 2.3 N.</p>
+<p>Both pads press on the T across its edges (left: the inner corner of bar and stem; right: the stem's edge) and carry it by friction to the green outline. The T ends 54.2 mm right, 34.1 mm forward and turned 34.7&deg; (goal 55, 35, 35&deg;). Normal force about 3 N on each pad, shear up to 2.2 N.</p>
 <video controls muted loop playsinline src="pusht.mp4"></video>
 
 <h2>2. Rope</h2>
-<p>The left pad holds a twisted three-strand rope down; the right pad presses near the other end and drags it forward. The strands show as diagonal ridges in the tactile images. The right pad's force falls from 5 N to 0.5 N as the rope rolls under it.</p>
+<p>A soft three-strand rope sized after the React rope recordings: 24 mm thick (the real sensors' gel centre sits 24 mm above the table when they press on it), 0.62 m long, lying in an S on the table. It is a soft solid in the solver, E 0.3 MPa, so it bends over 10 to 20 cm. The left pad holds it down near its left end. The right pad presses on its right part and pushes it 12 cm back along the rope, so the rope between them buckles into a deeper S (up to 89 mm of movement). The strands show as diagonal ridges in the tactile images. Normal force 8 to 9 N on each pad, shear up to 4.6 N on the right.</p>
 <video controls muted loop playsinline src="rope.mp4"></video>
 
 <h2>3. Motherboard</h2>
@@ -55,20 +55,70 @@ table{border-collapse:collapse;margin:12px 0;font-size:14px;width:100%}th,td{bor
 <tr><th>Streams</th><td>Scene from above, two wrist cameras, two tactile images; 15 fps</td><td>The same five, plus a robot view and a force plot; 25 fps</td><td>Same set</td></tr>
 <tr><th>Sensor look</th><td>Silver module, red light strip, dark gel tip, tracking frame with balls</td><td>White module with the same strip and tip, bar with two balls, grip</td><td>Rough likeness</td></tr>
 <tr><th>Who holds it</th><td>Human fingers on a small tracked handle</td><td>Sharpa hand wrapped round a grip; drawn, not simulated</td><td>Changed on purpose</td></tr>
-<tr><th>Tactile image, no contact</th><td>Uneven: grey-bright centre, yellow top edge, green right edge, specks on the gel</td><td>One flat olive tone</td><td>Differs</td></tr>
-<tr><th>Tactile image, in contact</th><td>Faint: an edge is a thin coloured line, slot walls are soft blue and yellow stripes</td><td>Strong red, green and blue shading; every edge is sharp</td><td>Same kind of pattern, far too much contrast</td></tr>
-<tr><th>PushT contact</th><td>The T's edge crosses the pad as a line</td><td>Pads sit wholly on the T's top face, so the image shows only the pad's own outline</td><td>Differs</td></tr>
-<tr><th>Rope</th><td>Thick natural rope, wider than the sensor; it bends into curves on the table</td><td>16 mm rope; stays nearly straight and pivots about the held end</td><td>Differs</td></tr>
+<tr><th>Tactile image, no contact</th><td>Uneven: grey-bright centre, yellow top edge, green right edge, specks on the gel</td><td>The real untouched-gel frame of each sensor, taken from an ACTS clip</td><td>Same</td></tr>
+<tr><th>Tactile image, in contact</th><td>Faint: an edge is a thin coloured line, slot walls are soft blue and yellow stripes</td><td>Colours and strength fitted by eye to the real frames; shapes are simpler</td><td>Close in look</td></tr>
+<tr><th>PushT contact</th><td>The T's edge crosses the pad as a line</td><td>Left pad over the inner corner of bar and stem, right pad half over the stem's edge</td><td>Same kind of contact</td></tr>
+<tr><th>Rope</th><td>Thick natural rope, wider than the sensor; it bends into curves on the table</td><td>24 mm soft rope in an S; it buckles into a deeper curve when pushed along itself</td><td>Close in shape; the real rope is floppier</td></tr>
 <tr><th>Motherboard</th><td>A real board, densely populated</td><td>Seven kinds of part on a flat board</td><td>Much simpler</td></tr>
 <tr><th>Normal force</th><td>Derived from the tactile image; 0 to 5.3 N in the published traces, in steps</td><td>From the gel's stress; typically 2 to 5 N, one press at 7.3 N; shear also given</td><td>Same range</td></tr>
 <tr><th>Making contact</th><td>0 to 2.6 N over about 0.4 s in the published trace</td><td>90% of the hold force within 0.04 to 0.12 s</td><td>Ours is 3 to 10 times faster</td></tr>
 </table></div>
-<p class="mut">The ACTS side of the table is read from three clips and the force traces printed on their page, not from the dataset, which is not released.</p>
+<p class="mut">The ACTS side of this table is read from three clips and the force traces printed on their page. The replay below uses the released React dataset instead.</p>
+
+<h2>Replay of a real PushT recording</h2>
+<p>8 s (16 to 24 s) of React segment <code>pushT/2026-09-11/episode_002_seg01</code>, from <a href="https://huggingface.co/datasets/yxma/React">huggingface.co/datasets/yxma/React</a> (CC BY 4.0). Top left: the real top camera. Yellow is the T as tracked and driven; orange and blue are the two gel faces as placed. Right: each real tactile frame beside the one drawn from the solved gel. Bottom: normal force, recorded (thin) and solved (thick).</p>
+<video controls muted loop playsinline src="replay_pusht.mp4"></video>
+<div class="wrap"><table>
+<tr><th>Taken from the recording (input)</th><td>The T's pose, tracked at 30 Hz from the three calibrated scene cameras (silhouette IoU median 0.88). Each sensor's orientation, and its position across the gel face, from the OptiTrack pose. Its position along the gel normal is set by a loop that holds the solved normal force near the recorded one.</td></tr>
+<tr><th>Fitted</th><td>One constant height offset per sensor (left &minus;2.3 mm, right +6.6 mm), chosen so the T's top edge crosses the gel where it shows in the real frames. Which way up each image is drawn. The sensor pose relative to the T is smoothed over 0.1 s.</td></tr>
+<tr><th>Output of the solver</th><td>The gel's shape, so the tactile image (where the edge lies, its tilt and colour) and the shear force.</td></tr>
+<tr><th>Tactile, real vs solved</th><td>Correlation of where each image changes from the untouched gel: median 0.45 on the left and 0.61 on the right, over the 108 and 110 of 120 frames in contact. Both show the T's top edge as one line across the gel, blue above and orange below.</td></tr>
+<tr><th>Normal force</th><td>Mean recorded 8.9 / 5.7 N, solved 8.0 / 4.8 N. Mean difference 3.1 / 2.7 N, correlation 0.62 / 0.54. The loop acts only every 60 ms, so the solved force has spikes up to 35 N that the recording does not have.</td></tr>
+<tr><th>Shear</th><td>Solved mean 1.2 / 1.3 N. Not measured in the recording.</td></tr>
+</table></div>
+<p class="mut">With the T free on the table, the solved T drifted about 10 mm from the tracked one within 0.7 s. The two pads, both moving exactly as recorded, then pinched it and the solver stopped converging. The T is therefore driven, and this replay does not test how the T moves under the pushes. In the solved images the line is sharper and slightly wavy, and the pad corners light up when they touch.</p>
+
+<h2>Gel deformation: real against solved</h2>
+<p>In the simulation the gel's deformation is read straight from the solver, with no image model. To compare it with the real sensor, the real side has to be turned into deformation too. Each React tactile frame of the PushT replay above is passed through <code>nnmini</code>, GelSight's own model for the GelSight Mini (from <a href="https://github.com/gelsightinc/gsrobotics">gsrobotics</a>; only its weights are used). It gives the surface slope at each pixel. The slopes, minus their reading on this sensor's untouched frame, are integrated into a depth map. The window is the middle 70 % of the gel (13 &times; 10 mm), and the solver's indentation is sampled on the same window.</p>
+<video controls muted loop playsinline src="depth_compare.mp4"></video>
+<img src="depth_compare.png" alt="Max depth, pressed area and the depth profile across the T's edge, real against solved, for both sensors">
+<div class="wrap"><table>
+<tr><th></th><th>Left sensor</th><th>Right sensor</th></tr>
+<tr><th>Depth maps, correlation (median over 72 frames)</th><td>0.69</td><td>&minus;0.04</td></tr>
+<tr><th>Profile across the edge, correlation</th><td>0.89: a step at the edge, pressed below it</td><td>&minus;0.19: real is a step, solved is a narrow ridge on the edge</td></tr>
+<tr><th>Pressed part of the window (&gt; 0.05 mm)</th><td>real 42 %, solved 46 %</td><td>real 34 %, solved 44 %</td></tr>
+<tr><th>Max depth (median)</th><td>real 0.47 mm, solved 0.98 mm</td><td>real 0.21 mm, solved 1.70 mm</td></tr>
+</table></div>
+<ul>
+<li><b>Left:</b> the shape agrees. The T's wall presses the gel below its top edge, and the step lies at the same place. The solved gel goes about twice as deep for the recorded force, and its depth keeps rising away from the edge where the real one levels off.</li>
+<li><b>Right:</b> the shape is wrong. In the real frames the gel lies flat on the wall, pressed below the edge. In the replay the pad meets the wall's top edge from above at an angle, so only a band along the edge is pressed. The replay takes the gel's normal to be the sensor's &minus;y axis. Which axis is the true normal was already unsettled: the dataset's two-ball axis lies 21&ndash;22&deg; away from it. This result points there.</li>
+<li>Because the force loop holds the recorded force, more depth for the same force means the real gel is stiffer than the solved one (E 0.15 MPa), or that nnmini's depth scale is too small for this unit. nnmini was fitted to a different GelSight Mini, and its slope reading on this sensor's untouched frame is far from zero (rms 0.4) before it is subtracted. Depth from a few frames at contact onset blows up and is ignored.</li>
+</ul>
+
+<h2>Compared with MuJoCo</h2>
+<p>The same pad (18 &times; 18 &times; 3 mm, 0.5 mm dome, E 0.15 MPa, &nu; 0.45) is pressed 0.1 to 0.8 mm onto a flat plate, a 4 mm radius ball, and the edge of a block that covers half the pad. This is done three ways. All pictures are drawn with the same image model, at 0.5 mm.</p>
+<ul>
+<li><b>String World</b>: the FEM gel used on this page, 0.3 mm cells, 41 k vertices.</li>
+<li><b>MuJoCo A</b>, the usual MuJoCo tactile setup: a rigid pad with soft contact. The picture is the rigid-penetration depth (a ray cast onto the shape, as TACTO and Taxim do), plus MuJoCo's <code>touch_grid</code> sensor. One number was fitted: the contact stiffness, set so the plate at 0.5 mm gives String World's force.</li>
+<li><b>MuJoCo B</b>: String World's own pad mesh as a MuJoCo 3D flex with MuJoCo's elasticity, at 0.75 mm cells (3.1 k vertices) to keep the run time in minutes.</li>
+</ul>
+<img src="mujoco_compare.png" alt="Force against press depth for the three methods on plate, ball and edge, and the tactile pictures at 0.5 mm">
+<div class="wrap"><table>
+<tr><th></th><th>String World</th><th>MuJoCo A (rigid pad)</th><th>MuJoCo B (flex gel)</th></tr>
+<tr><th>Plate, force at 0.5 / 0.8 mm</th><td>14.8 / 30.0 N</td><td>17.2 / 33.8 N (fitted at 0.5 mm)</td><td>7.6 / 2.2 N</td></tr>
+<tr><th>Ball, force at 0.5 / 0.8 mm</th><td>0.34 / 0.81 N</td><td>4.3 / 8.5 N, ten times too stiff</td><td>0.32 / 0.46 N</td></tr>
+<tr><th>Edge, force at 0.5 / 0.8 mm</th><td>7.1 / 14.5 N, about half the plate's</td><td>17.2 / 33.8 N, the same as the plate</td><td>2.8 / 0.3 N</td></tr>
+<tr><th>Contact area, ball at 0.5 mm</th><td>21.6 mm&sup2;</td><td>10.5 mm&sup2; (rigid cap, no bulge)</td><td>26.4 mm&sup2;</td></tr>
+<tr><th>Picture</th><td>Smooth; the gel bulges around the shape</td><td>Sharp-edged imprint of the rigid shape</td><td>Close to String World up to 0.5 mm; beyond that the shape breaks through the gel and the picture tears (ring at the edge)</td></tr>
+<tr><th>touch_grid</th><td>&ndash;</td><td colspan="2">Lit only where MuJoCo puts contact points: 4 taxels for plate and edge, 1 for the ball, of 1600. It does not give a pressure field.</td></tr>
+<tr><th>Run time</th><td>30 to 45 s for 4.7 s of pressing (GPU)</td><td>0.05 s</td><td>800 to 1600 s for 1.2 s of pressing (CPU)</td></tr>
+</table></div>
+<p class="mut">In A the force follows how deep the rigid pad goes, not how much of it touches, so a ball or an edge is as stiff as the plate per contact. In B, MuJoCo's default soft contact scales with vertex mass (0.1 mg here) and gives almost no force, so the contact was given a direct stiffness (solref &lt; 0). That stiffness changes with the mesh, and the flex still lets the shape through beyond about 0.6 mm (plate) or 0.4 mm (edge), where its force drops. MuJoCo 4.1's flex elasticity also needs the discrete integrator and cannot be pinned to a mocap body. Code: <code>tactile_gelsight/mujoco/</code>.</p>
 
 <h2>Limits</h2>
 <ul>
 <li>Scripted, open-loop motions; no policy. The robot is not a body of the solver.</li>
-<li>The round rope rolls under a pad that drags it sideways. A softer rope rolled out from under the pads, so the one shown is stiff in torsion and pivots more than it bends.</li>
-<li>The force is not cross-checked against the solver's contact forces, and nothing is compared with a real GelSight. The image is a shading of the solved membrane, not a calibrated optical model.</li>
+<li>Rope: dragged across its axis by a flat pad, the round rope rolls out from under it, so the right pad pushes it along itself instead. The rope's rest shape is the S it starts in, so after the pads lift it springs part of the way back, which a real rope would not. One isotropic material cannot be soft in bending and stiff in stretch like a fibre rope. Its tactile ridges are stronger than the faint marks in the real rope frames.</li>
+<li>The force is not cross-checked against the solver's contact forces, and nothing is compared with a real GelSight. The image is fitted by eye to a few real frames, not a calibrated optical model.</li>
 </ul>
 </main></body></html>

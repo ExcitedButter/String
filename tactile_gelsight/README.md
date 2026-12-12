@@ -18,8 +18,10 @@ Everything tactile is read from the solver's own state and the run's own paramet
   nu 0.45, 1050 kg/m3. Its back face is bonded to the sensor window: a Dirichlet set that follows the scripted sensor pose.
   Its face touches the object through the solver's contact with friction (gel 1.0, table 0.25).
 - **The tactile image** is drawn from the solved positions of the pad's face nodes: their displacement along the pad
-  normal is the height map of the membrane, shaded as a GelSight camera sees it (three coloured lights at grazing angles,
-  blur, noise). No penetration depth and no separate sensor model.
+  normal is the indentation map. Its look is fitted to the real tactile frames on the ACTS page: the background is the
+  real untouched-gel frame of each sensor (`ref/bg_L.png`, `ref/bg_R.png`, the median of one clip), and a slope of the
+  indentation changes the colour the way it does there (falling away toward the lower left: red; right: green; top: blue;
+  at most 90 of 255 levels, `gel.LIGHTS`, `AMP`, `SLOPE0`). The gains were set by eye against those frames.
 - **The force** on the sensor window is the sum of the elastic nodal forces of the solved pad on its bonded nodes, with
   the solver's energy (`src/fem/elastic_models.cuh`, SNH) and the material read from the run's `resolved_config.json`.
   Normal and shear components both come out.
@@ -37,7 +39,7 @@ The press depths of the scenes were chosen from this curve to land in the 1 to 5
 
 | Scene | Object in the solver | What happens | Result |
 | --- | --- | --- | --- |
-| `pusht` | the T: a stiff tet body (88 g) on the table | both pads press on its top (0.22 mm) and carry it by friction to the outlined pose | T ends 54.4, 34.4 mm and 34.9 deg from its start (goal 55, 35 mm, 35 deg); normal force 3.8 / 3.6 N, shear up to 2.0 / 2.3 N; the stem's edge crosses the right pad's image |
+| `pusht` | the T: a stiff tet body (88 g) on the table | both pads press on its top across its edges (0.32 mm; left over the inner corner of bar and stem, right half over the stem's edge) and carry it by friction to the outlined pose | T ends 54.2, 34.1 mm and 34.7 deg from its start (goal 55, 35 mm, 35 deg); normal force 3.3 / 3.7 N, shear up to 1.9 / 2.2 N; the T's edges cross both tactile images |
 | `rope` | a twisted three-strand rope, 16 mm across, 300 mm long: a soft tet rod (E 3 MPa) | the left pad holds it down, the right pad presses near the other end and drags it forward in an arc | the rope turns about the held point, its right end moves 25 mm left and 101 mm forward; both pads keep contact to the end; the strands show as diagonal ridges; normal force 4.8 / 5.1 N, the right one falls to 0.5 N as the rope rolls under the pad |
 | `board` | a fixed board (triangle collider) with parts | each pad visits three parts, presses, slides 4 mm on two of them, lifts | left: memory slot walls, heat-sink fins, capacitors; right: chip corner, 2 x 6 pin header, port frame; each is readable in the image; normal force 2.1 to 7.3 N |
 
@@ -60,7 +62,7 @@ clips: 3.4 mm, PushT left; 0 elsewhere).
   table it rolled out from under the pads. The run shown uses a rope stiff enough in torsion to stay, so it pivots more
   than it bends.
 - The force is not cross-checked against the solver's contact multipliers (they are not saved), and nothing is compared
-  with a real GelSight. The image is a shading of the solved membrane, not a calibrated optical model; no markers.
+  with a real GelSight. The image is fitted by eye to a few real frames, not a calibrated optical model; no markers.
 - Solver settings that mattered: contact offset `d_hat` 10 um (at 200 um the pad's face nodes sat anywhere inside the
   offset band and the image showed it); the solver numbers prescribed vertices last (`gel.run_order` restores the order);
   two solver processes on one GPU slow each other about 20 times; a pad against a free body costs about 0.2 s a step
@@ -75,9 +77,9 @@ Read from three long clips and the force traces on https://acts-anon.github.io/ 
 | | ACTS / React (real) | Here |
 | --- | --- | --- |
 | Streams | scene, two wrist cameras, two tactile images, 15 fps | the same five, plus robot view and force plot, 25 fps |
-| Tactile image, no contact | uneven: bright centre, yellow top edge, green right edge, specks | one flat olive tone |
-| Tactile image, in contact | faint lines and soft stripes | same kind of pattern, far stronger contrast |
-| PushT contact | the T's edge crosses the pad | pads sit wholly on the top face; only the pad outline shows |
+| Tactile image, no contact | uneven: bright centre, yellow top edge, green right edge, specks | the real untouched-gel frame |
+| Tactile image, in contact | faint lines and soft stripes | same colours and strength, fitted by eye; simpler shapes |
+| PushT contact | the T's edge crosses the pad | the same: left pad over the inner corner, right pad over the stem's edge |
 | Rope | thick rope, wider than the sensor, bends into curves | 16 mm rope, stays nearly straight and pivots |
 | Motherboard | real, densely populated board | seven kinds of part on a flat board |
 | Normal force | from the tactile image, 0 to 5.3 N, in steps | from the gel's stress, typically 2 to 5 N, one press at 7.3 N |

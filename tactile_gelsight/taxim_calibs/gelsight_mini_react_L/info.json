@@ -1,0 +1,13 @@
+{
+ "pixmm": 0.0406875,
+ "fit_frames": 255,
+ "test_frames": 84,
+ "cells_fitted": 1226,
+ "cells": 3600,
+ "test_R2_on_changed_pixels": 0.9294378189296237,
+ "segments": [
+  "pushT/2026-09-11/episode_002_seg01",
+  "rope/2026-09-11/episode_000_seg00"
+ ],
+ "nnmini": "github.com/gelsightinc/gsrobotics models/nnmini.pt (GPL-3.0), weights only"
+}

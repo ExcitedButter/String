@@ -10,3 +10,11 @@ out/*/f*.png
 page/*.mp4
 page/*.png
 configs/
+out/rope_soft3mm/
+out/mujoco/*.npz
+replay/data/
+replay/frames/
+replay/out/*/*/assets/
+replay/out/*/*/*.npz
+replay/out/*/*/*.mp4
+replay/out/*.npz
