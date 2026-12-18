@@ -11,9 +11,9 @@ python Objects/fetch_assets.py --all
 python Objects/fetch_assets.py --all --verify
 ```
 
-The private release requires an existing `GH_TOKEN` or `GITHUB_TOKEN` with read
-access. Alternatively, obtain the release parts through an authenticated browser
-and use `--from-dir /path/to/release-parts`. Every part and unpacked file is checked
+The [object release](https://github.com/ExcitedButter/String/releases/tag/objects-20261116)
+is public. For offline installation, use `--from-dir /path/to/release-parts`.
+Every part and unpacked file is checked
 against the committed SHA-256 manifest. Existing customized files are not replaced.
 
 The payloads include meshes, exact saved rigid transforms, evaluated deformable
@@ -44,7 +44,7 @@ python Rendering/replay/blender_replay.py pipette --output /tmp/pipette-new-view
 ffmpeg -framerate 30 -i /tmp/pipette-new-view/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p /tmp/pipette-new-view.mp4
 ```
 
-Blender4.5/bpy restores the original material graphs, embedded images, world,
+Blender 4.5/bpy restores the original material graphs, embedded images, world,
 lights and color management. Default device is CPU. The native focal length,
 principal point, pixel aspect and camera pose are preserved. These are estimated
 alignments to the recordings, not certified hardware calibration. Hardware and
@@ -53,7 +53,7 @@ scripts and their camera paths are listed in [../CURRENT_RENDERERS.json](../CURR
 
 ## Reproduction scope
 
-Each sequence has900display frames/30seconds and retains the accepted editorial
+Each sequence has 900 display frames over 30 seconds and retains the accepted editorial
 mapping. Native source states remain under `replay/native_sources/`. Replay reads
 cached states; it does not integrate dynamics and has no stochastic physical step.
 New physical simulation requires the task-specific solver, initial conditions and

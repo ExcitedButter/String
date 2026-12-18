@@ -1,7 +1,7 @@
 """Install exact replay payloads beside their object records, with SHA checks.
 
 No simulation, shell commands, or automatic environment installation.
-Uses a preexisting GH_TOKEN/GITHUB_TOKEN for private-repository downloads.
+Public downloads work without credentials. GH_TOKEN/GITHUB_TOKEN is optional.
 Offline input: --from-dir /directory/containing/release-assets.
 A case may name its own release_tag and install_path (relative to Objects/);
 cases with in_all false (task payloads) install only when named.
@@ -144,5 +144,5 @@ def main():
  try:
   for c in selected:install(c,meta['cases'][c],a,release(meta['cases'][c].get('release_tag',meta['release_tag'])),token)
  except urllib.error.HTTPError as e:
-  raise SystemExit('GitHub download failed ('+str(e.code)+'). This repository is private; use an existing GH_TOKEN/GITHUB_TOKEN with read access or --from-dir.')
+  raise SystemExit('GitHub download failed ('+str(e.code)+'). Check the release tag and API limits. Use --from-dir for offline parts, or set GH_TOKEN for authenticated access.')
 if __name__=='__main__':main()

@@ -21,11 +21,11 @@ def main():
   if tracked:
    current={str(Path(p).relative_to('String_World'))for p in tracked}
    assert expected<=current,sorted(expected-current)
-   extensions=('Audio/','Tactile/','FEM/extensions/','MPM/extensions/')
+   extensions=('Audio/','Tactile/','FEM/extensions/','MPM/extensions/','Robotics/')
    support={'paths.py','extensions_env.sh','AGENTS.md','ARCHITECTURE.md'}
    extra=current-expected
    assert all(p.startswith(extensions) or p in support for p in extra),sorted(extra)
- assert json.loads((ROOT/'Objects/payloads.json').read_text())['repository']=='ExcitedButter/String_World'
+ assert json.loads((ROOT/'Objects/payloads.json').read_text())['repository']=='ExcitedButter/String'
  checks=0
  for line in (ROOT/'Rendering/SOURCE_SHA256SUMS').read_text().splitlines():
   digest,name=line.split('  ',1);assert hashlib.sha256((ROOT/'Rendering'/name).read_bytes()).hexdigest()==digest,name;checks+=1
