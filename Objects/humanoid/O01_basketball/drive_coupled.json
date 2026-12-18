@@ -1,0 +1,17 @@
+{
+  "flight": 0.238,
+  "v": 0.065,
+  "w": 0.0017,
+  "leg_factor": 0.22,
+  "waist_factor": 0.4,
+  "arm_factor": 1.0,
+  "reg": 0.016,
+  "root": 0.93,
+  "legs": 0.065,
+  "orient": 0.28,
+  "twist": 0.015,
+  "iterations": 5,
+  "receive": 0.0,
+  "cap": 0.03,
+  "gain": 1.0
+}

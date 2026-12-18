@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O01 · Shot controller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#192927;font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(1520px,96%);margin:auto;padding:22px 0 40px}
+header,nav,.row,.ctrl,.scale,footer,details{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:4px 0 17px;border-bottom:1px solid #c4cbc8}small,.secondary{color:#576b66}small{font-size:12px}b{font-weight:600}h1{font-size:clamp(25px,3vw,38px);margin:0;font-weight:580;letter-spacing:-.04em}em{font-style:normal;font-size:12px;letter-spacing:.12em;font-weight:650}
+header em{color:#34675e}nav{flex-wrap:wrap;justify-content:flex-start;padding:16px 0}select,button{font:inherit;color:inherit;background:#fff;border-radius:7px;padding:8px 13px;border:1px solid #c8d0cd;cursor:pointer}select:hover,button:hover{border-color:#036953}button:active{background:#d0e6de}#clock{margin-left:auto;font:500 21px/1.1 ui-monospace,monospace}section{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:22px;align-items:start}
+article{min-width:0}video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#192927;object-fit:contain}canvas{width:100%;height:176px;display:block;touch-action:none;cursor:crosshair}
+.ctrl{justify-content:flex-start;gap:7px;flex-wrap:wrap}#bar{width:100%;accent-color:#117461;margin:15px 0 10px}#play{color:white;background:#145f52;border-color:#145f52;min-width:84px}.pill{background:#fff;border:1px solid #dbe2df;padding:8px 14px;border-radius:22px;color:#145f52;font-size:12px;font-weight:650}.card{background:#fff;border:1px solid #dee5e2;padding:14px 17px 8px;border-radius:12px;margin-bottom:11px}
+kbd,output,.value,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}.val{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.value{font-weight:600;font-size:14px}.g{color:#087661}.o{color:#af5427}.b{color:#3b59a2}.ctrl .quiet{background:transparent;border-color:transparent;color:#207164;font-size:13px;font-weight:570;padding-inline:6px}
+#stat{color:#135f53;border-radius:5px;background:#e6f4ed;padding:3px 8px;font-weight:600;font-size:12px}#stat.sat{background:#fff0e0;color:#9f431e}.aside{margin:18px 0 0;padding:14px;border-left:3px solid #457b75;background:#ebf0ec}
+#formula{font:15px/1.8 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}footer{border-top:1px solid #d0dad6;padding-top:12px;margin-top:16px;align-items:start}footer small{max-width:80ch}.history{border:0;color:#606d6c;margin-top:9px;line-height:1.5}.scale{margin-top:11px}.scale>span{display:block;font-size:13px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #18578a}
+@media(max-width:980px){section{grid-template-columns:1fr}main{max-width:760px}nav select{max-width:100%}#clock{margin-left:0}canvas{height:145px}footer{flex-direction:column}.pill{display:none}}@media(max-width:560px){main{width:93%}.card{padding:12px 10px 7px}.row{flex-wrap:wrap}.ctrl{gap:5px}.ctrl button{font-size:14px}header{padding-bottom:10px}nav{gap:8px}.val{gap:9px}select{padding:7px 9px;font-size:14px}.value{font-size:13px}}
+.plan{padding:18px;margin-top:8px;border-top:2px solid #276757;background:#fff;border-radius:3px 3px 11px 11px}
+.plan .row{flex-wrap:wrap}.plan h2{margin:0 0 2px;letter-spacing:-.02em;font-size:21px}
+.plan p{font-size:14px;color:#4c615d;margin:6px 0 14px}
+#phases{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#dfe6e3;border:1px solid #dfe6e3;border-radius:9px;overflow:hidden}
+#phases div{background:#f7f9f6;padding:12px 14px;min-width:0}
+#phases small{font-size:13px;color:#435955;display:block}
+#phases output{font-size:clamp(13px,1.26vw,18px);display:block;margin:8px 0 3px;color:#144f48;font-weight:550;letter-spacing:-.04em}
+#phases span{font:12px ui-monospace,monospace;color:#5e716e}
+#phases div.edited{background:#ffedd9}#phases .edited output{color:#92430e}
+#phases div:last-child{background:#e5f2eb}
+#edt{font-size:13px;color:#355550;line-height:1.65;display:block;margin-top:12px}
+.plan .ctrl{gap:8px}.plan button{padding:7px 10px;font-size:13px}#archive{color:#fff;background:#145f52}
+@media(max-width:1100px){#phases{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){#phases{grid-template-columns:repeat(2,1fr)}.plan .ctrl{gap:5px}#phases div{padding:10px}.plan{padding:13px}.plan button{font-size:12px}}
+</style>
+<main><header><div><em>STRING WORLD &nbsp; / &nbsp; HUMANOID &nbsp; / &nbsp; O01</em>
+<h1>From joint targets to a shot</h1><div class="secondary">Unitree G1 &nbsp;·&nbsp; 29 body axes &nbsp;+&nbsp; 42 W02 hand axes</div></div><div class="pill">3.36 s &nbsp; / &nbsp; 13,440 physics steps</div></header>
+<nav><label for="group">Group</label><select id="group"></select><label for="joint">Joint</label><select id="joint"></select><span id="clock">1.01200 s</span></nav>
+<section><article>
+<video id="film" preload="auto" muted playsinline aria-label="Reference animation for this action" src="data:video/mp4;base64,__MP4__"></video>
+<input type="range" min="0" max="13439" value="4048" id="bar" aria-label="Physics sample">
+<div class="ctrl"><button id="play">Play</button><button id="prev" aria-label="Previous integration step">− 0.25 ms</button><button id="next" aria-label="Next integration step">+ 0.25 ms</button>
+<select id="speed" aria-label="Playback speed"><option value=".2">0.2×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div>
+<div class="ctrl" id="events"></div>
+<div class="aside"><b>Offline motion planning &nbsp;·&nbsp; Joint PD feedback</b><div>Python computes pose references, balance corrections and joint targets. String World holds each 500 Hz target over eight physics steps. The ball and base move freely.</div></div>
+</article><article>
+<div class="card"><div class="row"><b>Angle · rad</b><div class="val"><span class="o">Target <span class="value" id="target"></span></span><span class="g">Actual <span class="value" id="actual"></span></span></div></div>
+<canvas id="ang" aria-label="Command and actual joint angle over time"></canvas></div>
+<div class="card"><div class="row"><b>Torque · N·m</b><div class="val"><span class="o">Request <span class="value" id="request"></span></span><span class="b">Applied <span class="value" id="applied"></span></span></div></div>
+<canvas id="tor" aria-label="Requested and limited actuator torque over time"></canvas></div>
+<div class="card"><div class="row"><b>Actuator limit</b><span id="stat"></span></div><div id="formula"></div><div id="explain" class="secondary"></div><div class="scale"><small id="tick"></small><small id="step"></small></div></div>
+</article></section>
+<div class="plan">
+<div class="row"><h2>How this action was built</h2><div class="ctrl">
+<button id="sample">Jump to largest edit</button><button id="csv">Joint CSV ↓</button><button id="archive">71-axis action .npz ↓</button></div></div>
+<div id="historyPane">
+<p>Each value below is a position target for <b id="axisName"></b> at the selected 2 ms command. The controller fits the release in advance. The PD servo uses the last column.</p>
+<div id="phases"></div>
+<span id="edt"></span>
+</div></div>
+<footer><small>Move the time cursor on either plot to inspect the 4 kHz native check. One video frame spans 80 physics steps. The 50 fps film illustrates the matching scheduled simulation. The plotted actions and torque come from the new humanoid run.</small>
+<small>Model values only. No learned policy or live hardware.</small></footer></main>
+<script type="application/octet-stream" id="fileBytes">__ACTIONS__</script>
+<script type="application/octet-stream" id="history">__BIN__</script>
+<script>
+"use strict";
+const d=__META__, el=id=>document.getElementById(id), film=el("film"), N=d.steps, J=d.axes.length;
+const raw=atob(el("history").textContent), data=new Float64Array(Uint8Array.from(raw,x=>x.charCodeAt(0)).buffer);
+el("history").remove();
+const start=d.samples*J,B=N*J;
+const planBase=start+3*B, checkpointCount=d.stageCount||0;
+if(data.length!==planBase+checkpointCount*start)throw Error("Signal length");
+const phases=['Initial plan','Release profile','Before edit 37','After edit 37','Final fit','Sent to servo'];
+const phaseCells=[];
+if(checkpointCount){
+ for(let name of phases){
+  const box=document.createElement("div");
+  const text=document.createElement('small');text.textContent=name;box.append(text);
+  const out=document.createElement("output"),span=document.createElement("span");
+  box.append(out,span);el('phases').append(box);phaseCells.push({box,out,span});
+ }
+}else{el('historyPane').hidden=true;el('sample').hidden=true}
+function phaseData(t,axis) {
+ const k=t*J+axis;
+ return [0,1,2,3,4].map(n=>data[planBase+n*start+k]).concat(data[k])
+}
+function updatePhases(t,axis){
+ if(!checkpointCount)return;
+ const a=phaseData(t,axis);
+ el('axisName').textContent=title(d.axes[axis].replace(/_joint$/,''));
+ for(let k=0;k<6;k++){
+   const cell=phaseCells[k],delta=k?a[k]-a[k-1]:0;
+   cell.out.textContent=fmt(a[k],6);
+   cell.span.textContent=!k?'rad':Math.abs(delta)<1e-15?'unchanged':(delta>0?'+':'')+(Math.abs(delta)<1e-5?delta.toExponential(2):fmt(delta,6));
+   cell.box.classList.toggle('edited',k===3&&delta!==0)
+ }
+ const common='The release has 44 fitted control points, followed by 44 correction stages. Stage 37 edits 2,044 individual targets across 470 command times and 29 joints.';
+ el('edt').textContent=common+(a[3]!==a[2]?' This sample was edited.':' This sample was unchanged at stage 37.');
+}
+function saveAs(payload,name){
+ const q=document.createElement("a");const url=URL.createObjectURL(payload);
+ q.href=url;q.download=name;document.body.appendChild(q);q.click();q.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+el("archive").onclick=()=>saveAs(new Blob([Uint8Array.from(atob(el('fileBytes').textContent),x=>x.charCodeAt(0))],{type:"application/octet-stream"}),"O01_actions.npz");
+el("csv").onclick=()=>{
+ let rows=[['t_s','joint',...(checkpointCount?['initial_rad','release_rad','pre37_rad','post37_rad','fit_rad']:[]),'sent_rad','actual_rad','speed_rad_s','requested_Nm','applied_Nm'].join(',')];
+ for(let t=0;t<d.samples;t++){
+  const k=t*d.stride;
+  rows.push([fmt(k*d.dt,6),d.axes[j],...(checkpointCount?phaseData(t,j):[data[t*J+j]]),series[1][k],data[start+B+k*J+j],series[2][k],series[3][k]].join(','))
+ }
+ saveAs(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}),'O01_'+d.axes[j]+'.csv')
+};
+el('sample').onclick=()=>{
+ const [command,axis]=d.edit;
+ el('group').value=Object.keys(d.groups).find(key=>d.groups[key].includes(d.axes[axis]));
+ choices();el('joint').value=String(axis);assemble();seek(command*d.stride)
+};
+const series=Array.from({length:4},()=>new Float64Array(N));
+let curr=4048,j=43,drag=false;
+const fmt=(v,n=3)=>v.toFixed(n),title=s=>s.split('_').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
+const opt=(m,v,s)=>{const o=document.createElement('option');o.value=v;o.textContent=s;m.append(o)};
+for(const s of Object.keys(d.groups))opt(el('group'),s,title(s));
+function choices(){
+ const g=el('group').value,q=el('joint');q.textContent='';
+ for(const k of d.groups[g])opt(q,d.axes.indexOf(k),title(k.replace(/_joint$/,'').replace(/^(left|right)_/,'')));
+}
+el('group').value='right_arm';choices();el('joint').value=String(j);
+function assemble(){
+ j=+el('joint').value;
+ for(let i=0;i<N;i++){
+  let k=i*J+j,l=Math.floor(i/d.stride)*J+j;
+  const q=data[start+k],u=data[l],v=data[start+B+k];
+  series[0][i]=u;series[1][i]=q;series[2][i]=d.kp[j]*(u-q)-d.kd[j]*v;series[3][i]=data[start+2*B+k];
+ }
+ replot();
+}
+const layers={};
+function plot(id,offset,color) {
+ const c=el(id),w=c.clientWidth,h=c.clientHeight,p=Math.min(window.devicePixelRatio||1,2);
+ c.width=Math.round(w*p);c.height=Math.round(h*p);
+ const tmp=document.createElement("canvas");tmp.width=c.width;tmp.height=c.height;
+ const ctx=tmp.getContext('2d');ctx.scale(p,p);
+ let A=series[offset],C=series[offset+1],lo=Infinity,hi=-Infinity;
+ for(let i=0;i<N;i++){lo=Math.min(lo,A[i],C[i]);hi=Math.max(hi,A[i],C[i])}
+ const r=Math.max(.001,hi-lo);lo-=.09*r;hi+=.09*r;
+ const left=52,right=w-12,top=13,end=h-23,X=i=>left+(right-left)*i/(N-1),Y=t=>top+(end-top)*(hi-t)/(hi-lo);
+ ctx.font='11px monospace';ctx.fillStyle='#60746e';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){
+  let v=lo+(hi-lo)*i/4,y=Y(v);ctx.fillText(fmt(v,hi-lo>12?1:2),left-6,y+4);
+  ctx.strokeStyle='#dce5e2';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+ }
+ ctx.textAlign='center';
+ for(let i=0;i<=4;i++)ctx.fillText(fmt(i*N*d.dt/4,2),X(i*(N-1)/4),h-5);
+ for(const code of ['release_s','crossing_s']){
+  ctx.setLineDash([3,4]);ctx.strokeStyle='#a2b3ae';let x=X(d.events[code]/d.dt);
+  ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,end);ctx.stroke();ctx.setLineDash([]);
+ }
+ for(let a=0;a<2;a++){
+  ctx.strokeStyle=a?color:'#c16b38';ctx.lineWidth=a?1.7:1.45;
+  ctx.beginPath();let v=series[offset+a];
+  for(let i=0;i<N;i++)ctx.lineTo(X(i),Y(v[i]));
+  ctx.stroke();
+ }
+ layers[id]={tmp,p,X,Y,w,h,offset,color,left,right,top,end};
+}
+function replot(){plot('ang',0,'#0c806d');plot('tor',2,'#355bb0');draw(curr)}
+function draw(i){
+ curr=Math.min(N-1,Math.max(0,Math.round(i)));
+ el('clock').textContent=fmt(d.dt*curr,5)+' s';el('bar').value=curr;
+ ['target','actual','request','applied'].forEach((s,k)=>el(s).textContent=fmt(series[k][curr],k<2?4:3));
+ const v=data[start+B+curr*J+j],q=series[1][curr],u=series[0][curr],sat=Math.abs(series[2][curr]-series[3][curr])>1e-7;
+ el('stat').textContent=sat?'Torque limited':'Within range';el('stat').className=sat?'sat':'';
+ el('formula').textContent=fmt(d.kp[j],2)+' × ('+fmt(u-q,5)+') − '+fmt(d.kd[j],3)+' × ('+fmt(v,4)+')';
+ el('explain').textContent='Kp × angle error − Kd × velocity, bounded to ['+d.limits[j].map(a=>fmt(a,2)).join(', ')+'] N·m';
+ el('tick').textContent='Command '+(1+Math.floor(curr/d.stride))+' / '+d.samples;
+ el('step').textContent='Step '+(1+curr)+' / '+N;
+ updatePhases(Math.floor(curr/d.stride),j);
+ for(let [id,l] of Object.entries(layers)){
+  let ctx=el(id).getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,l.tmp.width,l.tmp.height);ctx.drawImage(l.tmp,0,0);
+  ctx.setTransform(l.p,0,0,l.p,0,0);let x=l.X(curr);ctx.strokeStyle='#162f30';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,l.top);ctx.lineTo(x,l.end);ctx.stroke();
+  for(let k=0;k<2;k++){ctx.fillStyle=k?l.color:'#c16b38';ctx.beginPath();ctx.arc(x,l.Y(series[l.offset+k][curr]),3.6,0,Math.PI*2);ctx.fill()}
+ }
+}
+function seek(i){film.pause();draw(i);if(film.readyState>=1)film.currentTime=curr*d.dt}
+function play(){if(!film.paused){film.pause();return}if(curr>=N-1)film.currentTime=0;film.play().catch(()=>{el("play").textContent='Play'})}
+function tick(){if(film.paused)return;draw(film.currentTime/d.dt);requestAnimationFrame(tick)}
+for(const [s,time] of [['Start',0],['Shoulder load',1.012],['Release',d.events.release_s],['Apex',d.events.apex_s],['Hoop',d.events.crossing_s]]){
+ let b=document.createElement('button');b.className='quiet';b.textContent=s;b.onclick=()=>seek(time/d.dt);el('events').append(b);
+}
+for (const id of ['ang','tor']){
+ const q=el(id);
+ function scrub(e){let l=layers[id];seek((e.clientX-q.getBoundingClientRect().left-l.left)/(l.right-l.left)*(N-1))}
+ q.onpointerdown=e=>{drag=true;q.setPointerCapture(e.pointerId);scrub(e)};q.onpointerup=q.onpointercancel=()=>drag=false;q.onpointermove=e=>{if(drag)scrub(e)}
+}
+el('bar').oninput=e=>seek(+e.target.value);el('next').onclick=()=>seek(curr+1);el('prev').onclick=()=>seek(curr-1);
+el('speed').onchange=e=>film.playbackRate=+e.target.value;film.onplay=()=>{el('play').textContent='Pause';tick()};
+film.onpause=()=>el('play').textContent='Play';film.onended=()=>draw(N-1);film.onclick=el('play').onclick=play;
+el('group').onchange=()=>{choices();assemble()};el('joint').onchange=assemble;
+addEventListener('resize',replot);assemble();
+if(film.readyState)seek(curr);else film.onloadedmetadata=()=>seek(curr);
+</script></html>

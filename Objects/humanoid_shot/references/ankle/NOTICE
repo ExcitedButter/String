@@ -1,0 +1,25 @@
+Closing the Loop: modeling the Unitree G1 push-rod ankle in MuJoCo
+Copyright 2026 Kevin Zakka and Qiayuan Liao
+
+Code and MJCF models are licensed under the Apache License, Version 2.0
+(see LICENSE). The text and figures of the accompanying post are licensed
+under Creative Commons Attribution 4.0 (CC BY 4.0).
+
+Third-party material, in meshes/:
+
+- cad_*.stl (foot, cross piece, cranks, rods, bearing caps) were converted
+  by the authors from the STEP model of the G1 ankle linkage published in
+  Unitree Robotics' G1 developer resources:
+  https://support.unitree.com/home/en/G1_developer/basic_motion_routine
+  The geometry is Unitree Robotics' design. These meshes are not covered
+  by the Apache License or CC BY 4.0.
+
+- left_knee_link.STL is Unitree Robotics' G1 mesh, unmodified, as
+  distributed in unitree_ros and MuJoCo Menagerie
+  (https://github.com/unitreerobotics/unitree_ros). It is
+  Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD.
+  ("Unitree Robotics") and licensed under the BSD-3-Clause License; see
+  LICENSE-UNITREE.
+
+Unitree and G1 are trademarks of Unitree Robotics. This project is not
+affiliated with or endorsed by Unitree Robotics.
