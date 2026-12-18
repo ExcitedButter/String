@@ -1,0 +1,12 @@
+{
+  "custom": {
+    "label": "自研六轴臂", "kind": "参数化设计样机", "tcp": "attachment_site",
+    "parameters": {
+      "upper": {"label":"上臂长度","min":0.19,"max":0.36,"step":0.005,"value":0.27,"unit":"m"},
+      "fore": {"label":"前臂长度","min":0.15,"max":0.32,"step":0.005,"value":0.22,"unit":"m"},
+      "payload": {"label":"末端负载","min":0.05,"max":1.0,"step":0.05,"value":0.25,"unit":"kg"}
+    }
+  },
+  "panda": {"label":"Franka Panda","kind":"Menagerie 参考模型","tcp":"attachment_site","parameters":{}},
+  "lite6": {"label":"UFACTORY Lite 6","kind":"Menagerie 参考模型","tcp":"attachment_site","parameters":{}}
+}

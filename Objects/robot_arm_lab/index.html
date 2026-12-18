@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械臂设计台 · String World</title><style>/* STYLE */</style><!-- IMPORTS --></head>
+<body>
+<header><div class="wordmark"><span class="mark" aria-hidden="true">∿</span> String World</div><span class="headtag">机器人仿真</span>
+  <button class="quiet" id="help">使用说明</button></header>
+<main><div class="title"><div><h1>机械臂设计台</h1><p id="modelKind">正在载入物理引擎…</p></div>
+  <label class="modelpicker">机械臂模型 <select id="model"></select></label></div>
+<div class="workbench">
+<section class="left">
+  <div class="viewport"><canvas id="view" aria-label="可旋转的三维机械臂"></canvas>
+    <div class="viewlabel"><i></i><span id="mode">加载中</span></div>
+    <button class="viewreset" id="camera" title="恢复观察方向">复位视角</button>
+    <div class="tcp">TCP <span id="xyz">—</span> <small>mm</small></div>
+  </div>
+  <div class="timeline">
+    <div class="timelinehead"><h2>运动时间线</h2><select id="branch" aria-label="轨迹分支"></select></div>
+    <input id="cursor" class="scrub" type="range" min="0" max="0" value="0" aria-label="时间线帧">
+    <div class="timelinefoot"><button class="primary" id="play">播放</button><button id="one">单步</button>
+      <button id="reset">回到起点</button><output id="time">0.000 s</output></div>
+  </div>
+  <div class="filetools"><button id="save">导出轨迹</button><button id="movie">导出视频</button><button id="load">载入轨迹</button>
+    <button id="ref">对照实拍视频</button><input type="file" accept=".json" id="runfile" hidden>
+    <input type="file" accept="video/*" hidden id="videofile"></div>
+  <div id="reference" hidden><video muted playsinline></video>
+    <label>视频起始偏移（秒） <input id="offset" value="0" type="number" step=".01"></label>
+    <button id="closevideo">关闭对照</button></div>
+</section>
+<aside><div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="jtab">关节控制</button>
+<button role="tab" aria-selected="false" id="dtab">设计参数</button></div>
+<div id="controls"><div class="row caption"><span>关节 / 目标角度</span><span>实际角度</span></div><div id="joints"></div>
+<div class="readouts"><div><small>仿真步长</small><b id="dt">—</b></div><div><small>接触点</small><b id="contacts">—</b></div></div></div>
+<div id="design" hidden><div id="params"></div><button class="primary" id="apply">生成新模型</button> <button id="xmlout">导出当前 MJCF</button><p id="designnote"></p></div>
+<p id="message" role="status" aria-live="polite"></p></aside>
+</div></main>
+<dialog id="guide"><h2>在任意一帧接管仿真</h2>
+<p>拖动三维视图改变观察方向，滚轮缩放。播放示例运动，或单步推进。拖动关节目标后点击播放，模型会按力矩和接触约束响应。</p>
+<p>把时间线拖回历史帧，再改变一个关节。设计台自动保留原轨迹并创建分支。在「设计参数」改变自研臂的连杆长度或负载，可重新计算该设计的动力学。</p>
+<p>导出轨迹可保存当前分支及模型参数。对照视频根据仿真时间和指定偏移定位。它保留原始画面；相机标定和真实遥测需另行导入、校准。</p>
+<details><summary>模型出处与许可</summary><p>Franka Emika Panda 与 UFACTORY Lite 6 来自 Google DeepMind MuJoCo Menagerie。自研六轴臂使用假设材料与驱动参数。引擎为 MuJoCo 3.7.0，三维显示使用 Three.js。</p><pre><!-- LICENSES --></pre></details>
+<button id="dismiss">关闭</button></dialog>
+<!-- PAYLOAD -->
+<script id="catalog" type="application/json">/* CATALOG */</script>
+<script type="module">/* APP */</script></body></html>
