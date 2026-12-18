@@ -6,8 +6,11 @@ All maintained tasks are managed here. Reusable physics and sensors belong in
 
 | Task family | Contents |
 | --- | --- |
+| [humanoid](humanoid/README.md) | G1 and dual W02 walking, jogging, changing pace, gathering, hand exchanges, a drive to a jump shot, [29-axis dribble feedback](humanoid/O01_basketball/README.md#o01drive-coupled-29-轴运球反馈) and set shooting with independent scoring |
+| [humanoid_shot](humanoid_shot/README.md) | O01 set shot with task inputs, per-stage target history, servo checks and a synchronized action viewer |
 | [bimanual](bimanual/README.md) | 15 dual-arm tasks, policies, evaluation and 33 archived videos |
 | [audio_signal](audio_signal/README.md) | Audio manipulation tasks, scenarios and curated results |
+| [robot_arm_lab](robot_arm_lab/README.md) | Interactive robot arm design, MuJoCo state branching, reference video and digital-twin checks |
 | [tactile](tactile/README.md) | FEM probe and MuJoCo force-dependent scenarios |
 
 ## Task directory
@@ -19,6 +22,11 @@ variant is not counted as a separate implementation.
 
 ```text
 Objects/
+  robot_arm_lab/            # browser arm models and measurement checks
+  humanoid/                 # family runner and O01 moving basketball tasks
+    O01_basketball/         # dribbles, jumps, ball handling and feedback
+    O01_olympics/           # three breakdowns, one continuous attack and one-on-one
+  humanoid_shot/            # O01.shot, compiled with the shared humanoid harness
   bimanual/                 # one folder + README + run.sh per task
     jenga/      button/      pageturn/     onesheet/    childcap/
     lockpick/   buckle/      battery/      cardtable/   keylock/
@@ -48,6 +56,8 @@ Objects/
 
 | Group | Individual task entries | Runner / implementation |
 | --- | --- | --- |
+| Humanoid basketball | [Moving dribbles, two-hand gather, a drive to a jump shot, crossovers and between-the-legs exchanges](humanoid/O01_basketball/README.md) and [O01.shot](humanoid_shot/README.md) | [basketball.sh](humanoid/basketball.sh) generates each task for [harness.sh humanoid](../String_Agent/docs/HUMANOID.md) |
+| Basketball Olympics | [Five tasks from running dribbles to a contested jumper](humanoid/O01_olympics/README.md) | [olympics.sh](humanoid/olympics.sh) checks each player with the humanoid harness and runs a shared native court for the duel |
 | Bimanual, 15 tasks | [Complete task table](bimanual/README.md#tasks); each row links its own task README | `bimanual/<task>/run.sh` and task policy/scene/check scripts |
 | Audio, six entries | [harp_pluck](audio_signal/README.md#harp_pluck), [shakebox](audio_signal/README.md#shakebox), [basketball](audio_signal/README.md#basketball), [tabledrop](audio_signal/README.md#tabledrop), [selfdrop](audio_signal/README.md#selfdrop), [clutter](audio_signal/README.md#clutter) | Harp uses `run_pluck.sh`; the other five own task folders |
 | FEM tactile, harp | [harp_sensing](tactile/fem/README.md#harp_sensing) | Saved-run sensor conversion; `configs/harp_fine.json` selects fine sampling |
@@ -93,9 +103,9 @@ Each object owns its replay manifest and `experience/` records. Geometry, saved 
 | shoelace | 16 | 5 | [Records](shoelace/experience/README.md) · [Coverage](shoelace/experience/HISTORY.md) |
 | box | 16 | 9 | [Records](box/experience/README.md) |
 
-The20261116six-object revision reviewed original Harness histories and retained failures, revisions, model/source boundaries and explicit exclusions. Counts reflect distinct evidence, not one Schema per object or per phase. See each HISTORY.md; full indexing is not a claim that every raw value was semantically interpreted.
+The 2026-11-16 six-object revision reviewed original Harness histories and retained failures, revisions, model/source boundaries and explicit exclusions. Counts reflect distinct evidence, not one Schema per object or per phase. See each HISTORY.md; full indexing is not a claim that every raw value was semantically interpreted.
 
-Pipette keeps the latest `bomex250_guided_release_v6` asset with pouring and return; historical90.539s results remain historical. Bread uses knife cutting. Shoelace material transitions and cloth60.6sreference reset remain explicit. Bare Agent data were not substituted.
+Pipette keeps the latest `bomex250_guided_release_v6` asset with pouring and return; historical 90.539 s results remain historical. Bread uses knife cutting. Shoelace material transitions and cloth 60.6 sreference reset remain explicit. Bare Agent data were not substituted.
 
 Open each `experience/index.html` locally for Event explanations, scalar plots and linked numeric evidence. [Workflow](../String_Agent/docs/EVENTS.md).
 
@@ -110,10 +120,14 @@ python Objects/fetch_assets.py --all --verify
 python Objects/verify_experience.py
 ```
 
-Download requires an existing `GH_TOKEN`/`GITHUB_TOKEN` with access to this private
-repository, or `--from-dir /path/to/downloaded/release-parts`. The roughly10GB
-payload is distributed from this repository’s Release outside Git history and is installed into `Objects/<case>/replay/`.
-File hashes, source boundaries and the900-frame sequence mapping are committed
+The [public replay release](https://github.com/ExcitedButter/String/releases/tag/objects-20261116)
+supports anonymous downloads. To try a single case, run `python Objects/fetch_assets.py box`
+(59 MB). Use `--from-dir /path/to/downloaded/release-parts` offline. An existing
+`GH_TOKEN` or `GITHUB_TOKEN` is optional when downloading from GitHub.
+
+The seven cases total about 9.9 GB of downloads. Allow extra room for temporary files
+during extraction. Each payload installs into `Objects/<case>/replay/`.
+File hashes, source boundaries and the 900-frame sequence mapping are committed
 in each object folder and [payloads.json](payloads.json). Rendering code is in
 [../Rendering/replay/](../Rendering/replay/README.md); the complete solver source
 is in `../String_World/`. The latest pipette includes pouring and return.

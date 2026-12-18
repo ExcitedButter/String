@@ -2,12 +2,13 @@
 
 This is the current directory guide. The original [README](README.md) and backend
 sources are retained as a pinned upstream snapshot; its historical environment
-and demo instructions should be read with the current [repository setup](../README.md#get-the-source-and-resolve-paths).
+and demo instructions should be read with the current [repository setup](../GUIDE.md#get-the-source-and-resolve-paths).
 
 ## Capability directories
 
 ```text
 String_World/
+  Robotics/               # fixed-base arm models, MuJoCo state control and metrology
   FEM/
     src/fem/                 # deformable solids and shells
     src/strings/             # vibrating strings
@@ -30,6 +31,8 @@ String_World/
 
 | Capability | Implementation and documentation | Typical consumers |
 | --- | --- | --- |
+| [Filament contact](FEM/extensions/filament_contact/README.md) | CPU filament, deformable solid and rigid contact with optional moving guides | Dry mechanical regression fixtures |
+| [Robotics](Robotics/README.md) | Rigid articulated dynamics through MuJoCo, URDF and drive import, resumable model state and measured TCP checks | Interactive robot arm design bench |
 | [FEM](FEM/README.md) | C++/CUDA solids, shells, strings, contact and collision | Bimanual tasks, audio scene dynamics and string probes |
 | [Bimanual extensions](FEM/extensions/bimanual/README.md) | Compliant fingers; spring, buckle and checkpoint patches as separate build variants | `Objects/bimanual/<task>/` names its required build |
 | [MPM](MPM/README.md) | Warp particle/grid transfers, fracture, snow, water, rigid shell boundaries | Retained bread, snowball and pour examples; future managed MPM tasks |
@@ -79,9 +82,9 @@ New managed applications should be registered in Objects.
 The 1,613 original solver files are pinned by
 [String_World-solver-files.json](../String_Agent/integrations/String_World-solver-files.json).
 Keep their bytes and licenses intact; extensions are tracked separately in
-`Audio/`, `Tactile/`, `FEM/extensions/`, `MPM/extensions/` and the allowed support files. This guide
+`Audio/`, `Tactile/`, `Robotics/`, `FEM/extensions/`, `MPM/extensions/` and the allowed support files. This guide
 does not replace the snapshot's README or change its provenance manifest.
-See [contributors](../README.md#contributors-and-provenance) for the work recorded
+See [contributors](../GUIDE.md#contributors-and-provenance) for the work recorded
 in this repository and the backend notices for upstream attribution.
 
 Run `python -B Objects/validate_repository.py` from the repository root to verify

@@ -15,6 +15,8 @@ AREAS = (
     'Objects/audio_signal', 'Objects/bimanual', 'Objects/tactile',
     'String_World/Audio', 'String_World/Tactile',
     'String_World/FEM/extensions', 'Rendering/bimanual',
+    'String_World/Robotics', 'Rendering/robot_viewer', 'Objects/robot_arm_lab',
+    'Objects/humanoid', 'Objects/humanoid_shot', 'String_Agent/h4d/humanoid',
     'String_World/MPM/extensions', 'Rendering/pipette_pour', 'Objects/pipette/pour',
 )
 
@@ -51,7 +53,9 @@ class RepositoryLayoutTests(unittest.TestCase):
                 self.assertNotIn('/home/ubuntu/', path.read_text(), str(path))
 
     def test_local_markdown_links(self):
-        docs = [ROOT/'README.md', ROOT/'AGENTS.md']
+        docs = [ROOT / name for name in ('README.md', 'GUIDE.md', 'REPRODUCIBILITY.md', 'AGENTS.md',
+                                            'Objects/README.md', 'String_World/ARCHITECTURE.md',
+                                            'Rendering/README.md', 'Rendering/replay/README.md')]
         for area in AREAS:
             docs.extend((ROOT/area).rglob('*.md'))
         for path in docs:
