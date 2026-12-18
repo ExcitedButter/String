@@ -4,8 +4,13 @@
 
 **A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World**
 
-Zhi Cao · Zesen Zhao · Zixuan Lu · Yining Hong · Peihao Li · Yin Yang<br>
-Zhuoqing Mao · Chenfanfu Jiang · Li Fei-Fei · Jiajun Wu · Huang Huang
+[Zhi Cao](https://excitedbutter.github.io/)<sup>1,\*</sup> &nbsp;&nbsp; Zesen Zhao<sup>1,\*</sup> &nbsp;&nbsp; [Zixuan Lu](https://zixuanvickylu.github.io/)<sup>2,\*</sup> &nbsp;&nbsp; [Yining Hong](https://yininghong.com/)<sup>3,\*</sup> &nbsp;&nbsp; [Peihao Li](https://peihao.li/)<sup>4</sup> &nbsp;&nbsp; [Yin Yang](https://yangzzzy.github.io/)<sup>2</sup><br>
+[Zhuoqing Mao](https://web.eecs.umich.edu/~zmao/)<sup>5</sup> &nbsp;&nbsp; [Chenfanfu Jiang](https://www.math.ucla.edu/~cffjiang/)<sup>6</sup> &nbsp;&nbsp; [Li Fei-Fei](https://profiles.stanford.edu/fei-fei-li)<sup>3</sup> &nbsp;&nbsp; [Jiajun Wu](https://jiajunwu.com/)<sup>3,†</sup> &nbsp;&nbsp; [Huang Huang](https://qingh097.github.io/)<sup>3,†</sup>
+
+<sup>1</sup>University of Michigan &nbsp;&nbsp; <sup>2</sup>University of Utah &nbsp;&nbsp; <sup>3</sup>Stanford University &nbsp;&nbsp; <sup>4</sup>University of California, Berkeley<br>
+<sup>5</sup>University of Southern California &nbsp;&nbsp; <sup>6</sup>University of California, Los Angeles
+
+<sup>\*</sup>Equal contribution &nbsp;&nbsp; <sup>†</sup>Equal advising
 
 [**Paper**](https://arxiv.org/abs/2611.39251) &nbsp; · &nbsp; [**Project**](https://excitedbutter.github.io/STRING_web/) &nbsp; · &nbsp; [**Video**](https://excitedbutter.github.io/STRING_web/#film) &nbsp; · &nbsp; [**Replay data**](https://github.com/ExcitedButter/String/releases/tag/objects-20261116) &nbsp; · &nbsp; [**Reproduction guide**](REPRODUCIBILITY.md) &nbsp; · &nbsp; [**Citation**](#citation)
 
