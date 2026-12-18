@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .io import atomic_json, digest, file_record, now, read_json, verify_record
 
-PHASES = {"infrastructure", "observation", "physics_fit", "physics_validation", "offline_evaluation",
+PHASES = {"humanoid_short", "infrastructure", "observation", "physics_fit", "physics_validation", "offline_evaluation",
           "mano_replay", "manipulation", "interaction_transfer"}
 FROZEN_PHASES = {"physics_validation", "offline_evaluation", "mano_replay", "manipulation", "interaction_transfer"}
 HARD_CHECKS = {"finite_stable_dynamics", "valid_geometry", "valid_boundary"}
@@ -191,6 +191,9 @@ def authorize(spec, verify_files=True):
     phase = spec.get("phase")
     if phase not in PHASES:
         raise ValueError("Declare experiment phase; unclassified experiments cannot start")
+    if phase == "humanoid_short":
+        from .humanoid.job import authorize_short
+        return authorize_short(spec, verify_files)
     if phase == "infrastructure":
         return {"phase": phase}
     from .workspace import Workspace

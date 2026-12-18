@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def create_task(destination, object_id, profile):
+    if profile == "humanoid_short":
+        from .humanoid.authoring import create
+        return create(destination, object_id)
     target = Path(destination).resolve()
     if target == ROOT or ROOT in target.parents:
         raise ValueError("Create task workspaces outside the reusable harness directory")

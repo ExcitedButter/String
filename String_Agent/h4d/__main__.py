@@ -74,6 +74,8 @@ def parser():
     sub.add_argument("input")
     sub = s.add_parser("cases")
     sub.add_argument("terms", nargs="*")
+    from .humanoid.cli import parser as humanoid_parser
+    humanoid_parser(s)
     s.add_parser("capabilities")
     return p
 
@@ -106,6 +108,9 @@ def main(argv=None):
             result = decision_context(args.workspace, args.purpose, args.candidate, args.terms,
                                       args.limit, args.max_bytes, args.verify_bytes,
                                       args.spec)
+        elif args.command == "humanoid":
+            from .humanoid.cli import dispatch
+            result, code = dispatch(args)
         elif args.command == "run":
             from .runner import run_experiment
             result = run_experiment(read_json(args.spec), args.run_directory)

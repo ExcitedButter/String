@@ -4,7 +4,18 @@
 
 Claude Code 用户见 [claude_version](claude_version/README.md)。
 
-## 新任务
+## 人形机器人短任务
+
+新建独立的 G1 + W02 草稿，在仓库外设置 `SW_OUT` 后运行下面的命令。需要另一种人形机器人时用 `--rig` 指定关节表。更完整的模型和执行要求见[创建草稿](docs/HUMANOID.md#新建人形短任务)。
+
+```bash
+bash harness.sh new "$SW_OUT/g1-example" --object-id g1-example --profile humanoid_short
+bash harness.sh humanoid --help
+```
+
+用 `bash harness.sh humanoid --help` 进入浮动基座控制和证据复核。支持按名绑定关节、分组、脚底载荷和原生物理复算。可选的物体位姿和全身反馈接口能逐窗生成关节目标，并从过去的观测复算每次决策。用 [O01.drive-control](../Objects/humanoid/O01_basketball/README.md#o01drive-control-全身反馈) 查看行进运球、跳投和腰腿恢复。首个配置为 Unitree G1 EDU 和双 Sharpa W02，原有双臂默认配置保持不变。见[人形模块](docs/HUMANOID.md)。 [动作编译和逐步力矩核对](docs/HUMANOID.md#自己生成一段短动作) 可从关节关键帧生成新任务，也可解释指定时刻的指令。
+
+## 新建双臂任务
 
 使用已有 Python/Conda 环境；核心需要 Python ≥3.10 和 NumPy，原生适配器以 MuJoCo 3.3.7 验证。无需安装到全局。选择解释器后：
 

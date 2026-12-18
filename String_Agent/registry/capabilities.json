@@ -4,6 +4,14 @@
   "measured_token_savings": null,
   "capabilities": [
     {
+      "id": "humanoid_short",
+      "class": "authored_rigid_position_control",
+      "implementation": "h4d.humanoid",
+      "interface": "harness.sh humanoid",
+      "status": "implemented",
+      "limits": "Floating-base MJCF, named bounded joint positions and independent integration. Separate task grading. No transfer or hardware claim."
+    },
+    {
       "id": "al_contact_offline_evaluation",
       "class": "D_independent_prescribed_motion_experiment",
       "implementation": "h4d.backends.al_contact",

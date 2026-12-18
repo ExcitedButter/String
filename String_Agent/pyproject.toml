@@ -11,13 +11,20 @@ dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
 mujoco = ["mujoco==3.3.7"]
+humanoid = ["mujoco==3.7.0", "numpy>=1.24", "scipy>=1.10"]
 validation = ["PyYAML>=6", "tomli>=2; python_version < '3.11'"]
 
 [project.scripts]
-h4d = "h4d.__main__:main"
+h4d = "h4d.entrypoint:main"
+
+[tool.setuptools.data-files]
+"share/string-world/setups" = ["setups/unitree_g1_w02.json"]
 
 [tool.setuptools.packages.find]
 include = ["h4d*"]
 
 [tool.setuptools.package-data]
 h4d = ["schemas/*.json"]
+
+"h4d.humanoid" = ["*.mjs"]
+"h4d.humanoid.feedback" = ["*.mjs"]
