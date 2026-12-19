@@ -73,9 +73,15 @@ class RepositoryLayoutTests(unittest.TestCase):
         paths = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(paths)
         self.assertEqual(len(paths.OWNER), 10)
+        guide = (ROOT / 'Rendering/tactile/README.md').read_text()
+        sections = re.findall(r'^### (\w+)\n(.*?)(?=^##+ |\Z)', guide, re.M | re.S)
+        self.assertCountEqual([key for key, _ in sections], paths.OWNER.keys())
         for name, owner in paths.OWNER.items():
             scene = tasks / owner / 'tactile/scene.py'
             self.assertIn(name, scene.read_text())
+            section = dict(sections)[name]
+            self.assertIn(f'"$PY" -B tasks/tactile.py {name}`', section)
+            self.assertIn(f'(../../tasks/{owner}/tactile/scene.py)', section)
             archived = paths.output_folder(name, archived=True)
             self.assertEqual(archived, scene.parent / 'out' / name)
             self.assertEqual(json.loads((archived / 'summary.json').read_text())['scene'], name)
