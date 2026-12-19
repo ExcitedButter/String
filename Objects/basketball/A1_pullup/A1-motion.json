@@ -1,0 +1,68 @@
+{
+  "movie": "G1-Between-Pullup.mp4",
+  "sha256": "956a399d99b36b7a3947d40102a278bc57a5065f73856ff26c43ca517b13a317",
+  "frames": 234,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "left_wrist_z_m",
+      "左腕高度",
+      "m",
+      3
+    ],
+    [
+      "right_wrist_z_m",
+      "右腕高度",
+      "m",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Eight.html / pull.traces",
+  "chapters": [
+    [
+      0,
+      "左手运球"
+    ],
+    [
+      70,
+      "胯下落球"
+    ],
+    [
+      79,
+      "右手接回"
+    ],
+    [
+      94,
+      "左脚制动"
+    ],
+    [
+      109,
+      "双手收球"
+    ],
+    [
+      135,
+      "出手"
+    ],
+    [
+      175,
+      "空心入筐"
+    ]
+  ],
+  "scope": "曲线取自 G1 全身动作的逐帧坐标，表示各点距地高度。",
+  "table": "ABD-A1-motion.csv",
+  "traceID": "A1",
+  "expectedSize": 11624778,
+  "expectedMod": 1797479800696
+}

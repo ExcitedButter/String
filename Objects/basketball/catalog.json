@@ -1,0 +1,194 @@
+{
+  "film_fps": 50,
+  "source_hz": 500,
+  "packs": {
+    "G1-Eight-Motion.zip": {
+      "bytes": 46137891,
+      "sha256": "3e8b81f44e0b5b03ae2ba5b5b36cb24d582261b8ea714ed167fd17dec6ca898b"
+    },
+    "O01-Olympics-traces.zip": {
+      "bytes": 344247874,
+      "sha256": "e8ff1e1bd6afb7ac0eb54ba9046d716aedb930a16d5a42e97638ca079e8b05f1"
+    },
+    "O01-G1-Playbook-H.zip": {
+      "bytes": 93801010,
+      "sha256": "38861f98cba4a3dbc5c2d966c0d5878306578cbffdb26c7d303a1b4660d7761c"
+    },
+    "O01-G1-Clearance-H.zip": {
+      "bytes": 240028,
+      "sha256": "8fab5a668a505aac190f7bb670cf7d1283d85d181290a87cf55b338daf6e228c"
+    }
+  },
+  "tasks": {
+    "A1": {
+      "directory": "A1_pullup",
+      "metadata": "A1-motion.json",
+      "title": "胯下接急停跳投",
+      "frames": 234,
+      "segments": [
+        {
+          "source": "pull",
+          "view": "pull",
+          "tick": 0,
+          "step": 10,
+          "frames": 234
+        }
+      ]
+    },
+    "A2": {
+      "directory": "A2_layup",
+      "metadata": "A2-motion.json",
+      "title": "变向接顺步上篮",
+      "frames": 291,
+      "segments": [
+        {
+          "source": "runner",
+          "view": "runner",
+          "tick": 0,
+          "step": 10,
+          "frames": 291
+        }
+      ]
+    },
+    "A3": {
+      "directory": "A3_double_change",
+      "metadata": "A3-motion.json",
+      "title": "体前接胯下",
+      "frames": 164,
+      "segments": [
+        {
+          "source": "change",
+          "view": "change",
+          "tick": 0,
+          "step": 10,
+          "frames": 164
+        }
+      ]
+    },
+    "A4": {
+      "directory": "A4_chain",
+      "metadata": "A4-motion.json",
+      "title": "跑动换手接跳投",
+      "frames": 476,
+      "segments": [
+        {
+          "source": "chain",
+          "view": "chain",
+          "tick": 0,
+          "step": 10,
+          "frames": 476
+        }
+      ]
+    },
+    "A5": {
+      "directory": "A5_dribble",
+      "metadata": "A5-motion.json",
+      "title": "跑动运球",
+      "frames": 259,
+      "segments": [
+        {
+          "source": "attack",
+          "view": "dribble",
+          "tick": 0,
+          "step": 10,
+          "frames": 106
+        },
+        {
+          "source": "attack",
+          "view": "driveDetail",
+          "tick": 261,
+          "step": 4,
+          "frames": 153
+        }
+      ]
+    },
+    "A6": {
+      "directory": "A6_crossover",
+      "metadata": "A6-motion.json",
+      "title": "体前变向",
+      "frames": 264,
+      "segments": [
+        {
+          "source": "attack",
+          "view": "cross",
+          "tick": 580,
+          "step": 10,
+          "frames": 79
+        },
+        {
+          "source": "attack",
+          "view": "crossDetail",
+          "tick": 984,
+          "step": 2,
+          "frames": 185
+        }
+      ]
+    },
+    "A7": {
+      "directory": "A7_between",
+      "metadata": "A7-motion.json",
+      "title": "胯下运球",
+      "frames": 259,
+      "segments": [
+        {
+          "source": "attack",
+          "view": "split",
+          "tick": 1240,
+          "step": 10,
+          "frames": 84
+        },
+        {
+          "source": "attack",
+          "view": "splitDetail",
+          "tick": 1298,
+          "step": 2,
+          "frames": 175
+        }
+      ]
+    },
+    "A8": {
+      "directory": "A8_jump_shot",
+      "metadata": "A8-motion.json",
+      "title": "急停跳投",
+      "frames": 360,
+      "segments": [
+        {
+          "source": "attack",
+          "view": "shot",
+          "tick": 2000,
+          "step": 10,
+          "frames": 160
+        },
+        {
+          "source": "attack",
+          "view": "shotDetail",
+          "tick": 2318,
+          "step": 2,
+          "frames": 200
+        }
+      ]
+    },
+    "Special": {
+      "directory": "Special",
+      "metadata": "extra-motion.json",
+      "title": "一对一攻防",
+      "frames": 608,
+      "segments": [
+        {
+          "source": "attack",
+          "view": "attack",
+          "tick": 0,
+          "step": 10,
+          "frames": 360
+        },
+        {
+          "source": "sideline",
+          "view": "sideline",
+          "tick": 0,
+          "step": 10,
+          "frames": 248
+        }
+      ]
+    }
+  }
+}

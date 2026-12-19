@@ -1,0 +1,62 @@
+{
+  "movie": "04-G1-Chain.mp4",
+  "sha256": "a9f58231df5315a2fadf46ebefb0a5904f8f50af3acd1903a12652236f10ac36",
+  "frames": 476,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "ball_speed_m_s",
+      "球速",
+      "m/s",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Olympics.html / chain / ball, vel, aq",
+  "chapters": [
+    [
+      0,
+      "起步"
+    ],
+    [
+      143,
+      "体前落球"
+    ],
+    [
+      169,
+      "胯下换手"
+    ],
+    [
+      231,
+      "向前推进"
+    ],
+    [
+      309,
+      "双手收球"
+    ],
+    [
+      366,
+      "出手"
+    ],
+    [
+      408,
+      "触网"
+    ]
+  ],
+  "scope": "按原工程每 10 个仿真步对应一帧，位置和速度与 50 帧影片逐帧对齐。球速为三个方向速度的合量。",
+  "table": "ABD-A4-motion.csv",
+  "traceID": "A4",
+  "expectedSize": 17683994,
+  "expectedMod": 1797401359972
+}

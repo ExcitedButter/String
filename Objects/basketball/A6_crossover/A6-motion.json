@@ -1,0 +1,68 @@
+{
+  "movie": "G1-Crossover.mp4",
+  "sha256": "c2cdcf77adb9377e2924efeec77027e148fc61bda9b567d354b9e4e6d366ce5f",
+  "frames": 264,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "left_wrist_z_m",
+      "左腕高度",
+      "m",
+      3
+    ],
+    [
+      "right_wrist_z_m",
+      "右腕高度",
+      "m",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Eight.html / cross.traces",
+  "chapters": [
+    [
+      0,
+      "右手控球"
+    ],
+    [
+      37,
+      "变向前一拍"
+    ],
+    [
+      49,
+      "右手压球"
+    ],
+    [
+      54,
+      "左脚外跨"
+    ],
+    [
+      62,
+      "体前落球"
+    ],
+    [
+      74,
+      "左手接球"
+    ],
+    [
+      79,
+      "0.2× 回放"
+    ]
+  ],
+  "scope": "曲线取自 G1 全身动作的逐帧坐标，表示各点距地高度。最后一段以 0.2 倍速复看，读数随镜头回到对应时刻。",
+  "table": "ABD-A6-motion.csv",
+  "traceID": "A6",
+  "expectedSize": 12773765,
+  "expectedMod": 1797454311345
+}

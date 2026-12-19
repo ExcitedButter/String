@@ -1,0 +1,58 @@
+{
+  "movie": "02-G1-Change.mp4",
+  "sha256": "49ce23d3c2f2d8a2c4903edf7dbca98c79033de0ddd9fcfcdd1c5f3176e824fa",
+  "frames": 164,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "ball_speed_m_s",
+      "球速",
+      "m/s",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Olympics.html / change / ball, vel, aq",
+  "chapters": [
+    [
+      0,
+      "右手控球"
+    ],
+    [
+      46,
+      "推进"
+    ],
+    [
+      70,
+      "体前落球"
+    ],
+    [
+      89,
+      "左手接球"
+    ],
+    [
+      96,
+      "胯下落球"
+    ],
+    [
+      111,
+      "右手接回"
+    ]
+  ],
+  "scope": "按原工程每 10 个仿真步对应一帧，位置和速度与 50 帧影片逐帧对齐。球速为三个方向速度的合量。",
+  "table": "ABD-A3-motion.csv",
+  "traceID": "A3",
+  "expectedSize": 6691227,
+  "expectedMod": 1797421705702
+}
