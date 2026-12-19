@@ -1,31 +1,10 @@
 #!/usr/bin/env python
-"""Open a child-proof (push-down-and-turn) cap by feel: one episode (run inside a GPU worker entry; IK on the CPU between segments).
+"""Repeat a saved cap motion on a new fixture with the same timing.
 
-  python run_cap.py <name> --mode closed            feedback policy (below)
-  python run_cap.py <name> --mode below --f-fixed 1.0 --strokes 3
-                                                    control: the same grasp / turn / re-grasp motion, the push regulated to a FIXED force below
-                                                    F_engage and never raised (no engagement logic)
-  --bottle collider   the bottle is fixed (static collider), only the cap hand works      --bottle free   the left hand holds a free bottle
-  --dry               IK and geometry only
-
-Tactile signals (tactile_loop.SegmentRunner): tie force of each force-controlled fingertip link minus its free-motion tare = the force
-the finger puts on the object. For the cap hand it is resolved about the grasp axis: N squeeze (radial), T tangential (torque = R sum T),
-P axial push (down +). The policy only reads these (and its own commands); it never reads the cap's or the bottle's simulated pose.
-
-POLICY (closed)
-  grasp     close thumb / index / middle step by step until each fingertip's N reaches its target (thumb balances the two fingers)
-  push      lower the hand until the summed axial force P reaches the push target F* (secant steps on the measured stiffness)
-  turn      in segments of --seg-deg: the hand turns about the cap axis and rises along the thread's lead; before each segment the height
-            is corrected from the force error F* - P (force regulation through the fingertips).
-     (a) ENGAGEMENT: resisting torque tau >= --tau-on = the dogs are meshed. If the hand has turned more than the dogs' backlash and
-         tau is still ~0 (the outer cap spins freely), F* is raised by --df and the turn goes on. Once tau has risen, F* is held at the
-         force sensed at that moment plus a margin.
-     (b) SLIP: a fingertip whose sqrt(T^2 + P^2) / N exceeds --rho-slip is about to slide on the cap: all grip targets x 1.25 and the
-         fingers close by the corresponding amount.
-  tug       at the end of a stroke the hand rises in 1 mm steps: an axial PULL above --pull-thr means the thread still holds the cap
-     (c) THREAD ENDED: the cap comes up with the hand and the axial force stays at the cap's weight -> stop turning, lift, carry, put down
-         (descent stopped by the rise of the axial force when the cap lands on the table).
-  re-grasp  open, turn back to the start angle, go to the estimated cap height (previous height + lead x engaged rotation), close again."""
+The replay loads the hand keyframes and the original segment boundaries.
+Use --replay-ref to select a reference run. Supply a distinct output name.
+Use run_cap.py for the feedback policy.
+"""
 
 # Locate this checkout for standalone invocation (including Python -I).
 from pathlib import Path as _Path

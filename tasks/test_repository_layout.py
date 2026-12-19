@@ -166,6 +166,21 @@ class RepositoryLayoutTests(unittest.TestCase):
                         new = move['to'] + new[len(move['from']):]
                 expected[new] = meta.split()[2]
         self.assertGreater(len(expected), 100)
+        # The original temporary files still have to match the upstream bytes.
+        # Read them from the migration commit so a clean tree need not ship them.
+        archived = migration['run_archive']['revision']
+        snapshot = {}
+        for row in git('ls-tree', '-r', archived, '--', 'tasks').splitlines():
+            meta, name = row.split('\t', 1)
+            snapshot[name] = meta.split()[2]
+        for path in list(expected):
+            parts = Path(path).parts
+            if (path.startswith('tasks/harp/console/jobs/') or
+                    '/out_robot/tmp/' in path or '/out_norobot_tmp/' in path or
+                    (path.startswith('tasks/') and path.endswith('.log') and
+                     any(x.startswith('out') for x in parts))):
+                self.assertEqual(snapshot.get(path), expected.pop(path), path)
+                self.assertFalse((ROOT / path).exists(), path)
         for path in expected:
             self.assertTrue((ROOT/path).is_file(), path)
         result = subprocess.run(['git', '-C', str(ROOT), 'hash-object', '--stdin-paths'], input='\n'.join(expected)+'\n', capture_output=True, text=True, check=True)

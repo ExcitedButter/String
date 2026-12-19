@@ -29,6 +29,11 @@ controls and limitations. The low-cost modal-bank sound and the --phys model are
 different models; do not describe both as calibrated ground truth. Directory
 integration does not rerun or newly validate the archived experiments.
 
+The [original batch runs](https://github.com/ExcitedButter/String/tree/6b974a8f9950e2943c38c2e4e6e8dc89d7964b47/tasks)
+retain the raw simulation logs, three console sessions and temporary silent
+videos. Each temporary video track also appears in a finished clip here.
+Current runs write logs and console sessions under the external output root.
+
 ## Task index
 
 Each row is one task, with its own folder or named section below. The 47 harp

@@ -12,16 +12,27 @@ if str(_sw_root) not in _sys.path:
     _sys.path.insert(0, str(_sw_root))
 from String_World import paths as _sw
 import argparse, json, os, subprocess, sys
+import shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM)
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--strokes", type=int, default=8); ap.add_argument("--gpu", default="1")
 a, rest = ap.parse_known_args()
+if not a.name or a.name in {".", ".."} or _Path(a.name).name != a.name:
+    ap.error("Use a single run name")
+run = _Path(_sw.FEM_OUTPUT) / a.name
+if run.is_symlink() or run.exists():
+    ap.error("Choose a fresh run name or SW_FEM_OUTPUT directory")
 env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu)
 sched = [[0.005, 0.0, 0.0, 1.03]]; sfile = f"{HERE}/configs/{a.name}_schedule.json"; log = []
 while True:
     json.dump(sched, open(sfile, "w"))
     cfgp = subprocess.check_output([sys.executable, f"{HERE}/gen_dribble.py", "--name", a.name, "--schedule", sfile] + rest, text=True).strip()
-    subprocess.run(f"rm -rf {_sw.FEM_OUTPUT}/{a.name} && build/release/cs_run {cfgp} > {_sw.task_output(HERE, 'out')}/{a.name}.sim.log 2>&1", shell=True, cwd=FEM, env=env, check=True)
+    if run.exists():
+        # Only this invocation's previous stroke is a temporary run.
+        shutil.rmtree(run)
+    with open(f"{_sw.task_output(HERE, 'out')}/{a.name}.sim.log", "w") as stream:
+        subprocess.run([env.get("SW_CS_RUN", "build/release/cs_run"), cfgp],
+                       cwd=FEM, env=env, check=True, stdout=stream, stderr=subprocess.STDOUT)
     c = _sw.load_json(cfgp); d = c["_dribble"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]
     m = np.load(d["ball_mass_file"]); nb = len(m)
     X = np.array([np.load(f"{_sw.FEM_OUTPUT}/{a.name}/x_{k}.npy")[:nb] for k in range(n + 1)]); com = (X * m[None, :, None]).sum(1) / m.sum(); z = com[:, 2]

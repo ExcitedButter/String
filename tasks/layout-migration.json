@@ -191,5 +191,9 @@
       "to": "tasks"
     }
   ],
-  "note": "Apply moves in order. Bimanual videos and posters follow the filename prefix into each task. The cradle prefix belongs to cats_cradle."
+  "note": "Apply moves in order. Bimanual videos and posters follow the filename prefix into each task. The cradle prefix belongs to cats_cradle.",
+  "run_archive": {
+    "revision": "6b974a8f9950e2943c38c2e4e6e8dc89d7964b47",
+    "note": "This revision retains the original batch logs, console sessions and temporary audio render files. Final releases and numerical reports remain with each task."
+  }
 }

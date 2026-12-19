@@ -10,12 +10,14 @@ if str(_sw_root) not in _sys.path:
     _sys.path.insert(0, str(_sw_root))
 from String_World import paths as _sw
 import json, os, subprocess, sys, shutil
+import tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM)
 name, az = sys.argv[1], float(sys.argv[2]); gpu = sys.argv[3] if len(sys.argv) > 3 else "1"
 c = _sw.load_json(f"{HERE}/configs/{name}.json"); d = c["_dribble"]; n = c["simulation"]["frames"]; every = 40
 src = f"{_sw.FEM_OUTPUT}/{name}"; tag = f"{name}_az{int(round(az)):03d}"
-tmp = os.path.join(os.environ.get("SCRATCH", "/tmp"), tag); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+scratch = tempfile.TemporaryDirectory(dir=_sw.task_output(HERE, "work"))
+tmp = scratch.name
 phi = np.deg2rad(az - d["azimuth_deg"]); cs, sn = np.cos(phi), np.sin(phi); n_head = 16        # the head marker's vertices are the last ones
 shutil.copy(f"{src}/surface_faces.npy", tmp)
 for k in range(0, n + 1, every):
@@ -28,4 +30,4 @@ subprocess.run([sys.executable, "tool/render_run_npy.py", "--run", tmp, "--confi
                 "--ground-size", "6", "--label", "listener (box, nose = facing) at centre; ball at azimuth %g deg" % az],
                cwd=FEM, env=env, check=True, stdout=open(f"{_sw.task_output(HERE, 'out')}/{tag}.render.log", "w"), stderr=subprocess.STDOUT)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", f"{_sw.task_output(HERE, 'out')}/{tag}.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", f"{_sw.task_output(HERE, 'out')}/{tag}_view.mp4"], check=True)
-os.remove(silent); shutil.rmtree(tmp); print(f"{_sw.task_output(HERE, 'out')}/{tag}_view.mp4")
+os.remove(silent); scratch.cleanup(); print(f"{_sw.task_output(HERE, 'out')}/{tag}_view.mp4")
