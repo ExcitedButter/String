@@ -15,6 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CLITests(unittest.TestCase):
+    def test_shell_and_python_share_command_help(self):
+        for args in [("--help",), ("new", "--help"), ("humanoid", "--help")]:
+            with self.subTest(args=args):
+                shell = subprocess.run(
+                    ["bash", ROOT / "harness.sh", *args], cwd=ROOT,
+                    env=dict(os.environ, H4D_PYTHON=sys.executable),
+                    text=True, capture_output=True, check=True,
+                )
+                module = self.call(*args)
+                self.assertEqual(module.returncode, 0, module.stderr)
+                self.assertEqual(shell.stdout, module.stdout)
+
     def call(self, *args):
         return subprocess.run([sys.executable, "-B", "-m", "h4d", *map(str, args)], cwd=ROOT,
                               text=True, capture_output=True)

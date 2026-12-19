@@ -1,5 +1,9 @@
 # 通用软体 4D 与物理交互 harness
 
+在仓库根目录运行 `bash String_Agent/harness.sh --help` 查看命令。
+在此目录运行 `python -B -m h4d --help` 或安装后运行 `h4d --help` 使用同一套参数。
+使用 `--out` 保存 JSON 时，将参数写在子命令前。
+
 面向同一 RGB／左右 IR 多相机采集与机器人平台、可替换物体的研究框架：单一 Main、可扩展 skills、可启用的效率与物理审计角色、任务/证据账本、阶段门槛、有限实验 runner，以及 MuJoCo 与力学查询接口。保留通用经验、多相机联合优化、适度物理拟合与双手 MANO → 双臂 YAM box＋Sharpa 的共享设定；通用流程与用户指定的物体资产分开：`../tasks/` 保存已授权整理的七项重放/经验记录，不自动作为新任务证据。
 
 Claude Code 用户见 [claude_version](claude_version/README.md)。

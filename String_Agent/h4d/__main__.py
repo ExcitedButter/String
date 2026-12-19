@@ -1,7 +1,9 @@
+"""One parser shared by the installed command, shell launcher and Python module."""
 import argparse
 import json
 from pathlib import Path
 import sys
+from xml.etree.ElementTree import ParseError
 from .io import atomic_json, read_json
 from .workspace import Workspace
 
@@ -9,14 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def parser():
-    p = argparse.ArgumentParser(description="Goal-agent research ledger, finite experiments and mechanics queries")
+    p = argparse.ArgumentParser(prog="h4d", description="Goal-agent research ledger, finite experiments and mechanics queries")
     p.add_argument("--out", help="Write result atomically; otherwise print finite JSON")
     s = p.add_subparsers(dest="command", required=True)
-    sub = s.add_parser("new")
-    sub.add_argument("directory")
-    sub.add_argument("--object-id", required=True)
-    from .transfer_gate import PROFILES
-    sub.add_argument("--profile", choices=sorted(PROFILES), default="human_object_transfer")
+    from .humanoid.cli import new_options, parser as humanoid_parser
+    new_options(s.add_parser("new", help="Create a task workspace"), standalone=False)
     for name in ("init", "steer", "candidate", "report", "event", "fit-policy", "freeze-physics"):
         sub = s.add_parser(name)
         sub.add_argument("workspace")
@@ -74,19 +73,44 @@ def parser():
     sub.add_argument("input")
     sub = s.add_parser("cases")
     sub.add_argument("terms", nargs="*")
-    from .humanoid.cli import parser as humanoid_parser
     humanoid_parser(s)
     s.add_parser("capabilities")
     return p
+
+
+def receipt_path(args):
+    """Protect new drafts, bound tasks and trials from receiving their own CLI output."""
+    if not args.out:
+        return None
+    path = Path(args.out)
+    if args.command == "new":
+        destination = args.directory
+    elif args.command == "humanoid":
+        destination = getattr(args, "directory", getattr(args, "work", None))
+    else:
+        return None
+    if destination is not None and path.resolve().is_relative_to(destination.resolve()):
+        raise ValueError("Use a receipt outside the new directory")
+    if path.exists() or path.is_symlink():
+        raise FileExistsError("Use a new receipt path")
+    return path
 
 
 def main(argv=None):
     args = parser().parse_args(argv)
     code = 0
     try:
+        receipt = receipt_path(args)
         if args.command == "new":
-            from .scaffold import create_task
-            result = create_task(args.directory, args.object_id, args.profile)
+            from .humanoid.cli import PROFILE
+            if args.profile == PROFILE:
+                from .humanoid.authoring import create
+                result = create(args.directory, args.object_id, rig=args.rig, scene=args.scene, keys=args.keys)
+            else:
+                if args.rig or args.scene or args.keys:
+                    raise ValueError("Rig, scene and keys require --profile humanoid_short")
+                from .scaffold import create_task
+                result = create_task(args.directory, args.object_id, args.profile)
         elif args.command in {"init", "steer", "candidate", "report", "event", "state", "adopt", "data-role",
                             "fit-policy", "freeze-physics", "reopen-physics"}:
             workspace = Workspace(args.workspace)
@@ -153,11 +177,13 @@ def main(argv=None):
         else:
             raise ValueError("Unsupported command")
         if args.out:
+            if receipt is not None and (receipt.exists() or receipt.is_symlink()):
+                raise FileExistsError("The receipt path collides with a task file")
             atomic_json(args.out, result)
         else:
             print(json.dumps(result, ensure_ascii=False, indent=None if args.command == "context" else 2,
                              allow_nan=False))
-    except (ValueError, KeyError, TypeError, OSError, ImportError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, ImportError, OverflowError, ParseError) as exc:
         print(json.dumps({"status": "error", "error_type": type(exc).__name__, "message": str(exc)},
                          ensure_ascii=False), file=sys.stderr)
         return 2

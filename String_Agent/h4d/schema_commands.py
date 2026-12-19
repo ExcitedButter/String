@@ -74,7 +74,7 @@ def save_schema_response(directory,response_path,asset_directory):
         if item['event_id']not in events:raise ValueError('Unknown unassigned Event')
     known={s['id']for s in packet['prior_schemas']}
     if any(u['prior_schema_id']not in known for u in response['updates']):raise ValueError('Unknown prior Schema')
-    dest=Path(asset_directory).resolve()/'experience';target=dest/'schemas'
+    dest=Path(asset_directory).resolve()/'experience'
 
     for eid,e in events.items():
         ep=dest/'events'/(eid+'.json')
