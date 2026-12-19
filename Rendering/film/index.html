@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>STRING · 六段影片的渲染方法</title>
+<style>
+:root{--ink:#17232b;--text:#334852;--muted:#586972;--accent:#006c64;--rule:#cfdbdb;--paper:#f6f8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{max-width:1420px;width:94%;margin:auto;padding-bottom:30px}
+header,.bar,.controls,.label,nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0 15px;border-bottom:1px solid var(--rule);font-size:14px}
+.word{font-weight:790;letter-spacing:.1em;font-size:16px}.word span{font-weight:480;letter-spacing:0;color:var(--muted);padding-left:11px}
+a,.pick{color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:550}
+.links{gap:18px}h1{margin:20px 0 4px;font-size:clamp(25px,3vw,38px);font-weight:680;letter-spacing:-.035em}
+p{margin:0;color:var(--text)}.lead{color:var(--muted);max-width:62em}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:1px solid var(--rule);margin:20px 0 14px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;touch-action:manipulation}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:53px;font-size:16px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{background:#e3f1ed;border-color:var(--accent);color:#035d55;font-weight:660}
+nav button:hover,button:focus-visible,.controls button:hover{background:#e6efee}
+:focus-visible{outline:3px solid #478bcb;outline-offset:2px}
+.num,output,.frame,.meta{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.01em}
+.num,.meta{color:var(--muted)}
+.bar{margin:16px 0}.bar a{font-size:14px}
+h2{font-size:21px;margin:0;letter-spacing:-.01em}h3{margin:0;font-size:16px;font-weight:650}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{min-width:0}.label{padding:0 0 9px}.label strong{color:var(--accent);font-weight:650;font-size:14px}
+video{display:block;background:#172125;width:100%;aspect-ratio:16/9;border-radius:10px;object-fit:contain;cursor:pointer}
+.controls{margin:8px 0 10px;gap:6px;flex-wrap:nowrap}
+.controls button{padding:4px 9px;line-height:1.5;font-size:14px;border:1px solid var(--rule);border-radius:6px;min-height:35px;background:white;white-space:nowrap}
+input[type=range]{flex:1;min-width:38px;height:32px;margin:0 4px;cursor:pointer;accent-color:var(--accent)}
+.frame{display:inline-block;min-width:38px;text-align:right}
+.caption{font-size:15px;min-height:3.3em}
+.note{font-size:13px;color:var(--muted)}.data{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:25px;border-top:1px solid var(--rule);margin-top:18px;padding:19px 0}
+.data h3{font-size:14px;margin-bottom:6px;color:#07665d}.data p{font-size:14px}
+footer{border-top:1px solid var(--rule);padding-top:15px;font-size:13px;color:var(--muted)}
+#message{padding:6px 0;color:#a13b23;font-size:14px}#message:empty{display:none}
+@media(max-width:880px){nav{grid-template-columns:repeat(3,1fr)}.data{grid-template-columns:1fr;gap:14px}.compare{gap:13px}.controls{gap:4px}.controls button{padding:4px 6px}.bar{gap:4px}.bar h2{width:100%}}
+@media(max-width:710px){main{width:92%}header{gap:4px;padding:12px 0}nav{margin:14px 0 12px}nav button{min-height:43px;gap:5px;font-size:14px;padding:4px 1px}h1{margin:13px 0 5px}h2{font-size:18px}.compare{grid-template-columns:1fr;gap:21px}.caption{min-height:0;font-size:14px}.label{padding-bottom:7px}.lead{font-size:14px}.controls button{min-height:40px;padding:5px 9px}.data{gap:14px}.bar{margin:8px 0 12px}.word span{padding-left:6px}.links{font-size:13px}.meta{font-size:12px}}
+.controls .play,.controls .play:hover{border-color:#13665d;background:#0a645b;color:white;font-weight:560}
+@media(max-width:410px){.controls{gap:3px}.controls button{font-size:13px;padding:4px 6px}input[type=range]{margin:0 1px}.frame{font-size:12px;min-width:30px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="word">STRING<span>Rendering / Film study</span></div>
+  <div class="links"><a href="https://github.com/ExcitedButter/String/tree/main/Rendering/film" target="_blank" rel="noopener">制作手册</a><a href="https://excitedbutter.github.io/STRING_web/" target="_blank" rel="noopener">项目影片 ↗</a></div>
+</header>
+<h1>从材质到物理场</h1>
+<p class="lead">看同一段影片如何先交代动作，再用颜色、剖面和曲线解释受力或运动。左右窗口取自片中不同时间，可以独立播放、拖动和逐帧检查。</p>
+<nav id="titles" aria-label="选择影片"></nav>
+<div class="bar"><h2 id="title"></h2><span id="format" class="meta"></span><a id="original" target="_blank" rel="noopener">打开官网原片 ↗</a></div>
+<div class="compare">
+  <section class="panel" id="material"></section>
+  <section class="panel" id="field"></section>
+</div>
+<p id="message" role="status"></p>
+<div class="data">
+  <section><h3>输入与画法</h3><p id="source"></p></section>
+  <section><h3>从哪里读数</h3><p id="measure"></p></section>
+  <section><h3>核对边界</h3><p id="limit"></p></section>
+</div>
+<footer>
+  <span>帧号从 0 开始。六段网页短片均为 1280 × 720，30 fps。箭头键可逐帧移动滑块。</span>
+  <div class="links"><label class="pick" for="local" tabindex="0">选用本地同版 MP4</label><input type="file" hidden accept="video/mp4" id="local">
+  <button id="online" hidden>恢复官网片源</button></div>
+</footer>
+</main>
+<template id="player">
+  <div class="label"><h3></h3><strong></strong></div>
+  <video playsinline preload="metadata" muted></video>
+  <div class="controls">
+    <button class="play">播放</button>
+    <button class="prev" aria-label="前一帧">−1</button><button class="next" aria-label="后一帧">+1</button>
+    <input type="range" min="0" step="1"><output class="frame"></output>
+    <button class="home">回示例</button>
+  </div>
+  <p class="caption"></p>
+</template>
+<script id="shots" type="application/json">
+[
+ {"id":"air","label":"纸飞机","title":"空气与薄壳耦合","version":"e315a033267f","frames":393,"a":146,"b":315,"hud":236,
+  "left":"侧面看吹风口和机翼，让红色示踪体积衬出纸的轮廓。观察风束上缘和纸飞机之间的距离。",
+  "right":"从 F234 切到相对示踪浓度。对照纸的法向、载荷方向和飞行轨迹，查看竖直气动力随时间的变化。",
+  "source":"把重建的示踪密度逐帧写入体素网格，体积着色器分别读取消光密度和浓度。独立照亮吹风口，保留机翼边界。",
+  "measure":"右侧比较竖直载荷和自重，左下看运动边界。图中红蓝表示相对示踪浓度。载荷数据由独立曲线给出。",
+  "limit":"F234 之后按 12 倍慢放检查。颜色不能直接换算成风速。画面也无法单独验证流固耦合残差。"},
+ {"id":"liquid","label":"倒水","title":"透明介质与离散粒子","version":"0534b4a09c19","frames":335,"a":124,"b":268,"hud":212,
+  "left":"让亮面和暗面同时映在玻璃边缘。焦点跟随连续液柱落进杯中的位置，杯口仍然清晰。",
+  "right":"保留杯子和镜头，用速度着色的粒子显示水流。看射流进入液池后如何减速和卷起。",
+  "source":"连续液面负责折射和高光。诊断镜头从保存的位置和速度生成球形实例，按速度模长映射颜色。",
+  "measure":"左下用有符号距离检查杯壁附近的粒子。右侧的涡量图取穿过轴线的 5 mm 薄片，读数只对应该截面。",
+  "limit":"粒子的可见半径只控制显示。判定穿壁要查粒子中心和玻璃的几何关系。这个速度配色只用于倒水片段。"},
+ {"id":"cards","label":"洗牌","title":"薄壳接触与弯曲","version":"a6a37efa2563","frames":360,"a":134,"b":288,"hud":192,
+  "left":"绿毡衬托牌的白边。低机位贴近两叠牌的交接处，把指尖、弯曲半径和分层留在同一画面。",
+  "right":"将 54 张牌的印刷表面切换为节点接触力。侧视切片保留整副牌，右下追踪最小间距。",
+  "source":"在仿真节点上先将接触力取对数并归一化，再插值到细分网格。让每张牌的正反面使用相同的标量。",
+  "measure":"色标范围为 0.02–3 N。结合最小间距、设定厚度和禁入区判断接触，另看薄膜应变和弯曲。",
+  "limit":"深蓝覆盖低于下限的数值，不能据此断定力为零。无穿透结论需要独立的间隙和交叉检测。"},
+ {"id":"bread","label":"切面包","title":"颗粒表面与局部损伤","version":"61df0d4a40c0","frames":361,"a":134,"b":289,"hud":252,
+  "left":"用侧光区分外皮和内部细粒。跟随刀口推进，保持刀刃、切面及落下的面包屑都在视线内。",
+  "right":"只在切缝附近叠加断邻比例，保留周围材质。对照刀口剖面和刀上合力曲线。",
+  "source":"细粒随保存的材料点移动。用邻域权重采样历史断邻比例，在切面两侧逐渐减弱覆盖。",
+  "measure":"颜色上限为 40% 的邻接断裂。刀上力以 N 表示，切深以 mm 表示。三者来自不同数据通道。",
+  "limit":"损伤和接触力要分开读。部分碎屑存在有限的刀面重叠，不能从着色图推出零穿透。"},
+ {"id":"snow","label":"捏雪","title":"压实、散粒和随动","version":"d46a0fbfd854","frames":341,"a":127,"b":273,"hud":212,
+  "left":"深台面衬出白色细粒。把双手、雪团的外轮廓和散落的小颗粒都留在画面中。",
+  "right":"让相对堆积密度决定颜色。右侧切片展示掌面附近的接触，左下对照随手运动的雪团动量。",
+  "source":"按保存的状态生成表面和散粒。用材料的静止坐标锚定微观细节，避免纹理在运动中游动。",
+  "measure":"压实量用密度比表示，法向间隙变化和切向滑移分别检查。追踪动量时固定所选粒子集合的定义。",
+  "limit":"表面细粒经过显示筛选。几何轮廓的相交无法替代接触求解器和粒子记录。"},
+ {"id":"harp","label":"竖琴","title":"弦位移与声音对时","version":"1690bae11542","frames":552,"a":205,"b":442,"hud":344,
+  "left":"让亮色弦线从木色琴身和深色背景中分离。近景正对拨弦点，保留手指离弦的瞬间。",
+  "right":"把弦相对静止位置的偏移映射为颜色。对照固定端检测、位移、测得的音高和理论频率。",
+  "source":"铜弦与浅色弦都沿采样中心线扫出细管。按物理时间把 50 Hz 形状记录映射到 30 fps 画面。",
+  "measure":"从高采样率信号估计音高。左下检查固定端，右侧读音分偏差。网页版短片是静音图解。",
+  "limit":"30 fps 的画面无法恢复几百赫兹的声音。分析时保留原音频时钟和节点采样时钟。"}
+]
+</script>
+<script>
+"use strict";
+const shots=JSON.parse(document.querySelector("#shots").textContent);
+const $=id=>document.getElementById(id), fps=30;
+const set=(id,text)=>$(id).textContent=text;
+const players=[$("material"),$("field")];
+let selected, localUrl="", generation=0;
+function framePlayer(node, s, i, url, token) {
+  const prefix=i?"物理场":"材质与动作", example=i?s.b:s.a;
+  node.replaceChildren($("player").content.cloneNode(true));
+  const find=q=>node.querySelector(q);
+  const video=find("video"), slider=find("input"), out=find("output");
+  const play=find(".play");
+  const label=s.label+" · "+prefix;
+  video.setAttribute("aria-label", label);
+  find("h3").textContent=prefix;
+  find("strong").textContent=i?"F"+s.hud+" 起看读数":"示例 F"+example;
+  find(".caption").textContent=i?s.right:s.left;
+  slider.setAttribute("aria-label",label+"帧号");
+  slider.max=s.frames-1;
+  let target=example;
+  function show(f) {
+    target=Math.min(s.frames-1,Math.max(0,f));
+    slider.value=target;out.textContent="F"+target;
+  }
+  function seek(f) {
+    video.pause(); show(f);
+    if (video.readyState>=1) video.currentTime=(target+.2)/fps;
+  }
+  show(example);
+  slider.oninput=()=>seek(+slider.value);
+  play.onclick=video.onclick=()=>{
+    if(video.paused)video.play().catch(error=>{
+      if(error.name!=="AbortError" && token===generation)set("message","未能播放这段视频，请换用本地同版 MP4。");
+    });
+    else video.pause();
+  };
+  find(".prev").onclick=()=>seek(target-1);
+  find(".next").onclick=()=>seek(target+1);
+  find(".home").onclick=()=>seek(example);
+  video.onloadedmetadata=()=>{
+    if(token!==generation)return;
+    if(Math.abs(video.duration-s.frames/fps)>.04 || video.videoWidth!==1280 || video.videoHeight!==720)
+      set("message","当前片源的尺寸或时长不同，示例帧可能无法对齐。请选用同一版影片。");
+    seek(target);
+  };
+  video.onerror=()=>{
+    if(token===generation)set("message","无法读取这段视频。可以打开官网原片，或在下方选择本地同版 MP4。");
+  };
+  video.ontimeupdate=video.onseeked=()=>{
+    if(!video.seeking && video.readyState>=2) show(Math.floor(video.currentTime*fps+.001));
+  };
+  video.onplay=()=>{
+    play.textContent="暂停";
+    players.forEach(p=>{if (p!==node)p.querySelector("video")?.pause()});
+  };
+  video.onpause=()=>{play.textContent="播放"};
+  video.src=url;
+}
+function select(s,file=null) {
+  generation++;
+  document.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()});
+  if(localUrl) URL.revokeObjectURL(localUrl);
+  selected=s;localUrl=file?URL.createObjectURL(file):"";
+  const online="https://excitedbutter.github.io/STRING_web/media/w2/"+s.id+".mp4?v="+s.version;
+  $("original").href=online;$("online").hidden=!file;
+  set("message","");set("title",s.title);
+  set("format",(file?"本地 · ":"")+s.frames+" 帧 · "+(s.frames/fps).toFixed(2)+" s");
+  for(const key of ["source","measure","limit"])set(key,s[key]);
+  Array.from($("titles").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(shots[j]===s)));
+  players.forEach((p,i)=>framePlayer(p,s,i,localUrl||online,generation));
+}
+for(const [i,s] of shots.entries()){
+  const b=document.createElement("button"),n=document.createElement("span");
+  n.className="num";n.textContent="0"+(i+1);b.append(n,s.label);
+  b.onclick=()=>{if(location.hash==="#"+s.id)select(s);else location.hash=s.id};
+  $("titles").append(b);
+}
+$("local").onchange=e=>{
+  const file=e.target.files[0];if(file)select(selected,file);e.target.value="";
+};
+document.querySelector(".pick").onkeydown=e=>{
+  if(["Enter"," "].includes(e.key)){e.preventDefault();$("local").click()}
+};
+$("online").onclick=()=>select(selected);
+function followHash(){select(shots.find(s=>s.id===location.hash.slice(1))||shots[0])}
+window.addEventListener("hashchange",followHash);
+followHash();
+</script>
+</body>
+</html>

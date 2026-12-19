@@ -1,8 +1,33 @@
-# Lab / Pretty rendering
+# STRING Rendering
 
-The reusable renderers and the original production source snapshots live here.
-They run independently of the Harness; importing the Harness does not start rendering.
+Start with the [film guide / 影片渲染手册](film/README.md). Open
+`Rendering/film/index.html` in a browser to compare the material and physical
+field views in six published films. Select a clip, step either view by one
+frame or switch to a local copy. The guide lists source timing, units, field
+ranges and limits for each view.
 
+Try the [Cycles still renderer](film/shot.py) from the repository root with
+Blender 4.3. The calibration strip needs no downloaded assets. Put outputs
+outside the checkout in a new directory.
+
+```sh
+export SW_OUT="$HOME/string-results"
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P Rendering/film/shot.py -- --swatch --profile preview
+```
+
+Open `$SW_OUT/Rendering/preview-00001.png`. Options include seven quality and
+light path profiles, a frame selector and linear or logarithmic colouring of
+an existing scalar attribute. The source scene stays unchanged.
+
+## Choose a renderer
+
+Use the lightweight viewer for a quick inspection and the Lab renderer for
+material, lighting and camera work. These modules run independently of the Harness.
+
+- [mesh_view.js](mesh_view.js) renders indexed geometry, moving meshes and sampled tubes in WebGL 2. [B12](../tasks/B12/README.md) builds an offline viewer with the three grippers, two recorded cameras and measured loads.
+- [tactile/](tactile/README.md) draws fingertip contact maps and reports the underlying sensor readings.
+- [audio/](audio/Audio_for_Embodied_Manipulation.md) covers sound generation, spatial audio and listening comparisons.
 - [robot_viewer/scene.mjs](robot_viewer/scene.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../tasks/robot_arm_lab/README.md). The viewer reads solved poses.
 - [replay/](replay/README.md): portable saved-state replay with MuJoCo and Blender.
 - [pipette_pour/](pipette_pour/README.md): close-up Cycles renderer of the re-simulated pipette pour.
@@ -20,10 +45,11 @@ They are source records, not a second automatic asset installer.
 ## Portable use from the repository root
 
 ```sh
-python tasks/fetch_assets.py --all
+export SW_OUT="$HOME/string-results"
+python tasks/fetch_assets.py B13 box
 python -m pip install -r Rendering/replay/requirements-blender.txt
-python Rendering/replay/blender_replay.py B13 --frames 0,450,899 --output /tmp/pipette-lab --width 1920 --samples 96
-python Rendering/replay/blender_replay.py box --frames all --camera custom --azimuth 12 --output /tmp/box-new-view
+python Rendering/replay/blender_replay.py B13 --frames 0,450,899 --output "$SW_OUT/pipette-lab" --width 1920 --samples 96
+python Rendering/replay/blender_replay.py box --frames all --camera custom --azimuth 12 --output "$SW_OUT/box-new-view"
 ```
 
 Default rendering uses CPU. Use `--device GPU` only on a GPU you are authorized to
