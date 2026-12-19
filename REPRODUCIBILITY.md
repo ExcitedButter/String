@@ -132,3 +132,8 @@ python3 -B -m unittest discover -s tasks
 ```
 
 The validator checks 1,613 pinned solver files, 184 retained rendering sources and the seven object libraries. A successful check establishes file identity, layout and record consistency. Consult the [repository guide](GUIDE.md#validation) for numerical regression and contribution requirements.
+
+In a Git checkout, the documentation and script scans cover tracked files and
+new source files. Git-ignored local archives and run outputs stay outside those
+scans. A source ZIP works without Git history. Only the test that compares
+files against the original upstream commits requires a full clone.

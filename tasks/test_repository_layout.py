@@ -12,6 +12,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+if __package__:
+    from .validate_repository import repository_files
+else:
+    from validate_repository import repository_files
+
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = (
     'tasks', 'String_World/Audio', 'String_World/Tactile',
@@ -105,33 +110,50 @@ class RepositoryLayoutTests(unittest.TestCase):
             self.assertFalse(paths.output_folder(name).is_relative_to(ROOT))
 
     def test_migrated_scripts_parse_and_solver_import_targets_exist(self):
-        for area in AREAS:
-            for path in (ROOT / area).rglob('*.py'):
-                tree = ast.parse(path.read_text(), filename=str(path))
-                for node in ast.walk(tree):
-                    if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith('String_World'):
-                        target = ROOT.joinpath(*node.module.split('.'))
-                        self.assertTrue(target.is_dir() or target.with_suffix('.py').is_file(), (path, node.module))
-                        if target.is_dir():
-                            for alias in node.names:
-                                child = target / alias.name
-                                self.assertTrue(child.is_dir() or child.with_suffix('.py').is_file(), (path, alias.name))
-                self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
-            for path in (ROOT / area).rglob('*.sh'):
-                result = subprocess.run(['bash', '-n', str(path)], capture_output=True, text=True)
-                self.assertEqual(result.returncode, 0, (path, result.stderr))
-                self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
+        for path in repository_files(ROOT, AREAS, '.py'):
+            tree = ast.parse(path.read_text(), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith('String_World'):
+                    target = ROOT.joinpath(*node.module.split('.'))
+                    self.assertTrue(target.is_dir() or target.with_suffix('.py').is_file(), (path, node.module))
+                    if target.is_dir():
+                        for alias in node.names:
+                            child = target / alias.name
+                            self.assertTrue(child.is_dir() or child.with_suffix('.py').is_file(), (path, alias.name))
+            self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
+        for path in repository_files(ROOT, AREAS, '.sh'):
+            result = subprocess.run(['bash', '-n', str(path)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, (path, result.stderr))
+            self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
 
     def test_local_markdown_links(self):
         docs = [ROOT / name for name in ('README.md', 'GUIDE.md', 'REPRODUCIBILITY.md', 'AGENTS.md',
                                             'tasks/README.md', 'String_World/ARCHITECTURE.md',
                                             'Rendering/README.md', 'Rendering/replay/README.md')]
-        for area in AREAS:
-            docs.extend((ROOT/area).rglob('*.md'))
+        docs.extend(repository_files(ROOT, AREAS, '.md'))
         for path in docs:
             for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 if '://' not in target and not target.startswith('#'):
                     self.assertTrue((path.parent / target.split('#')[0]).exists(), (path, target))
+
+    def test_scan_keeps_tracked_and_new_docs_but_skips_local_archive_links(self):
+        with tempfile.TemporaryDirectory(prefix='local archive ') as tmp:
+            root = Path(tmp).resolve()/'checkout'
+            parent = root/'tasks/basketball'
+            archive = parent/'last_exam'
+            archive.mkdir(parents=True)
+            external = root.parent/'old notes.md'
+            external.write_text('[private input](../../old.mp4)')
+            (archive/'private.md').symlink_to(external)
+            new_doc = parent/'new example.md'
+            new_doc.write_text('Example')
+            self.assertEqual(repository_files(root, ('tasks',), '.md'), [new_doc])
+            subprocess.run(['git', 'init', '-q', '--template=', str(root)], check=True)
+            (parent/'.gitignore').write_text('/last_exam/\n')
+            tracked = archive/'tracked.md'
+            tracked.write_text('Tracked even inside an ignored directory')
+            subprocess.run(['git', '-C', str(root), 'add', '-f', '--', str(tracked)], check=True)
+            self.assertEqual(repository_files(root, ('tasks',), '.md'), sorted([new_doc, tracked]))
 
     def test_generated_scene_inputs_stay_external_and_task_local(self):
         spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')
