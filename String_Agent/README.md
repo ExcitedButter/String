@@ -8,6 +8,23 @@
 
 Claude Code 用户见 [claude_version](claude_version/README.md)。
 
+## 让 Agent 迭代编写求解器
+
+在仓库根目录用已安装 NumPy 的 Python 3.10 或更新版本运行下列命令。默认模式只需要 CPU。
+
+```sh
+export SW_OUT="$HOME/string-runs"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4" --verify
+```
+
+打开 `$SW_OUT/a4/report.html`，逐轮查看弦的运动、代码改动和实测误差。
+通过阈值后，目录里会出现可单独导入的 `solver.py`。
+本地模式按误差和振幅选择下一次改动，能复现影片的五轮对比。
+加 `--require-control` 可要求第二个拨弦位置也达标。
+用 `--step` 让编程 Agent 根据 `NEXT.md` 接手，或用 `--writer` 接入自己的生成器。
+详细示例见[求解器迭代指南](docs/SOLVER_EVOLUTION.md)。
+
 ## 人形机器人短任务
 
 新建独立的 G1 + W02 草稿，在仓库外设置 `SW_OUT` 后运行下面的命令。需要另一种人形机器人时用 `--rig` 指定关节表。更完整的模型和执行要求见[创建草稿](docs/HUMANOID.md#新建人形短任务)。

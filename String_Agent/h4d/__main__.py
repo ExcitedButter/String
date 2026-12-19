@@ -16,6 +16,8 @@ def parser():
     s = p.add_subparsers(dest="command", required=True)
     from .humanoid.cli import new_options, parser as humanoid_parser
     new_options(s.add_parser("new", help="Create a task workspace"), standalone=False)
+    from .evolution import parser as solver_parser
+    solver_parser(s)
     for name in ("init", "steer", "candidate", "report", "event", "fit-policy", "freeze-physics"):
         sub = s.add_parser(name)
         sub.add_argument("workspace")
@@ -85,6 +87,8 @@ def receipt_path(args):
     path = Path(args.out)
     if args.command == "new":
         destination = args.directory
+    elif args.command == "evolve-solver":
+        destination = args.work
     elif args.command == "humanoid":
         destination = getattr(args, "directory", getattr(args, "work", None))
     else:
@@ -132,6 +136,9 @@ def main(argv=None):
             result = decision_context(args.workspace, args.purpose, args.candidate, args.terms,
                                       args.limit, args.max_bytes, args.verify_bytes,
                                       args.spec)
+        elif args.command == "evolve-solver":
+            from .evolution import run
+            result, code = run(args)
         elif args.command == "humanoid":
             from .humanoid.cli import dispatch
             result, code = dispatch(args)

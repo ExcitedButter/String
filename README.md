@@ -66,6 +66,22 @@ python -B Rendering/replay/replay.py box --frames 0,450,899 --output "$SW_OUT/bo
 
 This reads stored states and takes zero physics steps. For a continuous 30-second replay, omit `--frames 0,450,899`. For new simulation runs, use the [backend and task instructions](REPRODUCIBILITY.md#run-a-simulation).
 
+## Watch the agent write a solver
+
+Use the full checkout, Python 3.10 or newer and NumPy. The CPU example generates
+Python code, tests each change against an independent solution and stops at the
+requested error. It works offline.
+
+```sh
+export SW_OUT="$HOME/string-runs"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4" --verify
+```
+
+Open `$SW_OUT/a4/report.html` to compare the motion, measurements and code edits.
+See the [solver guide](String_Agent/docs/SOLVER_EVOLUTION.md) to try another string,
+test two plucks, or have your own coding agent propose the next change.
+
 ## Explore the release
 
 | Directory | What you can do |

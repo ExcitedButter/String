@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .io import atomic_json, digest, file_record, now, read_json, verify_record
 
-PHASES = {"humanoid_short", "infrastructure", "observation", "physics_fit", "physics_validation", "offline_evaluation",
+PHASES = {"humanoid_short", "solver_regression", "infrastructure", "observation", "physics_fit", "physics_validation", "offline_evaluation",
           "mano_replay", "manipulation", "interaction_transfer"}
 FROZEN_PHASES = {"physics_validation", "offline_evaluation", "mano_replay", "manipulation", "interaction_transfer"}
 HARD_CHECKS = {"finite_stable_dynamics", "valid_geometry", "valid_boundary"}
@@ -194,6 +194,9 @@ def authorize(spec, verify_files=True):
     if phase == "humanoid_short":
         from .humanoid.job import authorize_short
         return authorize_short(spec, verify_files)
+    if phase == "solver_regression":
+        from .evolution.benchmark import authorize_regression
+        return authorize_regression(spec)
     if phase == "infrastructure":
         return {"phase": phase}
     from .workspace import Workspace

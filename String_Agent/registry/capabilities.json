@@ -4,6 +4,14 @@
   "measured_token_savings": null,
   "capabilities": [
     {
+      "id": "solver_regression",
+      "class": "numerical_integrator_comparison",
+      "implementation": "h4d.evolution",
+      "interface": "harness.sh evolve-solver",
+      "status": "implemented",
+      "limits": "CPU benchmark for a linear string released from rest. The local writer has a fixed method library. Optional user-supplied Python is trusted. No robot, material-fit or deployment approval."
+    },
+    {
       "id": "humanoid_short",
       "class": "authored_rigid_position_control",
       "implementation": "h4d.humanoid",
