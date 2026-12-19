@@ -6,14 +6,11 @@ Apply nested AGENTS.md files in the directories you edit.
 
 ## Ownership and layout
 
-- Keep exactly four code areas: `Objects/`, `String_World/`,
+- Keep exactly four code areas: `tasks/`, `String_World/`,
   `String_Agent/`, `Rendering/`. Do not add root-level task directories.
-- Every maintained task/scenario/policy belongs in `Objects/`: bimanual tasks in
-  `Objects/bimanual/`, audio tasks in `Objects/audio_signal/`, tactile scenarios
-  in `Objects/tactile/{fem,mujoco}/`. The name is Objects, not Object.
-- Each task has its own folder/README or a named family README section with a
-  stable task ID, config/assets, run command and checks. Keep the task index
-  current; seeds, views and parameter variants do not become duplicate tasks.
+- Give each task one folder in `tasks/<id>/` with a README and a stable ID.
+  Keep the directory in `tasks/README.md` up to date. Put related scenarios,
+  seeds, views, controller variants and sensor data inside the same folder.
 - Reusable physics, contact, materials, force/sensor models, acoustics and solver
   patches belong in `String_World/`. Do not bury a simulator update in a
   task folder or import task policies from solver code.
@@ -23,7 +20,7 @@ Apply nested AGENTS.md files in the directories you edit.
 - Preserve the original solver snapshot and licenses. Its manifest is a pinned
   provenance baseline, not a file to regenerate to make checks pass. Original
   bundled demos are retained baseline/regression material; new applications are
-  managed under Objects. New extension paths are validated separately.
+  managed under tasks. New extension paths are validated separately.
 
 ## Scientific and data boundaries
 
@@ -39,8 +36,8 @@ checkout-relative paths or documented overrides, never personal absolute paths.
 - Update root/task documentation when ownership, paths, interfaces or run commands
   change. A task README must state its backend/build, inputs, commands, outputs,
   acceptance checks and limits; distinguish scene code from reusable solver code.
-- Run `python -B Objects/validate_repository.py` and the relevant tests; for a
-  layout change also run `python -B -m unittest discover -s Objects/tests`.
+- Run `python -B tasks/validate_repository.py` and the relevant tests; for a
+  layout change also run `python -B -m unittest discover -s tasks`.
   Changes to numerics need the affected backend's physical regression checks.
   Report missing dependencies or checks not run; never invent success.
 - Inspect `git status`, `git diff --check` and staged changes. Stage only related

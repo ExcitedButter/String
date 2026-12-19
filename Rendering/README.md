@@ -3,7 +3,7 @@
 The reusable renderers and the original production source snapshots live here.
 They run independently of the Harness; importing the Harness does not start rendering.
 
-- [robot_viewer/scene.mjs](robot_viewer/scene.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../Objects/robot_arm_lab/README.md). The viewer reads solved poses.
+- [robot_viewer/scene.mjs](robot_viewer/scene.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../tasks/robot_arm_lab/README.md). The viewer reads solved poses.
 - [replay/](replay/README.md): portable saved-state replay with MuJoCo and Blender.
 - [pipette_pour/](pipette_pour/README.md): close-up Cycles renderer of the re-simulated pipette pour.
 - [source/maui/](source/maui/): original Lab/Pretty production scripts, unchanged.
@@ -20,9 +20,9 @@ They are source records, not a second automatic asset installer.
 ## Portable use from the repository root
 
 ```sh
-python Objects/fetch_assets.py --all
+python tasks/fetch_assets.py --all
 python -m pip install -r Rendering/replay/requirements-blender.txt
-python Rendering/replay/blender_replay.py pipette --frames 0,450,899 --output /tmp/pipette-lab --width 1920 --samples 96
+python Rendering/replay/blender_replay.py B13 --frames 0,450,899 --output /tmp/pipette-lab --width 1920 --samples 96
 python Rendering/replay/blender_replay.py box --frames all --camera custom --azimuth 12 --output /tmp/box-new-view
 ```
 
@@ -47,4 +47,4 @@ rewritten to hide historical paths.
 
 [bimanual/](bimanual/README.md) contains the shared geometry capture, Lab/Cycles
 rendering and encoding pipeline. Its task camera/material presets are in
-[Objects/bimanual/render_presets](../Objects/bimanual/render_presets/).
+[tasks/<id>/render_presets](../tasks/BIMANUAL.md).

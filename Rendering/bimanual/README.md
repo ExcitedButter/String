@@ -24,7 +24,7 @@ geometry, rendered in Blender/Cycles in the look of the String World Lab renders
    - It builds the scene from the bread Lab package rig: lights, world, exposure, worktop photo and curtains (see
      below).
    - It moves the capture (rig centimetres) into the Lab frame: `p_lab = 0.01 * p_cm + shift`.
-   - It applies the task json (`Objects/bimanual/render_presets/`) and renders 1280x720, 64 samples, denoised.
+   - It applies the task json (`tasks/<id>/render_presets/`) and renders 1280x720, 64 samples, denoised.
 3. **Encode** with `encode_from1.sh <png_dir> <video>`: 25 fps H.264, CRF 18.
    - **Frame 0 of every capture holds the renderer's warm-up pose** (home pose, fingertips floating). Encoding, and
      the render chunks, start from frame 1.
@@ -38,7 +38,7 @@ A test frame on CPU at 640 px and 8 samples takes about 9 s.
 
 ## Where the Lab look comes from: the bread Lab package
 
-`lab_render.py --lab` defaults to `<repo>/Objects/bread/replay`, the final asset of the bread object in this
+`lab_render.py --lab` defaults to `<repo>/tasks/bread/replay`, the final asset of the bread object in this
 repository. It reads:
 
 - `rendering/rig-0000.blend`: the original Lab rig. It provides the two area lights, the "Lab ambient" world and the
@@ -52,10 +52,10 @@ Only `objects.json` and `materials.json` (with `frames.json`, `manifest.json`, `
 `rendering/`, `geometry/`, `animation/` and `materials/` are release payloads. Install them with:
 
 ```bash
-python Objects/fetch_assets.py bread          # SHA-checked; nothing is copied into Bimanual_Tasks
+python tasks/fetch_assets.py bread          # SHA-checked; nothing is copied into Bimanual_Tasks
 ```
 
-## Task json (`Objects/bimanual/render_presets/<task>.json`, `<task>_wide.json`, `<task>_cut.json`)
+## Task json (`tasks/<id>/render_presets/<task>.json`, `<task>_wide.json`, `<task>_cut.json`)
 
 Each file sets the camera, which drawn meshes to hide, and materials by mesh-name regex. Keys:
 
@@ -82,7 +82,7 @@ Each file sets the camera, which drawn meshes to hide, and materials by mesh-nam
 ## Captures of the page tasks
 
 The renderer paths below are the original ones under `$SW_OUT`. In this repository each renderer lives in the task's
-folder `Objects/bimanual/<task>/` (see that README). `$LR` is the work dir.
+folder `tasks/<task>/` (see that README). `$LR` is the work dir.
 
 | capture | renderer | renderer args | frames |
 |---|---|---|---|
@@ -114,7 +114,7 @@ folder `Objects/bimanual/<task>/` (see that README). `$LR` is the work dir.
 Rows with an `o` / `rr` / `ol` run name are the open-loop controls. Example, end to end:
 
 ```bash
-source Objects/bimanual/common/env.sh
+source Rendering/bimanual/common/env.sh
 Rendering/bimanual/capture.sh cardtable_f0_c7u_hg45 $SW_BT/cardtable/render_cp_fix.py --name f0_c7u_hg45 \
     --runs-root $SW_OUT/render_audit/cardpyr_table/sim --every 4 --ss 1 --out $SW_OUT/lab_render/cap/cardtable_f0_c7u_hg45/_null.mp4
 Rendering/bimanual/render_all.sh cardtable_f0_c7u_hg45 cardtable close wide
@@ -141,4 +141,4 @@ Rendering/bimanual/render_all.sh cardtable_f0_c7u_hg45 cardtable close wide
 | `render_all.sh` | all 130-frame chunks of the given views of one capture, then the encode (replaces the queue scripts) |
 | `encode_from1.sh` | PNG sequence -> 25 fps H.264 from frame 1 (used for the page videos) |
 | `encode_all.sh` | first-batch encoder of every `png/*_close`, `png/*_wide` (from frame 0) |
-| `Objects/bimanual/render_presets/*.json` | 34 task files: close, wide (and cut) views of lockpick, childcap, onesheet, jenga, battery, buckle, keylock, nut, envelope, necklace, sewing, button, pageturn, cardtable, cradle |
+| `tasks/<id>/render_presets/*.json` | 34 task files: close, wide (and cut) views of lockpick, childcap, onesheet, jenga, battery, buckle, keylock, nut, envelope, necklace, sewing, button, pageturn, cardtable, cradle |

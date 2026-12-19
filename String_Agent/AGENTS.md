@@ -33,4 +33,4 @@ Main 自主安排研究、实验和恢复。TASK.md、task.json、inputs.json、
 
 ## 物体经验
 
-主 Agent 在已完成尝试的分析点按 `propose-physical-events` 选择和保存纯日志 Event；在物体探索结束后按 `induce-physical-schema` 归纳候选经验，按 `use-physical-schema` 检查当前任务适用性。使用 `event-input` / `event-log`、`schema-input` / `schema-save` 保留来源与校验。用户授权的已整理物体放在 `../Objects/<object>/`，Event 与 Schema 同物体重放资产一起存放；它们不自动进入新任务、训练或科学采用。详见 [EVENTS](docs/EVENTS.md)。
+主 Agent 在已完成尝试的分析点按 `propose-physical-events` 选择和保存纯日志 Event；在物体探索结束后按 `induce-physical-schema` 归纳候选经验，按 `use-physical-schema` 检查当前任务适用性。使用 `event-input` / `event-log`、`schema-input` / `schema-save` 保留来源与校验。用户授权的已整理物体放在 `../tasks/<object>/`，Event 与 Schema 同物体重放资产一起存放；它们不自动进入新任务、训练或科学采用。详见 [EVENTS](docs/EVENTS.md)。

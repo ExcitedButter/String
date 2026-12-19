@@ -2,7 +2,7 @@
 
 Follow the root README and AGENTS.md. Reusable physics/sensor/audio code and
 solver-side tests belong here; task scenes, policies, evaluation and task data
-belong in Objects. Do not import task implementations into a simulator module.
+belong in tasks. Do not import task implementations into a simulator module.
 
 FEM, MPM and AERO include a pinned historical source snapshot. Keep its manifest
 and licenses intact. Integrated new modules are Audio/, Tactile/,

@@ -25,7 +25,7 @@ A = ap.parse_args()
 OUT = os.path.abspath(A.out); os.makedirs(os.path.join(OUT, "static"), exist_ok=True); os.makedirs(os.path.join(OUT, "frames"), exist_ok=True)
 RED = os.path.join(OUT, "_redirect"); os.makedirs(RED, exist_ok=True)
 SCRIPT = os.path.abspath(A.script); SDIR = os.path.dirname(SCRIPT)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Objects", "bimanual", "common")); import swpaths as SP  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "common")); import swpaths as SP  # noqa: E402
 FEM = SP.FEM
 sys.path[:0] = [SDIR] + [os.path.join(FEM, "tool", d) for d in ("render", "robot", "")]
 

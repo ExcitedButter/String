@@ -1,7 +1,7 @@
 # Bimanual FEM extensions
 
 This contains reusable simulator-side implementation imported from VVeiCao's
-bimanual branch. Task code is in [Objects/bimanual](../../../../Objects/bimanual/README.md).
+bimanual branch. Task code is in [tasks](../../../../tasks/BIMANUAL.md).
 
 - `compliant_hand.py`: construct force-capped compliant finger bodies and read
   their simulated forces/poses. See [COMPLIANT_HAND.md](COMPLIANT_HAND.md).

@@ -1,0 +1,8 @@
+# Keep the upstream notices byte-for-byte and the frame digests portable.
+*.csv text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.ffmeta text eol=lf
+source/notices/*/* text eol=lf
+source/notices/w02/LICENSE -whitespace
+source/notices/w02/NOTICE -whitespace

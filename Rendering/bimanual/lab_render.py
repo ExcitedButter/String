@@ -13,13 +13,13 @@ from pathlib import Path
 import numpy as np
 import bpy
 from mathutils import Matrix, Vector
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Objects", "bimanual", "common")); import swpaths as SP  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "common")); import swpaths as SP  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--cap", required=True); p.add_argument("--out", required=True); p.add_argument("--task", required=True)
 p.add_argument("--frames", default="0"); p.add_argument("--samples", type=int, default=64); p.add_argument("--width", type=int, default=1280)
 p.add_argument("--device", choices=["CPU", "GPU"], default="CPU"); p.add_argument("--skip-existing", action="store_true")
-p.add_argument("--lab", default=os.path.join(SP.REPO, "Objects", "bread", "replay"), help="the bread Lab replay package (python Objects/fetch_assets.py bread)")
+p.add_argument("--lab", default=os.path.join(SP.REPO, "tasks", "bread", "replay"), help="the bread Lab replay package (python tasks/fetch_assets.py bread)")
 a = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
 CAP = Path(a.cap); OUT = Path(a.out); OUT.mkdir(parents=True, exist_ok=True); LAB = Path(a.lab)
 TASK = json.loads(Path(a.task).read_text())

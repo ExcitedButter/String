@@ -2,13 +2,13 @@
 
 Run the commands below from the repository root. Available objects are `rope`,
 `cloth`, `shuffle`, `bread`, `pipette`, `shoelace`, and `box`. Each owns its
-`asset.json`, `experience/`, and `replay/` under `Objects/<case>/`.
+`asset.json`, `experience/`, and `replay/` under `tasks/<case>/`.
 
 ## Download the final assets
 
 ```sh
-python Objects/fetch_assets.py --all
-python Objects/fetch_assets.py --all --verify
+python tasks/fetch_assets.py --all
+python tasks/fetch_assets.py --all --verify
 ```
 
 The [object release](https://github.com/ExcitedButter/String/releases/tag/objects-20261116)
@@ -27,7 +27,7 @@ portable renderers.
 ```sh
 python -m pip install -r Rendering/replay/requirements.txt
 python Rendering/replay/replay.py rope --output /tmp/rope.mp4
-python Rendering/replay/replay.py pipette --camera custom --azimuth 12 --output /tmp/pipette-new-view.mp4
+python Rendering/replay/replay.py B13 --camera custom --azimuth 12 --output /tmp/pipette-new-view.mp4
 ```
 
 On headless Linux use `MUJOCO_GL=egl PYOPENGL_PLATFORM=egl` with a permitted GPU,
@@ -39,8 +39,8 @@ refraction, procedural materials or all shadow details.
 
 ```sh
 python -m pip install -r Rendering/replay/requirements-blender.txt
-python Rendering/replay/blender_replay.py pipette --output /tmp/pipette-lab --frames 0,450,899 --width 1920 --samples 96
-python Rendering/replay/blender_replay.py pipette --output /tmp/pipette-new-view --frames all --camera custom --azimuth 12 --width 1920 --samples 96
+python Rendering/replay/blender_replay.py B13 --output /tmp/pipette-lab --frames 0,450,899 --width 1920 --samples 96
+python Rendering/replay/blender_replay.py B13 --output /tmp/pipette-new-view --frames all --camera custom --azimuth 12 --width 1920 --samples 96
 ffmpeg -framerate 30 -i /tmp/pipette-new-view/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p /tmp/pipette-new-view.mp4
 ```
 
@@ -61,8 +61,8 @@ controller setup. Pinning the upstream solver does not guarantee bitwise physica
 resimulation of historical experiments.
 
 The105Events and41candidate Schemas stay with their objects. Full-history review
-coverage and exclusions are linked from `Objects/<case>/experience/`. See
-[../../Objects/validation/](../../Objects/validation/) for prior validation scopes
-and `Objects/payloads.json` for this release's exact payload identities. The current
-layout's verification receipt is `Objects/validation/full-repository-migration.json`.
+coverage and exclusions are linked from `tasks/<case>/experience/`. See
+[../../Rendering/replay/verification/](verification/) for prior validation scopes
+and `tasks/downloads.json` for this release's exact payload identities. The current
+layout's verification receipt is `Rendering/replay/verification/full-repository-migration.json`.
 Sampled appearance checks do not mean a human watched every frame.

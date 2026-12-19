@@ -11,4 +11,4 @@ This directory provides fixed-base articulated rigid-body simulation through the
 
 The current arm controls expect one position servo per directly driven hinge with unit gear. Speed limits from URDF are retained as metadata; emulation of the firmware trajectory generator, delays, torque-speed envelope, motor thermal limits and current loop remains model-specific. MJCF units are metres, kilograms, seconds and radians. Each external controller must supply its own internal state if it needs to resume from a past frame. The demonstration's controls use targets stored in the MuJoCo state. Camera view is independent of physics.
 
-See the [design bench, setup and validation](../../Objects/robot_arm_lab/README.md). The solver has no dependency on the task, a robot vendor or a browser renderer.
+See the [design bench, setup and validation](../../tasks/robot_arm_lab/README.md). The solver has no dependency on the task, a robot vendor or a browser renderer.

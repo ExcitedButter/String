@@ -31,7 +31,7 @@ def fresh(path):
     if path.exists() or path.is_symlink():
         raise FileExistsError(f"Use a new directory, found {path}")
     path = path.resolve()
-    protected = ROOT.parent if (ROOT.parent / "Objects").is_dir() else ROOT
+    protected = ROOT.parent if (ROOT.parent / "tasks").is_dir() else ROOT
     if path.is_relative_to(protected):
         raise ValueError("Keep drafts and simulation output outside the reusable checkout")
     return path

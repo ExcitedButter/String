@@ -18,53 +18,53 @@ The [paper](https://arxiv.org/abs/2611.39251) reports 20 real-robot trials per t
 
 | Task | Robot success | Available here |
 | --- | ---: | --- |
-| Knot a rope | 65% | [Rope records](Objects/rope/experience/README.md) and `rope` replay |
-| Tie a shoelace | 25% | [Shoelace records](Objects/shoelace/experience/README.md) and `shoelace` replay |
-| Fold a T-shirt | 60% | [Cloth records](Objects/cloth/experience/README.md) and `cloth` replay |
-| Shuffle cards | 80% | [Shuffle records](Objects/shuffle/experience/README.md) and `shuffle` replay |
+| Knot a rope | 65% | [Rope records](tasks/rope/experience/README.md) and `rope` replay |
+| Tie a shoelace | 25% | [Shoelace records](tasks/shoelace/experience/README.md) and `shoelace` replay |
+| Fold a T-shirt | 60% | [Cloth records](tasks/cloth/experience/README.md) and `cloth` replay |
+| Shuffle cards | 80% | [Shuffle records](tasks/shuffle/experience/README.md) and `shuffle` replay |
 | Fold a paper plane | 30% | [Shell model and plastic bending](String_World/FEM/README.md) · no separate folding replay |
-| Fold a paper box | 40% | [Box records](Objects/box/experience/README.md) and `box` replay |
-| Use a pipette | 40% | [Pipette records](Objects/pipette/experience/README.md) and `pipette` replay |
-| Cut and serve bread | 65% | [Bread records](Objects/bread/experience/README.md) and `bread` replay |
+| Fold a paper box | 40% | [Box records](tasks/box/experience/README.md) and `box` replay |
+| Use a pipette | 40% | [Pipette records](tasks/B13/experience/README.md) and `B13` replay |
+| Cut and serve bread | 65% | [Bread records](tasks/bread/experience/README.md) and `bread` replay |
 | Make a snowball | 65% | [MPM example](String_World/MPM/run_snowball.py) and [checks](String_World/MPM/check_snow.py) |
 | Fly a paper plane with a hair dryer | 30% | [Shell–air solver and launch scene](String_World/AERO/README.md) |
 | **Mean over ten tasks** | **50.0%** | [Evaluation and comparisons](https://excitedbutter.github.io/STRING_web/#results) |
 
-The task libraries contain selected simulation states and research records. They do not provide all 200 raw robot trials or a single command to reproduce the hardware study. The additional [humanoid](Objects/humanoid/README.md) and [robot arm](Objects/robot_arm_lab/README.md) examples are outside this ten-task average.
+The task libraries contain selected simulation states and research records. They do not provide all 200 raw robot trials or a single command to reproduce the hardware study. The additional [humanoid](tasks/basketball/CONTROLS.md) and [robot arm](tasks/robot_arm_lab/README.md) examples are outside this ten-task average.
 
 ### Follow one physical schema
 
-1. Start with the [bread history](Objects/bread/experience/HISTORY.md). The knife can finish the cut before a later attempt to lift the two pieces fails.
-2. Read [the candidate schema](Objects/bread/experience/schemas/bread_cut_not_sustained_carry.json). It identifies the evidence, diagnostic signals, known limits and transfer hypothesis.
-3. Follow its `event_id` values through the [event index](Objects/bread/experience/event-index.json). Inspect the referenced samples and their source time ranges.
-4. Run `python3 -B Objects/verify_experience.py`. This checks stored references and numerical consistency. Whether the schema transfers to another object remains an experimental question.
+1. Start with the [bread history](tasks/bread/experience/HISTORY.md). The knife can finish the cut before a later attempt to lift the two pieces fails.
+2. Read [the candidate schema](tasks/bread/experience/schemas/bread_cut_not_sustained_carry.json). It identifies the evidence, diagnostic signals, known limits and transfer hypothesis.
+3. Follow its `event_id` values through the [event index](tasks/bread/experience/event-index.json). Inspect the referenced samples and their source time ranges.
+4. Run `python3 -B tasks/verify_experience.py`. This checks stored references and numerical consistency. Whether the schema transfers to another object remains an experimental question.
 
-Each object also has a local HTML view under `Objects/<case>/experience/index.html`. Read about [how these records are formed](String_Agent/docs/EVENTS.md) or browse the [complete object index](Objects/README.md#object-replay-and-experience-libraries).
+Each object also has a local HTML view under `tasks/<case>/experience/index.html`. Read about [how these records are formed](String_Agent/docs/EVENTS.md) or browse the [complete object index](tasks/README.md#object-replay-and-experience-libraries).
 
 ## Render a replay
 
 ### Download only the cases you need
 
-Use a clean checkout with the corresponding [manifest](Objects/payloads.json). The [public object release](https://github.com/ExcitedButter/String/releases/tag/objects-20261116) contains 18 archive parts, seven file manifests and two historical catalog files. The version in Git selects the correct files and any recorded metadata overrides.
+Use a clean checkout with the corresponding [manifest](tasks/downloads.json). The [public object release](https://github.com/ExcitedButter/String/releases/tag/objects-20261116) contains 18 archive parts, seven file manifests and two historical catalog files. The version in Git selects the correct files and any recorded metadata overrides.
 
 | Case | Approximate download | Archive parts |
 | --- | ---: | ---: |
 | `box` | 59 MB | 1 |
 | `rope` | 119 MB | 1 |
-| `pipette` | 328 MB | 1 |
+| `B13` (pipette) | 328 MB | 1 |
 | `shoelace` | 519 MB | 1 |
 | `shuffle` | 689 MB | 1 |
 | `cloth` | 1.14 GB | 2 |
 | `bread` | 7.06 GB | 11 |
 
 ```sh
-python3 -B Objects/fetch_assets.py box
-python3 -B Objects/fetch_assets.py box --verify
+python3 -B tasks/fetch_assets.py box
+python3 -B tasks/fetch_assets.py box --verify
 ```
 
 The second command should print `box: already verified`. Replace `box` with several names or `--all` to get more cases. Downloading all seven transfers 9.92 GB. Allow room for the parts and the unpacked data at the same time. About 20 GB of free space beyond the checkout is a useful allowance for a full installation.
 
-The installer checks SHA-256 before installation, verifies each unpacked member, and stops if an existing file conflicts. It keeps the recorded state next to its object under `Objects/<case>/replay/`. For an offline copy, use `--from-dir /path/to/release-parts`. If you hit GitHub's anonymous API limit, the installer can read an existing `GH_TOKEN` or `GITHUB_TOKEN` from the environment.
+The installer checks SHA-256 before installation, verifies each unpacked member, and stops if an existing file conflicts. It keeps the recorded state next to its object under `tasks/<case>/replay/`. For an offline copy, use `--from-dir /path/to/release-parts`. If you hit GitHub's anonymous API limit, the installer can read an existing `GH_TOKEN` or `GITHUB_TOKEN` from the environment.
 
 ### Make a short preview
 
@@ -118,17 +118,17 @@ Each backend has its own dependencies and entry points. Use the build specified 
 | Goal | Start here | What to check |
 | --- | --- | --- |
 | Test contact on a CPU | [Filament extension](String_World/FEM/extensions/filament_contact/README.md) | Run the contact tests and, for the optional build, the moving-guide tests. |
-| Simulate elastic contact and shells | [FEM](String_World/FEM/README.md) and [bimanual tasks](Objects/bimanual/README.md) | Match the task's solver build and patch set. |
+| Simulate elastic contact and shells | [FEM](String_World/FEM/README.md) and [bimanual tasks](tasks/BIMANUAL.md) | Match the task's solver build and patch set. |
 | Model snow, fracture or liquids | [MPM](String_World/MPM/README.md) and [material extensions](String_World/MPM/extensions/README.md) | Use the corresponding material and contact checks. |
 | Couple a paper plane to air | [AERO](String_World/AERO/README.md) | Check both the shell and air builds and their coupling. |
 | Work with sound and touch | [Acoustics](String_World/Audio/README.md) and [tactile models](String_World/Tactile/README.md) | Identify which signals come from native forces and which are reconstructed. |
-| Inspect a robot model | [Robotics](String_World/Robotics/README.md) and [arm bench](Objects/robot_arm_lab/README.md) | Compare browser and native poses. Keep synthetic checks separate from measured calibration. |
+| Inspect a robot model | [Robotics](String_World/Robotics/README.md) and [arm bench](tasks/robot_arm_lab/README.md) | Compare browser and native poses. Keep synthetic checks separate from measured calibration. |
 
 ## Check a checkout
 
 ```sh
-python3 -B Objects/validate_repository.py
-python3 -B -m unittest discover -s Objects/tests
+python3 -B tasks/validate_repository.py
+python3 -B -m unittest discover -s tasks
 ```
 
 The validator checks 1,613 pinned solver files, 184 retained rendering sources and the seven object libraries. A successful check establishes file identity, layout and record consistency. Consult the [repository guide](GUIDE.md#validation) for numerical regression and contribution requirements.

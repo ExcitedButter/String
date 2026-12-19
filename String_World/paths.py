@@ -6,10 +6,10 @@ import os
 ROOT = str(Path(__file__).resolve().parents[1])
 SOLVER = os.environ.get("SW_SOLVER", str(Path(ROOT) / "String_World"))
 FEM = os.environ.get("STRING_WORLD_FEM", str(Path(SOLVER) / "FEM"))
-AUDIO = str(Path(ROOT) / "Objects/audio_signal")
-TACTILE_FEM = str(Path(ROOT) / "Objects/tactile/fem")
-TACTILE_MUJOCO = str(Path(ROOT) / "Objects/tactile/mujoco")
-BIMANUAL = str(Path(ROOT) / "Objects/bimanual")
+AUDIO = str(Path(ROOT) / "tasks")
+TACTILE_FEM = str(Path(ROOT) / "tasks/harp/tactile")
+TACTILE_MUJOCO = str(Path(ROOT) / "Rendering/tactile")
+BIMANUAL = str(Path(ROOT) / "tasks")
 RENDERING = str(Path(ROOT) / "Rendering/bimanual")
 OUT = os.environ.get("SW_OUT", str(Path(ROOT).parent / "String_World_runs"))
 FEM_OUTPUT = os.environ.get("SW_FEM_OUTPUT", str(Path(OUT) / "fem"))
@@ -20,8 +20,12 @@ ENV = str(Path(SOLVER) / "extensions_env.sh")
 
 
 def task_output(directory, kind="out", *, create=True):
-    """Runtime outputs mirror Objects/<family>/ under SW_OUT, never source data."""
-    relative = Path(directory).resolve().relative_to(Path(ROOT) / "Objects")
+    """Runtime outputs mirror tasks/<id>/ under SW_OUT, never source data."""
+    relative = Path(directory).resolve().relative_to(ROOT)
+    if relative.parts and relative.parts[0] == "tasks":
+        relative = Path(*relative.parts[1:])
+    elif not relative.parts or relative.parts[0] != "Rendering":
+        raise ValueError("Expected a task or rendering directory")
     target = Path(OUT) / relative / kind
     if create:
         target.mkdir(parents=True, exist_ok=True)
@@ -40,7 +44,7 @@ def resolve_paths(value):
     if isinstance(value, list):
         return [resolve_paths(item) for item in value]
     if isinstance(value, str):
-        for prefix in ("../../Objects/", "Objects/", "../../String_World/", "String_World/"):
+        for prefix in ("../../tasks/", "tasks/", "../../String_World/", "String_World/"):
             if value.startswith(prefix):
                 return str(Path(ROOT) / value.removeprefix("../../"))
     return value

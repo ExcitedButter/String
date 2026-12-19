@@ -1,0 +1,17 @@
+{
+  "make": "VEVOR",
+  "product_id": "010749639586",
+  "erp_model": "CB.V.Q10.D12.Y.00054",
+  "sku": "BXSJJS1829INJT2TM001V1",
+  "source": "https://www.vevor.com/category-c_10000/product-p_010749639586",
+  "spec_drawing": "https://img.vevorstatic.com/us%2FBXSJJS1829INJT2TM001V1%2Fgoods_img_big-v2%2Flab-fume-hood-f6.jpg",
+  "hinge_photo": "https://img.vevorstatic.com/us%2FBXSJJS1829INJT2TM001V1%2Fgoods_img_big-v2%2Flab-fume-hood-f4.jpg",
+  "basis": "User supplied the product link. VEVOR wordmark, controls, upper lamp, two hinge pairs and handle are visible in clip 2 at 1.000 s. Manufacturer photographs match these features. The ERP and serial cannot be read from the captured unit.",
+  "working_area_lwh_mm": [510,520,600],
+  "external_lwh_mm": [600,550,900],
+  "axis_mapping": "The external drawing labels the first dimension across the front and the second from front to back. Apply that convention to the listed working area. The internal drawing does not independently label those two arrows.",
+  "mechanism": "Two transparent front panels with left/right hinge pairs on the top and middle horizontal axes. The handle is attached to the lower panel.",
+  "geometry_priors_m": {"head_pivot_setback":0.061,"upper_length":0.300,"lower_length":0.302,"panel_thickness":0.004,"hinge_offset":0.0035,"handle_from_middle":0.186,"leaf_width":0.582,"hinge_span":0.455},
+  "front_photo_scale": "Manufacturer F4 front view: approx. 406 px across housing, 393 px across the leaf and 307 px between hinge centers. Relative to 600 mm exterior width these give about 582 and 455 mm. The image proportions are conditional priors.",
+  "limits": "Panel lengths, pivot offsets, thickness, handle placement and angles are fitted or photo-based priors. Maximum permitted opening, hinge holding torque and installed cabinet dimensions are unmeasured."
+}

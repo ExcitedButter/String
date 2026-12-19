@@ -1,4 +1,0 @@
-# Keep the upstream notices byte-for-byte and the frame digests portable.
-* text eol=lf
-source/notices/w02/LICENSE -whitespace
-source/notices/w02/NOTICE -whitespace

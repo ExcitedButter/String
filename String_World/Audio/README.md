@@ -6,6 +6,6 @@
 - `validate.py`: the original model checks (requires the audio dependencies).
 
 Task runners, impact/trajectory interpretation, labels and ablations are in
-[Objects/audio_signal](../../Objects/audio_signal/README.md). Cache files go to
+[audio tasks](../../tasks/AUDIO.md). Cache files go to
 `$SW_OUT/cache/physaudio`. The physics and assumptions of the imported model are
-recorded in the [original audio notes](../../Objects/audio_signal/physaudio/README.md).
+recorded in the [original audio notes](../../Rendering/audio/physaudio/README.md).

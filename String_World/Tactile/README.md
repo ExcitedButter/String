@@ -10,6 +10,6 @@ It is an independent Tacmap implementation and needs the external Sharpa Wave
 hand assets (`SW_SHARPA_WAVE`). Backend tests remain with their implementations.
 
 Scenes, generators, recorded outputs and their detailed physical limitations are
-in [FEM tasks](../../Objects/tactile/fem/README.md) and
-[MuJoCo tasks](../../Objects/tactile/mujoco/README.md). See the root README for
+in [FEM tasks](../../tasks/harp/tactile/README.md) and
+[MuJoCo tasks](../../Rendering/tactile/README.md). See the root README for
 setup, directory ownership, provenance and commit rules.

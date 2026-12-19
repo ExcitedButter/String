@@ -3,8 +3,8 @@
 `render_pipette_closeup.py` renders close-up frames of the pipette pour in Blender
 Cycles. It shows the tube, the BOMEX beaker, the left hand and the water on a curved
 studio backdrop, at the replay's own timing. It reads a folder holding
-`pipette/replay/`: `Objects` itself (the recorded water), or the folder
-`Objects/pipette/pour/mesh_pipette.py` builds (the same replay with its water
+`B13/replay/`: `tasks` itself (the recorded water), or the folder
+`tasks/B13/pour/mesh_pipette.py` builds (the same replay with its water
 rebuilt from the re-simulated run). The meshes and poses are used as they are. Only
 the scene around them differs from [replay/blender_replay.py](../replay/README.md): the
 room, worktop and racks are left out, four area lights replace the Lab rig's, and the
@@ -12,16 +12,16 @@ water has its own dyed or clear material. The Lab glass, metal and plastic mater
 are kept.
 
 The task, its settings and the camera preset are in
-[Objects/pipette/pour](../../Objects/pipette/pour/README.md). From the repository root,
-after `bash Objects/pipette/pour/run.sh mesh` (or `simulate mesh`):
+[tasks/B13/pour](../../tasks/B13/pour/README.md). From the repository root,
+after `bash tasks/B13/pour/run.sh mesh` (or `simulate mesh`):
 
 ```sh
 blender -b --factory-startup -P Rendering/pipette_pour/render_pipette_closeup.py -- \
-    --root $SW_OUT/pipette/pour/root --frames 726:840 \
+    --root $SW_OUT/B13/pour/root --frames 726:840 \
     --width 1920 --height 1080 --samples 256 --device GPU --water dyed \
     --water-color 0.10,0.55,0.90 --exposure -2 --backdrop 0.26,0.215,0.17 \
     --camera=-0.09,-0.257,0.328 --target=-0.09,0.77,0.11 \
-    --round-heel 1.2 --ground-drop 0.1 --output $SW_OUT/pipette/pour/closeup
+    --round-heel 1.2 --ground-drop 0.1 --output $SW_OUT/B13/pour/closeup
 ```
 
 `--frames` takes display frames of `frames.json`: a comma list, `A:B` for a range. Each
@@ -29,8 +29,8 @@ frame is written as `NNNN.png` with a `NNNN.json` note of its setup (rig, camera
 source frame). To encode at the display's 30 fps:
 
 ```sh
-ffmpeg -framerate 30 -start_number 726 -i $SW_OUT/pipette/pour/closeup/%04d.png \
-    -c:v libx264 -crf 16 -pix_fmt yuv420p $SW_OUT/pipette/pour/closeup.mp4
+ffmpeg -framerate 30 -start_number 726 -i $SW_OUT/B13/pour/closeup/%04d.png \
+    -c:v libx264 -crf 16 -pix_fmt yuv420p $SW_OUT/B13/pour/closeup.mp4
 ```
 
 Options that change the look, beyond the camera:

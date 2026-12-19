@@ -3,13 +3,13 @@
 [Paper and quick start](README.md) · [Reproduction guide](REPRODUCIBILITY.md) · [Contribution instructions](#commit-protocol-for-people-and-codex-agents)
 
 String World has four code areas. **All maintained object/task applications belong
-in `Objects/`; reusable simulator and sensor changes belong in
+in `tasks/`; reusable simulator and sensor changes belong in
 `String_World/`.** Classify a change by what it does, not by its author or
-feature branch. The exact directory name is `Objects/` (plural).
+feature branch. The exact directory name is `tasks/` (plural).
 
 | Directory | Responsibility | Examples |
 | --- | --- | --- |
-| [Objects](Objects/README.md) | Task definitions, scenes, policies, task-specific adapters, inputs, configurations, evaluation and curated evidence | Audio tasks, bimanual tasks, tactile probe tasks, seven existing object libraries |
+| [tasks](tasks/README.md) | Task definitions, scenes, policies, task-specific adapters, inputs, configurations, evaluation and curated evidence | Audio tasks, bimanual tasks, tactile probe tasks, seven existing object libraries |
 | [String_World](String_World/ARCHITECTURE.md) | Reusable physics, contact, materials, sensors, sound models, solver extensions and their tests | FEM, MPM, AERO, Tacmap, contact-force sensing, compliant fingers, physical acoustics |
 | [String_Agent](String_Agent/README.md) | Agent workflow, experiment orchestration, physical queries, Event/Schema generation | Solver adapters and reusable research tools |
 | [Rendering](Rendering/README.md) | Shared visualization, geometry capture and cached-state replay | Lab/Cycles pipeline and portable replay |
@@ -19,32 +19,29 @@ must not import a task's policy or read its recorded answers. Task-specific rend
 orchestration stays with the task; shared rendering code belongs in `Rendering/`.
 Camera/material presets belong to the task that owns them.
 
-Start with the [task directory](Objects/README.md#task-directory) to find a task,
+Start with the [task directory](tasks/README.md#task-directory) to find a task,
 its code and its run instructions, or the [solver architecture](String_World/ARCHITECTURE.md)
 to find a reusable simulation capability. Each task has either its own folder and
 README or a named section in its family's README with an exact task ID, config
 and shared runner. Parameter variants use the same task entry.
 
-The [humanoid short-task module](String_Agent/docs/HUMANOID.md) runs named position commands on a free base. The [O01 basketball task](Objects/humanoid/O01_basketball/README.md) generates walking, jogging, changes of pace, a two-hand gather and two alternating hand exchanges with a G1 and dual W02 model. The [family runner](Objects/humanoid/README.md) also compares fixed commands, delayed ball feedback and [whole-body control](Objects/humanoid/O01_basketball/README.md#o01drive-control-全身反馈) on the same initial displacement. Create a fresh draft with `bash String_Agent/harness.sh humanoid new "$SW_OUT/my-task" --task-id my-task`, or select `--profile humanoid_short` in the shared `new` command. Use `humanoid prepare` to snapshot the model and joint keys, then `humanoid run` and `humanoid trace` to simulate and inspect one joint. The [29-axis dribble](Objects/humanoid/O01_basketball/README.md#o01drive-coupled-29-轴运球反馈) uses the same runner. The existing transfer workflow still defaults to the dual YAM and Sharpa setup. The [O01 set shot](Objects/humanoid_shot/README.md) uses the same module and records how the fitted motion becomes joint targets and torques.
+The [humanoid short-task module](String_Agent/docs/HUMANOID.md) runs named position commands on a free base. The [O01 basketball task](tasks/basketball/drills/README.md) generates walking, jogging, changes of pace, a two-hand gather and two alternating hand exchanges with a G1 and dual W02 model. The [family runner](tasks/basketball/CONTROLS.md) also compares fixed commands, delayed ball feedback and [whole-body control](tasks/basketball/drills/README.md#o01drive-control-全身反馈) on the same initial displacement. Create a fresh draft with `bash String_Agent/harness.sh humanoid new "$SW_OUT/my-task" --task-id my-task`, or select `--profile humanoid_short` in the shared `new` command. Use `humanoid prepare` to snapshot the model and joint keys, then `humanoid run` and `humanoid trace` to simulate and inspect one joint. The [29-axis dribble](tasks/basketball/drills/README.md#o01drive-coupled-29-轴运球反馈) uses the same runner. The existing transfer workflow still defaults to the dual YAM and Sharpa setup. The [O01 set shot](tasks/basketball/shot/README.md) uses the same module and records how the fitted motion becomes joint targets and torques.
 
-The [basketball Olympics](Objects/humanoid/O01_olympics/README.md) adds three short tasks, a continuous running dribble with two hand changes and a pull-up, and a one-on-one finish. Use `bash Objects/humanoid/olympics.sh all` to generate commands from the static robot, run the humanoid harness for each player and check the two robots together in a native 142-axis simulation.
+The [basketball Olympics](tasks/basketball/olympics/README.md) adds three short tasks, a continuous running dribble with two hand changes and a pull-up, and a one-on-one finish. Use `bash tasks/basketball/olympics.sh all` to generate commands from the static robot, run the humanoid harness for each player and check the two robots together in a native 142-axis simulation.
 
-The [interactive robot arm design bench](Objects/robot_arm_lab/README.md) runs MuJoCo dynamics in a standalone browser file. It includes Franka Panda, UFACTORY Lite 6 and an editable six-axis design. The [robotics backend](String_World/Robotics/README.md) compiles arm models, restores integration state and checks independent TCP measurements.
+The [interactive robot arm design bench](tasks/robot_arm_lab/README.md) runs MuJoCo dynamics in a standalone browser file. It includes Franka Panda, UFACTORY Lite 6 and an editable six-axis design. The [robotics backend](String_World/Robotics/README.md) compiles arm models, restores integration state and checks independent TCP measurements.
 
 ## Current layout
 
 ```text
-Objects/
-  box/ bread/ cloth/ pipette/ rope/ shoelace/ shuffle/  # existing replay + Events/Schemas
-  pipette/pour/         # pipette_pour: the pour's water re-simulated with MPM at the recorded timing
-  humanoid/             # G1 and W02 short tasks plus O01 basketball
-  humanoid_shot/        # set shot and viewer inputs
+tasks/
+  basketball/           # G1 and W02 drills, shot, Olympics, playback and audio
+  B13/                  # transfer, replay, MPM pour and tactile stops
+  box/ bread/ cloth/ rope/ shoelace/ shuffle/  # six other replays with Events and Schemas
+  harp/                 # plucks, tactile sensing, probes and console
   robot_arm_lab/        # browser arm design bench and numerical checks
-  bimanual/             # VVeiCao's 15 tasks, common task helpers, videos and render_presets/
-  audio_signal/         # wx83's plucks, shakebox, basketball, tabledrop, selfdrop, clutter, console
-  tactile/
-    fem/                # harp/probe configurations, generators and recorded tactile examples
-    mujoco/             # ten task scenes, task visualization, reports and recorded outputs
+  ...                   # a directory per remaining task, including two-arm and audio tasks
+
 String_World/
   FEM/                  # original C++/CUDA contact and deformable-solid implementation
     extensions/bimanual/  # compliant_hand.py and separately maintained solver patches
@@ -69,16 +66,16 @@ String_Agent/           # reusable agent framework, the Harness (its own AGENTS.
 ```
 
 The integrated source tips are recorded in
-[layout-migration.json](Objects/layout-migration.json). The import preserves Git
+[layout-migration.json](tasks/layout-migration.json). The import preserves Git
 ancestry and curated result files. It is a directory/interface migration, not a
 new physical validation of historical results.
 
 | Previous feature-branch location | Current task location | Current reusable implementation |
 | --- | --- | --- |
-| `Bimanual_Tasks/` (`bimanual-tasks`, VVeiCao) | `Objects/bimanual/` | `String_World/FEM/extensions/bimanual/`; shared renderer in `Rendering/bimanual/` |
-| `audio_signal/` (`audio_signal`, `audio_signal_out`, wx83) | `Objects/audio_signal/` | `String_World/Audio/` for physical sound and binaural primitives |
-| `tactile/` (`tactile`, wx83) | `Objects/tactile/fem/` | `String_World/Tactile/fem/` |
-| `tactile_mujoco/` (`tactile`, `tactile_mujoco_out`, wx83) | `Objects/tactile/mujoco/` | `String_World/Tactile/mujoco/` |
+| `Bimanual_Tasks/` (`bimanual-tasks`, VVeiCao) | `tasks/` | `String_World/FEM/extensions/bimanual/`; shared renderer in `Rendering/bimanual/` |
+| `audio_signal/` (`audio_signal`, `audio_signal_out`, wx83) | [individual tasks](tasks/AUDIO.md) | `String_World/Audio/` for physical sound and binaural primitives |
+| `tactile/` (`tactile`, wx83) | `tasks/harp/tactile/` | `String_World/Tactile/fem/` |
+| `tactile_mujoco/` (`tactile`, `tactile_mujoco_out`, wx83) | `tasks/<id>/tactile/` | `String_World/Tactile/mujoco/` |
 
 Do not recreate these old root-level directories when bringing in later commits.
 The `_out` tips include their respective feature tips; do not import them as
@@ -88,7 +85,7 @@ permanent repository layout.
 `String_World/` and `String_Agent/` were named `String_World_Solver/` and
 `String_World_Harness/` until 2026-12-11. Branches cut before that rename still
 use the old names; map them (the last two moves in
-[layout-migration.json](Objects/layout-migration.json)) instead of recreating
+[layout-migration.json](tasks/layout-migration.json)) instead of recreating
 the old directories.
 
 ## How the simulator is organized
@@ -100,7 +97,7 @@ string module, `contact/` and `ccd/` contact/collision handling, `solver/` and
 `geometry/`, `gpu/`, `core/`, `libculbvh/` support these layers. `app/cs_run/` is
 the headless entry point; `app/cs_view/` is the interactive viewer. `app/config/`,
 `asset/`, `tool/`, `doc/` contain the original solver's examples and tooling.
-New managed task applications go under `Objects/`, rather than adding another
+New managed task applications go under `tasks/`, rather than adding another
 independent demo tree to the solver.
 
 **MPM — particles, grid transfers and material models.**
@@ -111,7 +108,7 @@ cover bread fracture, elastoplastic snow and weakly compressible water. See the
 [MPM README](String_World/MPM/README.md) for assumptions and checks.
 [MPM/extensions/](String_World/MPM/extensions/README.md) adds surface tension
 with wall adhesion and cup/cone shell colliders beside the pinned files; the
-[pipette pour](Objects/pipette/pour/README.md) uses them.
+[pipette pour](tasks/B13/pour/README.md) uses them.
 
 **AERO — coupled deformable shells and incompressible air.** `AERO/src/air/` wraps
 the air library, `src/cirrus/` contains the retained adaptive flow implementation,
@@ -128,13 +125,13 @@ make the historical kinematic hand dynamically coupled. `Tactile/mujoco/`
 contains the MuJoCo hand/sensor adapter (`tm.py`), Tacmap model (`tacmap.py`) and
 pinch IK (`pinch.py`). It uses MuJoCo contact forces; it is an independent Tacmap
 implementation, not Sharpa's unreleased MuJoCo sensor. The scenarios using these
-APIs belong in `Objects/tactile/`.
+APIs belong in `tasks/<id>/tactile/`.
 
 **Audio separates the physical model from the scenario.**
 `Audio/physaudio.py` implements modal sound, Hertz impacts, plate response and
 room acoustics; `Audio/binaural.py` provides the shared head-shadow/delay and
 resonator models. Task-specific impacts, trajectories, synthesis orchestration,
-labels and ablations stay in `Objects/audio_signal/`. The original harp soundboard
+labels and ablations stay under each `tasks/<id>/`. The original harp soundboard
 model remains part of the retained FEM implementation.
 
 **Bimanual solver extensions are explicit.**
@@ -143,7 +140,7 @@ compliant fingers. Its `patches/` contains the spring, buckle and checkpoint
 solver deltas required by particular tasks. These patches are not silently
 applied to the stock solver, and the binaries are not included. A task must name
 its required patch/build in its README. The policy, hidden scene variation and
-evaluation remain under `Objects/bimanual/<task>/`.
+evaluation remain under `tasks/<task>/`.
 
 **Source provenance stays checkable.** The original solver snapshot is indexed in
 `String_Agent/integrations/String_World-solver-files.json`. Its source,
@@ -163,11 +160,11 @@ their work with a single newly attributed implementation commit.
 
 | Contributor | Work recorded in this repository | Current locations |
 | --- | --- | --- |
-| [VVeiCao](https://github.com/VVeiCao) | 15 bimanual tasks, policies, task checks and 33 demonstration videos; compliant-finger extensions and solver patches | [Objects/bimanual](Objects/bimanual/README.md), [FEM extensions](String_World/FEM/extensions/bimanual/README.md), [Rendering/bimanual](Rendering/bimanual/) |
-| [wx83](https://github.com/wx83) | Harp plucks and audio scenarios; physical acoustics and binaural models; FEM tactile reconstruction, string probes, ten MuJoCo tactile scenes and curated outputs | [Objects/audio_signal](Objects/audio_signal/README.md), [Objects/tactile](Objects/tactile/README.md), [Audio](String_World/Audio/README.md), [Tactile](String_World/Tactile/README.md) |
+| [VVeiCao](https://github.com/VVeiCao) | 15 bimanual tasks, policies, task checks and 33 demonstration videos; compliant-finger extensions and solver patches | [tasks](tasks/BIMANUAL.md), [FEM extensions](String_World/FEM/extensions/bimanual/README.md), [Rendering/bimanual](Rendering/bimanual/) |
+| [wx83](https://github.com/wx83) | Harp plucks and audio scenarios; physical acoustics and binaural models; FEM tactile reconstruction, string probes, ten MuJoCo tactile scenes and curated outputs | [Audio tasks](tasks/AUDIO.md), [Tactile tasks](tasks/TACTILE.md), [Audio](String_World/Audio/README.md), [Tactile](String_World/Tactile/README.md) |
 | [ZiXuanVickyLu](https://github.com/ZiXuanVickyLu) | FEM vibrating strings, harp soundboard/cavity and plastic bending; MPM snowball, water pour, surface tension and the pipette pour re-simulation; AERO shell-air coupling import | [FEM](String_World/FEM/README.md), [MPM](String_World/MPM/README.md), [AERO](String_World/AERO/README.md) |
-| [SenmiaoORZ](https://github.com/SenmiaoORZ) | Consolidation of Harness, solver, rendering and seven object asset libraries; individual physical Schema records | [Harness](String_Agent/README.md), [Objects](Objects/README.md), [Rendering](Rendering/README.md) |
-| [Zhi Cao / ExcitedButter](https://github.com/ExcitedButter) (also recorded as Zhi) | Initial shared FEM/MPM repository, project rename, feature-branch integration, portable paths, repository architecture and contributor documentation | Repository setup, [migration manifest](Objects/layout-migration.json), [AGENTS.md](AGENTS.md) and shared path support |
+| [SenmiaoORZ](https://github.com/SenmiaoORZ) | Consolidation of Harness, solver, rendering and seven object asset libraries; individual physical Schema records | [Harness](String_Agent/README.md), [tasks](tasks/README.md), [Rendering](Rendering/README.md) |
+| [Zhi Cao / ExcitedButter](https://github.com/ExcitedButter) (also recorded as Zhi) | Initial shared FEM/MPM repository, project rename, feature-branch integration, portable paths, repository architecture and contributor documentation | Repository setup, [migration manifest](tasks/layout-migration.json), [AGENTS.md](AGENTS.md) and shared path support |
 
 The imported FEM/MPM/AERO implementations retain their own upstream provenance.
 See the [solver source boundary](String_World/ARCHITECTURE.md#source-boundary)
@@ -204,11 +201,9 @@ README provides its exact run/evaluation commands and limitations.
 
 ## Adding or changing a task
 
-1. Use `Objects/<family>/<task>/` (or an existing object directory). If several
-   tasks share a runner, give each task a named README section with a stable task
-   ID, its config/assets, invocation and checks. Link it from the family index.
-   A family may share helpers, configs and a suite-level runner; do not duplicate
-   a simulator. Seeds, camera angles and parameter sweeps stay under their task.
+1. Use `tasks/<id>/` and add its README to the task directory. A shared
+   runner can serve multiple tasks. Keep seeds, parameter sweeps, sensor
+   variants and camera angles under their task.
 2. Keep a README, task code/runner, configs, evaluation and required small inputs
    together. Document the goal, source/maintainer, solver/backend + build/patches,
    dependencies, input provenance, units/coordinate frames, commands from the
@@ -283,8 +278,8 @@ relevant to their change.
 From the repository root:
 
 ```sh
-python -B Objects/validate_repository.py
-python -B -m unittest discover -s Objects/tests
+python -B tasks/validate_repository.py
+python -B -m unittest discover -s tasks
 ```
 
 The layout checks protect source hashes, the four-directory boundary, migrated
@@ -297,21 +292,21 @@ For Harness changes, follow its AGENTS.md and validation command.
 
 Small records and manifests are in Git. Large exact state/mesh/texture payloads
 are versioned [release assets](https://github.com/ExcitedButter/String/releases/tag/objects-20261116)
-with SHA-256 verification, installed in each `Objects/<case>/replay/`. See
-[Objects](Objects/README.md) for download prerequisites and `--from-dir`.
+with SHA-256 verification, installed in each `tasks/<case>/replay/`. See
+[tasks](tasks/README.md) for download prerequisites and `--from-dir`.
 
 ```sh
 export SW_OUT="$(mktemp -d)"
-python Objects/fetch_assets.py --all
-python Objects/verify_experience.py
+python tasks/fetch_assets.py --all
+python tasks/verify_experience.py
 python -m pip install -r Rendering/replay/requirements.txt
 python Rendering/replay/replay.py rope --output "$SW_OUT/rope.mp4"
 ```
 
 Original Lab materials use Blender 4.5/bpy. State replay is not physics
-resimulation. Existing [migration checks](Objects/validation/full-repository-migration.json)
+resimulation. Existing [migration checks](Rendering/replay/verification/full-repository-migration.json)
 are historical evidence with their original scope, not results of this directory
-integration. Use `python Objects/fetch_assets.py --all --verify` for installed data.
+integration. Use `python tasks/fetch_assets.py --all --verify` for installed data.
 
 ```sh
 python -m pip install -e './String_Agent[mujoco,validation]'

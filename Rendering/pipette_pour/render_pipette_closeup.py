@@ -2,11 +2,11 @@
 and the water only, on a seamless studio backdrop, at the replay's own timing.
 
     blender -b --factory-startup -P Rendering/pipette_pour/render_pipette_closeup.py -- \\
-        --root $SW_OUT/pipette/pour/root --frames 726:840 \\
-        --output $SW_OUT/pipette/pour/closeup --width 1920 --height 1080 --samples 256
+        --root $SW_OUT/B13/pour/root --frames 726:840 \\
+        --output $SW_OUT/B13/pour/closeup --width 1920 --height 1080 --samples 256
 
-`--root` is a folder holding pipette/replay/: Objects itself (the recorded water),
-or the folder Objects/pipette/pour/mesh_pipette.py builds (the same replay, its water
+`--root` is a folder holding B13/replay/: tasks itself (the recorded water),
+or the folder tasks/B13/pour/mesh_pipette.py builds (the same replay, its water
 rebuilt from a run_pipette.py run). Frames are display frames of frames.json (a comma
 list; A:B for a range, inclusive); each is written as <output>/<frame>.png with a JSON
 note of its setup. The meshes and poses are the replay's, untouched; only the scene
@@ -14,7 +14,7 @@ around them differs from Rendering/replay/blender_replay.py: the room, worktop, 
 and every object outside the pour are left out, a curved backdrop replaces them, area
 lights replace the Lab rig's, and the water gets its own material (the Lab glass, metal
 and plastic materials are kept). Camera and look presets belong to the task:
-Objects/pipette/pour/render_presets/.
+tasks/B13/pour/render_presets/.
 
 Water looks (--water):
   clear  refracting water with a light tint (absorption density D, colour C),
@@ -34,7 +34,7 @@ from mathutils import Matrix, Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
-ap.add_argument("--root", required=True, help="folder holding pipette/replay (Objects, or mesh_pipette.py --root)")
+ap.add_argument("--root", required=True, help="folder holding B13/replay (tasks, or mesh_pipette.py --root)")
 ap.add_argument("--frames", required=True, help="display frames: comma list, A:B for a range (inclusive)")
 ap.add_argument("--output", required=True)
 ap.add_argument("--width", type=int, default=780)
@@ -66,7 +66,8 @@ color = tuple(float(c) for c in a.water_color.split(",")) if a.water_color else 
 density = a.water_density if a.water_density is not None else LOOKS[a.water][1]
 vec = lambda s: Vector(tuple(float(c) for c in s.split(",")))
 
-root = Path(a.root) / "pipette" / "replay"
+base = Path(a.root)
+root = base / ("B13" if (base / "B13").is_dir() else "pipette") / "replay"
 read = lambda n: json.loads((root / n).read_text())
 frames, objects, materials = read("frames.json"), read("objects.json"), read("materials.json")
 meta = {m["id"]: m for m in materials}

@@ -5,7 +5,7 @@
 #   view close -> tasks/<task>.json, wide -> tasks/<task>_wide.json, cut -> tasks/<task>_cut.json (lockpick, childcap, buckle, battery)
 #   PNGs in $LR/png/<capture>_<view>/, video $LR/videos/<capture>_<view>.mp4. Default views: close wide.
 # Chunks run one after another here; set LAUNCH to a one-GPU job launcher (e.g. LAUNCH="srun --gres=gpu:1 -c 8") to place them.
-source "$(dirname "${BASH_SOURCE[0]}")/../../Objects/bimanual/common/env.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/common/env.sh"
 H=$SW_RENDERING; L=${LR:-$SW_OUT/lab_render}; CH=130; cap=$1; t=$2; shift 2; views=${*:-close wide}
 n=$(ls $L/cap/$cap/frames | grep -c json)
 for view in $views; do

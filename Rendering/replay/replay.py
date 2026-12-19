@@ -72,6 +72,6 @@ class Replay:
         receipt=dict(case=self.manifest['case'],frames=len(ids),fps=30,dynamics_steps=0,camera=camera,output=str(output),renderer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),frame_stats=stats);output.with_suffix('.render.json').write_text(json.dumps(receipt));return {k:v for k,v in receipt.items()if k!='frame_stats'}
 if __name__=='__main__':
     import argparse
-    home=Path(__file__).resolve().parent;default_root=home.parents[1]/'Objects'
+    home=Path(__file__).resolve().parent;default_root=home.parents[1]/'tasks'
     p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('--root',default=str(default_root));p.add_argument('--output',required=True);p.add_argument('--camera',choices=['original','custom'],default='original');p.add_argument('--width',type=int,default=640);p.add_argument('--height',type=int,default=360);p.add_argument('--frames');p.add_argument('--azimuth',type=float,default=12);p.add_argument('--elevation',type=float,default=0);p.add_argument('--distance',type=float,default=1.0);a=p.parse_args();ids=list(map(int,a.frames.split(',')))if a.frames else None
-    print(json.dumps(Replay(Path(a.root)/a.case).render(a.output,camera=a.camera,width=a.width,height=a.height,indices=ids,azimuth=a.azimuth,elevation=a.elevation,distance=a.distance),indent=2))
+    print(json.dumps(Replay(Path(a.root)/('B13' if a.case=='pipette' and (Path(a.root)/'B13').is_dir() else a.case)).render(a.output,camera=a.camera,width=a.width,height=a.height,indices=ids,azimuth=a.azimuth,elevation=a.elevation,distance=a.distance),indent=2))

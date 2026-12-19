@@ -1,0 +1,176 @@
+"""Regression checks for task/solver ownership and the imported branch migration."""
+import ast
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+AREAS = (
+    'tasks', 'String_World/Audio', 'String_World/Tactile',
+    'String_World/FEM/extensions', 'Rendering/bimanual', 'Rendering/audio',
+    'String_World/Robotics', 'Rendering/robot_viewer', 'Rendering/tactile',
+    'String_Agent/h4d/humanoid', 'String_World/MPM/extensions', 'Rendering/pipette_pour',
+)
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True)
+
+
+class RepositoryLayoutTests(unittest.TestCase):
+    def test_only_four_code_roots_and_canonical_tasks(self):
+        roots = {p.name for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith('.')}
+        self.assertEqual(roots, {'tasks', 'String_World', 'Rendering', 'String_Agent'})
+        for name in AREAS:
+            self.assertTrue((ROOT / name).is_dir(), name)
+        for folder in (ROOT / 'tasks').iterdir():
+            if folder.is_dir() and not folder.name.startswith(('.', '__')):
+                self.assertTrue((folder / 'README.md').is_file(), folder)
+        for name in ['Objects', 'audio_signal', 'Bimanual_Tasks', 'tactile', 'tactile_mujoco']:
+            self.assertFalse((ROOT / name).exists(), name)
+        for name in ['humanoid', 'humanoid_shot', 'O01_basketball', 'pipette', 'pipette_lab_transfer',
+                     'audio_signal', 'bimanual', 'tactile', 'payload_manifests']:
+            self.assertFalse((ROOT / 'tasks' / name).exists(), name)
+        for name in ['basketball/drills', 'basketball/shot', 'basketball/olympics', 'basketball/audio',
+                     'B13/transfer', 'B13/pour', 'B13/tactile', 'shoelace/tactile']:
+            self.assertTrue((ROOT / 'tasks' / name).is_dir(), name)
+
+    def test_task_directory_and_replay_links(self):
+        tasks = ROOT / 'tasks'
+        text = (tasks / 'README.md').read_text()
+        entries = re.findall(r'^\| \[([a-zA-Z0-9_]+)\]\(([^/]+)/README\.md\)', text, re.M)
+        folders = [p.name for p in tasks.iterdir() if p.is_dir() and not p.name.startswith(('.', '__'))]
+        self.assertCountEqual(entries, [(name, name) for name in folders])
+        for link in re.findall(r'href="([^"]+)"', (tasks / 'index.html').read_text()):
+            if '://' not in link:
+                self.assertTrue((tasks / link).is_file(), link)
+        metadata = json.loads((tasks / 'downloads.json').read_text())
+        self.assertEqual(set(metadata['cases']), {'B13', 'box', 'bread', 'cloth', 'rope', 'shoelace', 'shuffle'})
+        for name, case in metadata['cases'].items():
+            folder = tasks / name
+            asset = json.loads((folder / 'asset.json').read_text())
+            self.assertEqual((folder / asset['asset_payloads']).resolve(), tasks / 'downloads.json')
+            self.assertEqual(case['install_path'], name + '/replay')
+            manifest = tasks / case['files_manifest']
+            self.assertEqual(manifest, folder / 'replay/files.json')
+            self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), case['files_manifest_sha256'])
+            entries = {r['path'] for r in json.loads(manifest.read_text())['files']}
+            for rel, override in case.get('repository_overrides', {}).items():
+                self.assertIn(rel, entries)
+                data = (folder / 'replay' / rel).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), override['sha256'])
+
+    def test_every_tactile_scene_has_one_owner(self):
+        tasks = ROOT / 'tasks'
+        spec = importlib.util.spec_from_file_location('tactile_paths', tasks / 'tactile_paths.py')
+        paths = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(paths)
+        self.assertEqual(len(paths.OWNER), 10)
+        for name, owner in paths.OWNER.items():
+            scene = tasks / owner / 'tactile/scene.py'
+            self.assertIn(name, scene.read_text())
+            archived = paths.output_folder(name, archived=True)
+            self.assertEqual(archived, scene.parent / 'out' / name)
+            self.assertEqual(json.loads((archived / 'summary.json').read_text())['scene'], name)
+            self.assertFalse(paths.output_folder(name).is_relative_to(ROOT))
+
+    def test_migrated_scripts_parse_and_solver_import_targets_exist(self):
+        for area in AREAS:
+            for path in (ROOT / area).rglob('*.py'):
+                tree = ast.parse(path.read_text(), filename=str(path))
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith('String_World'):
+                        target = ROOT.joinpath(*node.module.split('.'))
+                        self.assertTrue(target.is_dir() or target.with_suffix('.py').is_file(), (path, node.module))
+                        if target.is_dir():
+                            for alias in node.names:
+                                child = target / alias.name
+                                self.assertTrue(child.is_dir() or child.with_suffix('.py').is_file(), (path, alias.name))
+                self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
+            for path in (ROOT / area).rglob('*.sh'):
+                result = subprocess.run(['bash', '-n', str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, (path, result.stderr))
+                self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
+
+    def test_local_markdown_links(self):
+        docs = [ROOT / name for name in ('README.md', 'GUIDE.md', 'REPRODUCIBILITY.md', 'AGENTS.md',
+                                            'tasks/README.md', 'String_World/ARCHITECTURE.md',
+                                            'Rendering/README.md', 'Rendering/replay/README.md')]
+        for area in AREAS:
+            docs.extend((ROOT/area).rglob('*.md'))
+        for path in docs:
+            for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
+                if '://' not in target and not target.startswith('#'):
+                    self.assertTrue((path.parent / target.split('#')[0]).exists(), (path, target))
+
+    def test_portable_python_and_shell_paths_from_another_cwd(self):
+        spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')
+        paths = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(paths)
+        values = {'mass': 0.12, 'gravity': [0, 0, -9.81], 'file': '../../tasks/harp/configs/av_pluck_A1.json'}
+        resolved = paths.resolve_paths(values)
+        self.assertEqual(resolved['mass'], values['mass'])
+        self.assertEqual(resolved['gravity'], values['gravity'])
+        self.assertTrue(Path(resolved['file']).is_file())
+        self.assertFalse(Path(paths.task_output(Path(paths.AUDIO)/'shakebox', create=False)).is_relative_to(ROOT))
+        env = dict(os.environ, SW_OUT='/tmp/string world output override', STRING_WORLD_FEM='/tmp/custom FEM build', SW_PY='/tmp/custom Python/bin/python')
+        env.pop('SW_CS_RUN', None)
+        command = 'source "$1"; printf "%s\\n" "$SW_REPO" "$SW_BT" "$SW_RENDERING" "$SW_OUT" "$SW_FEM" "$SW_CS_RUN" "$SW_PY"'
+        output = subprocess.check_output(['bash', '-c', command, 'paths', str(ROOT/'Rendering/bimanual/common/env.sh')], cwd='/tmp', env=env, text=True).splitlines()
+        self.assertEqual(output, [str(ROOT), str(ROOT/'tasks'), str(ROOT/'Rendering/bimanual'), env['SW_OUT'], env['STRING_WORLD_FEM'], env['STRING_WORLD_FEM']+'/build/release/cs_run', env['SW_PY']])
+        with patch.dict(os.environ, env, clear=True):
+            spec = importlib.util.spec_from_file_location('bimanual_paths', ROOT/'Rendering/bimanual/common/swpaths.py')
+            bimanual_paths = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(bimanual_paths)
+            self.assertEqual(bimanual_paths.FEM, env['STRING_WORLD_FEM'])
+            self.assertEqual(bimanual_paths.CS_RUN, env['STRING_WORLD_FEM']+'/build/release/cs_run')
+            self.assertEqual(bimanual_paths.PY, env['SW_PY'])
+
+    def test_imported_binary_and_result_artifacts_unchanged(self):
+        migration = json.loads((ROOT/'tasks/layout-migration.json').read_text())
+        sources = migration['source_branches']
+        if not (ROOT / '.git').exists() or any(subprocess.run(
+                ['git', '-C', str(ROOT), 'cat-file', '-e', sha + '^{tree}'],
+                capture_output=True).returncode for sha in sources.values()):
+            self.skipTest('Upstream provenance comparison needs a full Git checkout with the source branches')
+        base_files = set(git('ls-tree', '-r', '--name-only', sources['main']).splitlines())
+        expected = {}
+        binary = {'.npy', '.npz', '.mp4', '.webm', '.png', '.jpg', '.wav', '.obj', '.mesh', '.stl', '.bgeo', '.bin'}
+        for branch, sha in sources.items():
+            if branch == 'main':
+                continue
+            for row in git('ls-tree', '-r', sha).splitlines():
+                meta, old = row.split('\t', 1)
+                if old in base_files:
+                    continue
+                artifact = any(part.startswith('out') for part in Path(old).parts)
+                artifact |= Path(old).name in {'LICENSE', 'NOTICE'} or 'solver_patches' in Path(old).parts
+                if Path(old).suffix.lower() not in binary and not artifact:
+                    continue
+                new = old
+                if new.startswith('Bimanual_Tasks/videos/'):
+                    relative = new.split('/', 1)[1]
+                    task = Path(relative).name.split('_')[0]
+                    if task == 'cradle':
+                        task = 'cats_cradle'
+                    new = f'tasks/{task}/{relative}'
+                for move in migration['moves']:
+                    if new == move['from'] or new.startswith(move['from'] + '/'):
+                        new = move['to'] + new[len(move['from']):]
+                expected[new] = meta.split()[2]
+        self.assertGreater(len(expected), 100)
+        for path in expected:
+            self.assertTrue((ROOT/path).is_file(), path)
+        result = subprocess.run(['git', '-C', str(ROOT), 'hash-object', '--stdin-paths'], input='\n'.join(expected)+'\n', capture_output=True, text=True, check=True)
+        self.assertEqual(result.stdout.splitlines(), list(expected.values()))
+
+
+if __name__ == '__main__':
+    unittest.main()

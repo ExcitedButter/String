@@ -27,7 +27,7 @@ How does a robot know it can lift a slice of bread without crushing it? STRING w
 Two parts work together.
 
 - **[STRING World](String_World/ARCHITECTURE.md)** simulates elastic solids, cloth, strings, liquids, granular materials, fracture and air. It exposes contact forces, motion, sound and tactile signals to the agent.
-- **[STRING Agent](String_Agent/README.md)** records what happened during rehearsal and builds *physical schemas*. A schema describes which physical relations matter, when to check them and what evidence supports them. For bread, [completing the cut](Objects/bread/experience/schemas/bread_cut_not_sustained_carry.json) and [maintaining a grip without damage](Objects/bread/experience/schemas/bread_grip_damage_tradeoff.json) are separate questions.
+- **[STRING Agent](String_Agent/README.md)** records what happened during rehearsal and builds *physical schemas*. A schema describes which physical relations matter, when to check them and what evidence supports them. For bread, [completing the cut](tasks/bread/experience/schemas/bread_cut_not_sustained_carry.json) and [maintaining a grip without damage](tasks/bread/experience/schemas/bread_grip_damage_tradeoff.json) are separate questions.
 
 In the [paper](https://arxiv.org/abs/2611.39251), STRING achieved **50.0% mean success across ten real-robot tasks**, compared with 2.5% for the best general-purpose agent given the same demonstration and simulator. [Watch the real-world trials](https://excitedbutter.github.io/STRING_web/#qualitative) or [find the code and evidence for each task](REPRODUCIBILITY.md#paper-tasks).
 
@@ -38,19 +38,19 @@ Run the repository checks from a fresh Linux checkout with Python 3.11 and Git. 
 ```sh
 git clone https://github.com/ExcitedButter/String.git
 cd String
-python3 -B Objects/validate_repository.py
-python3 -B -m unittest discover -s Objects/tests
+python3 -B tasks/validate_repository.py
+python3 -B -m unittest discover -s tasks
 ```
 
-The checks cover the source layout, the original solver snapshot and the evidence behind **105 Events and 41 candidate Schemas** in seven object libraries. Open [the bread records](Objects/bread/experience/README.md) to follow the evidence without installing a simulator.
+The checks cover the source layout, the original solver snapshot and the evidence behind **105 Events and 41 candidate Schemas** in seven object libraries. Open [the bread records](tasks/bread/experience/README.md) to follow the evidence without installing a simulator.
 
 ### Replay a paper box
 
 The smallest complete replay is about 59 MB. Public downloads work without a token. From the repository root, run
 
 ```sh
-python3 -B Objects/fetch_assets.py box
-python3 -B Objects/fetch_assets.py box --verify
+python3 -B tasks/fetch_assets.py box
+python3 -B tasks/fetch_assets.py box --verify
 ```
 
 To render the first, middle and final states, use a separate Python environment with a working OpenGL context. See [headless rendering](REPRODUCIBILITY.md#render-a-replay) for Linux servers.
@@ -72,8 +72,8 @@ This reads stored states and takes zero physics steps. For a continuous 30-secon
 | --- | --- |
 | [String_World](String_World/ARCHITECTURE.md) | Inspect the [FEM](String_World/FEM/README.md), [MPM](String_World/MPM/README.md) and [shell–air](String_World/AERO/README.md) solvers, [acoustics](String_World/Audio/README.md) and [touch](String_World/Tactile/README.md). |
 | [String_Agent](String_Agent/README.md) | [Create a task](REPRODUCIBILITY.md#create-an-agent-workspace), inspect the [agent workflow](String_Agent/docs/PIPELINE.md) and trace [Events and Schemas](String_Agent/docs/EVENTS.md). |
-| [Objects](Objects/README.md) | Find the seven [object libraries](Objects/README.md#object-replay-and-experience-libraries), [bimanual tasks](Objects/bimanual/README.md), [audio](Objects/audio_signal/README.md), [tactile scenarios](Objects/tactile/README.md) and [humanoid examples](Objects/humanoid/README.md). |
-| [Rendering](Rendering/README.md) | Replay saved states with [MuJoCo or Blender](Rendering/replay/README.md), change cameras and inspect the [robot arm viewer](Objects/robot_arm_lab/README.md). |
+| [tasks](tasks/README.md) | Start with [basketball](tasks/basketball/README.md) or [B13](tasks/B13/README.md). Browse the seven [replay libraries](tasks/README.md#object-replay-and-experience-libraries), [bimanual tasks](tasks/BIMANUAL.md), [audio](tasks/AUDIO.md), [tactile scenarios](tasks/TACTILE.md) and [humanoid examples](tasks/basketball/CONTROLS.md). |
+| [Rendering](Rendering/README.md) | Replay saved states with [MuJoCo or Blender](Rendering/replay/README.md), change cameras and inspect the [robot arm viewer](tasks/robot_arm_lab/README.md). |
 
 Source code, small configurations and evidence records live in Git. The [versioned download](https://github.com/ExcitedButter/String/releases/tag/objects-20261116) holds 9.92 GB of replay archives. The [reproduction guide](REPRODUCIBILITY.md) distinguishes the seven replay packages, solver examples and ten reported hardware evaluations.
 

@@ -1,6 +1,6 @@
 # 通用软体 4D 与物理交互 harness
 
-面向同一 RGB／左右 IR 多相机采集与机器人平台、可替换物体的研究框架：单一 Main、可扩展 skills、可启用的效率与物理审计角色、任务/证据账本、阶段门槛、有限实验 runner，以及 MuJoCo 与力学查询接口。保留通用经验、多相机联合优化、适度物理拟合与双手 MANO → 双臂 YAM box＋Sharpa 的共享设定；通用流程与用户指定的物体资产分开：`../Objects/` 保存已授权整理的七项重放/经验记录，不自动作为新任务证据。
+面向同一 RGB／左右 IR 多相机采集与机器人平台、可替换物体的研究框架：单一 Main、可扩展 skills、可启用的效率与物理审计角色、任务/证据账本、阶段门槛、有限实验 runner，以及 MuJoCo 与力学查询接口。保留通用经验、多相机联合优化、适度物理拟合与双手 MANO → 双臂 YAM box＋Sharpa 的共享设定；通用流程与用户指定的物体资产分开：`../tasks/` 保存已授权整理的七项重放/经验记录，不自动作为新任务证据。
 
 Claude Code 用户见 [claude_version](claude_version/README.md)。
 
@@ -13,7 +13,7 @@ bash harness.sh new "$SW_OUT/g1-example" --object-id g1-example --profile humano
 bash harness.sh humanoid --help
 ```
 
-用 `bash harness.sh humanoid --help` 进入浮动基座控制和证据复核。支持按名绑定关节、分组、脚底载荷和原生物理复算。可选的物体位姿和全身反馈接口能逐窗生成关节目标，并从过去的观测复算每次决策。用 [O01.drive-control](../Objects/humanoid/O01_basketball/README.md#o01drive-control-全身反馈) 查看行进运球、跳投和腰腿恢复。首个配置为 Unitree G1 EDU 和双 Sharpa W02，原有双臂默认配置保持不变。见[人形模块](docs/HUMANOID.md)。 [动作编译和逐步力矩核对](docs/HUMANOID.md#自己生成一段短动作) 可从关节关键帧生成新任务，也可解释指定时刻的指令。
+用 `bash harness.sh humanoid --help` 进入浮动基座控制和证据复核。支持按名绑定关节、分组、脚底载荷和原生物理复算。可选的物体位姿和全身反馈接口能逐窗生成关节目标，并从过去的观测复算每次决策。用 [O01.drive-control](../tasks/basketball/drills/README.md#o01drive-control-全身反馈) 查看行进运球、跳投和腰腿恢复。首个配置为 Unitree G1 EDU 和双 Sharpa W02，原有双臂默认配置保持不变。见[人形模块](docs/HUMANOID.md)。 [动作编译和逐步力矩核对](docs/HUMANOID.md#自己生成一段短动作) 可从关节关键帧生成新任务，也可解释指定时刻的指令。
 
 ## 新建双臂任务
 
@@ -60,4 +60,4 @@ PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" "$H4D_PYTHON" -B scripts/validate.p
 
 ## 物体资产与经验生成
 
-[七项物体资产](../Objects/README.md)将每个物体的重放入口、Event 和 Schema 放在一起；大体积重放数据按资产包分发。使用集成的 `event-input` / `event-log` 和 `schema-input` / `schema-save` 工作流生成新记录，见 [Event 与 Schema](docs/EVENTS.md)。主 Agent 在尝试结束后选择有用事件，物体探索结束后归纳候选经验；不自动采用或声称跨物体验证。
+[七项物体资产](../tasks/README.md)将每个物体的重放入口、Event 和 Schema 放在一起；大体积重放数据按资产包分发。使用集成的 `event-input` / `event-log` 和 `schema-input` / `schema-save` 工作流生成新记录，见 [Event 与 Schema](docs/EVENTS.md)。主 Agent 在尝试结束后选择有用事件，物体探索结束后归纳候选经验；不自动采用或声称跨物体验证。

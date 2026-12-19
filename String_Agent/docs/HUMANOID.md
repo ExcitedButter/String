@@ -41,7 +41,7 @@ bash harness.sh humanoid trace trial01 left_ankle_pitch_joint 9
 
 ### 运行完整的篮球短任务
 
-`bash Objects/humanoid/basketball.sh drive` 会从静态模型编译 4,450 行目标。独立运行的准备仿真先求出初始位置和速度。主任务 `O01.drive` 使用一次初始化，后续 35,600 个物理步连续完成走跑运球、双手收球、起跳、单手出球和落地。追加 `hold` 会按相同设置从头跑，并额外保持最后一个关节目标 6 秒。主任务使用上层定时目标和关节 PD，不读取运行中的球位姿来修改指令。任务源码、离线拟合参数与评分位于 [O01_basketball](../../Objects/humanoid/O01_basketball/README.md#o01drive-行进运球接跳投)。
+`bash tasks/basketball/basketball.sh drive` 会从静态模型编译 4,450 行目标。独立运行的准备仿真先求出初始位置和速度。主任务 `O01.drive` 使用一次初始化，后续 35,600 个物理步连续完成走跑运球、双手收球、起跳、单手出球和落地。追加 `hold` 会按相同设置从头跑，并额外保持最后一个关节目标 6 秒。主任务使用上层定时目标和关节 PD，不读取运行中的球位姿来修改指令。任务源码、离线拟合参数与评分位于 [O01_basketball](../../tasks/basketball/drills/README.md#o01drive-行进运球接跳投)。
 
 关节目标的生成、仿真数值复核和任务评分各有记录。检查 `generation.json`、`verification.json` 和 `score.json`。在需要核对出手时，完成任务后运行以下命令。第 3353 条指令覆盖 6.706 至 6.708 秒，包含最后一次右手接触结束的时刻。
 
@@ -50,14 +50,14 @@ PYTHONPATH="$PWD/String_Agent" "$H4D_PYTHON" -B -m h4d.humanoid.actions trace \
   "$SW_OUT/O01/drive/trial" right_elbow_joint 3353
 ```
 
-从项目根目录执行 `bash Objects/humanoid/basketball.sh gather stable` 可以查看完整的行进运球和收球示例。检查输入模型和环境变量的步骤见[篮球任务](../../Objects/humanoid/README.md)。最后一次拍球、腰部调整、双臂接球和手指闭合由任务侧编译。通用模块只接收关节目标，也能用于其它物体。
+从项目根目录执行 `bash tasks/basketball/basketball.sh gather stable` 可以查看完整的行进运球和收球示例。检查输入模型和环境变量的步骤见[篮球任务](../../tasks/basketball/CONTROLS.md)。最后一次拍球、腰部调整、双臂接球和手指闭合由任务侧编译。通用模块只接收关节目标，也能用于其它物体。
 
 ## 全身反馈入口
 
-走路或慢跑时，让一个球位姿观测窗口同时更新双腿、腰和双臂，运行 [O01.drive-coupled](../../Objects/humanoid/O01_basketball/README.md#o01drive-coupled-29-轴运球反馈)。使用和其它篮球任务相同的环境，在仓库根目录执行以下命令。第六拍的最新观测在 2.694 秒，2.704 秒开始更新目标。下面两条查询分别显示左肩和左踝怎样响应这一次运球。
+走路或慢跑时，让一个球位姿观测窗口同时更新双腿、腰和双臂，运行 [O01.drive-coupled](../../tasks/basketball/drills/README.md#o01drive-coupled-29-轴运球反馈)。使用和其它篮球任务相同的环境，在仓库根目录执行以下命令。第六拍的最新观测在 2.694 秒，2.704 秒开始更新目标。下面两条查询分别显示左肩和左踝怎样响应这一次运球。
 
 ```bash
-bash Objects/humanoid/basketball.sh drive-coupled 42
+bash tasks/basketball/basketball.sh drive-coupled 42
 export PYTHONPATH="$PWD/String_Agent"
 d="$SW_OUT/O01/drive-coupled-42/trial"
 "$H4D_PYTHON" -B -m h4d.humanoid.actions trace "$d" left_shoulder_yaw_joint 1379
@@ -66,7 +66,7 @@ d="$SW_OUT/O01/drive-coupled-42/trial"
 
 五组关节通过通用协议的 `groups` 按顺序申请。前九个窗口每次接收 4 × 7 的球位姿历史，返回该段各控制周期的 29 列关节目标。观测源与驱动组独立，故踝关节也可以标成 `object_feedback`。下方的 `body` 传感器只在落地阶段使用。球、骨盆和所有非驱动自由度全程由求解器积分。
 
-在仓库根目录用 `bash Objects/humanoid/basketball.sh drive-control 7` 生成和验证一段走跑运球、收球、跳投与落地的动作。用 `drive-control-arm 7` 只启用右臂修正，用 `drive-control-fixed 7` 只执行同一参考动作。三者都保留底层 PD，采样时刻、初始球位及球网相同。详见[任务与对照](../../Objects/humanoid/O01_basketball/README.md#o01drive-control-全身反馈)。
+在仓库根目录用 `bash tasks/basketball/basketball.sh drive-control 7` 生成和验证一段走跑运球、收球、跳投与落地的动作。用 `drive-control-arm 7` 只启用右臂修正，用 `drive-control-fixed 7` 只执行同一参考动作。三者都保留底层 PD，采样时刻、初始球位及球网相同。详见[任务与对照](../../tasks/basketball/drills/README.md#o01drive-control-全身反馈)。
 
 通用协议在 [feedback/whole_body.py](../h4d/humanoid/feedback/whole_body.py)。任务传入 `generate(folder, rig=..., scene=..., plan=..., object_name=..., policy=...)`。策略提供 `windows` 列表，实现 `policy(at, observation)`，返回以弧度为单位的关节目标矩阵。每条窗口只允许以下六个字段。
 
@@ -94,7 +94,7 @@ d="$SW_OUT/O01/drive-control-7/trial"
 
 ## 通过观测生成关节目标
 
-完整的任务示例是 [O01.drive-response](../../Objects/humanoid/O01_basketball/README.md#o01drive-response-标定与对照)。运行 `bash Objects/humanoid/basketball.sh drive-feedback 7`，即可从同一静态机器人模型生成名义计划和观测修正后的计划。任务侧实现预测和求解，harness 限定输入的历史窗口、可写轴组和执行时刻。用 `drive-fixed 7` 重现相同偏移的定时对照。数值复核失败时该入口以非零状态退出。主机上的求解时间记录在每次运行的 `synth/capture.json`，仿真时间不代表墙上时钟耗时。
+完整的任务示例是 [O01.drive-response](../../tasks/basketball/drills/README.md#o01drive-response-标定与对照)。运行 `bash tasks/basketball/basketball.sh drive-feedback 7`，即可从同一静态机器人模型生成名义计划和观测修正后的计划。任务侧实现预测和求解，harness 限定输入的历史窗口、可写轴组和执行时刻。用 `drive-fixed 7` 重现相同偏移的定时对照。数值复核失败时该入口以非零状态退出。主机上的求解时间记录在每次运行的 `synth/capture.json`，仿真时间不代表墙上时钟耗时。
 
 [feedback](../h4d/humanoid/feedback/__init__.py) 为有条件的动作提供一个可选生成器。先准备参考目标和允许修改的时间窗。下面的例子要求配置中存在 `right_arm` 分组和独立的 `ball` 自由关节。控制周期 2 毫秒，编号从 0 开始。
 
@@ -118,7 +118,7 @@ bind_task(work / "task.json", task_id="practice02", rig=rig,
 
 按下节步骤完成标准 `run` 和 `verify` 后，用新构造的同一回调调用 `feedback.validate(work / "synth", work / "trial-01", make_policy())`。验证包括所有状态字节、观测时刻、允许的指令通道和重新计算的指令。回调自行持有代码和参数，这项检查验证可复现性，不构成对任意不可信 Python 回调的隔离。生成时的传感反馈与随后重放的执行层是两个阶段。因此 `result.json` 在标准执行阶段仍标记 `offline_position_targets`。任务目录的 `policy-receipt.json` 记录反馈复算结果。
 
-[篮球示例](../../Objects/humanoid/README.md) 提供移动运球、双手收球、两种换手和投篮，并保留初态匹配的固定指令对照。
+[篮球示例](../../tasks/basketball/CONTROLS.md) 提供移动运球、双手收球、两种换手和投篮，并保留初态匹配的固定指令对照。
 
 ## 使用方法
 
