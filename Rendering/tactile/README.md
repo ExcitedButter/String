@@ -4,9 +4,15 @@ The ten scenes use the independent Tacmap implementation described below.
 Each [task](../../tasks/TACTILE.md) owns its scene, inputs and archived results.
 This directory provides the common compositor and the results table.
 
-Install MuJoCo, NumPy, SciPy, Matplotlib, ImageIO with FFmpeg and Pillow.
+Use a dedicated environment for the tactile scenes. The archived button
+response depends on the MuJoCo version. For example, the peak normal force
+was 0.834 N in 4.0.1 and 0.43 N in a comparison on 3.7.0.
+
+```sh
+python -m pip install "mujoco==4.0.1" numpy scipy matplotlib "imageio[ffmpeg]" pillow
+```
 Set `SW_SHARPA_WAVE` to the `wave_01` directory of the
-[Sharpa model repository](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml).
+[Sharpa model repository](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/wave_01).
 Set `SW_PY` to a compatible Python and `SW_OUT` to an external directory.
 From the checkout root, run a scene or use `all` to select all ten.
 

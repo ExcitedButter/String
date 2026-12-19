@@ -1,5 +1,8 @@
 # Tactile tasks
 
+For the ten MuJoCo scenes, use the [4.0.1 environment and Wave assets](../Rendering/tactile/README.md).
+The replay viewer and the basketball controller have separate dependency versions.
+
 - [fem harp_sensing](harp/tactile/README.md#harp_sensing): saved-run harp sensing.
 - [fem probe tasks](harp/tactile/probes/README.md): seven runnable IDs and eight presentation
   variants (vibration includes the mute clip), each with a named section.
