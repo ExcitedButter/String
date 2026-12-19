@@ -195,7 +195,10 @@ def authorize(spec, verify_files=True):
         from .humanoid.job import authorize_short
         return authorize_short(spec, verify_files)
     if phase == "solver_regression":
-        from .evolution.benchmark import authorize_regression
+        if isinstance(spec.get("identity"), dict) and spec["identity"].get("exercise") == "film-chains":
+            from .evolution.film import authorize_regression
+        else:
+            from .evolution.benchmark import authorize_regression
         return authorize_regression(spec)
     if phase == "infrastructure":
         return {"phase": phase}

@@ -79,6 +79,9 @@ bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4" --verify
 ```
 
 Open `$SW_OUT/a4/report.html` to compare the motion, measurements and code edits.
+To reproduce the [film's four chains](https://excitedbutter.github.io/STRING_web/?chapter=self-evolution),
+run `bash String_Agent/harness.sh evolve-solver "$SW_OUT/chains" --film`.
+Open the new report to hear each mode and inspect both failed attempts.
 See the [solver guide](String_Agent/docs/SOLVER_EVOLUTION.md) to try another string,
 test two plucks, or have your own coding agent propose the next change.
 

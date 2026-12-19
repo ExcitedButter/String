@@ -73,7 +73,7 @@
 ### 宣传片如何组合这些镜头
 
 - [Real Application](https://excitedbutter.github.io/STRING_web/?chapter=deployment) 的双机位示例在 1920 × 1080 画布上留出 120 px 标题区，下方放 1920 × 960 的画面。两路窗口取同一源帧，局部强调只改变右侧裁切。
-- [Simulator Self-Evolution](https://excitedbutter.github.io/STRING_web/?chapter=self-evolution) 先显示约束和失败读数，再显示候选代码与重跑结果。四组简化弦链是教学检查，不能从图中的通过标记推断真实机器人表现。
+- [Simulator Self-Evolution](https://excitedbutter.github.io/STRING_web/?chapter=self-evolution) 先显示约束和失败读数，再显示候选代码与重跑结果。用 [String Agent 的 `--film` 模式](../../String_Agent/docs/SOLVER_EVOLUTION.md#reproduce-the-four-chains) 可现场生成三轮代码，重画弦链并试听四个模态。四组简化弦链是教学检查，不能从图中的通过标记推断真实机器人表现。
 - [Agent](https://excitedbutter.github.io/STRING_web/?chapter=agent) 把动作和求解记录并排放置。标注跟随源事件，代码窗口和界面动画使用剪辑时间。
 - [Results](https://excitedbutter.github.io/STRING_web/?chapter=results) 将三路视频缩到同样的 416 × 234 窗口，按 3、3、3、1 分页展示十项任务。结尾[实机总览](https://excitedbutter.github.io/STRING_web/?chapter=rollout)再并排播放。
 - 第 23 版母片用 9,538 个 30 fps 画面，音频每帧对应 1,600 个 48 kHz 采样点。用整数帧号和采样点剪辑，最后再换算成秒。B00–B11 合辑混用 24 和 25 fps，用 120,000 Hz 视频时基，分别每帧走 5,000 和 4,800 个时钟单位。

@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import wave
 
 import numpy as np
 
 from h4d.__main__ import main
-from h4d.evolution import benchmark, writer
+from h4d.evolution import benchmark, film, writer
 from h4d.io import read_json
 from h4d.physics_gate import authorize
 
@@ -49,6 +50,75 @@ class SolverEvolutionTests(unittest.TestCase):
         self.assertEqual(Path(result["solver"]).read_text(), writer.source("velocity_first", 2016))
         self.assertIn("Round 5", Path(result["report"]).read_text())
         self.execute("--resume", expected=2)
+
+    def test_film_chains_repair_both_failures_and_produce_audio(self):
+        first = self.execute("--film", "--step")
+        self.assertEqual(first["status"], "paused")
+        self.assertEqual(first["best"]["fail"], "ends")
+        self.assertIsNone(first["audio"])
+        self.assertIn("substeps(case)", (self.work / "NEXT.md").read_text())
+        self.assertTrue(self.execute("--verify")["verified"])
+        result = self.execute("--resume")
+        self.assertEqual((result["status"], result["trials"]), ("passed", 3))
+        for i, failure in enumerate(("ends", "step", "none"), 1):
+            folder = self.work / f"round-{i:02d}"
+            row = read_json(folder / "score.json")
+            self.assertEqual(row["fail"], failure)
+            self.assertEqual([c["failure"] for c in row["check"]], [failure]*4)
+            self.assertTrue(row["improved"])
+            for j, case in enumerate(row["check"]):
+                k = [1250, 1600, 2000, 2500][j]
+                n = 16 + 4*j
+                count = k if i == 3 else 1
+                self.assertEqual(case["substeps"], count)
+                self.assertAlmostEqual(case["step"], (k/count)*np.cos(np.pi/(2*n)))
+                drift = (k/2)**2 * np.sin(np.pi/n) if i == 1 else 0.
+                self.assertAlmostEqual(case["ends"], drift)
+                if i == 3:
+                    self.assertLess(case["defect"], 1e-9)
+                    self.assertLess(case["operator_residual"], 1e-10)
+                    self.assertLess(case["worst_loss"], 1e-10)
+                    self.assertLess(case["body_residual"], 1e-10)
+                    self.assertTrue(0 < case["modeEnergyRatio"] < 1)
+        with wave.open(result["audio"]) as sound:
+            self.assertEqual((sound.getnchannels(), sound.getframerate()), (1, 48000))
+            pcm = np.frombuffer(sound.readframes(sound.getnframes()), "<i2").reshape(4, 28800)
+        self.assertFalse(pcm[:, 24000:].any())
+        peaks = 2*np.abs(np.fft.rfft(pcm[:, :24000])).argmax(axis=1)
+        np.testing.assert_allclose(peaks, [220, 440, 660, 880], atol=2)
+        self.assertTrue(self.execute("--verify")["verified"])
+        spec = read_json(self.work / "round-03/run/spec.json")
+        with self.assertRaises(ValueError):
+            authorize(dict(spec, argv=["other-worker"]))
+        for name in ("response.wav", "round-03/change.diff", "solver.py"):
+            path = self.work / name
+            original = path.read_bytes()
+            path.write_bytes(original + b" ")
+            self.execute("--verify", expected=2)
+            path.write_bytes(original)
+        self.assertTrue(self.execute("--verify")["verified"])
+
+    def test_preserving_energy_without_motion_does_not_pass_the_chain_check(self):
+        code, _ = film.propose([])
+        candidate = self.root / "stationary.py"
+        code = code.replace("return 1", 'return case["count"]')
+        candidate.write_text(code.replace("    delta =", "    return x, v\n    delta ="))
+        result = self.execute("--film", "--candidate", candidate)
+        self.assertEqual(result["best"]["fail"], "operator")
+        self.assertIsNone(result["solver"])
+        self.assertFalse((self.work / "response.wav").exists())
+        for case in result["best"]["check"]:
+            self.assertEqual(case["defect"], 0)
+            self.assertGreater(case["operator_residual"], .01)
+        self.assertTrue(self.execute("--verify")["verified"])
+        self.assertEqual(self.execute("--resume")["status"], "passed")
+
+    def test_rejects_conflicting_experiment_inputs(self):
+        for opt in (("--note", "A4"), ("--target-um", 2), ("--require-control",)):
+            self.execute("--film", *opt, expected=2)
+            self.assertFalse(self.work.exists())
+        self.execute("--step")
+        self.execute("--film", "--resume", expected=2)
 
     def test_second_pluck_changes_the_stopping_point(self):
         result = self.execute("--require-control")

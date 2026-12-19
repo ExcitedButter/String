@@ -13,7 +13,7 @@ Main 按用户授权的 Goal 自主研究并负责科学采用。当前任务与
 
 ## 迭代编写弦求解器
 
-当用户要体验写 solver 时，按[求解器迭代指南](docs/SOLVER_EVOLUTION.md)在外部目录运行 `harness.sh evolve-solver`。要由编程 Agent 提案，先以 `--step` 取得 `NEXT.md`。每次只改一个积分选择，保留原文件，用 `--resume --candidate` 运行候选并复核两个拨点。报告失败的试验和通过条件，保留物体研究流程的独立验收。
+当用户要体验写 solver 时，按[求解器迭代指南](docs/SOLVER_EVOLUTION.md)在外部目录运行 `harness.sh evolve-solver`。默认单弦实验复核两个拨点。复现影片的四组弦链时用 `--film`，逐组查端点、步长、离散方程和模态能量。要由编程 Agent 提案，先以 `--step` 取得 `NEXT.md`。每次只改一个积分选择，保留原文件，用 `--resume --candidate` 运行候选。报告失败的试验和通过条件，保留物体研究流程的独立验收。
 
 ## 方法与适用范围
 

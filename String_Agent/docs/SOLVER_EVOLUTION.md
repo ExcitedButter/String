@@ -6,16 +6,62 @@ edit. The default writer has a small, deterministic set of methods. It runs
 offline. To have a coding agent invent a different update, use the manual or
 executable writer interface below.
 
-## Run the film experiment
-
 From a full checkout on Linux, use Python 3.10 or newer with NumPy. No GPU,
 API key, video or download of replay states is needed. Set `H4D_PYTHON` to
 select a different interpreter. Choose a new directory outside the checkout.
 
+## Reproduce the four chains
+
+The [film chapter](https://excitedbutter.github.io/STRING_web/?chapter=self-evolution)
+uses four small, dimensionless chains. Run the same search locally and listen
+to the damped responses generated from the accepted states.
+
 ```sh
 export SW_OUT="$HOME/string-runs"
-bash String_Agent/harness.sh evolve-solver "$SW_OUT/film"
-bash String_Agent/harness.sh evolve-solver "$SW_OUT/film" --verify
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/chains" --film
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/chains" --verify
+```
+
+Open `$SW_OUT/chains/report.html` offline. Pick a round, choose a chain and
+drag the slider. The plot uses measured samples of its first mode. Each round
+records the proposed source, the diff from the best candidate and the checks.
+
+| Candidate | Measurement | Next edit |
+| --- | --- | --- |
+| Free ends, one 2 ms step | The supports move | Pin both positions and velocities |
+| Fixed ends, one 2 ms step | All four values of hωₘₐₓ exceed 2 | Subdivide the interval |
+| Fixed ends, 1250, 1600, 2000 and 2500 steps | All four chains and damped modes pass | Export `solver.py` and `response.wav` |
+
+The [worker](../h4d/evolution/chains.py) tests the first mode, the fastest
+mode and a repeatable mixed state on each of 16, 20, 24 and 28 intervals.
+It stops an unstable coarse trial after one update. The [judge](../h4d/evolution/film.py)
+computes the largest frequency from the stiffness matrix. It checks both
+supports to 10⁻⁹, hωₘₐₓ < 2, the relative change in the modified energy
+below 10⁻⁹ and the discrete equations to 10⁻¹⁰. A stationary solver can
+preserve energy but fails the equations.
+
+For each chain the worker also integrates one damped mode at 48 kHz.
+The judge checks the trapezoidal equations and energy balance to 10⁻¹⁰
+over 24,000 samples and measures energy decay after the first 256.
+The [audio example](../h4d/evolution/film_report.py) bins the left support
+reaction over 2 ms and convolves it with that mode's impulse response.
+Each half-second example is normalized separately, in order of increasing
+frequency from 220 to 880 Hz. This tests discrete updates and illustrates
+sound synthesis. It does not validate an instrument or a physical robot.
+
+To edit a round, start with `--film --step` and use the same
+[`--resume` workflow](#have-a-coding-agent-write-the-next-change) as below.
+The chain candidate implements `substeps(case)`, `step(x, v, tau)` and
+`body(q, u, dt, omega, zeta)`. The brief in `NEXT.md` defines the units,
+array shapes and equations. The chain configurations are fixed. Note,
+pluck, control and RMS options apply only to the separate A4 example.
+
+## Compare the A4 string with its analytical solution
+
+```sh
+export SW_OUT="$HOME/string-runs"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4"
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4" --verify
 ```
 
 Open `report.html` in the experiment folder. Select a round and move the
@@ -88,14 +134,14 @@ and best source on standard input. It must return just Python source on
 standard output, with diagnostics on standard error. A wrapper can call a local
 model or a service you have chosen. Review what the wrapper sends before use.
 No shell command is assembled from the text. The writer timeout is 180 seconds,
-and each numerical trial has a 60-second limit.
+with 60 seconds per A4 trial and 90 seconds per four-chain trial.
 
 ```sh
 bash String_Agent/harness.sh evolve-solver "$SW_OUT/writer" \
     --writer "$HOME/bin/my-solver-writer" --require-control --max-rounds 6
 ```
 
-Implement `solve(problem)` with a float array of shape
+For a single harp string, implement `solve(problem)` with a float array of shape
 `(problem["samples"] + 1, problem["nodes"])` in metres, including the
 initial state and both endpoints. The runner calls it twice. Each call must
 use the supplied inputs. The writer never needs the reference trace.
@@ -108,13 +154,15 @@ use the supplied inputs. The writer never needs the reference trace.
 - If the budget ends, a candidate fails or a command returns nonzero, inspect
   `round-XX/score.json` and `round-XX/run/stderr.log`. Earlier trials remain.
   A solver that regresses does not replace the best solver.
-- `--verify` checks input, worker, reference and output identities and
-  recomputes the scores from the recorded traces. Keep the checkout and its
+- `--verify` checks inputs, worker and output identities and recomputes the
+  scores and code diffs from the recorded trials. For the four chains it
+  also checks the judge and regenerates the audio for byte comparison.
+  Keep the checkout and its
   environment in place for this check. The HTML report can move independently.
 - `bash String_Agent/harness.sh inspect-run "$job/round-01/run"` reads the
   standard experiment receipt. A completed process can still miss the target.
 
-The [reference](../../String_World/Audio/string_modes.py) solves each mode
+The [single-string reference](../../String_World/Audio/string_modes.py) solves each mode
 of the same spatial grid analytically. The generated solver uses direct
 nodal time integration. The [independent checks](../../String_World/Audio/test_string_modes.py)
 compare the reference with single-mass motion and a matrix exponential.

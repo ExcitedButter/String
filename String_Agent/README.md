@@ -23,7 +23,16 @@ bash String_Agent/harness.sh evolve-solver "$SW_OUT/a4" --verify
 本地模式按误差和振幅选择下一次改动，能复现影片的五轮对比。
 加 `--require-control` 可要求第二个拨弦位置也达标。
 用 `--step` 让编程 Agent 根据 `NEXT.md` 接手，或用 `--writer` 接入自己的生成器。
-详细示例见[求解器迭代指南](docs/SOLVER_EVOLUTION.md)。
+要复现[新版影片中的四组弦链](https://excitedbutter.github.io/STRING_web/?chapter=self-evolution)，单独开一个目录。
+
+```sh
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/chains" --film
+bash String_Agent/harness.sh evolve-solver "$SW_OUT/chains" --verify
+```
+
+在 `$SW_OUT/chains/report.html` 中切换三轮代码，观察自由端漂移、固定端后的步长超限和细分后的稳定解。
+通过后可以在页面上听四个阻尼模态的声音，也可以单独打开 `response.wav`。
+这些小算例用于检查数值更新。详细接口和适用范围见[求解器迭代指南](docs/SOLVER_EVOLUTION.md)。
 
 ## 人形机器人短任务
 

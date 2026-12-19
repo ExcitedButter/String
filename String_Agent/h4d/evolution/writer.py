@@ -74,6 +74,9 @@ def propose(history):
 
 def brief(settings, history, best_code):
     """Input for a person, a coding agent or an optional local writer."""
+    if settings["problem"].get("kind") == "film-chains":
+        from .film import brief as chain_brief
+        return chain_brief(settings, history, best_code)
     last = history[-1] if history else {}
     feedback = {k: last.get(k) for k in ("rms_um", "control_rms_um", "max_um", "amplitude_ratio", "error", "improved")}
     return textwrap.dedent("""\
@@ -119,5 +122,8 @@ def generate(args, settings, history, best_code):
             raise ValueError("Supply a nonempty solver module of at most 64 KiB")
         return code, dict(author=author, method="custom", substeps=None,
                           reason=args.reason or "Test one externally authored change on the same grid.")
+    if settings["problem"].get("kind") == "film-chains":
+        from .film import propose as chain_proposal
+        return chain_proposal(history)
     method, count, reason = propose(history)
     return source(method, count), dict(author="local", method=method, substeps=count, reason=reason)
