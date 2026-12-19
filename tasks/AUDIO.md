@@ -55,14 +55,54 @@ additional tasks.
 | [selfdrop](#selfdrop) | [selfdrop](selfdrop/), `configs/drop_<direction>_s<seed>.json` | `selfdrop/run_set.sh [seeds...]` |
 | [clutter](#clutter) | [clutter](clutter/), `configs/acc_<order>.json` | `clutter/run_set.sh` |
 
-Commands below start at the repository root after the environment setup above.
-They require the built FEM solver, Python dependencies and rendering tools; they
-have not been rerun as part of this documentation update. The imported drop and
-clutter batch launchers select multiple GPU indices explicitly; inspect the
-launcher before choosing it for a machine. Task generators can regenerate tracked
-configs/assets; keep new simulation output under `SW_OUT` and review regenerated
-inputs before committing. Checks compare simulated trajectories and generated
-labels; they do not establish human audio recognition performance.
+Start from the repository root with the environment above. FEM runs use
+a built `cs_run`. Choose devices with `CUDA_VISIBLE_DEVICES` for the drop and
+clutter batches. Without an override the task launchers retain their previous
+device assignments. Use separate `SW_FEM_OUTPUT` directories for the two
+drop tasks because their left and right run names overlap.
+
+To inspect generated inputs on CPU, add `--prepare`. This runs the same
+generators and skips the solver and renderer.
+
+```sh
+export SW_FEM_OUTPUT="$SW_OUT/selfdrop/fem"
+bash tasks/selfdrop/run_set.sh --prepare 0
+export SW_FEM_OUTPUT="$SW_OUT/tabledrop/fem"
+bash tasks/tabledrop/run_set.sh --prepare 0
+export SW_FEM_OUTPUT="$SW_OUT/clutter/fem"
+bash tasks/clutter/run_set.sh --prepare
+```
+
+New meshes and keyframes are in `$SW_OUT/<task>/inputs/<case>/` beside
+`<case>.json`. The dribble uses `$SW_OUT/basketball/audio/inputs/`. For
+a named case the sound and camera scripts read its generated configuration
+if available, falling back to the bundled one. Without explicit case names,
+batch tools list the generated set first and use the archive if the set is
+empty. Use a fresh `SW_OUT` to isolate another experiment. The original
+assets and recorded trials stay in the checkout.
+
+The [paired camera renderer](../Rendering/audio/paired_views.py) uses a single
+concealed front view across the cases in a listening test. Each verification
+view shows its own run. Set `JOBS` to limit simultaneous renders.
+For `selfdrop`, run these commands after simulation in the same environment.
+
+```sh
+"$SW_PY" tasks/selfdrop/drop_sound.py
+"$SW_PY" tasks/selfdrop/drop_sound.py --phys
+bash tasks/selfdrop/render_norobot.sh
+bash tasks/selfdrop/render_set.sh
+bash tasks/selfdrop/stage_page.sh
+```
+
+The two renders use the original mixes in `out`, the room model in `out_phys`
+and the visual robot with the room model in `out_robot`. To check the audio
+controls without a GPU, run only the last command with an empty `SW_OUT`.
+It reads the shipped movies and writes new mute, mono and channel-swap
+copies below `$SW_OUT/selfdrop/`. The video stream stays unchanged. An
+optional output directory after `stage_page.sh` receives the seed-0 page clips.
+
+Compare the simulated trajectories and generated labels with the check
+views. These tests do not establish human audio recognition performance.
 
 ## harp_pluck
 

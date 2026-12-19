@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Binaural sound of the drop_* runs at the robot's head, and the labels.
 
-  drop_sound.py [NAME ...]        (default: every configs/drop_*_s*.json)
+  drop_sound.py [NAME ...]        (default: generated drop cases, falling back to bundled cases)
 
 1. impacts    from the saved positions: the impulse on the ball in a solver step, J = m (dv - g dt) with v the velocity of its
               mass-weighted centre; a step is an impact when |J - running median| > m * --v-thresh; neighbouring steps are merged.
@@ -22,7 +22,7 @@ _sw_root = next(p for p in _Path(__file__).resolve().parents if (p / "String_Wor
 if str(_sw_root) not in _sys.path:
     _sys.path.insert(0, str(_sw_root))
 from String_World import paths as _sw
-import argparse, glob, json, os, sys, wave
+import argparse, json, os, sys, wave
 import numpy as np
 from scipy.signal import lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM)
@@ -53,7 +53,7 @@ def template(kind, tau, fs, n):
 
 
 def one(name, a):
-    c = _sw.load_json(f"{HERE}/configs/{name}.json"); d = c["_drop"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]; fs = a.fs
+    c = _sw.load_json(_sw.scene_config(HERE, name)); d = c["_drop"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]; fs = a.fs
     m = np.load(d["ball_mass_file"]); nb = len(m); M = m.sum(); T = d["table"]
     X = np.array([np.load(f"{_sw.FEM_OUTPUT}/{name}/x_{k}.npy")[:nb] for k in range(n + 1)]).astype(np.float64)
     com = (X * m[None, :, None]).sum(1) / M; zmin = X[:, :, 2].min(1)
@@ -121,7 +121,7 @@ def main():
     ap.add_argument("--w-ball", type=float, default=0.8); ap.add_argument("--peak-db", type=float, default=-3.0); ap.add_argument("--noise-db", type=float, default=-60.0)
     ap.add_argument("--phys", action="store_true", help="physically based source and room (physaudio.py); writes to out_phys/")
     a = ap.parse_args(); OUT = f"{_sw.task_output(HERE, 'out_phys')}" if a.phys else f"{_sw.task_output(HERE, 'out')}"; os.makedirs(OUT, exist_ok=True)
-    names = a.names or sorted(os.path.basename(f)[:-5] for f in glob.glob(f"{HERE}/configs/drop_*_s*.json"))
+    names = a.names or _sw.scene_names(HERE, "drop_*_s*.json")
     res = {nm: one(nm, a) for nm in names}; gain = 10 ** (a.peak_db / 20) / max(np.abs(y).max() for y, _ in res.values())   # one gain for the set
     for nm, (y, lab) in res.items():
         nz = lfilter([0.05], [1, -0.95], np.random.default_rng(1234).standard_normal(y.shape), axis=1); x = y * gain + nz / nz.std() * 10 ** (a.noise_db / 20)

@@ -45,24 +45,26 @@ def main():
     ap.add_argument("--side", type=float, default=0.04); ap.add_argument("--density", type=float, default=700.0); ap.add_argument("--E", type=float, default=5e7)
     ap.add_argument("--friction", type=float, default=0.3); ap.add_argument("--duration", type=float, default=4.8); ap.add_argument("--dt", type=float, default=0.0005)
     a = ap.parse_args(); order = a.order.split(","); assert sorted(order) == ["far", "left", "right"]
-    os.makedirs(f"{HERE}/assets", exist_ok=True); os.makedirs(f"{HERE}/configs", exist_ok=True); name = a.name; h = a.side / 2
+    name = a.name; h = a.side / 2
+    target = _sw.scene_config(HERE, name, generate=True)
+    assets = target.parent / name
     n = int(round(a.duration / a.dt)); t = np.arange(n + 1) * a.dt
 
     g = np.linspace(-h, h, 3); Vb = np.array([[x, y, z] for x in g for y in g for z in g]); T = Delaunay(Vb).simplices
     vol = np.abs(np.einsum("ij,ij->i", Vb[T[:, 1]] - Vb[T[:, 0]], np.cross(Vb[T[:, 2]] - Vb[T[:, 0]], Vb[T[:, 3]] - Vb[T[:, 0]]))) / 6
     T = T[vol > 1e-3 * vol.max()]; vol = vol[vol > 1e-3 * vol.max()]
-    with open(f"{HERE}/assets/block.mesh", "w") as f:
+    with open(f"{assets}/block.mesh", "w") as f:
         f.write("MeshVersionFormatted 1\nDimension 3\nVertices\n%d\n" % len(Vb))
         for p in Vb: f.write("%.9g %.9g %.9g 0\n" % tuple(p))
         f.write("Tetrahedra\n%d\n" % len(T))
         for tt in T: f.write("%d %d %d %d 0\n" % tuple(tt + 1))
         f.write("End\n")
-    w = np.zeros(len(Vb)); np.add.at(w, T.ravel(), np.repeat(vol / 4, 4)); np.save(f"{HERE}/assets/block_mass.npy", w * a.density)
+    w = np.zeros(len(Vb)); np.add.at(w, T.ravel(), np.repeat(vol / 4, 4)); np.save(f"{assets}/block_mass.npy", w * a.density)
 
     def obj(fname, parts):
         Vs_, Fs_, k = [], [], 0
         for V, F in parts: Vs_.append(V); Fs_.append(F + k); k += len(V)
-        V = np.vstack(Vs_); F = np.vstack(Fs_); path = f"{HERE}/assets/{fname}"
+        V = np.vstack(Vs_); F = np.vstack(Fs_); path = f"{assets}/{fname}"
         with open(path, "w") as f:
             for p in V: f.write("v %.9g %.9g %.9g\n" % tuple(p))
             for tt in F: f.write("f %d %d %d\n" % tuple(tt + 1))
@@ -84,8 +86,8 @@ def main():
     add("tray", tp, (0.25, 0.27, 0.32))
     # the gripper hovers over the tray, dipping slowly: the task the camera is watching
     gv, gf = box_mesh(np.array([0.03, 0.03, 0.02]), n=1); g0 = np.array([TRAY[0], TRAY[1], TOP + 0.16]); dip = 0.05 * (0.5 - 0.5 * np.cos(2 * np.pi * t / 1.5))
-    np.save(f"{HERE}/assets/gripper_kf.npy", (gv[None] + g0[None, None] - np.stack([0 * dip, 0 * dip, dip], 1)[:, None]).astype(np.float64))
-    add("gripper", [(gv + g0, gf)], (0.15, 0.35, 0.75), {"type": "keyframes", "file": f"{HERE}/assets/gripper_kf.npy", "substeps": 1})
+    np.save(f"{assets}/gripper_kf.npy", (gv[None] + g0[None, None] - np.stack([0 * dip, 0 * dip, dip], 1)[:, None]).astype(np.float64))
+    add("gripper", [(gv + g0, gf)], (0.15, 0.35, 0.75), {"type": "keyframes", "file": f"{assets}/gripper_kf.npy", "substeps": 1})
     for k, P in PERCH.items(): add(f"perch_{k}", [box(P["c"][0], P["c"][1], P["half"], P["half"], P["h"], n_=3)], P["col"])
     for i, (x, y, hx, hy, hh, col) in enumerate(CLUTTER): add(f"clutter{i}", [box(x, y, hx, hy, hh)], col)
 
@@ -95,7 +97,7 @@ def main():
         P = PERCH[k]; t_rel = a.times[order.index(k)]; t_start = t_rel - ramp / 2 - travel / v_s; s = np.array([P["slide"][0], P["slide"][1], 0.0])
         p0 = np.array([P["c"][0], P["c"][1], TOP + P["h"] + h + 0.003]) - s * 0.01
         events[k] = dict(release_s=t_rel, slide_start_s=t_start, start=p0.tolist(), release_point=(p0 + s * travel).tolist(), perch=P["c"])
-        bodies.append({"name": f"block_{k}", "type": "tet", "file": f"{HERE}/assets/block.mesh", "material": "wood", "move_to_origin": False,
+        bodies.append({"name": f"block_{k}", "type": "tet", "file": f"{assets}/block.mesh", "material": "wood", "move_to_origin": False,
                        "scale": [1, 1, 1], "rotation": [0, 0, {"left": 20.0, "right": 55.0, "far": 35.0}[k]], "translation": p0.tolist(), "initial_velocity": [0, 0, 0],
                        "thickness": 0.0, "friction": a.friction, "self_collision": False,
                        "dirichlet": [{"select": list(range(len(Vb))), "release_frame": int(round(t_rel / a.dt)),
@@ -103,7 +105,7 @@ def main():
     assert min(e["slide_start_s"] for e in events.values()) > T_BEFORE + 0.05 and max(a.times) + 0.6 < T_AFTER, "accidents must fall inside the narrow-view interval"
     cfg = {
         "_scene": {"order": order, "times": a.times, "events": events, "bodies": ["block_left", "block_right", "block_far"], "n_block_vertices": len(Vb),
-                   "block_mass_file": f"{HERE}/assets/block_mass.npy", "block_side": a.side, "colours": colours, "cameras": CAMS, "t_before": T_BEFORE, "t_after": T_AFTER,
+                   "block_mass_file": f"{assets}/block_mass.npy", "block_side": a.side, "colours": colours, "cameras": CAMS, "t_before": T_BEFORE, "t_after": T_AFTER,
                    "head": HEAD, "table": {"top": TOP, "x": [-TX, TX], "y": [TYC - TY, TYC + TY]}},
         "simulation": {"dt": a.dt, "frames": n, "gravity": [0, 0, -9.81], "output_dir": f"{_sw.FEM_OUTPUT}/{name}", "save_bgeo": False, "save_npy": True, "save_every": 1, "abort_after_capped_steps": 20},
         "contact": {"enable": True, "d_hat": 0.0003, "epsilon": 1e-3, "K_min": 2, "max_outer_iters": 500, "decay_factor": 0.9, "decay_remove_threshold": 0.01,
@@ -117,7 +119,8 @@ def main():
         "planes": [{"point": [0, 0, 0], "normal": [0, 0, 1], "friction": a.friction}], "spheres": [], "contact_table": {"exclude": [], "friction": []},
         "logging": {"level": "info", "stats_csv": "stats.csv", "timing": True},
     }
-    out = f"{HERE}/configs/{name}.json"; json.dump(cfg, open(out, "w"), indent=1); print(out)
+    target.write_text(json.dumps(cfg, indent=1))
+    print(target)
 
 
 if __name__ == "__main__":

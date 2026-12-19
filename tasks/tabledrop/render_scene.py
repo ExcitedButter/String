@@ -28,7 +28,7 @@ import imageio.v2 as iio, warp as wp, newton                                   #
 from newton.viewer import ViewerGL                                             # noqa: E402
 from PIL import Image, ImageDraw                                               # noqa: E402
 
-cfg = _sw.load_json(f"{HERE}/configs/{a.name}.json"); d = cfg["_drop"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
+cfg = _sw.load_json(_sw.scene_config(HERE, a.name)); d = cfg["_drop"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
 F = np.load(f"{run}/surface_faces.npy").astype(np.int32); nb = d["n_ball_vertices"]
 counts = [sum(1 for l in open(c["file"]) if l.startswith("v ")) for c in cfg["colliders"]]; starts = np.cumsum([nb] + counts)
 COL = {"ball": (0.95, 0.45, 0.10), "gripper": (0.15, 0.35, 0.75), "table": (0.62, 0.44, 0.27), "ramp": (0.75, 0.20, 0.22)}

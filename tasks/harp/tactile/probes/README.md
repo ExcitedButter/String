@@ -18,6 +18,12 @@ Reusable sensing is in [Solver/Tactile/fem](../../../../String_World/Tactile/REA
 
 ## Shared run procedure
 
+The setup command writes a configuration and probe meshes under
+`$SW_OUT/harp/tactile/probes/inputs/`. Each task has a JSON file and a
+folder of the same name. The clip tool uses this generated set when present,
+otherwise it uses the archived inputs linked above. Ray casting requires
+Warp. Preparing the input files only uses CPU libraries.
+
 From the repository root, with a built FEM `cs_run`, the original harp assets,
 sensor maps and compatible Python environment:
 
@@ -25,9 +31,9 @@ sensor maps and compatible Python environment:
 source String_World/extensions_env.sh
 sw_probe_task=tension  # replace with one of the seven IDs above
 "$SW_PY" tasks/harp/tactile/probes/gen_string_task.py "$sw_probe_task"
-(cd "$SW_FEM" && "$SW_CS_RUN" "$SW_REPO/tasks/harp/tactile/probes/configs/$sw_probe_task.json" --output "$SW_FEM_OUTPUT/tactile_task_$sw_probe_task")
-mkdir -p "$SW_OUT/tactile/fem/out"
-"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/tactile_task_$sw_probe_task" --out "$SW_OUT/tactile/fem/out/task_${sw_probe_task}_tacmap.npz"
+(cd "$SW_FEM" && "$SW_CS_RUN" "$SW_OUT/harp/tactile/probes/inputs/$sw_probe_task.json" --output "$SW_FEM_OUTPUT/tactile_task_$sw_probe_task")
+mkdir -p "$SW_OUT/harp/tactile/out"
+"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/tactile_task_$sw_probe_task" --out "$SW_OUT/harp/tactile/out/task_${sw_probe_task}_tacmap.npz"
 "$SW_PY" tasks/harp/tactile/probes/make_task_clip.py "$sw_probe_task"
 ```
 

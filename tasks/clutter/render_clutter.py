@@ -26,7 +26,7 @@ import imageio.v2 as iio, warp as wp, newton                                   #
 from newton.viewer import ViewerGL                                             # noqa: E402
 from PIL import Image, ImageDraw                                               # noqa: E402
 
-cfg = _sw.load_json(f"{HERE}/configs/{a.name}.json"); S = cfg["_scene"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
+cfg = _sw.load_json(_sw.scene_config(HERE, a.name)); S = cfg["_scene"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
 F = np.load(f"{run}/surface_faces.npy").astype(np.int32); nb = S["n_block_vertices"]
 names = S["bodies"] + [c["name"] for c in cfg["colliders"]]
 counts = [nb] * len(S["bodies"]) + [sum(1 for l in open(c["file"]) if l.startswith("v ")) for c in cfg["colliders"]]; st = np.concatenate([[0], np.cumsum(counts)])

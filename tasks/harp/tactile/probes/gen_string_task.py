@@ -2,8 +2,8 @@
 """Probe tasks on strings: one Sharpa fingertip (the right index of the harp bake, cut out as its own rigid collider) is moved
 along a scripted path against a few strings, in scenes built so that the camera cannot tell the cases apart and the pad can.
 
-  python gen_string_task.py <task>      writes assets/<task>/ (probe.obj, probe_kf.npy, hand_meta.json, motion.npz, strings.json),
-                                        configs/<task>.json and assets/<task>/task.json (segments and captions for the clip)
+  python gen_string_task.py <task>      writes $SW_OUT/harp/tactile/probes/inputs/<task>/ (probe.obj, probe_kf.npy, hand_meta.json, motion.npz, strings.json),
+                                        <task>.json and <task>/task.json (segments and captions for the clip)
 Tasks: tension, thickness, count, vibration, loudness, two_strings, slip_off
 
 Scene frame: strings run along z in the plane x = 0; the finger comes from +x with its pad facing -x and its tip pointing +y."""
@@ -79,7 +79,7 @@ def pluck(t, y, z, depth, t_in=0.25, hold=0.1, clear=0.03):
 
 
 def build(task):
-    L = 0.6; zc = 0.3; way = []; seg = []; strings = []; note = ""; extra = {}
+    L = 0.6; zc = 0.3; way = []; seg = []; strings = []; note = ""
     if task == "tension":
         note = "Three strings that look the same, at 100, 200 and 400 N of tension, each pressed 4 mm."
         t = 0.1
@@ -128,7 +128,9 @@ def build(task):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("task"); a = ap.parse_args()
-    b = build(a.task); A = f"{HERE}/assets/{a.task}"; os.makedirs(A, exist_ok=True); os.makedirs(f"{HERE}/configs", exist_ok=True)
+    b = build(a.task)
+    target = _sw.scene_config(HERE, a.task, generate=True)
+    A = str(target.parent / a.task)
     loc, faces, n_el, n_dp, centre, Rw = fingertip(); pos = path(b["way"]); frames = len(pos) - 1
     world0 = (loc - centre) @ Rw.T                                         # fingertip with the pad's centre at the origin
     kf = (world0[None] + pos[:, None, :]).astype(np.float32); np.save(f"{A}/probe_kf.npy", kf)
@@ -146,7 +148,7 @@ def main():
     base["colliders"] = [{"name": "probe_right", "type": "tri", "file": f"{A}/probe.obj", "thickness": 0.0, "friction": 0.3,
                           "motion": {"type": "keyframes", "file": f"{A}/probe_kf.npy", "substeps": 1}}]
     base["strings"].update(file=f"{A}/strings.json", colliders=["probe_right"])
-    json.dump(base, open(f"{HERE}/configs/{a.task}.json", "w"), indent=1)
+    target.write_text(json.dumps(base, indent=1))
     json.dump({"task": a.task, "note": b["note"], "segments": b["seg"], "contact_z": b["zc"], "frames": frames, "dt": DT,
                "strings": [{"name": s["name"], "y": s["p0"][1], "radius": s["radius"], "tension": s["tension"], "f0": s["f0"]} for s in b["strings"]]}, open(f"{A}/task.json", "w"), indent=1)
     print("%s: %d steps (%.2f s), %d strings: %s" % (a.task, frames, frames * DT, len(b["strings"]), ", ".join("%s f0 %.0f Hz" % (s["name"], s["f0"]) for s in b["strings"])))

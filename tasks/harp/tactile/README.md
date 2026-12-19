@@ -23,10 +23,10 @@ Python environment. Set the input run path to your saved simulation:
 
 ```sh
 source String_World/extensions_env.sh
-mkdir -p "$SW_OUT/tactile/fem/out"
-"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/harp_play" --out "$SW_OUT/tactile/fem/out/harp_play_tacmap.npz"
-"$SW_PY" String_World/Tactile/fem/view.py video "$SW_OUT/tactile/fem/out/harp_play_tacmap.npz" --out "$SW_OUT/tactile/fem/out/harp_play_tactile.mp4"
-"$SW_PY" String_World/Tactile/fem/view.py sheet "$SW_OUT/tactile/fem/out/harp_play_tacmap.npz" --out "$SW_OUT/tactile/fem/out/pluck.png" --sensor left_ring
+mkdir -p "$SW_OUT/harp/tactile/out"
+"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/harp_play" --out "$SW_OUT/harp/tactile/out/harp_play_tacmap.npz"
+"$SW_PY" String_World/Tactile/fem/view.py video "$SW_OUT/harp/tactile/out/harp_play_tacmap.npz" --out "$SW_OUT/harp/tactile/out/harp_play_tactile.mp4"
+"$SW_PY" String_World/Tactile/fem/view.py sheet "$SW_OUT/harp/tactile/out/harp_play_tacmap.npz" --out "$SW_OUT/harp/tactile/out/pluck.png" --sensor left_ring
 ```
 
 Needs the solver's Python environment (numpy, scipy, warp, trimesh, matplotlib, imageio); no GPU.
@@ -91,9 +91,9 @@ running (this requires the FEM harp assets and the Python dependencies above):
 ```sh
 source String_World/extensions_env.sh
 "$SW_PY" tasks/harp/tactile/probes/gen_string_task.py tension
-(cd "$SW_FEM" && "$SW_CS_RUN" "$SW_REPO/tasks/harp/tactile/probes/configs/tension.json" --output "$SW_FEM_OUTPUT/tactile_task_tension")
-mkdir -p "$SW_OUT/tactile/fem/out"
-"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/tactile_task_tension" --out "$SW_OUT/tactile/fem/out/task_tension_tacmap.npz"
+(cd "$SW_FEM" && "$SW_CS_RUN" "$SW_OUT/harp/tactile/probes/inputs/tension.json" --output "$SW_FEM_OUTPUT/tactile_task_tension")
+mkdir -p "$SW_OUT/harp/tactile/out"
+"$SW_PY" String_World/Tactile/fem/tactile_from_run.py "$SW_FEM_OUTPUT/tactile_task_tension" --out "$SW_OUT/harp/tactile/out/task_tension_tacmap.npz"
 "$SW_PY" tasks/harp/tactile/probes/make_task_clip.py tension
 ```
 

@@ -40,7 +40,7 @@ PH = {}
 
 
 def load(name):
-    c = _sw.load_json(f"{HERE}/configs/{name}.json"); d = c["_dribble"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]
+    c = _sw.load_json(_sw.scene_config(HERE, name)); d = c["_dribble"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]
     m = np.load(d["ball_mass_file"]); nb = len(m)
     X = np.array([np.load(f"{_sw.FEM_OUTPUT}/{name}/x_{k}.npy")[:nb] for k in range(n + 1)]).astype(np.float64)
     com = (X * m[None, :, None]).sum(1) / m.sum(); zmin = X[:, :, 2].min(1)

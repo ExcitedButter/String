@@ -114,5 +114,6 @@ bash tasks/basketball/basketball.sh shot scheduled
 
 [court.py](court.py) derives a control model from the included scene and checks
 its SHA-256 before use. An existing `O01_MODEL` can supply the same XML.
+The dribble generator writes new inputs under `$SW_OUT/basketball/audio/inputs/`.
 Inspect `$SW_OUT/O01/walk` and `$SW_OUT/O01/shot-scheduled` for the drive,
 trajectory and measured checks. Use a fresh output directory for another run.

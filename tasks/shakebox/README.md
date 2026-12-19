@@ -17,6 +17,7 @@ export SW_FEM_OUTPUT="$SW_OUT/shakebox/fem"
 bash tasks/shakebox/make_pair.sh shake 0
 ```
 
+New configurations and meshes go under `$SW_OUT/shakebox/inputs/`.
 Inspect the simulation under `$SW_FEM_OUTPUT` and generated media under `$SW_AUDIO_OUT/shakebox/`.
 Compare contact impulses against the sound events for both controls. The committed `out` folders contain historical results.
 Synthetic sound alone does not demonstrate human localization accuracy.

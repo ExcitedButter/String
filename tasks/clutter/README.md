@@ -14,6 +14,8 @@ export SW_FEM_OUTPUT="$SW_OUT/clutter/fem"
 bash tasks/clutter/run_set.sh
 ```
 
+To generate only the inputs on CPU, put `--prepare` after `run_set.sh`.
+New configurations and meshes go under `$SW_OUT/clutter/inputs/`.
 Inspect the simulation under `$SW_FEM_OUTPUT` and generated media under `$SW_AUDIO_OUT/clutter/`.
 Check time order against the impact labels in each camera view. The committed `out` folders contain historical results.
 Synthetic sound alone does not demonstrate human localization accuracy.

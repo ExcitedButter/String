@@ -2,7 +2,8 @@
 """Clip of one probe task: what a camera sees, the cross-section at the contact, the tactile image, and depth / force.
 
   python make_task_clip.py <task> [--stride 5] [--fps 50] [--audio]
-Reads assets/<task>/, the run output/tactile_task_<task> and out/task_<task>_tacmap.npz; writes out/share/task_<task>.mp4."""
+Reads the probe assets named by the scene config, the FEM run and the recorded tactile map.
+Writes out/share/task_<task>.mp4 below the harp tactile output directory."""
 
 # Locate this checkout for standalone invocation (including Python -I).
 from pathlib import Path as _Path
@@ -67,16 +68,20 @@ def main():
     ap.add_argument("--audio", action="store_true", help="add the strings' bridge force as sound (only sensible at real speed: stride x fps x dt = 1)")
     ap.add_argument("--t0", type=float, default=None); ap.add_argument("--t1", type=float, default=None); ap.add_argument("--suffix", default=""); ap.add_argument("--title", default=None); ap.add_argument("--note", default=None)
     a = ap.parse_args()
-    A = f"{HERE}/assets/{a.task}"; task = _sw.load_json(f"{A}/task.json"); run = f"{_sw.FEM_OUTPUT}/tactile_task_{a.task}"
+    config = _sw.load_json(_sw.scene_config(HERE, a.task))
+    A = _Path(config["colliders"][0]["file"]).parent
+    task = _sw.load_json(f"{A}/task.json")
+    run = f"{_sw.FEM_OUTPUT}/tactile_task_{a.task}"
     z = np.load(f"{_sw.task_output(ROOT)}/task_{a.task}_tacmap.npz"); deform = z["deform"][:, 0]; valid = z["valid"][0]; depth = z["depth_mm"][:, 0]; t = z["time_s"]
-    kc = float(z["stiffness_N_per_m"]); kf = np.load(f"{A}/probe_kf.npy", mmap_mode="r"); smeta = _sw.load_json(f"{run}/strings_meta.json")["strings"]
+    kf = np.load(A / "probe_kf.npy", mmap_mode="r")
+    smeta = _sw.load_json(f"{run}/strings_meta.json")["strings"]
     zc = task["contact_z"]; ys = [s["y"] for s in task["strings"]]; speed = a.stride * a.fps * task["dt"]
     acc = deform.max(0); rr, cc = np.nonzero(acc > 0)
     if len(rr): half = int(min(max(max(np.ptp(rr), np.ptp(cc)) / 2 + 8, 24), 118)); r0 = int(np.clip((rr.min() + rr.max()) / 2 - half, 0, 240 - 2 * half)); c0 = int(np.clip((cc.min() + cc.max()) / 2 - half, 0, 240 - 2 * half))
     else: half, r0, c0 = 24, 96, 96
     fig = plt.figure(figsize=(12.8, 7.2), dpi=100)
     fig.text(0.5, 0.945, a.title or TITLES[a.task], ha="center", fontsize=19, weight="bold"); fig.text(0.5, 0.905, a.note or task["note"], ha="center", fontsize=11, color="0.3")
-    Lz = max(s["length"] for s in smeta); span = max(0.075, max(abs(y) for y in ys) + 0.04)
+    span = max(0.075, max(abs(y) for y in ys) + 0.04)
     axv = fig.add_axes([0.035, 0.09, 0.17, 0.70]); axv.set_xlim(-span, span); axv.set_ylim(zc - span * 504 / 218, zc + span * 504 / 218); axv.set_xticks([]); axv.set_yticks([]); axv.set_title("What A Camera Sees", fontsize=11)
     axs = fig.add_axes([0.225, 0.09, 0.245, 0.70]); axs.set_xticks([]); axs.set_yticks([]); axs.set_title("Cross-Section At The Contact (True Scale)", fontsize=11)
     wpx = axs.get_window_extent(); hw = 0.011; hh = hw * wpx.height / wpx.width; axs.set_xlim(-hw, hw); axs.set_ylim(-hh * 0.62, hh * 1.38)

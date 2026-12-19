@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM); sys.path.ins
 from robotviz import Rig, SceneView, BASE_X                                    # noqa: E402
 import imageio.v2 as iio                                                        # noqa: E402
 from PIL import ImageDraw                                                       # noqa: E402
-cfg = _sw.load_json(f"{HERE}/configs/{a.name}.json"); d = cfg["_dribble"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
+cfg = _sw.load_json(_sw.scene_config(HERE, a.name)); d = cfg["_dribble"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
 F = np.load(f"{run}/surface_faces.npy").astype(np.int32); nb = d["n_ball_vertices"]; X0 = np.load(f"{run}/x_0.npy"); nh = sum(1 for l in open(cfg["colliders"][1]["file"]) if l.startswith("v ")); i_head = len(X0) - nh
 Fball = F[(F < nb).all(1)]; Fpad = F[((F >= nb) & (F < i_head)).all(1)]; Fhead = F[(F >= i_head).all(1)]; hz = np.load(d["hand_z"]); spot = np.array(d["spot"])
 phi = np.deg2rad(a.azimuth - d["azimuth_deg"]); cs, sn = np.cos(phi), np.sin(phi)

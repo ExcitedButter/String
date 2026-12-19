@@ -20,7 +20,7 @@ a = ap.parse_args(); os.environ.update(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISI
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM); sys.path.insert(0, os.path.join(_sw.ROOT, "Rendering", "audio", "robot"))
 from robotviz import Rig, SceneView                                            # noqa: E402
 import imageio.v2 as iio                                                        # noqa: E402
-cfg = _sw.load_json(f"{HERE}/configs/{a.name}.json"); sh = cfg["_shake"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
+cfg = _sw.load_json(_sw.scene_config(HERE, a.name)); sh = cfg["_shake"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"
 P = np.load(sh["pose"]); half = P["half"]; F = np.load(f"{run}/surface_faces.npy").astype(np.int32); npart = sh["parts"] * sh["n_part_vertices"]
 X0 = np.load(f"{run}/x_0.npy"); Fp = F[(F < npart).all(1)]; Fb = F[(F >= npart).all(1)]
 if a.cut: Fb = Fb[X0[Fb][:, :, 1].mean(1) > X0[npart:, 1].min() + 0.002]         # drop the wall nearest the camera

@@ -17,7 +17,7 @@ _sw_root = next(p for p in _Path(__file__).resolve().parents if (p / "String_Wor
 if str(_sw_root) not in _sys.path:
     _sys.path.insert(0, str(_sw_root))
 from String_World import paths as _sw
-import argparse, glob, json, os, sys, wave
+import argparse, json, os, sys, wave
 import numpy as np
 from scipy.signal import lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM)
@@ -46,7 +46,7 @@ def template(kind, tau, fs, n):
 
 
 def one(name, a):
-    c = _sw.load_json(f"{HERE}/configs/{name}.json"); S = c["_scene"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]; fs = a.fs
+    c = _sw.load_json(_sw.scene_config(HERE, name)); S = c["_scene"]; dt = c["simulation"]["dt"]; n = c["simulation"]["frames"]; fs = a.fs
     m = np.load(S["block_mass_file"]); nb = len(m); M = m.sum(); head = np.array(S["head"]); T = S["table"]
     Xall = np.array([np.load(f"{_sw.FEM_OUTPUT}/{name}/x_{k}.npy")[: 3 * nb] for k in range(n + 1)]).astype(np.float64)
     ns = int(round(n * dt * fs)); y = np.zeros((2, ns)); nt = int(0.5 * fs); tpl = {k: template(k, a.tau, fs, nt) for k in BANKS}; ref = np.abs(tpl["table"]).max()
@@ -98,7 +98,8 @@ def main():
     ap.add_argument("--peak-db", type=float, default=-3.0); ap.add_argument("--noise-db", type=float, default=-60.0)
     ap.add_argument("--phys", action="store_true", help="physically based source and room (physaudio.py); writes to out_phys/")
     ap.add_argument("--corner-radius", type=float, default=0.005, help="assumed contact radius of the block's edge or corner for the Hertz contact time (m)")
-    a = ap.parse_args(); OUT = f"{_sw.task_output(HERE, 'out_phys')}" if a.phys else f"{_sw.task_output(HERE, 'out')}"; os.makedirs(OUT, exist_ok=True); names = a.names or sorted(os.path.basename(f)[:-5] for f in glob.glob(f"{HERE}/configs/acc_*.json"))
+    a = ap.parse_args(); OUT = f"{_sw.task_output(HERE, 'out_phys')}" if a.phys else f"{_sw.task_output(HERE, 'out')}"; os.makedirs(OUT, exist_ok=True)
+    names = a.names or _sw.scene_names(HERE, "acc_*.json")
     res = {nm: one(nm, a) for nm in names}; gain = 10 ** (a.peak_db / 20) / max(np.abs(y).max() for y, _ in res.values())
     for nm, (y, lab) in res.items():
         nz = lfilter([0.05], [1, -0.95], np.random.default_rng(1234).standard_normal(y.shape), axis=1); x = y * gain + nz / nz.std() * 10 ** (a.noise_db / 20)

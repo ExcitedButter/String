@@ -116,6 +116,21 @@ blender -b --disable-autoexec "$SCENE" --python-exit-code 1 \
 
 新建相机时，可从水平 36 mm 传感器、50 mm 镜头和 f/4 开始，焦平面落在交互位置。先锁机位检查接触，再加推拉。标量用同一组场景线性 RGB 色标，整段固定量程。对数映射要求下限大于零。需要定量比较时，读数据文件中的值，照明和色彩变换会改变屏幕上的颜色。
 
+## 用同一画面比较声音
+
+[落球和桌面物体](../../tasks/AUDIO.md#task-index)用两组镜头回答不同问题。正面镜头遮住落点，同一组的所有声音都配这一条画面。核对镜头从上方或侧面拍每次运动，用来确认落点或掉落顺序。先听正面版，再打开对应的核对版。
+
+[双视角脚本](../audio/paired_views.py)只渲染一次共同的正面画面。[听音对照](../audio/stereo.sh)直接复制视频流，分别静音、把左右声道的平均值送到两耳，或交换左右声道。检查时可逐包比较视频，解码后确认静音样本全为零、单声道版左右一致。交换版还需要与原声交叉比对，避免误将原声当成交换结果。
+
+以下命令使用仓库自带的落球视频，需要 FFmpeg。给 `SW_OUT` 选一个新的外部目录即可在 CPU 上试用。
+
+```sh
+export SW_OUT="$HOME/string-results/listening"
+bash tasks/selfdrop/stage_page.sh
+```
+
+在 `$SW_OUT/selfdrop/out_ablation/` 中对照后缀为 `_mute`、`_mono` 和 `_swap` 的三个文件。原片位于 [selfdrop/out](../../tasks/selfdrop/out/)，带房间声学模型和机器人画面的版本分别写到 `out_phys_ablation` 和 `out_robot_ablation`。
+
 ## 合成与检查
 
 1. 保存无标题底片和源帧映射。把状态、相机、物理量、影片帧号和播放倍速放在同一张表。

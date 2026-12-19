@@ -16,6 +16,8 @@ export SW_FEM_OUTPUT="$SW_OUT/selfdrop/fem"
 bash tasks/selfdrop/run_set.sh 0
 ```
 
+To generate only the inputs on CPU, put `--prepare` after `run_set.sh`.
+New configurations and meshes go under `$SW_OUT/selfdrop/inputs/`.
 Inspect the simulation under `$SW_FEM_OUTPUT` and generated media under `$SW_AUDIO_OUT/selfdrop/`.
 Check which bounce leaves the head camera view and compare its direction with the labels. The committed `out` folders contain historical results.
 Synthetic sound alone does not demonstrate human localization accuracy.

@@ -14,7 +14,7 @@ import tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); FEM = (_sw.FEM)
 name, az = sys.argv[1], float(sys.argv[2]); gpu = sys.argv[3] if len(sys.argv) > 3 else "1"
-c = _sw.load_json(f"{HERE}/configs/{name}.json"); d = c["_dribble"]; n = c["simulation"]["frames"]; every = 40
+c = _sw.load_json(_sw.scene_config(HERE, name)); d = c["_dribble"]; n = c["simulation"]["frames"]; every = 40
 src = f"{_sw.FEM_OUTPUT}/{name}"; tag = f"{name}_az{int(round(az)):03d}"
 scratch = tempfile.TemporaryDirectory(dir=_sw.task_output(HERE, "work"))
 tmp = scratch.name
@@ -25,7 +25,7 @@ for k in range(0, n + 1, every):
     Y[m, 0] = X[m, 0] * cs + X[m, 1] * sn; Y[m, 1] = -X[m, 0] * sn + X[m, 1] * cs; np.save(f"{tmp}/x_{k}.npy", Y)
 env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=gpu, EGL_DEVICE=gpu)
 silent = f"{_sw.task_output(HERE, 'out')}/{tag}_silent.mp4"
-subprocess.run([sys.executable, "tool/render_run_npy.py", "--run", tmp, "--config", f"{HERE}/configs/{name}.json", "--out", silent, "--up", "z",
+subprocess.run([sys.executable, "tool/render_run_npy.py", "--run", tmp, "--config", _sw.scene_config(HERE, name), "--out", silent, "--up", "z",
                 "--cam-pos", "0", "-7.0", "5.0", "--cam-target", "0", "-1.3", "0.4", "--fov", "42", "--size", "960", "540", "--fps", "50", "--ground", "0",
                 "--ground-size", "6", "--label", "listener (box, nose = facing) at centre; ball at azimuth %g deg" % az],
                cwd=FEM, env=env, check=True, stdout=open(f"{_sw.task_output(HERE, 'out')}/{tag}.render.log", "w"), stderr=subprocess.STDOUT)

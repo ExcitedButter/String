@@ -23,7 +23,7 @@ run = _Path(_sw.FEM_OUTPUT) / a.name
 if run.is_symlink() or run.exists():
     ap.error("Choose a fresh run name or SW_FEM_OUTPUT directory")
 env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu)
-sched = [[0.005, 0.0, 0.0, 1.03]]; sfile = f"{HERE}/configs/{a.name}_schedule.json"; log = []
+sched = [[0.005, 0.0, 0.0, 1.03]]; sfile = f"{_sw.task_output(HERE, 'work')}/{a.name}_schedule.json"; log = []
 while True:
     json.dump(sched, open(sfile, "w"))
     cfgp = subprocess.check_output([sys.executable, f"{HERE}/gen_dribble.py", "--name", a.name, "--schedule", sfile] + rest, text=True).strip()

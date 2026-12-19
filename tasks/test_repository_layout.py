@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -131,6 +132,74 @@ class RepositoryLayoutTests(unittest.TestCase):
             for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 if '://' not in target and not target.startswith('#'):
                     self.assertTrue((path.parent / target.split('#')[0]).exists(), (path, target))
+
+    def test_generated_scene_inputs_stay_external_and_task_local(self):
+        spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')
+        paths = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(paths)
+        first = ROOT/'tasks/selfdrop'
+        second = ROOT/'tasks/tabledrop'
+        case = 'drop_left_s0'
+        pattern = 'drop_*_s*.json'
+        with tempfile.TemporaryDirectory(prefix='scene inputs ') as out, patch.object(paths, 'OUT', out):
+            original = paths.scene_config(first, case)
+            self.assertEqual(original, first/'configs'/f'{case}.json')
+            self.assertIn(case, paths.scene_names(first, pattern))
+            self.assertFalse(list(Path(out).iterdir()))
+            generated = paths.scene_config(first, case, generate=True)
+            self.assertEqual(generated, Path(out).resolve()/'selfdrop/inputs'/f'{case}.json')
+            self.assertTrue(generated.with_suffix('').is_dir())
+            generated.write_text('{}')
+            self.assertEqual(paths.scene_config(first, case), generated)
+            self.assertEqual(paths.scene_names(first, pattern), [case])
+            self.assertEqual(paths.scene_config(second, case), second/'configs'/f'{case}.json')
+            nested = paths.scene_config(ROOT/'tasks/basketball/audio', 'spin', generate=True)
+            self.assertEqual(nested, Path(out).resolve()/'basketball/audio/inputs/spin.json')
+            for invalid in ('', '.', '..', '../escape', 'nested/input'):
+                with self.assertRaises(ValueError):
+                    paths.scene_config(first, invalid, generate=True)
+            (generated.parent/'linked').symlink_to(first, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                paths.scene_config(first, 'linked', generate=True)
+        with patch.object(paths, 'OUT', str(ROOT/'tasks')), self.assertRaises(ValueError):
+            paths.scene_config(first, case, generate=True)
+
+    def test_paired_views_share_one_front_and_preserve_failed_output(self):
+        spec = importlib.util.spec_from_file_location('paired_views', ROOT/'Rendering/audio/paired_views.py')
+        views = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(views)
+        names = ['drop_left_s3', 'drop_back_s3']
+        calls = []
+
+        def render(cmd, check):
+            self.assertTrue(check)
+            calls.append((cmd[2], cmd[cmd.index('--view') + 1]))
+            Path(cmd[cmd.index('--out') + 1]).write_text(cmd[2])
+
+        def mux(video, audio, destination, pad):
+            destination.write_text(video.read_text() + ' / ' + audio.read_text())
+
+        with tempfile.TemporaryDirectory(prefix='movie runs ') as out, \
+                patch.object(views.paths, 'OUT', out), \
+                patch.object(sys, 'argv', ['paired_views.py', 'tabledrop']), \
+                patch.dict(os.environ, {'JOBS': '1'}), \
+                patch.object(views.subprocess, 'run', render):
+            folder = Path(out)/'tabledrop/out'
+            folder.mkdir(parents=True)
+            for name in names:
+                views.paths.scene_config(ROOT/'tasks/tabledrop', name, generate=True).write_text('{}')
+                (folder/f'{name}.wav').write_text(name)
+            with patch.object(views, 'mux', mux):
+                views.main()
+            reference = sorted(names)[0]
+            self.assertEqual(calls, [(reference, 'front')] + [(n, 'top') for n in sorted(names)])
+            with patch.object(views, 'mux', side_effect=RuntimeError('encoding failed')):
+                with self.assertRaises(RuntimeError):
+                    views.main()
+            for name in names:
+                self.assertEqual((folder/f'{name}_front.mp4').read_text(), f'{reference} / {name}')
+                self.assertEqual((folder/f'{name}_verify.mp4').read_text(), f'{name} / {name}')
+            self.assertFalse(list(folder.parent.glob('views-*')))
 
     def test_portable_python_and_shell_paths_from_another_cwd(self):
         spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')

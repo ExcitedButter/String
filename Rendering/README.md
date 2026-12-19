@@ -27,7 +27,7 @@ material, lighting and camera work. These modules run independently of the Harne
 
 - [mesh_view.js](mesh_view.js) renders indexed geometry, moving meshes and sampled tubes in WebGL 2. [B12](../tasks/B12/README.md) builds an offline viewer with the three grippers, two recorded cameras and measured loads.
 - [tactile/](tactile/README.md) draws fingertip contact maps and reports the underlying sensor readings.
-- [audio/](audio/Audio_for_Embodied_Manipulation.md) covers sound generation, spatial audio and listening comparisons.
+- [audio/](audio/Audio_for_Embodied_Manipulation.md) covers sound generation and spatial audio. The [paired views](audio/paired_views.py) use identical front pictures for listening trials and a separate view per run for verification. Try the [listening controls](../tasks/AUDIO.md#task-index) on the included movies with FFmpeg.
 - [robot_viewer/scene.mjs](robot_viewer/scene.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../tasks/robot_arm_lab/README.md). The viewer reads solved poses.
 - [replay/](replay/README.md): portable saved-state replay with MuJoCo and Blender.
 - [pipette_pour/](pipette_pour/README.md): close-up Cycles renderer of the re-simulated pipette pour.
