@@ -29,7 +29,7 @@
   "radius": 0.025,
   "ball_mass": 0.06955858043713646,
   "n_ball_vertices": 205,
-  "ball_mass_file": "../../tasks/selfdrop/assets/drop_right_s2_ball_mass.npy",
+  "ball_mass_file": "../../tasks/selfdrop/assets/ball_mass.npy",
   "start": [
    0.0,
    0.55,
@@ -152,7 +152,7 @@
   {
    "name": "ball",
    "type": "tet",
-   "file": "../../tasks/selfdrop/assets/drop_right_s2_ball.mesh",
+   "file": "../../tasks/selfdrop/assets/ball.mesh",
    "material": "rubber",
    "move_to_origin": false,
    "scale": [
@@ -407,19 +407,19 @@
   {
    "name": "gripper",
    "type": "tri",
-   "file": "../../tasks/selfdrop/assets/drop_right_s2_gripper.obj",
+   "file": "../../tasks/selfdrop/assets/gripper.obj",
    "thickness": 0.0,
    "friction": 0.3,
    "motion": {
     "type": "keyframes",
-    "file": "../../tasks/selfdrop/assets/drop_right_s2_gripper_kf.npy",
+    "file": "../../tasks/selfdrop/assets/gripper_kf.npy",
     "substeps": 1
    }
   },
   {
    "name": "table",
    "type": "tri",
-   "file": "../../tasks/selfdrop/assets/drop_right_s2_table.obj",
+   "file": "../../tasks/selfdrop/assets/table.obj",
    "thickness": 0.0,
    "friction": 0.3
   },

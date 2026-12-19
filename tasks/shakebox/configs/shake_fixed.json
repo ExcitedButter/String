@@ -28,7 +28,7 @@
   "n_part_vertices": 43,
   "n_box_vertices": 150,
   "seed": 0,
-  "pose": "../../tasks/shakebox/assets/shake_fixed_pose.npz"
+  "pose": "../../tasks/shakebox/assets/pose.npz"
  },
  "simulation": {
   "dt": 0.001,
@@ -103,7 +103,7 @@
   {
    "name": "part0",
    "type": "tet",
-   "file": "../../tasks/shakebox/assets/shake_fixed_part.mesh",
+   "file": "../../tasks/shakebox/assets/part.mesh",
    "material": "part",
    "move_to_origin": false,
    "scale": [
@@ -187,7 +187,7 @@
   {
    "name": "part1",
    "type": "tet",
-   "file": "../../tasks/shakebox/assets/shake_fixed_part.mesh",
+   "file": "../../tasks/shakebox/assets/part.mesh",
    "material": "part",
    "move_to_origin": false,
    "scale": [
@@ -271,7 +271,7 @@
   {
    "name": "part2",
    "type": "tet",
-   "file": "../../tasks/shakebox/assets/shake_fixed_part.mesh",
+   "file": "../../tasks/shakebox/assets/part.mesh",
    "material": "part",
    "move_to_origin": false,
    "scale": [
@@ -357,7 +357,7 @@
   {
    "name": "box",
    "type": "tri",
-   "file": "../../tasks/shakebox/assets/shake_fixed_box.obj",
+   "file": "../../tasks/shakebox/assets/box.obj",
    "thickness": 0.0,
    "friction": 0.3,
    "translation": [
@@ -367,7 +367,7 @@
    ],
    "motion": {
     "type": "keyframes",
-    "file": "../../tasks/shakebox/assets/shake_fixed_box_kf.npy",
+    "file": "../../tasks/shakebox/assets/box_kf.npy",
     "substeps": 1
    }
   }

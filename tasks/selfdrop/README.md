@@ -5,6 +5,8 @@ Localize a ball that falls toward the robot, out of view. The task ID is `selfdr
 ## Audio
 
 The [FEM workflow](../AUDIO.md#selfdrop) uses `gen_drop.py` and the left, right and under configurations.
+All nine cases share the same ball, gripper trajectory and table in [assets](assets/).
+The ramp and case configuration retain the direction and seed.
 Build `cs_run`, select the required devices as described in the audio guide and set `SW_OUT` outside the repository.
 From the repository root, use the following commands.
 

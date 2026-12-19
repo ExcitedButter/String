@@ -4,6 +4,9 @@ Tell a loose object from a fixed one by shaking the box. The task ID is `shakebo
 
 ## Audio
 
+The fixed and loose conditions share one box mesh, trajectory, pose record
+and part mesh in [assets](assets/). The fixed parts have their own prescribed motions.
+
 The [FEM workflow](../AUDIO.md#shakebox) uses `gen_shake.py` and the fixed and loose configurations.
 Build `cs_run`, select the required devices as described in the audio guide and set `SW_OUT` outside the repository.
 From the repository root, use the following commands.

@@ -67,6 +67,22 @@ class RepositoryLayoutTests(unittest.TestCase):
                 data = (folder / 'replay' / rel).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(), override['sha256'])
 
+    def test_audio_inputs_are_referenced_and_unique_per_task(self):
+        tasks = ROOT / 'tasks'
+        for task in ('selfdrop', 'tabledrop', 'shakebox'):
+            folder = tasks / task
+            files = {p for p in (folder / 'assets').iterdir() if p.is_file()}
+            referenced = set()
+            for config in (folder / 'configs').glob('*.json'):
+                text = config.read_text()
+                json.loads(text)
+                links = re.findall(r'"\.\./\.\./(tasks/[^"]+/assets/[^"]+)"', text)
+                self.assertTrue(links, config)
+                referenced.update(ROOT / link for link in links)
+            self.assertEqual(files, referenced, task)
+            hashes = {hashlib.sha256(p.read_bytes()).digest() for p in files}
+            self.assertEqual(len(hashes), len(files), task)
+
     def test_every_tactile_scene_has_one_owner(self):
         tasks = ROOT / 'tasks'
         spec = importlib.util.spec_from_file_location('tactile_paths', tasks / 'tactile_paths.py')
@@ -179,6 +195,29 @@ class RepositoryLayoutTests(unittest.TestCase):
         for row in git('ls-tree', '-r', archived, '--', 'tasks').splitlines():
             meta, name = row.split('\t', 1)
             snapshot[name] = meta.split()[2]
+        # Identify obsolete paddle and tray assets from the original configs,
+        # independently of the current checkout. Their bytes stay in Git history.
+        prefix = 'tasks/tabledrop/assets/'
+        linked = set(git('grep', '-hoE', prefix + '[[:alnum:]_.-]+', archived,
+                         '--', 'tasks/tabledrop/configs').splitlines())
+        unused = {p for p in expected if p.startswith(prefix)} - linked
+        self.assertEqual((len(linked), len(unused)), (58, 64))
+        for path in unused:
+            self.assertEqual(snapshot[path], expected.pop(path), path)
+            self.assertFalse((ROOT / path).exists(), path)
+        # Every original alias must be byte-identical to the shared file.
+        # Keep different task trajectories and all seed-specific inputs separate.
+        for task, files in migration['shared_inputs'].items():
+            base = Path('tasks') / task / 'assets'
+            for name in files:
+                originals = [p for p in expected if Path(p).parent == base and p.endswith('_' + name)]
+                self.assertEqual(len(originals), 2 if task == 'shakebox' else 9, (task, name))
+                blobs = {expected[p] for p in originals}
+                self.assertEqual(len(blobs), 1, originals)
+                for path in originals:
+                    self.assertEqual(snapshot[path], expected.pop(path), path)
+                    self.assertFalse((ROOT/path).exists(), path)
+                expected[(base / name).as_posix()] = blobs.pop()
         for path in list(expected):
             parts = Path(path).parts
             if (path.startswith('tasks/harp/console/jobs/') or

@@ -3,6 +3,11 @@
 Imported from wx83's `audio_signal_out` (which includes `audio_signal`); source
 commits are recorded in [layout-migration.json](layout-migration.json).
 
+Within each of `selfdrop`, `tabledrop` and `shakebox`, the configurations
+reference a single copy of each identical input. The two drop tasks use
+different motions. The complete original filenames and unused tabledrop
+inputs remain available in the [import revision](https://github.com/ExcitedButter/String/tree/6b974a8f9950e2943c38c2e4e6e8dc89d7964b47/tasks).
+
 This directory owns the task definitions, configs, generators, labels, console,
 ablations and curated outputs: harp plucks (`harp/make_pluck.py`, 47 configs),
 `shakebox/`, `basketball/audio/`, `tabledrop/`, `selfdrop/` and `clutter/`.
