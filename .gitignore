@@ -5,6 +5,7 @@ __pycache__/
 /Rendering/outputs/
 /Rendering/frames/
 /tasks/.downloads/
+/tasks/B12/local/
 /tasks/B13/local/
 .ruff_cache/
 /tasks/*/.replay-install-*/

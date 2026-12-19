@@ -1,6 +1,8 @@
 # Imported evidence, licenses and patch context are retained byte-for-byte.
 # Check source whitespace normally; do not rewrite these historical artifacts.
 tasks/**/out*/** -whitespace
+# The B12 restart verifies the original fixture script including its final newline.
+tasks/B12/bench.py text eol=lf whitespace=-blank-at-eof
 String_World/FEM/extensions/bimanual/patches/*.diff -whitespace
 String_World/Tactile/**/assets/sharpa/LICENSE -whitespace
 String_World/Tactile/**/assets/sharpa/NOTICE -whitespace

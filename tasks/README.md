@@ -8,6 +8,7 @@ Run commands from the repository root. Set `SW_OUT` outside the checkout for new
 | Task | What you can do |
 | --- | --- |
 | [basketball](basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. |
+| [B12](B12/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. |
 | [B13](B13/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. |
 | [battery](battery/README.md) | Seat a battery in a hand-held box using touch. |
 | [box](box/README.md) | Fold a paper box. |

@@ -1,0 +1,151 @@
+{
+  "episode": "B12_exchange_75",
+  "source_frame": 15283,
+  "source_samples": "037b4350ef460d53ae1c0bdd2d448d5a241ab3b05de869abf6030d6144839579",
+  "checkpoint_sha256": "09ba155a978b83236f45255d5e8a66109f20e2e997a996727b727588d107aa6e",
+  "input_sha256": "56df61d25846fbb6c412605c88de9304eed913bfd62604ccc1c6532f32c6f5fb",
+  "drive_sha256": "a43f1d1718d33a555297578aa1dc155d883fb6c1ce74d54ee001076ea72d0957",
+  "common_frames": 4,
+  "opening_frames": 24,
+  "withdraw_frames": 32,
+  "dwell_frames": 72,
+  "settings": {
+    "refine": 3,
+    "refine_floor": 3,
+    "limit": 0.05,
+    "strain_limit": 0.028,
+    "margin": 0.144,
+    "coupling_every": 8,
+    "coupling_tol": 0.0012,
+    "coupling_sweeps": 7,
+    "surface_coupling": false,
+    "surface_tolerance": 0.003,
+    "history_normals": true,
+    "inertial_damping": true,
+    "iterations": 24,
+    "string_drag": 12.0,
+    "rigid_drag": 3.0,
+    "soft_drag": 93.0,
+    "pad_mu": 0.244,
+    "pad_k": 174.0,
+    "object_mu": 0.15,
+    "web_shear": 254.0,
+    "cord_shear": 477.0,
+    "dt": 0.0006944444444444445
+  },
+  "material": {
+    "inset": 0.363,
+    "slim": 0.168,
+    "rim": 0.036,
+    "core": 0.6,
+    "damp": 93,
+    "volscale": 0.81,
+    "mu": 0.69,
+    "drag": 0.244,
+    "base": 0.35,
+    "sink": 0.14,
+    "law": "free",
+    "web_shear": 254,
+    "cord_shear": 477,
+    "EA": 0.265,
+    "EI": 3.61e-12,
+    "inertial": true,
+    "friction": 0.13,
+    "press": 768,
+    "slot": 0.166,
+    "bore": 0.59,
+    "patch": 0.335,
+    "ruffle": 0.69
+  },
+  "spool": 202,
+  "guides": {
+    "0": {
+      "finger": "tongue_L0",
+      "source_hash": "09760b59b7329796c6a5c5760bbaca3ce6adad9b356ac44018aa66b89f5f194c",
+      "inputs": [
+        12.45,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    },
+    "1": {
+      "finger": "tongue_L1",
+      "source_hash": "c07b0e5aa2fc097a91f29d1b68f03a32b9dd6814d07c1b2b94a65706538dc0f5",
+      "inputs": [
+        12.45,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    },
+    "2": {
+      "finger": "tongue_R0",
+      "source_hash": "aaf73e370747f2e1e34a1f97b9f058ce5a07ea26a1db39d5e77d7f99d2241337",
+      "inputs": [
+        12.45,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    },
+    "3": {
+      "finger": "tongue_R1",
+      "source_hash": "3ab850502187cd6115e9f26ef5579d32cb9490e243ff941ee7c231ffbf3b2d47",
+      "inputs": [
+        12.45,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    },
+    "4": {
+      "finger": "tongue_H0",
+      "source_hash": "57ded0e18eafd6f3fe906f4164a8b108deeb60707c91f20f7581712f117949b7",
+      "inputs": [
+        15.5,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    },
+    "5": {
+      "finger": "tongue_H1",
+      "source_hash": "edf8cc1bc3d9f30e237fc7d1f98547ba0aa70f5a9f717970f0775b7a9ea1a96a",
+      "inputs": [
+        15.5,
+        0.346,
+        0.0,
+        0.0,
+        0.0,
+        680.0,
+        0.22,
+        0.012
+      ]
+    }
+  },
+  "steps": 60,
+  "fps": 24,
+  "exterior_sha256": "50fbc04c1809c51a1ba6c525a4340e4a2c2d78c19af6a901ab8b0eced702efc7",
+  "bench_sha256": "cf475e65ffd8cad324d71ac428729953c8df21bafe1a8d00337d30db46b2383e"
+}
