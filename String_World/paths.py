@@ -32,6 +32,35 @@ def task_output(directory, kind="out", *, create=True):
     return str(target)
 
 
+def scene_config(directory, name, *, generate=False):
+    """Keep generated task inputs separate from the shipped configurations.
+
+    Each case has one external JSON file and a sibling folder for its meshes
+    and trajectories. Concurrent cases may use the same asset basenames.
+    """
+    if not name or name in {".", ".."} or Path(name).name != name:
+        raise ValueError("Choose one scene name without a directory")
+    folder = Path(task_output(directory, "inputs", create=False)).resolve()
+    config = folder / (name + ".json")
+    if generate:
+        assets = folder / name
+        if folder.is_relative_to(ROOT) or assets.is_symlink() or config.is_symlink():
+            raise ValueError("Set SW_OUT to an external work directory")
+        assets.mkdir(parents=True, exist_ok=True)
+    elif not config.is_file():
+        return Path(directory).resolve() / "configs" / config.name
+    return config
+
+
+def scene_names(directory, pattern):
+    """List generated cases when available, otherwise use the bundled set."""
+    generated = Path(task_output(directory, "inputs", create=False))
+    files = sorted(generated.glob(pattern))
+    if not files:
+        files = sorted((Path(directory) / "configs").glob(pattern))
+    return [p.stem for p in files if p.is_file()]
+
+
 def resolve_paths(value):
     """Resolve portable repository paths in task configs without changing values.
 

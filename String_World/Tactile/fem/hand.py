@@ -26,7 +26,6 @@ import json, os
 import numpy as np
 from scipy.spatial import cKDTree
 from String_World.Tactile.fem.tacmap import load_sensor_map, CapsuleChain, closest_on_mesh
-from String_World.Tactile.fem.raycast import RayMesh
 
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 PREFILTER_SLACK = 0.0002  # the pixels' rest positions (used to pick candidates) are within this of where they are at any instant
@@ -61,6 +60,9 @@ class Fingertip:
     """One sensor: Sharpa's pixel grid snapped onto the collider of one fingertip."""
 
     def __init__(self, name, kind, vert_idx, fit_idx, faces, local_verts, P, N, valid, offset):
+        # Offline probe generation only reads OBJ files and rotations.
+        from String_World.Tactile.fem.raycast import RayMesh
+
         self.name = name; self.kind = kind
         self.vert_idx = vert_idx; self.fit_idx = fit_idx                     # collider vertices of the tip; those of the elastomer link
         self.faces = faces; self.local_verts = local_verts                   # the tip's collider in the elastomer frame (m)
