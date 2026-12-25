@@ -1,0 +1,123 @@
+{
+  "boundaries": {
+    "observed_scope": "Two sparse historical branch segments; not independent replications or a continuous rollout. Branch state and assistance differ.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "Full contact-vector sign convention and external support balance are needed for net-support conclusions; historical ideal latches/manual placements remain."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "receiving_configuration",
+        "table_return_configuration"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Resolve contact force vectors in a documented frame and sign convention before using a force readback to judge upward support or load transfer."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "receiving_configuration",
+      "numeric_refs": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 20,
+          "event_id": "event_8a2df4b21c57239d382ccb4f1916cfbe884c9a256385504686e50d17f774c440",
+          "start_index": 20,
+          "statistic": "first",
+          "value": 0.6516670044004225
+        },
+        {
+          "channel": "hand0_world_Fz_N",
+          "end_index": 20,
+          "event_id": "event_8a2df4b21c57239d382ccb4f1916cfbe884c9a256385504686e50d17f774c440",
+          "start_index": 20,
+          "statistic": "first",
+          "value": -0.5467799895115418
+        }
+      ],
+      "observation": "At the selected receiving-contact sample the scalar normal sum and signed vertical component differ.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "table_return_configuration",
+      "numeric_refs": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 23,
+          "event_id": "event_c7656be0a5290a235d269c97a01a88d29555a1b4e70f1e73c4bf3e8edf30a485",
+          "start_index": 23,
+          "statistic": "first",
+          "value": 0.42508815151732715
+        },
+        {
+          "channel": "hand0_world_Fz_N",
+          "end_index": 23,
+          "event_id": "event_c7656be0a5290a235d269c97a01a88d29555a1b4e70f1e73c4bf3e8edf30a485",
+          "start_index": 23,
+          "statistic": "first",
+          "value": -0.12022566301491669
+        }
+      ],
+      "observation": "The same distinction is observed in a separate table-return branch.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "receiving_configuration",
+        "table_return_configuration"
+      ],
+      "statement": "Positive contact-normal magnitudes do not identify the direction of the net force: the saved signed vertical components differ from the scalar normal sums in both selected configurations."
+    }
+  ],
+  "id": "box_force_direction_separation",
+  "name": "Contact magnitude does not identify vertical support",
+  "physical_context": {
+    "interaction": "Carton manipulated with multi-directional contacts",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "historical_contact_segment_25"
+          },
+          {
+            "participant": "box",
+            "run_id": "historical_contact_segment_35"
+          }
+        ],
+        "meaning": "Folded shell",
+        "role": "carton"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "hand0",
+            "run_id": "historical_contact_segment_25"
+          },
+          {
+            "participant": "hand0",
+            "run_id": "historical_contact_segment_35"
+          }
+        ],
+        "meaning": "Contacting hand",
+        "role": "gripper"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Resolve contact force vectors in a documented frame and sign convention before using a force readback to judge upward support or load transfer.",
+      "purpose": "diagnose",
+      "when_insufficient": "These saved vector signs have not been reinterpreted as force-on-carton versus force-on-hand; no claim of upward/downward support, grasp success or friction margin follows from this record."
+    }
+  ]
+}

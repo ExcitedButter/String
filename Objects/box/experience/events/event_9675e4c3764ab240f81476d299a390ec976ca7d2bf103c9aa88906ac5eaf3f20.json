@@ -1,0 +1,788 @@
+{
+  "action": {
+    "sampling": "Full saved geometry-query stream; not per-step interpolation",
+    "source_run": "grasped_connected_feed_actual24327_run"
+  },
+  "coverage": {
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 22,
+    "source_family": "box_general_20261015 original Harness; excludes Bare Agent"
+  },
+  "id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Free-strip geometry omits other ear material; containment does not imply retention.",
+    "Sparse samples and branch-specific controls; not independent replications.",
+    "No invented contact, force or release measurements."
+  ],
+  "object_id": "box",
+  "participants": [
+    "box"
+  ],
+  "physics": {
+    "channels": {
+      "backwall_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": "native joint backwall",
+          "meaning": "Saved native joint angle for backwall",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          86.23197059817583,
+          86.24870976654105,
+          86.25307249182846,
+          86.25656219172603,
+          86.26405534207755,
+          86.26382274493139,
+          86.2709049829611,
+          86.23231731415082,
+          86.21848213840046,
+          86.21957537633472,
+          86.23178560665971,
+          86.2196976214494,
+          86.22062617002695,
+          86.20027795554745,
+          86.21153264479295,
+          86.21568405746106,
+          86.22581530486106,
+          86.23489896774221,
+          86.2443066246032,
+          86.24976944733794,
+          86.25652784642503,
+          86.2821780918406
+        ]
+      },
+      "left_free_strip_inside": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded geometric predicate for sampled free strip excluding proximity goal; not full ear or retention",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "1"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "left_margin_above_A_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin above_A; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          11.277203630232806,
+          11.169437546634152,
+          11.17563722538977,
+          11.39690914931282,
+          11.191229393096062,
+          10.919087520877175,
+          11.086994802014866,
+          11.130945363815394,
+          10.990560159267384,
+          11.246091327117279,
+          11.080387029613084,
+          11.51242263347276,
+          11.231134889070724,
+          11.324032446485068,
+          11.0871696601237,
+          11.161902673592916,
+          11.169560023941983,
+          11.224896756852665,
+          11.14725385381373,
+          10.857898034386485,
+          11.244296917233221,
+          11.288950905911884
+        ]
+      },
+      "left_margin_below_L_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin below_L; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          33.11220666904106,
+          33.102565694692935,
+          33.08093843489588,
+          33.094106422789196,
+          33.01156883570056,
+          33.11452703291773,
+          33.078753415049206,
+          32.73284707176032,
+          33.12350381112441,
+          33.03175820379922,
+          33.09173668457667,
+          32.30661741762136,
+          33.120944824604514,
+          32.695600517553466,
+          33.093343188207015,
+          33.07840704193966,
+          33.078270551671174,
+          32.911041277056576,
+          33.07009540420267,
+          33.14083504971793,
+          33.06699284783399,
+          32.65825066594365
+        ]
+      },
+      "left_margin_inside_F_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin inside_F; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          -4.3486317027027415,
+          -4.363641702496055,
+          -4.390269761807494,
+          -4.455631288803517,
+          -4.516840399614544,
+          -4.2638314530716865,
+          -4.408823441395864,
+          -4.733193227649063,
+          -4.247497575408932,
+          -4.6618940745344135,
+          -4.349398731008501,
+          -5.3875611557028735,
+          -4.122469817238995,
+          -4.611299282124566,
+          -4.273838599494019,
+          -4.364016883539073,
+          -4.348368103623039,
+          -4.5207352084756725,
+          -4.379264678429015,
+          -3.9651219662760266,
+          -4.4035114714736086,
+          -4.469728838574973
+        ]
+      },
+      "left_margin_inside_U_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin inside_U; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          -29.9607025798416,
+          -30.044289906639598,
+          -30.24856213755972,
+          -30.128412608201316,
+          -30.372922978108523,
+          -29.903815773602503,
+          -30.1853776896656,
+          -30.64281637390262,
+          -29.865186085790363,
+          -30.335542561379118,
+          -30.0864836600821,
+          -31.062166113843855,
+          -29.91829289465764,
+          -30.673543918044846,
+          -30.07459997327362,
+          -30.17134842852144,
+          -30.18454933773672,
+          -30.457592849243433,
+          -30.243474062922132,
+          -29.775421983334454,
+          -30.288953475611933,
+          -30.77000324318904
+        ]
+      },
+      "left_margin_near_F_inner_face_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin near_F_inner_face; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          5.164742009157876,
+          5.175933838177792,
+          5.196937300957876,
+          5.249604987888741,
+          5.296387657974584,
+          5.101970150053509,
+          5.214372418776716,
+          5.465126408447936,
+          5.091311600595734,
+          5.412884968737465,
+          5.171288768850923,
+          5.974388128280863,
+          4.996073668355909,
+          5.371832099733319,
+          5.112567187715543,
+          5.183233164396311,
+          5.171874152710504,
+          5.305231014768652,
+          5.196858884857755,
+          4.877622302565859,
+          5.217101375482959,
+          5.267017580781408
+        ]
+      },
+      "left_margin_within_F_back_end_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin within_F_back_end; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          160.89182637254768,
+          160.98325899394573,
+          161.14503126306832,
+          161.04287725068232,
+          161.31415192930265,
+          160.83981579237545,
+          161.13492954692381,
+          161.53768207724468,
+          160.76445507686333,
+          161.26099618522693,
+          161.02591653915255,
+          161.95760101637876,
+          160.8311684178855,
+          161.58560932237805,
+          161.0029986855934,
+          161.11116005232483,
+          161.12507285827868,
+          161.3875578437559,
+          161.1876491282561,
+          160.65995208255393,
+          161.22866985172874,
+          161.7007204579329
+        ]
+      },
+      "left_overlap_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Projected longitudinal overlap; not containment",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "lid_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": "native joint lid",
+          "meaning": "Saved native joint angle for lid",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          93.58194838686059,
+          93.61486597459981,
+          93.6330875376083,
+          93.53618730497482,
+          93.64270672142513,
+          93.66574690536805,
+          93.6439993546746,
+          93.73712989947173,
+          93.67882061020035,
+          93.66551773493005,
+          93.67242631339691,
+          93.69705055311576,
+          93.60089456435718,
+          93.71091588703767,
+          93.68895973770614,
+          93.67527339549451,
+          93.66325754603349,
+          93.67612466650365,
+          93.66060679259216,
+          93.67437965052976,
+          93.61916098547312,
+          93.64700744884686
+        ]
+      },
+      "right_free_strip_inside": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded geometric predicate for sampled free strip excluding proximity goal; not full ear or retention",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "1"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "right_margin_above_A_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin above_A; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          11.219630182275697,
+          11.111413102814364,
+          11.116147875086485,
+          11.343257483793419,
+          11.134926160747497,
+          10.893726740993168,
+          11.070145772868987,
+          11.102529455882198,
+          10.982249358551702,
+          11.22770640140916,
+          11.055622083402778,
+          11.410288671503487,
+          11.196773701214843,
+          11.272781898317346,
+          11.071717609182954,
+          11.14759105557659,
+          11.154774304325661,
+          11.201857350860186,
+          11.131516927065368,
+          10.849729660796704,
+          11.21508030522204,
+          11.263036962360468
+        ]
+      },
+      "right_margin_below_L_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin below_L; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          33.21368666266708,
+          33.205050323329864,
+          33.18951102435007,
+          33.178487108198055,
+          33.09670224626381,
+          33.15079101868132,
+          33.101287938983994,
+          32.76999462347197,
+          33.13502027222272,
+          33.05613552354215,
+          33.12623064972975,
+          32.44180889502164,
+          33.1731587968389,
+          32.76718649807396,
+          33.11442045953915,
+          33.09749817295753,
+          33.098023908798694,
+          32.94146114117229,
+          33.090959706749565,
+          33.15251312416348,
+          33.106689510648934,
+          32.693016532914044
+        ]
+      },
+      "right_margin_inside_F_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin inside_F; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          -2.558240914134924,
+          -2.56610676804081,
+          -2.721620613829634,
+          -3.35273280511203,
+          -3.55581143351974,
+          -4.167147472815824,
+          -4.6130817244385005,
+          -4.737916067743902,
+          -4.547280839949874,
+          -4.712817767017291,
+          -4.442961839996512,
+          -3.9677415845275066,
+          -3.9112324622208874,
+          -4.102557719714989,
+          -4.552096395359917,
+          -4.677858441330674,
+          -4.6724587513989615,
+          -4.718355661741419,
+          -4.706619048503696,
+          -4.416624728004886,
+          -4.435709470362509,
+          -4.598139273114227
+        ]
+      },
+      "right_margin_inside_U_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin inside_U; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          -29.961954203561596,
+          -30.0456955808705,
+          -30.250131145870775,
+          -30.12970955475258,
+          -30.37476049601136,
+          -29.904312040004058,
+          -30.18584954308194,
+          -30.643882665768533,
+          -29.865327214960434,
+          -30.33612372733584,
+          -30.087117109038886,
+          -31.067166032521047,
+          -29.91895497663047,
+          -30.675606220930394,
+          -30.07498597608492,
+          -30.17175334953774,
+          -30.184969865799868,
+          -30.45839600763525,
+          -30.243943813531764,
+          -29.775525340141094,
+          -30.289841960710287,
+          -30.771093603109477
+        ]
+      },
+      "right_margin_near_F_inner_face_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin near_F_inner_face; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          3.637100635012339,
+          3.6478237395950885,
+          3.8473890758792404,
+          4.470436658650059,
+          4.627879302873575,
+          5.104173629861999,
+          5.450913198635762,
+          5.5484624907638915,
+          5.402861094048708,
+          5.531436164372669,
+          5.323550890045034,
+          4.95410428467781,
+          4.913818695479258,
+          5.061840413381299,
+          5.413084245872238,
+          5.5115349984662805,
+          5.508309495636535,
+          5.544300723494475,
+          5.536528060335375,
+          5.313301504168602,
+          5.328262517095575,
+          5.453993750128602
+        ]
+      },
+      "right_margin_within_F_back_end_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved signed geometric margin within_F_back_end; proximity targets are control goals",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          160.89313911420854,
+          160.98481840451728,
+          161.14720090344264,
+          161.04429639490962,
+          161.31624384142944,
+          160.84019461131632,
+          161.13536160189338,
+          161.53887575512147,
+          160.76456389282774,
+          161.26158598098024,
+          161.02650214295474,
+          161.96370931073463,
+          160.83176465342098,
+          161.5880784242629,
+          161.00335393476743,
+          161.11154212429543,
+          161.12547085991667,
+          161.38839618003482,
+          161.18809812933557,
+          160.66001524646535,
+          161.22955995114702,
+          161.7019592607615
+        ]
+      },
+      "right_overlap_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Projected longitudinal overlap; not containment",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "mm"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "tuck_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": "native joint tuck",
+          "meaning": "Saved native joint angle for tuck",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          -0.5550810798675042,
+          -0.7353526520292478,
+          -1.0310105166117025,
+          -0.7563316583399565,
+          -1.3271180153411402,
+          -0.5280752720886934,
+          -1.0133331768993614,
+          -1.8291868773462399,
+          -0.4386674519468022,
+          -1.285409436424378,
+          -0.8768547699985602,
+          -2.5306053636729455,
+          -0.4757774959563415,
+          -1.9060334265493954,
+          -0.8661257377685813,
+          -1.0375099163497605,
+          -1.0433867901015776,
+          -1.506030419989214,
+          -1.1377741633653555,
+          -0.23404719053589465,
+          -1.1602490945098434,
+          -1.9907880436654868
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      21
+    ],
+    "state_time_s": [
+      131.47500000063621,
+      131.48000000063624,
+      131.58000000063672,
+      131.6800000006372,
+      131.78000000063767,
+      131.88000000063815,
+      131.98000000063863,
+      132.0800000006391,
+      132.18000000063958,
+      132.28000000064006,
+      132.38000000064054,
+      132.480000000641,
+      132.5800000006415,
+      132.68000000064197,
+      132.78000000064245,
+      132.88000000064292,
+      132.9800000006434,
+      133.08000000064388,
+      133.18000000064436,
+      133.28000000064483,
+      133.3800000006453,
+      133.47500000064576
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "box": {
+        "description": "Original one-piece carton with connected tuck ears",
+        "native_name": "box"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      21
+    ],
+    "observation_sha256": "71242c6aaeaeb7609769ff36582444bdfe984d6384221d713ef932192e2ad2c5",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "3b8651773615c9e0d4ec0d6f8892e051a0107ce3160cb8338bb055fdf9871be5"
+    },
+    "sources": [
+      {
+        "bytes": 126877,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/gl-source/grasped_connected_feed_actual24327_run/entry_observations20862.json",
+        "role": "saved original Harness evidence",
+        "sha256": "c6d61392e6673acae50c717a997d3f96db182589e165248fcfc861c9bd867ff9"
+      },
+      {
+        "bytes": 2973,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/gl-source/grasped_connected_feed_actual24327_run/review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "b022dc1e73e1793f03cedd0111342485e42fc3b5ad776fc0c2c574099e1e10ca"
+      },
+      {
+        "bytes": 42057,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/gl-source/grasped_connected_feed_actual24327_run/configuration.json",
+        "role": "saved original Harness evidence",
+        "sha256": "6f524b383e84c59e23d45582e985443c293520e69c2b87fa8d707e6bd878e3f2"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "entry_grasped_connected_feed_actual24327_run",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

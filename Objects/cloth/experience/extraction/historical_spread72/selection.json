@@ -1,0 +1,131 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_handgeom_14_translation_x_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_translation_y_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_translation_z_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_maximum_drift_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_translation_x_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_translation_y_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_translation_z_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_maximum_drift_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_pad0_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_pad1_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_opposition_deg",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_translation_x_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_translation_y_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_translation_z_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_maximum_drift_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_translation_x_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_translation_y_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_translation_z_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_maximum_drift_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad0_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad1_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_opposition_deg",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "Original material-point displacement and pad-frame drift are reported with terminal actual compression for the complete saved lift or spread interval.",
+      "participants": [
+        "cloth",
+        "left",
+        "right"
+      ],
+      "start_index": 0,
+      "title": "Tracked cloth transport and pad loading over a full diagnostic lift",
+      "why_record": "Retain failed and later acquired grasp cases so robot motion cannot stand in for material transport.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "layout": "schemas/<schema_id>.json; no aggregate or index file",
+  "schema_files": 41,
+  "objects": [
+    {
+      "object": "box",
+      "schema_files": 9,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "bread",
+      "schema_files": 5,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "cloth",
+      "schema_files": 4,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "pipette",
+      "schema_files": 9,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "rope",
+      "schema_files": 6,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "shoelace",
+      "schema_files": 5,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    },
+    {
+      "object": "shuffle",
+      "schema_files": 3,
+      "schemas_semantically_identical": true,
+      "shared_metadata_semantically_identical": true
+    }
+  ],
+  "schema_notes": "schema-notes.json (method_note, updates and unassigned_events only)",
+  "events_modified": false,
+  "physics_steps": 0,
+  "source_commit": "58b80b2f099ce5265cda8b6ce6e16caa80ec989c",
+  "harness_tests": 274,
+  "installer_tests": 7,
+  "numeric_citations_verified": 298,
+  "separate_schema_file_total": 41,
+  "aggregate_files_present": 0,
+  "payload_override": "Only the replay manifest experience link changes; original archive state/geometry/texture bytes retained.",
+  "all_seven_installed_payloads_verified": true
+}

@@ -1,0 +1,61 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 1740,
+      "evidence": [
+        {
+          "channel": "left_target_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "right_target_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "left_pad0_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "left_pad1_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad0_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad1_N",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "left_gap_m",
+          "end_index": 1740,
+          "start_index": 0
+        },
+        {
+          "channel": "right_gap_m",
+          "end_index": 1740,
+          "start_index": 0
+        }
+      ],
+      "observation": "The final opening commands are followed by both pad-pair loads becoming zero through the terminal hold.",
+      "participants": [
+        "cloth",
+        "left",
+        "right"
+      ],
+      "start_index": 0,
+      "title": "Final bilateral opening and measured unloading",
+      "why_record": "Check achieved contact release through withdrawal and terminal settling, instead of stopping at the opening command.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

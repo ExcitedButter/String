@@ -1,0 +1,81 @@
+buckle_patched.diff - source of the solver binary "cs_run_patched": every run recorded with --solver cs_run_patched, i.e. the buckle
+release runs r6_*p, r6_L13g and all r7_* (page: r7_L135, r7_open_L135) and the battery runs from v5n on (page: v14s4, o14s4).
+It STACKS ON springs.diff. In a copy of the String_World_Solver/FEM source:
+    patch -p1 < <Bimanual_Tasks>/solver_patches/springs.diff
+    patch -p1 < <Bimanual_Tasks>/solver_patches/buckle_patched.diff
+    cmake --preset release && cmake --build --preset release      # configured exactly as the spring build; binary build/release/cs_run
+and point SW_CS_RUN_PATCHED at that binary (the task scripts run it with cwd $SW_SPRING_SRC, like the spring build).
+
+What it changes (3 files): tactile_loop cuts an episode into solver segments; the first step after a restart has no carried-over
+contact active set, so its friction snapshot is empty and that one step is friction-free (a held object slips ~0.15-0.2 mm per
+restart under load). The patch re-takes the friction snapshot (new ContactSystem::refresh_friction) during the first outer
+iterations of the first step after a restart, once the CCD has rebuilt the active set. Measured on a restarted battery segment
+(String_World_runs/battery/ana_fric.py): grip sag after the first step 0.156 mm stock -> -0.045 mm patched.
+
+Provenance: diff of String_World_runs/fem_spring/src (= stock FEM + springs.diff) against String_World_runs/battery/solver_src, the
+source tree whose build/cs_run is byte-identical to battery/cs_run_patched and buckle/cs_run_patched (md5 a6962b36266757eb97b4cf655e8ca298;
+buckle used a copy of the battery binary). Checked: stock FEM/src + springs.diff + this diff == battery/solver_src/src (every file).
+
+diff -ruN springs/src/contact/contact_system.cu patched/src/contact/contact_system.cu
+--- springs/src/contact/contact_system.cu	2026-11-23 01:12:11.000000000 +0000
++++ patched/src/contact/contact_system.cu	2026-11-30 02:18:48.000000000 +0000
+@@ -1441,6 +1441,8 @@
+         }
+     }
+ 
++    void refresh_friction(const real3* x_anchor) { if (params.friction_enable) friction_snapshot(x_anchor); }
++
+     // MS §13: snapshot from the carried-over active set, linearized at x^t (= the anchor here).
+     void friction_snapshot(const real3* x_t) {
+         n_fr = 0;
+@@ -1506,6 +1508,7 @@
+ 
+ void ContactSystem::begin_step(const real3* x_anchor, const real3* x_hat, real mu) { impl_->begin_step(x_anchor, x_hat, mu); }
+ void ContactSystem::linearize(const real3* x_anchor) { impl_->linearize(x_anchor); }
++void ContactSystem::refresh_friction(const real3* x_anchor) { impl_->refresh_friction(x_anchor); }
+ void ContactSystem::update_slack(const real3* x_hat, const real3* x_anchor) { impl_->update_slack(x_hat, x_anchor); }
+ void ContactSystem::update_hessian(const real3* x_hat) { impl_->update_hessian(x_hat); }
+ void ContactSystem::add_gradient(const real3* x_hat, const real3* x_anchor, real3* G) { impl_->add_gradient(x_hat, x_anchor, G); }
+diff -ruN springs/src/contact/contact_system.cuh patched/src/contact/contact_system.cuh
+--- springs/src/contact/contact_system.cuh	2026-11-23 01:12:11.000000000 +0000
++++ patched/src/contact/contact_system.cuh	2026-11-30 02:18:48.000000000 +0000
+@@ -74,6 +74,7 @@
+     // MS §5.1 line 6.1: (g_i, ∇d_i) at the anchor for every pair; then the per-outer-iteration
+     // precompute (§6.5): incidence CSR, vp_grad, c_i = γ_i μ, contact diagonal blocks.
+     void linearize(const real3* x_anchor);
++    void refresh_friction(const real3* x_anchor);   // battery/ patch: re-take the friction snapshot from the current active set
+ 
+     // ---- per Newton step -----------------------------------------------------------------
+     // MS §7 first lines: s_i and the folded gap at the current x_hat. The slack is frozen for
+diff -ruN springs/src/solver/stepper.cu patched/src/solver/stepper.cu
+--- springs/src/solver/stepper.cu	2026-11-25 00:37:06.000000000 +0000
++++ patched/src/solver/stepper.cu	2026-11-30 02:18:48.000000000 +0000
+@@ -233,7 +233,9 @@
+     int stall_adaptations = 0;
+     StepStats stats;
+ 
++    bool refresh_friction_pending = false;   // battery/ patch: the first step after a restart re-takes the friction snapshot once C is rebuilt
+     explicit Impl(const Scene& s) : scene(s) {
++        refresh_friction_pending = scene.desc.simulation.restart_step > 0;
+         h = real(scene.desc.simulation.dt);
+         h2 = h * h;
+         d_hat = real(scene.desc.contact.d_hat);
+@@ -655,6 +657,7 @@
+ 
+     // ---- the step (MS §6) -------------------------------------------------------------------
+     void step() {
++        const bool refresh_friction_now = refresh_friction_pending; refresh_friction_pending = false;
+         const auto t_start = std::chrono::steady_clock::now();
+         TimerRegistry::reset();
+         stats = StepStats{};
+@@ -823,6 +826,10 @@
+                 stats.pairs_pt = r.n_pt;
+                 stats.pairs_ee = r.n_ee;
+                 stats.pairs_ph = r.n_ph;
++                // battery/ patch: a restart has no carried-over active set, so the step's friction snapshot (taken at begin_step from C^t)
++                // is empty and the first step after a restart is friction-free. Re-take the snapshot (at the anchor x^t) after the first
++                // outer iterations, once the CCD has rebuilt C and update_multipliers has set its multipliers.
++                if (refresh_friction_now && k < 4) contact->refresh_friction(sb.x_anchor.data());
+             }
+ 
+             if (vtol > 0.0) {   // the accepted step of this outer iteration (before the blend), MS §15.4

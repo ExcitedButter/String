@@ -1,0 +1,1034 @@
+{
+  "checkpoint": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/prefix_entry08_run/checkpoints/step_00010500",
+  "time_s": 35.0,
+  "source": "Committed native contact.idx/type/lambda/ninact and vertex.x_prev",
+  "mapping_verified": {
+    "cloth_order_matches_saved_material_frame_exactly": true,
+    "collider_order_matches_saved_robot_geometry_max_error_m": 0.0
+  },
+  "scope": "Retained AL pair identities and committed geometry, not a per-pair force measurement or automatic grasp success.",
+  "force_semantics": "Raw AL multipliers are solver energy coefficients, not pad force N. Pad actual load centroids/forces are recorded separately.",
+  "pairs": {
+    "left_handgeom_14": [
+      {
+        "type": "PT",
+        "native_pair_index": 312,
+        "native_indices": [
+          21431,
+          146,
+          31,
+          30
+        ],
+        "cloth_vertices": [
+          146,
+          31,
+          30
+        ],
+        "weights": [
+          0.20397920935552338,
+          0.06862881178667107,
+          0.7273919788578055
+        ],
+        "cloth_point_m": [
+          0.03251789220088228,
+          -0.14803003234430212,
+          0.6385953097225598
+        ],
+        "pad_point_m": [
+          0.03250667857354572,
+          -0.1480801716844109,
+          0.6385553660559379
+        ],
+        "end_step_distance_m": 6.50783786506232e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 3.483464662668971e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.2708545853750206,
+          -0.40170461267841884,
+          0.00907081199541832
+        ],
+        "right_corner_geodesic_m": 0.5566342418293484,
+        "left_corner_geodesic_m": 0.019363697131853368
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 313,
+        "native_indices": [
+          21512,
+          146,
+          31,
+          30
+        ],
+        "cloth_vertices": [
+          146,
+          31,
+          30
+        ],
+        "weights": [
+          0.25008641818070976,
+          0.11097201715390881,
+          0.6389415646653814
+        ],
+        "cloth_point_m": [
+          0.03234196991972589,
+          -0.14749189096680526,
+          0.637969194777016
+        ],
+        "pad_point_m": [
+          0.032332495691290465,
+          -0.147534252956154,
+          0.6379354469619007
+        ],
+        "end_step_distance_m": 5.4983762794849134e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 3.033748513644611e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.27165830030559573,
+          -0.401272791290842,
+          0.009167140419148819
+        ],
+        "right_corner_geodesic_m": 0.5575043033325753,
+        "left_corner_geodesic_m": 0.018342067942252856
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 314,
+        "native_indices": [
+          21563,
+          11538,
+          30,
+          7438
+        ],
+        "cloth_vertices": [
+          11538,
+          30,
+          7438
+        ],
+        "weights": [
+          0.2698233008631981,
+          0.5117977135780647,
+          0.2183789855587372
+        ],
+        "cloth_point_m": [
+          0.03207843348421827,
+          -0.15267589911217186,
+          0.6418960330885924
+        ],
+        "pad_point_m": [
+          0.03206917941422218,
+          -0.15269968333527192,
+          0.6418417124649342
+        ],
+        "end_step_distance_m": 6.001714117309852e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 9.011052418208773e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.26494556453176193,
+          -0.4023801547412237,
+          0.008771503622055359
+        ],
+        "right_corner_geodesic_m": 0.5505772192015693,
+        "left_corner_geodesic_m": 0.02564512945889626
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 315,
+        "native_indices": [
+          21717,
+          238,
+          146,
+          30
+        ],
+        "cloth_vertices": [
+          238,
+          146,
+          30
+        ],
+        "weights": [
+          0.14056456803859718,
+          0.17439045902726072,
+          0.6850449729341421
+        ],
+        "cloth_point_m": [
+          0.031207728269072237,
+          -0.14887415318721423,
+          0.6396345060433033
+        ],
+        "pad_point_m": [
+          0.031206323629644504,
+          -0.14891589876642747,
+          0.6395907287644396
+        ],
+        "end_step_distance_m": 6.050716106779475e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 3.587205430386409e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.2693333240908971,
+          -0.40072012674570917,
+          0.009170936468089006
+        ],
+        "right_corner_geodesic_m": 0.5552683831698848,
+        "left_corner_geodesic_m": 0.02027831091348882
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 795,
+        "native_indices": [
+          3440,
+          3441,
+          22242,
+          22243
+        ],
+        "cloth_vertices": [
+          3440,
+          3441
+        ],
+        "weights": [
+          0.24647784119506844,
+          0.7535221588049316
+        ],
+        "cloth_point_m": [
+          0.024294942505182965,
+          -0.1594248485764683,
+          0.6434418044664395
+        ],
+        "pad_point_m": [
+          0.024308599654933188,
+          -0.15943520853076612,
+          0.6433842573806096
+        ],
+        "end_step_distance_m": 6.004592808735736e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 2.376164154361588e-07,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.2576978598367456,
+          -0.39428951597831,
+          0.009781863978998575
+        ],
+        "right_corner_geodesic_m": 0.5449233389612711,
+        "left_corner_geodesic_m": 0.029522501487750145
+      }
+    ],
+    "left_handgeom_24": [
+      {
+        "type": "PT",
+        "native_pair_index": 316,
+        "native_indices": [
+          26781,
+          3450,
+          3446,
+          3442
+        ],
+        "cloth_vertices": [
+          3450,
+          3446,
+          3442
+        ],
+        "weights": [
+          0.16816999026316898,
+          0.37633717166230035,
+          0.4554928380745307
+        ],
+        "cloth_point_m": [
+          0.032324107893629675,
+          -0.1526277783884729,
+          0.6422832440549924
+        ],
+        "pad_point_m": [
+          0.032329898574738225,
+          -0.15260162420016776,
+          0.6423375674588038
+        ],
+        "end_step_distance_m": 6.056901646269437e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 1.4080941870236207e-05,
+        "inactive_count": 0,
+        "reference_point_m": [
+          -0.24209636405560542,
+          -0.38779599538955056,
+          0.010368739532543211
+        ],
+        "right_corner_geodesic_m": 0.5319281515053579,
+        "left_corner_geodesic_m": 0.04846755562823221
+      }
+    ],
+    "right_handgeom_14": [
+      {
+        "type": "PT",
+        "native_pair_index": 317,
+        "native_indices": [
+          45998,
+          1671,
+          10031,
+          10019
+        ],
+        "cloth_vertices": [
+          1671,
+          10031,
+          10019
+        ],
+        "weights": [
+          0.04694445154783089,
+          0.18765740314283788,
+          0.7653981453093313
+        ],
+        "cloth_point_m": [
+          0.051464919477273136,
+          -0.10707499008712097,
+          0.14984981678026035
+        ],
+        "pad_point_m": [
+          0.051503724799804244,
+          -0.1071151053092508,
+          0.14987187464484505
+        ],
+        "end_step_distance_m": 6.001361090040617e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 2.3479782440651224e-07,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14723167472696053,
+          -0.0992315789015221,
+          0.004102226885708082
+        ],
+        "right_corner_geodesic_m": 0.3840128386464323,
+        "left_corner_geodesic_m": 0.5487115918272474
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 318,
+        "native_indices": [
+          46035,
+          1565,
+          1566,
+          1538
+        ],
+        "cloth_vertices": [
+          1565,
+          1566,
+          1538
+        ],
+        "weights": [
+          0.4753507037222052,
+          0.1002533027129662,
+          0.4243959935648286
+        ],
+        "cloth_point_m": [
+          0.06723366716643446,
+          -0.10213245750804888,
+          0.14645477082361405
+        ],
+        "pad_point_m": [
+          0.06723373101754528,
+          -0.10218270826792009,
+          0.14648755369789015
+        ],
+        "end_step_distance_m": 5.9998831575299815e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 7.829666422520356e-08,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14477552999343504,
+          -0.08232196400147936,
+          0.004103235227319325
+        ],
+        "right_corner_geodesic_m": 0.40126303062907753,
+        "left_corner_geodesic_m": 0.5604219309303698
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 319,
+        "native_indices": [
+          46068,
+          12433,
+          1563,
+          1565
+        ],
+        "cloth_vertices": [
+          12433,
+          1563,
+          1565
+        ],
+        "weights": [
+          0.5142090184188925,
+          0.124574710077108,
+          0.36121627150399954
+        ],
+        "cloth_point_m": [
+          0.0642674695300885,
+          -0.09954965211884478,
+          0.15410135035792544
+        ],
+        "pad_point_m": [
+          0.06428014169424184,
+          -0.09960728286932281,
+          0.15411221317869833
+        ],
+        "end_step_distance_m": 5.999906682719651e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 6.088302692182298e-08,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.13745432230837518,
+          -0.08717053024962379,
+          0.004210728031328523
+        ],
+        "right_corner_geodesic_m": 0.4009165431964502,
+        "left_corner_geodesic_m": 0.550787650707101
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 320,
+        "native_indices": [
+          46480,
+          1625,
+          9997,
+          10020
+        ],
+        "cloth_vertices": [
+          1625,
+          9997,
+          10020
+        ],
+        "weights": [
+          0.456809240790394,
+          0.44621535543905644,
+          0.09697540377054961
+        ],
+        "cloth_point_m": [
+          0.04846910188281072,
+          -0.10980535478566981,
+          0.15380946458857495
+        ],
+        "pad_point_m": [
+          0.048522017520189906,
+          -0.10983341383395019,
+          0.15381295795484207
+        ],
+        "end_step_distance_m": 5.999648720985372e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 9.874854403558618e-08,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14549038327560398,
+          -0.10461029844889767,
+          0.004507623794704659
+        ],
+        "right_corner_geodesic_m": 0.3807383065177961,
+        "left_corner_geodesic_m": 0.5431009878153252
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 321,
+        "native_indices": [
+          46562,
+          1625,
+          9997,
+          10020
+        ],
+        "cloth_vertices": [
+          1625,
+          9997,
+          10020
+        ],
+        "weights": [
+          0.4020017481548224,
+          0.31146789122173135,
+          0.2865303606234462
+        ],
+        "cloth_point_m": [
+          0.048175466052739334,
+          -0.11037515589735104,
+          0.1536806061286064
+        ],
+        "pad_point_m": [
+          0.048228384950751144,
+          -0.11040321667461463,
+          0.15368409971013283
+        ],
+        "end_step_distance_m": 6.000018416057218e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 4.0808567220169134e-09,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14590575461319424,
+          -0.1051008782998223,
+          0.004589157120421292
+        ],
+        "right_corner_geodesic_m": 0.3800594117311884,
+        "left_corner_geodesic_m": 0.5428915084544135
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 322,
+        "native_indices": [
+          46597,
+          10017,
+          10019,
+          1625
+        ],
+        "cloth_vertices": [
+          10017,
+          10019,
+          1625
+        ],
+        "weights": [
+          0.1370958950869268,
+          0.7885830132364307,
+          0.07432109167664255
+        ],
+        "cloth_point_m": [
+          0.05078035161107972,
+          -0.10832474042206293,
+          0.14905273916720793
+        ],
+        "pad_point_m": [
+          0.05082184531164468,
+          -0.10835773885862601,
+          0.14907668048457026
+        ],
+        "end_step_distance_m": 5.817053102066353e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 5.179161906089816e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14861044155645248,
+          -0.10004817513394093,
+          0.004284520208060635
+        ],
+        "right_corner_geodesic_m": 0.38245719303004266,
+        "left_corner_geodesic_m": 0.548909364793814
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 323,
+        "native_indices": [
+          46608,
+          10027,
+          10019,
+          10017
+        ],
+        "cloth_vertices": [
+          10027,
+          10019,
+          10017
+        ],
+        "weights": [
+          0.17141312596142722,
+          0.7873126950469295,
+          0.041274178991643325
+        ],
+        "cloth_point_m": [
+          0.05142443408443339,
+          -0.10793049041109899,
+          0.14860264064630826
+        ],
+        "pad_point_m": [
+          0.051463716453345555,
+          -0.10796648504982571,
+          0.148630247622974
+        ],
+        "end_step_distance_m": 6.0007196943709384e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 5.098513173440498e-08,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14872580146848047,
+          -0.09918499724214686,
+          0.004178005836902893
+        ],
+        "right_corner_geodesic_m": 0.38325129363240396,
+        "left_corner_geodesic_m": 0.5497836900006935
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 324,
+        "native_indices": [
+          46647,
+          10019,
+          10023,
+          1625
+        ],
+        "cloth_vertices": [
+          10019,
+          10023,
+          1625
+        ],
+        "weights": [
+          0.7586123869318837,
+          0.09227308591661885,
+          0.14911452715149748
+        ],
+        "cloth_point_m": [
+          0.05051039372987631,
+          -0.1080980128376374,
+          0.14987976148825963
+        ],
+        "pad_point_m": [
+          0.050553416391913415,
+          -0.10813334607157755,
+          0.14990124052099704
+        ],
+        "end_step_distance_m": 5.967190056269e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 5.2323635515590524e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.1478262744526705,
+          -0.10044299790760698,
+          0.004293156668715008
+        ],
+        "right_corner_geodesic_m": 0.3824894289204498,
+        "left_corner_geodesic_m": 0.5481374136785597
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 325,
+        "native_indices": [
+          46649,
+          10017,
+          10019,
+          1625
+        ],
+        "cloth_vertices": [
+          10017,
+          10019,
+          1625
+        ],
+        "weights": [
+          0.0597647903715714,
+          0.6342214855725228,
+          0.3060137240559058
+        ],
+        "cloth_point_m": [
+          0.05020591358542086,
+          -0.10872267314024704,
+          0.149499849144927
+        ],
+        "pad_point_m": [
+          0.050249461639033405,
+          -0.10875730532935077,
+          0.14952497579687307
+        ],
+        "end_step_distance_m": 6.105055391702727e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 7.430299936167148e-07,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14847661363413345,
+          -0.1008553422358562,
+          0.0043836577703213996
+        ],
+        "right_corner_geodesic_m": 0.3817229438896492,
+        "left_corner_geodesic_m": 0.5480782477525349
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 326,
+        "native_indices": [
+          46650,
+          10017,
+          10019,
+          1625
+        ],
+        "cloth_vertices": [
+          10017,
+          10019,
+          1625
+        ],
+        "weights": [
+          0.16723630278249593,
+          0.6086468854201231,
+          0.22411681179738094
+        ],
+        "cloth_point_m": [
+          0.05034871967815836,
+          -0.10883293350443222,
+          0.1491003735129414
+        ],
+        "pad_point_m": [
+          0.05039109117001493,
+          -0.10886663001660335,
+          0.14912482130428906
+        ],
+        "end_step_distance_m": 5.940111746784719e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 7.990820634967483e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14885535771559916,
+          -0.10065848133216874,
+          0.004365682584327548
+        ],
+        "right_corner_geodesic_m": 0.3817910288535386,
+        "left_corner_geodesic_m": 0.5484613254892032
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 590,
+        "native_indices": [
+          1563,
+          7998,
+          47558,
+          47560
+        ],
+        "cloth_vertices": [
+          1563,
+          7998
+        ],
+        "weights": [
+          0.45084096324999,
+          0.54915903675001
+        ],
+        "cloth_point_m": [
+          0.05460255761138461,
+          -0.10358891800562635,
+          0.15477482530363693
+        ],
+        "pad_point_m": [
+          0.054635872932470575,
+          -0.1036388223269781,
+          0.15477494629894406
+        ],
+        "end_step_distance_m": 6.000305449311948e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 5.737928763165426e-08,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.14066060241289005,
+          -0.09734144003392906,
+          0.0037828685944307954
+        ],
+        "right_corner_geodesic_m": 0.3903921099257516,
+        "left_corner_geodesic_m": 0.5453322268680151
+      }
+    ],
+    "right_handgeom_24": [
+      {
+        "type": "PT",
+        "native_pair_index": 328,
+        "native_indices": [
+          51364,
+          7934,
+          1196,
+          1195
+        ],
+        "cloth_vertices": [
+          7934,
+          1196,
+          1195
+        ],
+        "weights": [
+          0.0841138616992349,
+          0.5490404891706965,
+          0.3668456491300686
+        ],
+        "cloth_point_m": [
+          0.04976798363555497,
+          -0.11016029414045539,
+          0.1472966618992715
+        ],
+        "pad_point_m": [
+          0.049732388077308856,
+          -0.1101232277195264,
+          0.14727646579486883
+        ],
+        "end_step_distance_m": 5.521635591363788e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 6.498670513477675e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10548832041429755,
+          -0.045539057702648655,
+          0.008628189790881407
+        ],
+        "right_corner_geodesic_m": 0.4524689593779099,
+        "left_corner_geodesic_m": 0.550436008663175
+      },
+      {
+        "type": "PT",
+        "native_pair_index": 329,
+        "native_indices": [
+          51420,
+          7934,
+          1196,
+          1195
+        ],
+        "cloth_vertices": [
+          7934,
+          1196,
+          1195
+        ],
+        "weights": [
+          0.20367145038956636,
+          0.4635665386116434,
+          0.3327620109987902
+        ],
+        "cloth_point_m": [
+          0.049483345124572274,
+          -0.11069251002431828,
+          0.1468215469420369
+        ],
+        "pad_point_m": [
+          0.049442410030696465,
+          -0.11064988343001465,
+          0.14679832130742448
+        ],
+        "end_step_distance_m": 6.349912247973222e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 3.822205127222934e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10537442484453718,
+          -0.0447564266355843,
+          0.008733583841816987
+        ],
+        "right_corner_geodesic_m": 0.4533506119057375,
+        "left_corner_geodesic_m": 0.5510610389592936
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 530,
+        "native_indices": [
+          1193,
+          12241,
+          51002,
+          51108
+        ],
+        "cloth_vertices": [
+          1193,
+          12241
+        ],
+        "weights": [
+          0.0711613993230572,
+          0.9288386006769428
+        ],
+        "cloth_point_m": [
+          0.05185622350674918,
+          -0.10373594056160734,
+          0.15270184152289468
+        ],
+        "pad_point_m": [
+          0.051812569050579405,
+          -0.10370239811552086,
+          0.15267803825106016
+        ],
+        "end_step_distance_m": 5.9978354286952586e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 2.0664709219637392e-07,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10664765202386157,
+          -0.05389429562140846,
+          0.007744347988155616
+        ],
+        "right_corner_geodesic_m": 0.44366768356755854,
+        "left_corner_geodesic_m": 0.5456183284501065
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 535,
+        "native_indices": [
+          1196,
+          7931,
+          50870,
+          51110
+        ],
+        "cloth_vertices": [
+          1196,
+          7931
+        ],
+        "weights": [
+          0.5879638848593135,
+          0.4120361151406865
+        ],
+        "cloth_point_m": [
+          0.050545029391132985,
+          -0.10745937635086632,
+          0.1498357822205236
+        ],
+        "pad_point_m": [
+          0.05050402247431718,
+          -0.10742618712495992,
+          0.1498115486775086
+        ],
+        "end_step_distance_m": 5.8054771983570124e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 5.670205013299524e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10570910638618311,
+          -0.0492118122823946,
+          0.008240424821165928
+        ],
+        "right_corner_geodesic_m": 0.4486617286757897,
+        "left_corner_geodesic_m": 0.5490563277273927
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 536,
+        "native_indices": [
+          1196,
+          7931,
+          51105,
+          51110
+        ],
+        "cloth_vertices": [
+          1196,
+          7931
+        ],
+        "weights": [
+          0.5972446664877966,
+          0.40275533351220344
+        ],
+        "cloth_point_m": [
+          0.050489795437249185,
+          -0.10751841782115527,
+          0.14984838596801797
+        ],
+        "pad_point_m": [
+          0.05044631978919125,
+          -0.10748331221316416,
+          0.14982231076864858
+        ],
+        "end_step_distance_m": 6.166402280614385e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 7.678732083612401e-07,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10563584477727747,
+          -0.049172130944984516,
+          0.008246937918027133
+        ],
+        "right_corner_geodesic_m": 0.44872329111623005,
+        "left_corner_geodesic_m": 0.549000998588838
+      },
+      {
+        "type": "EE",
+        "native_pair_index": 537,
+        "native_indices": [
+          1196,
+          12241,
+          50870,
+          51110
+        ],
+        "cloth_vertices": [
+          1196,
+          12241
+        ],
+        "weights": [
+          0.059404304498138716,
+          0.9405956955018613
+        ],
+        "cloth_point_m": [
+          0.051391649814533404,
+          -0.1045155005706527,
+          0.15243942606090732
+        ],
+        "pad_point_m": [
+          0.05134935591421154,
+          -0.10448123551486543,
+          0.1524143932628168
+        ],
+        "end_step_distance_m": 5.991251148784491e-05,
+        "pair_thickness_m": 5e-05,
+        "raw_multiplier": 2.475054337690935e-06,
+        "inactive_count": 0,
+        "reference_point_m": [
+          0.10613678925249125,
+          -0.053108800529421164,
+          0.007840061859314481
+        ],
+        "right_corner_geodesic_m": 0.4446095670294796,
+        "left_corner_geodesic_m": 0.5457379734469288
+      }
+    ]
+  },
+  "summary": {
+    "left_handgeom_14": {
+      "retained_pairs": 5,
+      "positive_multiplier_pairs": 5,
+      "end_step_distance_m_min_median_max": [
+        5.4983762794849134e-05,
+        6.004592808735736e-05,
+        6.50783786506232e-05
+      ],
+      "right_corner_geodesic_m_min_median_max": [
+        0.5449233389612711,
+        0.5552683831698848,
+        0.5575043033325753
+      ],
+      "left_corner_geodesic_m_min_median_max": [
+        0.018342067942252856,
+        0.02027831091348882,
+        0.029522501487750145
+      ]
+    },
+    "left_handgeom_24": {
+      "retained_pairs": 1,
+      "positive_multiplier_pairs": 1,
+      "end_step_distance_m_min_median_max": [
+        6.056901646269437e-05,
+        6.056901646269437e-05,
+        6.056901646269437e-05
+      ],
+      "right_corner_geodesic_m_min_median_max": [
+        0.5319281515053579,
+        0.5319281515053579,
+        0.5319281515053579
+      ],
+      "left_corner_geodesic_m_min_median_max": [
+        0.04846755562823221,
+        0.04846755562823221,
+        0.04846755562823221
+      ]
+    },
+    "right_handgeom_14": {
+      "retained_pairs": 11,
+      "positive_multiplier_pairs": 11,
+      "end_step_distance_m_min_median_max": [
+        5.817053102066353e-05,
+        5.999906682719651e-05,
+        6.105055391702727e-05
+      ],
+      "right_corner_geodesic_m_min_median_max": [
+        0.3800594117311884,
+        0.3824894289204498,
+        0.40126303062907753
+      ],
+      "left_corner_geodesic_m_min_median_max": [
+        0.5428915084544135,
+        0.5484613254892032,
+        0.5604219309303698
+      ]
+    },
+    "right_handgeom_24": {
+      "retained_pairs": 6,
+      "positive_multiplier_pairs": 6,
+      "end_step_distance_m_min_median_max": [
+        5.521635591363788e-05,
+        5.994543288739875e-05,
+        6.349912247973222e-05
+      ],
+      "right_corner_geodesic_m_min_median_max": [
+        0.44366768356755854,
+        0.44869250989600984,
+        0.4533506119057375
+      ],
+      "left_corner_geodesic_m_min_median_max": [
+        0.5456183284501065,
+        0.5490286631581154,
+        0.5510610389592936
+      ]
+    }
+  },
+  "reference_path": null,
+  "refinement_material_map": "research/quality_mesh_v1/mesh/mapping.npz",
+  "mapped_distance_scope": "Interpolated reference material coordinates and distance descriptors, not recomputed current geodesic distances.",
+  "cuff_regions_path": null
+}

@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 2896591,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/supplement/analysis/bread/v2167_knife_force_sources_100hz/observation.json",
+      "role": "observation",
+      "sha256": "5be39a784a140856c21169ea45bcc95fb1ae0e7353ba4bd43a44d114662ccfea"
+    },
+    {
+      "bytes": 2429905,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/supplement/analysis/bread/v2167_knife_force_sources_100hz/model_input.json",
+      "role": "model_input",
+      "sha256": "e6416463c13cbe9af15efddc32d37669439d12b628a0cd71f758adcb233084f9"
+    }
+  ],
+  "object_id": "bread",
+  "observation_sha256": "a3f9c42f540460d04fba48bb73b34f89b73f86136a601143e3aa555ee6e59573",
+  "run_id": "v2167_knife_force_sources_100hz",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 8,
+    "observation_sha256": "a3f9c42f540460d04fba48bb73b34f89b73f86136a601143e3aa555ee6e59573",
+    "sample_count": 11950,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

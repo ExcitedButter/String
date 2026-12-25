@@ -1,0 +1,114 @@
+{
+  "_comment": "S3 Task 9, V5 (tool/gen_aero_scenes.py v5; doc/aero-s3-measurements.md section 3): a 5 x 8 cm card (aspect ratio 1.6; card_5x8.obj, 2.5 mm quads) of sigma_s 200 g/m^2 (density 800, thickness 0.00025 m, E 3.5 GPa in the card material's convention) released from rest at 10 degrees about its span (y) axis, its centre at (1, 0.5, 1.5) m, falling in still air in a 2 x 1 x 2 m box with six open sides (no floor; no dye: a free card has no dye source), L_b 5, flowmap_stride 1, the band seeded with 4 particles per cell; S3 section 5's coupling; 100 frames of 0.005 s.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 100,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s3/v5/card_1p6",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "K_min": 6
+  },
+  "newton": {
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "rel_tol": 1e-08
+  },
+  "materials": {
+    "card": {
+      "model": "cloth_stvk",
+      "mu_mem": 336538.4615384615,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.00025,
+      "k_bend": 0.0025040064102564105
+    }
+  },
+  "bodies": [
+    {
+      "name": "card",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 10.0, 0.0],
+      "translation": [1.0, 0.5, 1.5],
+      "thickness": 0.0001,
+      "friction": 0.3,
+      "self_collision": true
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": false,
+    "debug_check_penetration": false
+  },
+  "coupling": {
+    "h0": 4.9e-05,
+    "beta": {
+      "rule": "sheet_mass",
+      "alpha": 1.0
+    },
+    "tau_min": 0.001,
+    "eps_r": 0.01,
+    "eps_a": 1e-06,
+    "k_max": 8,
+    "min_sweeps": 1,
+    "snapshot": "when_needed",
+    "n_redo": 3,
+    "c_s": 2.0,
+    "probe_stride": 20,
+    "resolve_warm": true,
+    "resolve_from_iterate": false,
+    "ledger_csv": "ledger.csv"
+  },
+  "air": {
+    "simulator": "euler",
+    "driver": {
+      "cfl": 0.5,
+      "first_frame": 0,
+      "fps": 200,
+      "last_frame": 100,
+      "min_step_frame_fraction": 0.0,
+      "output_base_dir": "output/s3/v5/card_1p6",
+      "queue_size": 10,
+      "snapshot_stride": 0
+    },
+    "scene": {
+      "test": "box",
+      "coarse_level": 1,
+      "fine_level": 5,
+      "flowmap_stride": 1,
+      "refine_threshold": 0.1,
+      "gravity": 0.0,
+      "particle_life": 0.05,
+      "sdf_isovalue": 0.025,
+      "reserve_particles_m": 1,
+      "dump_stride": 10,
+      "box": {
+        "domain_tiles": [2, 1, 2],
+        "boundary": {
+          "x-": "open",
+          "x+": "open",
+          "y-": "open",
+          "y+": "open",
+          "z-": "open",
+          "z+": "open"
+        },
+        "inflow_velocity": [0.0, 0.0, 0.0],
+        "rho": 1.2,
+        "band_cells": 2,
+        "particles_per_cell": 4,
+        "seed": [
+          "band"
+        ],
+        "dump_format": 2,
+        "ledger": true
+      }
+    }
+  }
+}

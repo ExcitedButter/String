@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 8357,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/bread/recovered_four_full_maui_v2167_readbacks/observation.json",
+      "role": "observation",
+      "sha256": "9b37ae88f543db2998be047d93f8ca95f40bef55f433a357f41231356820f4cc"
+    },
+    {
+      "bytes": 8008,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/bread/recovered_four_full_maui_v2167_readbacks/model_input.json",
+      "role": "model_input",
+      "sha256": "92e7b1dbb78ef47858c403ced83395d9119f0f4f9b5f680cd418c6f3ceb4c3e3"
+    }
+  ],
+  "object_id": "bread",
+  "observation_sha256": "81f8cb1ec83914e1198059a80671adddb1f54e87f3131feaeafaf7fa9eca7bb7",
+  "run_id": "recovered_four_full_maui_v2167_readbacks",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 8,
+    "observation_sha256": "81f8cb1ec83914e1198059a80671adddb1f54e87f3131feaeafaf7fa9eca7bb7",
+    "sample_count": 6,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "camera": {
+  "pass": 1
+ },
+ "n_passes": 3,
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "materials": [
+  [
+   "^/envelope$",
+   {
+    "name": "Kraft paper envelope",
+    "rgba": [
+     0.6,
+     0.43,
+     0.26
+    ],
+    "rough": 0.85
+   }
+  ],
+  [
+   "^/letter$",
+   {
+    "name": "White letter paper",
+    "rgba": [
+     0.86,
+     0.86,
+     0.84
+    ],
+    "rough": 0.9
+   }
+  ],
+  [
+   "^/stand_",
+   {
+    "name": "Dark grey stand",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13
+    ],
+    "rough": 0.6
+   }
+  ]
+ ]
+}

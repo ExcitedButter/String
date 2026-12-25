@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "both_physical_plate_contact": true,
+    "each_plate_mass": true,
+    "postcut_mean_damage": true,
+    "postcut_new_damage_gt01": true,
+    "small_third_intact_core": true,
+    "small_third_material_component": true,
+    "total_plate_mass": true,
+    "withdrawn_robot_bread_reaction": true
+  },
+  "final_max_robot_bread_reaction_N": 0.0,
+  "final_plate_inner_mass_fractions": [
+    0.4239456901872041,
+    0.5091819241582662
+  ],
+  "final_plate_outer_mass_fractions": [
+    0.475800589727765,
+    0.5162586573407391
+  ],
+  "passed": true,
+  "postcut_mass_fraction_damage_increase_gt01": 0.0044709593362133974,
+  "postcut_mean_damage": 0.00256618951007735,
+  "scope": "Originalmass/core/damage/reaction/physicalplatecriteria ononefreshwhole72915points. Requiresindependentfullassessmentandvisualreview, not scientificadoption."
+}

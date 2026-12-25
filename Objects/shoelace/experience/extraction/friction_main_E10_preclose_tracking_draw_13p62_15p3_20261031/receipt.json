@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_3ef1286ddae27ffa9e5c9aecfc92dc535b71d16ce7cdf2af31a831920399f83e"
+  ],
+  "events": [
+    {
+      "bytes": 13800,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/friction_main_E10_preclose_tracking_draw_13p62_15p3_20261031/events/event_3ef1286ddae27ffa9e5c9aecfc92dc535b71d16ce7cdf2af31a831920399f83e.json",
+      "role": "pure_physical_event",
+      "sha256": "2b11c20ab5a8eda540429d1052992897c2fa5424dad814f1a7c41a35433bc302"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shoelace",
+  "observation_sha256": "789653dd0da4fe9e8b4670ab6ba9fae719ba684348348c63d1e2c10af42b6c18",
+  "proposal_sha256": "3138d55900f2ba512a32f4c1c37e49fb4ad5a3a1e936d9dae7855d15d1992d5a",
+  "registration": null,
+  "run_id": "friction_main_E10_preclose_tracking_draw_13p62_15p3_20261031",
+  "selection": {
+    "bytes": 3290,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/friction_main_E10_preclose_tracking_draw_13p62_15p3_20261031/selection.json",
+    "role": "proposal",
+    "sha256": "2026a92dc7f6cbdd2b89fa673ca7e00ac2b520ad3230b307fdc0258ee5cbbb82"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 16,
+        "sample_indices_inclusive": [
+          0,
+          4
+        ]
+      }
+    ],
+    "proposal_sha256": "3138d55900f2ba512a32f4c1c37e49fb4ad5a3a1e936d9dae7855d15d1992d5a",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

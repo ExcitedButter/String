@@ -1,0 +1,1949 @@
+{
+  "action": {
+    "scope": "Unsigned full mesh separation in disjoint saved geometry. Native query checks xi clearance separately. Absence from envelope excludes direct hand contact here; presence does not prove active contact, preload, forces, or stability. Card-card load transmission still possible. Savedfloat32 uncertainty retained."
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 2
+  },
+  "id": "event_23c89b2eae86563eb920a104bc8d2ec7fa59424e45f1642966b4071a6fe863cd",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Two saved geometries20/22ms from last physical failure prefix. Distance is not measured support force or successful free takeover."
+  ],
+  "object_id": "shuffle",
+  "participants": [
+    "cards",
+    "hand0",
+    "hand1"
+  ],
+  "physics": {
+    "channels": {
+      "hand0_both_envelope_cards": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Cards within both main/thumb activation envelopes; proximity only",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          27.0,
+          27.0
+        ]
+      },
+      "hand0_main_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08089879362856718,
+          0.06912260185443751
+        ]
+      },
+      "hand0_main_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07512852078923217,
+          0.06334961340075022
+        ]
+      },
+      "hand0_main_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07468235771197247,
+          0.06283202650304022
+        ]
+      },
+      "hand0_main_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07396615531212834,
+          0.06220510066438375
+        ]
+      },
+      "hand0_main_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0735377382327274,
+          0.061680393170295125
+        ]
+      },
+      "hand0_main_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07281965826570302,
+          0.061041545139862124
+        ]
+      },
+      "hand0_main_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07237550925405652,
+          0.060519357434983
+        ]
+      },
+      "hand0_main_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07166842024839334,
+          0.059890683257130976
+        ]
+      },
+      "hand0_main_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07122531605944224,
+          0.05937419785749175
+        ]
+      },
+      "hand0_main_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07050445382132947,
+          0.058727350634149585
+        ]
+      },
+      "hand0_main_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07008120772533956,
+          0.05821191567481346
+        ]
+      },
+      "hand0_main_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0804647274041897,
+          0.06860656481399748
+        ]
+      },
+      "hand0_main_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06935387190693337,
+          0.05758309013098259
+        ]
+      },
+      "hand0_main_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06891845211542161,
+          0.05706223790168179
+        ]
+      },
+      "hand0_main_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06819675431604313,
+          0.05641969180797082
+        ]
+      },
+      "hand0_main_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06776990989326413,
+          0.05591836200639976
+        ]
+      },
+      "hand0_main_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06704696747271349,
+          0.055269198229871745
+        ]
+      },
+      "hand0_main_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06661416687551827,
+          0.05475616784593219
+        ]
+      },
+      "hand0_main_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06588487450720645,
+          0.054111879512325635
+        ]
+      },
+      "hand0_main_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0797520358450882,
+          0.06797173997170648
+        ]
+      },
+      "hand0_main_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07930178952502707,
+          0.06745165058149832
+        ]
+      },
+      "hand0_main_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07858807716253756,
+          0.06680814966995498
+        ]
+      },
+      "hand0_main_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07815647819785236,
+          0.06629861128574198
+        ]
+      },
+      "hand0_main_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07743696394939106,
+          0.06566358666196705
+        ]
+      },
+      "hand0_main_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07699494106711065,
+          0.06513963483452934
+        ]
+      },
+      "hand0_main_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07627928865810252,
+          0.06451318820826181
+        ]
+      },
+      "hand0_main_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07584482606650468,
+          0.06399285636792079
+        ]
+      },
+      "hand0_thumb_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07069841089451714,
+          0.08165064728901396
+        ]
+      },
+      "hand0_thumb_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11131129136925096,
+          0.12228111149966032
+        ]
+      },
+      "hand0_thumb_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11244710524464578,
+          0.12399197014175821
+        ]
+      },
+      "hand0_thumb_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11476719544168162,
+          0.1266846789404979
+        ]
+      },
+      "hand0_thumb_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11228731017324127,
+          0.12415932013254953
+        ]
+      },
+      "hand0_thumb_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.10669566291396225,
+          0.11862214215758837
+        ]
+      },
+      "hand0_thumb_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.10421685133081114,
+          0.11609467724629173
+        ]
+      },
+      "hand0_thumb_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0986354900015485,
+          0.11056516467989673
+        ]
+      },
+      "hand0_thumb_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09615696298826316,
+          0.10803947927472415
+        ]
+      },
+      "hand0_thumb_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09056112615865543,
+          0.10250181324519426
+        ]
+      },
+      "hand0_thumb_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08808636092471255,
+          0.09997755664263061
+        ]
+      },
+      "hand0_thumb_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07182559296418853,
+          0.08335456066203673
+        ]
+      },
+      "hand0_thumb_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08250378456141531,
+          0.09444565041929547
+        ]
+      },
+      "hand0_thumb_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08002661580328545,
+          0.09192330305852923
+        ]
+      },
+      "hand0_thumb_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07443077216444484,
+          0.0863774770159156
+        ]
+      },
+      "hand0_thumb_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0719552322339744,
+          0.08386145742743398
+        ]
+      },
+      "hand0_thumb_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0663758947968835,
+          0.07831353370118911
+        ]
+      },
+      "hand0_thumb_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06390042385736946,
+          0.07580760597492467
+        ]
+      },
+      "hand0_thumb_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.058304053188635324,
+          0.07025833183033461
+        ]
+      },
+      "hand0_thumb_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0788239106312875,
+          0.08976994384711169
+        ]
+      },
+      "hand0_thumb_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07995372445842318,
+          0.09148988441506191
+        ]
+      },
+      "hand0_thumb_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08694130087926503,
+          0.09790623111528832
+        ]
+      },
+      "hand0_thumb_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08807326222279832,
+          0.09961292259655552
+        ]
+      },
+      "hand0_thumb_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0950676010002691,
+          0.106025527673386
+        ]
+      },
+      "hand0_thumb_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09620099476890094,
+          0.10774483733487063
+        ]
+      },
+      "hand0_thumb_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.1031826786961414,
+          0.11416065513537048
+        ]
+      },
+      "hand0_thumb_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.1043205749742251,
+          0.11586911216287028
+        ]
+      },
+      "hand1_both_envelope_cards": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Cards within both main/thumb activation envelopes; proximity only",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          4.0,
+          4.0
+        ]
+      },
+      "hand1_main_card27_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.19109677854995855,
+          0.20141611582680868
+        ]
+      },
+      "hand1_main_card28_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.282429496263156,
+          0.2865311368632098
+        ]
+      },
+      "hand1_main_card29_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3524216775699898,
+          0.3565052779726162
+        ]
+      },
+      "hand1_main_card30_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.42230094195428125,
+          0.42640258255431146
+        ]
+      },
+      "hand1_main_card31_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4892170741517948,
+          0.49340141327256165
+        ]
+      },
+      "hand1_main_card32_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5547973008168273,
+          0.5589805789447415
+        ]
+      },
+      "hand1_main_card33_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6204884864612514,
+          0.6246545829274487
+        ]
+      },
+      "hand1_main_card34_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.686062037702048,
+          0.6902519912541641
+        ]
+      },
+      "hand1_main_card35_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7517472705474748,
+          0.7559259952368818
+        ]
+      },
+      "hand1_main_card36_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7900107166731793,
+          0.791546121298467
+        ]
+      },
+      "hand1_main_card37_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7693535708467394,
+          0.7708687752404705
+        ]
+      },
+      "hand1_main_card38_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7485899025813699,
+          0.750125354806426
+        ]
+      },
+      "hand1_main_card39_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7279196579998181,
+          0.7294408120725084
+        ]
+      },
+      "hand1_main_card40_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7078855316798298,
+          0.7101524510447447
+        ]
+      },
+      "hand1_main_card41_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.708645615462163,
+          0.7118927333802069
+        ]
+      },
+      "hand1_main_card42_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6834344900253554,
+          0.6881519099162411
+        ]
+      },
+      "hand1_main_card43_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6330594142304796,
+          0.6377554665847439
+        ]
+      },
+      "hand1_main_card44_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5826213691810306,
+          0.5873352063289147
+        ]
+      },
+      "hand1_main_card45_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5322439300068496,
+          0.5369479813201687
+        ]
+      },
+      "hand1_main_card46_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.48179720738882575,
+          0.4865190072595653
+        ]
+      },
+      "hand1_main_card47_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.43142189238585515,
+          0.43613138795293604
+        ]
+      },
+      "hand1_main_card48_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3809839347862201,
+          0.1967938560824825
+        ]
+      },
+      "hand1_main_card49_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3306022184974824,
+          0.3309637391570576
+        ]
+      },
+      "hand1_main_card50_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2801557024806569,
+          0.284886025276725
+        ]
+      },
+      "hand1_main_card51_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.22978018012260978,
+          0.23449875143081414
+        ]
+      },
+      "hand1_main_card52_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.17934001698741978,
+          0.18407858880186193
+        ]
+      },
+      "hand1_main_card53_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.12896427597044935,
+          0.13369053515337642
+        ]
+      },
+      "hand1_thumb_card27_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.17572812247278558,
+          0.15962827928337622
+        ]
+      },
+      "hand1_thumb_card28_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.12221293883836676,
+          0.12175963379425148
+        ]
+      },
+      "hand1_thumb_card29_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.12189787024847194,
+          0.11816339158096796
+        ]
+      },
+      "hand1_thumb_card30_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11824068123696929,
+          0.11434607419888221
+        ]
+      },
+      "hand1_thumb_card31_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11447248574778765,
+          0.11074798647175284
+        ]
+      },
+      "hand1_thumb_card32_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11080958982773893,
+          0.10693263275908463
+        ]
+      },
+      "hand1_thumb_card33_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.10704156523677653,
+          0.10333276293184564
+        ]
+      },
+      "hand1_thumb_card34_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.10337763221272595,
+          0.0995246304616561
+        ]
+      },
+      "hand1_thumb_card35_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09960942723319474,
+          0.09592567801286096
+        ]
+      },
+      "hand1_thumb_card36_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09595046486134046,
+          0.09211022845156346
+        ]
+      },
+      "hand1_thumb_card37_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09217715252388738,
+          0.08851069677636064
+        ]
+      },
+      "hand1_thumb_card38_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08852144625567168,
+          0.08469982178377007
+        ]
+      },
+      "hand1_thumb_card39_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08475317372440153,
+          0.08109547323645344
+        ]
+      },
+      "hand1_thumb_card40_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.08108755047327036,
+          0.07728951998573053
+        ]
+      },
+      "hand1_thumb_card41_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07732091618279244,
+          0.07368833696057589
+        ]
+      },
+      "hand1_thumb_card42_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07365809952023863,
+          0.06987540333653988
+        ]
+      },
+      "hand1_thumb_card43_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.06988865864118356,
+          0.06627309630164094
+        ]
+      },
+      "hand1_thumb_card44_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0662249542188711,
+          0.06246464195701534
+        ]
+      },
+      "hand1_thumb_card45_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.062464454908637834,
+          0.05885800309920841
+        ]
+      },
+      "hand1_thumb_card46_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.05879873257563094,
+          0.055050844032939895
+        ]
+      },
+      "hand1_thumb_card47_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0550320585115007,
+          0.051450110255488485
+        ]
+      },
+      "hand1_thumb_card48_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.05136655223673936,
+          0.25012924914663626
+        ]
+      },
+      "hand1_thumb_card49_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.07028814882889375,
+          0.07280392274452192
+        ]
+      },
+      "hand1_thumb_card50_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.09243670834293262,
+          0.0912515896737626
+        ]
+      },
+      "hand1_thumb_card51_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.11528083970312786,
+          0.11306379814754974
+        ]
+      },
+      "hand1_thumb_card52_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.13742898431269082,
+          0.13625436602860316
+        ]
+      },
+      "hand1_thumb_card53_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full-mesh minimum distance to saved card; envelope is0.25mm, not contact force",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.16026511908729169,
+          0.1580658210853437
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "state_time_s": [
+      0.02,
+      0.022
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cards": {
+        "description": "54card packet",
+        "native_name": "cards"
+      },
+      "hand0": {
+        "description": "Left hand",
+        "native_name": "hand0"
+      },
+      "hand1": {
+        "description": "Right hand",
+        "native_name": "hand1"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "observation_sha256": "1b24e3d428cd7210fe53de5b9b48e65acdfbfac6c1b631bdf7ab545bc0bd8970",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "b3bad75d4acb9514f9c557286c79a656652493db3623160d68ab1ecffb85260f"
+    },
+    "sources": [
+      {
+        "bytes": 226491,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shuffle-late/14-geometry.json",
+        "role": "saved original Harness evidence",
+        "sha256": "ec8f7970044aec1ddfffe3a47ab3b240cd3c24913a77ede4b360e63a6c2774b3"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "late_handoff_geometry231",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "coverage_note": "主Agent应用现有 propose-physical-events skill，在完整历史审计后选择；不是隔离模型自动扫描全历史。完整仿真窗的末尾状态可能比最后接触样本晚25ms，本文仅记录实际保存的接触样本。",
+  "events": [
+    {
+      "end_index": 75,
+      "evidence": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 75,
+          "start_index": 0
+        },
+        {
+          "channel": "left_robot__normal_N",
+          "end_index": 75,
+          "start_index": 0
+        },
+        {
+          "channel": "node0_z_m",
+          "end_index": 75,
+          "start_index": 0
+        }
+      ],
+      "observation": "左手从8处绳接触变为0，另一手仍有接触；保留完整下降窗与失触后响应。",
+      "participants": [
+        "left_robot",
+        "right_robot",
+        "rope",
+        "table"
+      ],
+      "start_index": 0,
+      "title": "交叉下降期间左手接触终止",
+      "why_record": "与经预紧及路径调整后的下降窗比较；存在小幅关节超限，不能单独归因。",
+      "why_window": "保留这次短测试从起始基线、内部变化到末段响应的完整有效保存窗；不把同一次失触过程的载荷、接触与运动变化再拆成多条。"
+    }
+  ],
+  "omitted": []
+}

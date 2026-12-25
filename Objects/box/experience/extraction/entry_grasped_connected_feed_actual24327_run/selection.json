@@ -1,0 +1,44 @@
+{
+  "coverage_note": "Original Harness late continuation only; observation, assisted boundary and unassisted alternative are kept separate. No replay or new physics.",
+  "events": [
+    {
+      "end_index": 21,
+      "evidence": [
+        {
+          "channel": "lid_deg",
+          "end_index": 21,
+          "start_index": 0
+        },
+        {
+          "channel": "tuck_deg",
+          "end_index": 21,
+          "start_index": 0
+        },
+        {
+          "channel": "left_overlap_mm",
+          "end_index": 21,
+          "start_index": 0
+        },
+        {
+          "channel": "left_margin_inside_F_mm",
+          "end_index": 21,
+          "start_index": 0
+        },
+        {
+          "channel": "left_free_strip_inside",
+          "end_index": 21,
+          "start_index": 0
+        }
+      ],
+      "observation": "The stored lid/tuck coordinates, longitudinal overlap and signed free-strip margins evolve differently within this complete recorded window.",
+      "participants": [
+        "box"
+      ],
+      "start_index": 0,
+      "title": "Lid, tuck and tab geometry during grasped_connected_feed_actual24327_run",
+      "why_record": "Separate lid closure and projected overlap from actual receiving-region containment; preserve the later near-closed yet unseated configuration.",
+      "why_window": "Full saved physical episode; geometric samples and force clocks retain their native coverage."
+    }
+  ],
+  "omitted": []
+}

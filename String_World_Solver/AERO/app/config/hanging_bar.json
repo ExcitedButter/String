@@ -1,0 +1,55 @@
+{
+  "_comment": "M1 elastic-only validation (no contact): a bar hanging from a fixed end under gravity. The test compares the GPU step against a host Newton reference and checks that the free end settles at the analytic static sag of the linearized problem.",
+  "simulation": {
+    "dt": 0.01,
+    "frames": 50,
+    "gravity": [0, -9.81, 0],
+    "output_dir": "output/hanging_bar",
+    "save_bgeo": false,
+    "save_every": 10
+  },
+  "contact": {
+    "enable": false,
+    "d_hat": 1e-3,
+    "epsilon": 1e-3,
+    "K_min": 1,
+    "max_outer_iters": 500,
+    "inversion_free": "off",
+    "friction": { "enable": false, "eps_v": 1e-3, "normal_force": "paper" }
+  },
+  "newton": {
+    "inner_max_iters": 20,
+    "line_search": { "max_halvings": 30, "energy_tolerance": 1e-14 },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": { "type": "pcg", "preconditioner": "block_jacobi", "rel_tol": 1e-10, "max_iters": 2000, "check_interval": 8 },
+  "materials": {
+    "soft": { "model": "SNH", "E": 100000.0, "nu": 0.3, "density": 1000.0, "snh_lambda_reparam": true }
+  },
+  "bodies": [
+    {
+      "name": "bar",
+      "type": "tet",
+      "file": "basic/cube_tet.bgeo",
+      "material": "soft",
+      "move_to_origin": true,
+      "scale": [1.0, 0.1, 0.1],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "initial_velocity": [0, 0, 0],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": false,
+      "dirichlet": [
+        {
+          "select": { "bbox_min": [0.0, 0.0, 0.0], "bbox_max": [0.05, 1.0, 1.0] },
+          "motion": { "type": "translation", "velocity": [0, 0, 0], "start_frame": 0, "end_frame": -1 }
+        }
+      ]
+    }
+  ],
+  "colliders": [],
+  "planes": [],
+  "contact_table": { "exclude": [], "friction": [] },
+  "logging": { "level": "warn", "stats_csv": "stats.csv", "timing": false, "debug_check_penetration": false }
+}

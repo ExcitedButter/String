@@ -1,0 +1,22 @@
+{
+  "cloth_boundary": {
+    "frame_30hz": 1818,
+    "full_state_continuity_verified": false,
+    "instruction": "Keep this source boundary explicit; do not describe the rendered sequence as one uninterrupted native physics integration.",
+    "same_position_at_join": true,
+    "source_runs": [
+      "/scratch/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/prefix_spread39_run",
+      "/scratch/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/repaired_suffix83_run"
+    ],
+    "source_statement": "Reference-definition reinitialization at 60.6 s. Render export joins identical cloth positions and robot qpos; this is not proof of continuous native FEM state.",
+    "time_s": 60.6
+  },
+  "full_history_audit_20261116": {
+    "bare_agent_used": false,
+    "coverage_limit": "Unavailable observations, rejected commands, unconverged steps, projection-only and resource-interrupted runs are not treated as accepted physical outcomes.",
+    "new_physics_steps": 0,
+    "original_reports": 4828,
+    "review_method": "All saved report files parsed and indexed; experiment families and conflicting outcomes reviewed, with full native/derived sequences for selected episodes. Not every scalar in every historical file interpreted.",
+    "source_archive_sha256": "0d1a4604fa07c69669cd8d08b07b51164669d40dc6ecb063e2a0cd3bc7ca67b8"
+  }
+}

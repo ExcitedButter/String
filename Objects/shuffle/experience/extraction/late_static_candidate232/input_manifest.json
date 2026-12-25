@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 3558,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shuffle/late_static_candidate232/observation.json",
+      "role": "observation",
+      "sha256": "2e546ad49702a7cccfc45b2a12efe9dd30591ab8b0fe93aa6f0708ff8a40622c"
+    },
+    {
+      "bytes": 3939,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shuffle/late_static_candidate232/model_input.json",
+      "role": "model_input",
+      "sha256": "492e10fdbfc3771af69267b2cfc0fb1afde333e4fd3eb25501c22e088bfd688e"
+    }
+  ],
+  "object_id": "shuffle",
+  "observation_sha256": "3426a1d0f5afad65742ce8287990a5d7766e85729d48161e393fedf6f004d7d9",
+  "run_id": "late_static_candidate232",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 4,
+    "observation_sha256": "3426a1d0f5afad65742ce8287990a5d7766e85729d48161e393fedf6f004d7d9",
+    "sample_count": 1,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

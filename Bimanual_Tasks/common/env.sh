@@ -1,0 +1,12 @@
+# Source from any task shell script:  source "$(dirname "${BASH_SOURCE[0]}")/../common/env.sh"
+# Same variables and defaults as common/swpaths.py.
+_BT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export SW_BT="$_BT"
+export SW_REPO="$(dirname "$_BT")"
+export SW_SOLVER="${SW_SOLVER:-$SW_REPO/String_World_Solver}"
+export SW_FEM="$SW_SOLVER/FEM"
+export SW_CS_RUN="${SW_CS_RUN:-$SW_FEM/build/release/cs_run}"
+export SW_PY="${SW_PY:-$SW_SOLVER/env/bin/python}"
+export SW_OUT="${SW_OUT:-$(dirname "$SW_REPO")/String_World_runs}"
+export SW_SPRING_SRC="${SW_SPRING_SRC:-$SW_OUT/fem_spring/src}"
+export SW_CS_RUN_SPRING="${SW_CS_RUN_SPRING:-$SW_SPRING_SRC/build/release/cs_run}"

@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "both_individual_inlets_pass": true,
+    "cumulative_source_reaction": true,
+    "final_dose_difference": false,
+    "peak_dose_difference": false
+  },
+  "density_scope": "Reported, not a field-convergence or physical-density validation.",
+  "evidence": [
+    {
+      "bytes": 3721,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_feedback_continuous_sink_v2/feedback_aspiration_checks_v1.json",
+      "role": "evidence",
+      "sha256": "fc42c9cd6ce3cee4487a0ab383c603f13121e75836d8beb024c8789f9c789e25"
+    },
+    {
+      "bytes": 5188,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_feedback_continuous_sink_v2/coupled_final_checkpoint/coupler_state.json",
+      "role": "evidence",
+      "sha256": "978fab29a7f9e3dacc6b00a1492e450b6a914233eb3bc318e5b401a704920f15"
+    },
+    {
+      "bytes": 3735,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_feedback_continuous_halfdt_v1/feedback_aspiration_checks_v1.json",
+      "role": "evidence",
+      "sha256": "2ae807215a175a2934a6e2ec26d266932437afe385189a0dea4984c3f5f5e6fa"
+    },
+    {
+      "bytes": 5094,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_feedback_continuous_halfdt_v1/coupled_final_checkpoint/coupler_state.json",
+      "role": "evidence",
+      "sha256": "cdae988a200ab0575c165066b1ba3c1246a016e3ba5cd1a99a34f53f25d06b96"
+    }
+  ],
+  "final_difference_uL": 29.107078094202166,
+  "local_density_extrema": [
+    [
+      0.33379565688364177,
+      3724.584998846255
+    ],
+    [
+      0.4547675532923494,
+      258.15962488145647
+    ]
+  ],
+  "peak_difference_uL": 29.034324748909285,
+  "protocol": {
+    "bytes": 639,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/inlet_halfdt_protocol_v1.json",
+    "role": "evidence",
+    "sha256": "41722edd8f8992660b8d44b7855a11f5cf559ae78c62259581642d4614cbd157"
+  },
+  "scope": "Dose and reaction temporal sensitivity in independent inlet interval; no full PDE field convergence or full task success claim",
+  "source_impulse_relative_difference": 2.6922560594185904e-05,
+  "status": "FAIL",
+  "verifier": {
+    "bytes": 2160,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/check_source_inlet_halfdt_v1.py",
+    "role": "evidence",
+    "sha256": "8b3f47d5ec7e74489d2a46713c4dcf6aaddd8b6971ccce0d2e10f7ec746bcaee"
+  }
+}

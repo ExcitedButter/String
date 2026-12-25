@@ -1,0 +1,53 @@
+{
+ "camera": {
+  "pass": 1,
+  "fov_scale": 1.15
+ },
+ "n_passes": 3,
+ "materials": [
+  [
+   "^/panel_b$",
+   {
+    "name": "Khaki cotton",
+    "rgba": [
+     0.55,
+     0.47,
+     0.33
+    ],
+    "rough": 0.9,
+    "sheen": 0.6
+   }
+  ],
+  [
+   "^/panel_a$",
+   {
+    "name": "Navy cotton",
+    "rgba": [
+     0.1,
+     0.15,
+     0.3
+    ],
+    "rough": 0.9,
+    "sheen": 0.6
+   }
+  ],
+  [
+   "^/stud$",
+   {
+    "name": "Red button",
+    "rgba": [
+     0.62,
+     0.07,
+     0.05
+    ],
+    "rough": 0.25,
+    "coat": 0.6
+   }
+  ]
+ ],
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ]
+}

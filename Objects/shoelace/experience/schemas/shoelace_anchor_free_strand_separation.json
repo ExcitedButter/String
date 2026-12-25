@@ -1,0 +1,113 @@
+{
+  "boundaries": {
+    "observed_scope": "Final saved E10 block only, separated from native/E50 migrations. Derived geometry channels; no new physics.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "No tension/contact trace or held-out loading trial. A material change and changed initial condition prevent isolated comparison with E50."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "settling"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Observe free portions of the strand and its configuration after release, not only anchor or shoe motion, before deciding the final state is stable."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "settling",
+      "numeric_refs": [
+        {
+          "channel": "lace1_end0_z_m",
+          "end_index": 395,
+          "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 0.0
+        },
+        {
+          "channel": "lace1_end1_z_m",
+          "end_index": 395,
+          "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": -0.044369321200065315
+        },
+        {
+          "channel": "lace1_centroid_z_m",
+          "end_index": 395,
+          "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": -0.02630123345773097
+        },
+        {
+          "channel": "lace1_mean_vertex_delta_m",
+          "end_index": 395,
+          "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0026874889475033367
+        },
+        {
+          "channel": "lace1_mean_vertex_delta_m",
+          "end_index": 395,
+          "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 5.442652998188428e-06
+        }
+      ],
+      "observation": "Selected material-point heights remain fixed while another sampled vertex and centroid heights descend.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "settling"
+      ],
+      "statement": "A recorded material point can remain stationary while the free strand continues falling and settling; that local stability cannot certify stability of the entire tied configuration."
+    }
+  ],
+  "id": "shoelace_anchor_free_strand_separation",
+  "name": "A stationary material point does not establish whole-strand stability",
+  "physical_context": {
+    "interaction": "Deformable strand settling after manipulation",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "lace",
+            "run_id": "String_World_E10"
+          }
+        ],
+        "meaning": "Deforming lace with a stationary recorded material point",
+        "role": "strand"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "shoe",
+            "run_id": "String_World_E10"
+          }
+        ],
+        "meaning": "Stationary shoe",
+        "role": "support"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Observe free portions of the strand and its configuration after release, not only anchor or shoe motion, before deciding the final state is stable.",
+      "purpose": "diagnose",
+      "when_insufficient": "Geometric settling does not prove knot tightness, holding capacity or no slip under a later load."
+    }
+  ]
+}

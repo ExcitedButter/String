@@ -1,0 +1,65 @@
+{
+ "camera": {
+  "pass": 0
+ },
+ "n_passes": 3,
+ "materials": [
+  [
+   "^/book$",
+   {
+    "name": "Navy book cloth",
+    "rgba": [
+     0.1,
+     0.12,
+     0.22
+    ],
+    "rough": 0.75,
+    "sheen": 0.3
+   }
+  ],
+  [
+   "^/pR4$",
+   {
+    "name": "Top page",
+    "rgba": [
+     0.94,
+     0.93,
+     0.89
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/pR3$",
+   {
+    "name": "Second page (faint blue)",
+    "rgba": [
+     0.82,
+     0.87,
+     0.94
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/p[RL]\\d$",
+   {
+    "name": "Book paper",
+    "rgba": [
+     0.9,
+     0.88,
+     0.81
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ]
+ ],
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ]
+}

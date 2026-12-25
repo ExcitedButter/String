@@ -1,0 +1,1534 @@
+{
+ "materials": {
+  "wood": {
+   "model": "NH",
+   "E": 50000000.0,
+   "nu": 0.3,
+   "density": 450.0
+  },
+  "pad": {
+   "model": "SNH",
+   "E": 200000.0,
+   "nu": 0.4,
+   "density": 1000.0,
+   "snh_lambda_reparam": true
+  },
+  "fc_link": {
+   "model": "NH",
+   "E": 50000000.0,
+   "nu": 0.3,
+   "density": 1000.0
+  }
+ },
+ "planes": [
+  {
+   "point": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "friction": 0.5
+  }
+ ],
+ "contact": {
+  "enable": true,
+  "d_hat": 0.0002,
+  "epsilon": 0.001,
+  "K_min": 6,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 10
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "auto",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "lambda"
+  }
+ },
+ "newton": {
+  "inner_max_iters": 30,
+  "increment_velocity_tol": 0.0001,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12
+  }
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 0.0001,
+  "max_iters": 10000,
+  "check_interval": 8,
+  "rigid_coarse": true
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true,
+  "debug_check_penetration": false
+ },
+ "bodies": [
+  {
+   "name": "b00_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.014000000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b00_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.014000000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b00_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.014000000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b01_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.0413
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b01_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.0413
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b01_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.0413
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b02_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.06860000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b02_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.06860000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b02_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.06860000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b03_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.09590000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b03_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.09590000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b03_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.09590000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b04_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.12320000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b04_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.7333333333333334
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.12320000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b04_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.12320000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b05_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.15050000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b05_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.15050000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b05_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.15050000000000002
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b06_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.17780000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b06_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.7333333333333334
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.17780000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b06_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.17780000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b07_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.20510000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b07_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.20510000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b07_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.20510000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b08_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.23240000000000005
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b08_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.7333333333333334
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.23240000000000005
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b08_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.23240000000000005
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b09_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.25970000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b09_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.25970000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b09_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.25970000000000004
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b10_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.28700000000000003
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b10_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.7333333333333334
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.28700000000000003
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b10_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.28700000000000003
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b11_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.3143000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b11_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.3143000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b11_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.3143000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b12_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.34160000000000007
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b12_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.34160000000000007
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b12_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.34160000000000007
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b13_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.36890000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b13_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.36890000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b13_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.36890000000000006
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b14_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.41450000000000004,
+    0.3962000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b14_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.3962000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b14_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.5055000000000001,
+    0.3962000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b15_0",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    -0.0455,
+    0.46,
+    0.4235000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b15_1",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0,
+    0.46,
+    0.4235000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  },
+  {
+   "name": "b15_2",
+   "type": "tet",
+   "file": "block.msh",
+   "material": "wood",
+   "move_to_origin": false,
+   "scale": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    90
+   ],
+   "translation": [
+    0.0455,
+    0.46,
+    0.4235000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.4,
+   "self_collision": false
+  }
+ ]
+}

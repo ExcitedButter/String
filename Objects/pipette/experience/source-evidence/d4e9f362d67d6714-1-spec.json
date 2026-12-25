@@ -1,0 +1,279 @@
+{
+  "argv": [
+    "/nfs/turbo/coe-zmao/hymanzzs/.conda/envs/deform360-maui-migration/bin/python",
+    "-B",
+    "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/run_source_grip_fixture_v2.py",
+    "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/controllers/source_grip_v1.json"
+  ],
+  "cwd": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102",
+  "discretization_digest": "1ff29c17e034a104cc6f35647eca87a2b827a3b0e0d737e020760af3d3d7d15b",
+  "expected_outputs": [
+    {
+      "min_bytes": 100,
+      "path": "result.json"
+    },
+    {
+      "min_bytes": 100,
+      "path": "final_state.npz"
+    },
+    {
+      "min_bytes": 100,
+      "path": "states.h5"
+    }
+  ],
+  "files": [
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/mechanical_coarse_v1/model.xml"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/liquid_adaptation/v2/liquid_plugin.so"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/controllers/source_grip_v1.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/mechanical_coarse_v1/parameters.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/mechanical_coarse_v1/discretization.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/scene_adaptation/feedback_v16/source_code/kinematics.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/scene_adaptation/feedback_v16/source_code/robot_control.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/compiled_physical_definition.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/liquid_definition_v2.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/run_source_grip_fixture_v2.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/source_pour_controller_v2.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/supplied_scene_definition_v2.py"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/v2/path_selection.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/v2/acceptance_protocol.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/scene_adaptation/grasp_v6/recipe.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/v2/grasp_selected.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/v2/pour_path_selected.json"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/flange_B.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/wrist_B.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/wrist_collision.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_hand_C_MC_visual_.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_hand_C_MC.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_CMC_VL.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_MC_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_MC.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_MCP_VL_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_PP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_thumb_PP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/DP_Visual_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/DP_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/thumb_elastomer_surface.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/elastomer_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_MCP_VL_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/MCP_VL.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_PP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_PP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_MP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_MP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/DP_visual_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/DP_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/elastomer_surface.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/elastomer_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_pinky_MC_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/left_sharpa_wave/meshes/left_pinky_MC.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/base.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/link1.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/link2.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/link3.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/link4.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/i2rt/i2rt/robot_models/arm/yam/v1/assets/link5.stl"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/flange_B.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/wrist_B.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/wrist_collision.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_hand_C_MC_visual_.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_hand_C_MC.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_CMC_VL_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_MC_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_MC.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_MCP_VL_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_PP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_thumb_PP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/DP_Visual_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/DP_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/elastomer_HB1_TH.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_MCP_VL_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/MCP_VL.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_PP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_PP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_MP_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_MP.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/DP_visual_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/DP_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/elastomer_HB1_4F.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_pinky_MC_visual.STL"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/intake/supplied_scene_20261106/reproduction/assets/public/sharpa/wave_01/right_sharpa_wave/meshes/right_pinky_MC.STL"
+    }
+  ],
+  "identity": {
+    "code": "25d27a96724e79c0d82a39024de934d1b61cfb6d49c36ff12151841b71cded38",
+    "config": "feccae50d508f4b4dfb46b9ffdf046ffb54838094bef711a23d9f30661cc83e2",
+    "initial_state": "Declared isolated pregrasp fixture,39mL reduced source and1mL small destination; no postinitial pose writes",
+    "inputs": {
+      "calibration": "2b1dc5fe7b767d6cf6b48820d9f7560d1c484aaa2bad0a38801f74f3f806254c",
+      "target_4d": "82803280ab24398c970a41d629c4275e04b3bcd2935d8cfbb02617ddb3c9161b"
+    },
+    "model": "6a37fc9f80342000700c1fc02106e429661f93a55d1fd9e5331c3dac76c8404c",
+    "numerics": "1ff29c17e034a104cc6f35647eca87a2b827a3b0e0d737e020760af3d3d7d15b",
+    "parameters": "9762b4c22dcc2a80c8a33a5f675bec7ba792d1a47aef20f1dca2ef6e4f0ca625"
+  },
+  "min_progress_step": 100,
+  "phase": "interaction_transfer",
+  "physics_candidate_id": "pipette_source_grip_common_squeeze_v2",
+  "physics_version": "candidate:pipette_source_grip_common_squeeze_v2",
+  "prerequisites": {
+    "calibration": "2b1dc5fe7b767d6cf6b48820d9f7560d1c484aaa2bad0a38801f74f3f806254c",
+    "robot_setup": "1c927b3b83d65f8a4e1189ed5e310bdb60f7828aa57dadbc7eda4cb8c00afda2",
+    "target_4d": "82803280ab24398c970a41d629c4275e04b3bcd2935d8cfbb02617ddb3c9161b"
+  },
+  "progress_file": "progress.json",
+  "question": "Does shared squeeze feedback prevent differential force-integrator drift during loaded source handling?",
+  "robot_setup_digest": "17e77183c045592c64149eaf61c41d601022b0fadf4880f5493fefb857a5b092",
+  "stall_timeout_s": 600,
+  "task_revision": 18,
+  "wall_timeout_s": 3600,
+  "workspace": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research"
+}

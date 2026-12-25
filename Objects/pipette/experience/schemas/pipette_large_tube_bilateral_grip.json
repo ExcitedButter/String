@@ -1,0 +1,87 @@
+{
+  "boundaries": {
+    "observed_scope": "Full0–3.07s original source_grip_v2 controller trace; failed coarse loaded-tube preparation, not current final rollout.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "The different source-fluid approximation prevents treating this as a full coupled pouring result."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "asymmetric_grasp"
+      ],
+      "quantity": "Opposing achieved loads and tube displacement during lift",
+      "why_it_matters": "Detects one-sided contact before transport"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "asymmetric_grasp",
+      "numeric_refs": [
+        {
+          "channel": "thumb_normal_N",
+          "end_index": 307,
+          "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 2.5941882605481723
+        },
+        {
+          "channel": "index_normal_N",
+          "end_index": 307,
+          "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "tube_origin_z",
+          "end_index": 307,
+          "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 0.0006854565132591566
+        }
+      ],
+      "observation": "Terminal thumb load is nonzero, index load is zero and the recorded tube rises less than1mm.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "asymmetric_grasp"
+      ],
+      "statement": "During the full saved source-tube acquisition, terminal thumb load remains positive while index load reaches zero and the tube barely rises."
+    }
+  ],
+  "id": "pipette_large_tube_bilateral_grip",
+  "name": "One loaded digit does not establish a large-tube grasp",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "historical_source_grip_v2"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before tilting a large source tube, verify the intended opposing contacts and actual tube transport relative to the hand. Do not proceed based on one digit force alone.",
+      "purpose": "diagnose",
+      "when_insufficient": "This coarse pregrasp branch is not the current spatial-fluid pour and does not isolate the cause of losing index contact."
+    }
+  ]
+}

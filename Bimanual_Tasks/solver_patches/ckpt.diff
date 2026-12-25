@@ -1,0 +1,152 @@
+ckpt.diff -- contact-checkpoint solver "cs_run_ckpt" used by Bimanual_Tasks/cardtable (card A-frame on the table).
+Stacks on springs.diff: apply springs.diff to the stock String_World_Solver/FEM source first, then this one (patch -p1 in the
+source root). Recovered from the source tree that built the binary (md5 of its build output equals the cs_run_ckpt copy used by
+the runs). What it adds: every checkpoint also writes ckpt_contact_<step>.bin (contact active set: keys, type, indices, xi, AL
+multipliers lambda, inactivity counters), and simulation.restart.contact restores it, so a restarted / branched segment does not
+take its first step frictionless with a cold multiplier set. Without simulation.restart.contact the solver behaves as the spring build.
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude src/src/contact/contact_system.cu solver_ckpt/src/contact/contact_system.cu
+--- src/src/contact/contact_system.cu	2026-11-23 01:12:11.000000000 +0000
++++ solver_ckpt/src/contact/contact_system.cu	2026-11-30 10:38:19.000000000 +0000
+@@ -1,3 +1,5 @@
++#include <type_traits>
++#include <fstream>
+ // Contact stage (doc/al-ipc-implementation-spec.md §6.2, §6.3, §6.5, §6.8, §6.9, §6.10;
+ // math spec §4, §5, §8, §9, §10, §13). One translation unit: the pair machinery, the CCD stage
+ // and the semi-implicit friction all share the same SoA layout and device helpers.
+@@ -993,6 +995,40 @@
+         cand_type.resize(n); cand_keep.resize(n);
+     }
+ 
++    void save_state(const std::string& path) const {
++        std::ofstream f(path, std::ios::binary);
++        if (!f) throw std::runtime_error("contact save_state: cannot write " + path);
++        const int hdr[6] = {0x43504b31, n_pairs, n_pt, n_ee, n_ph, int(sizeof(real))};
++        f.write(reinterpret_cast<const char*>(hdr), sizeof hdr);
++        const double dh = double(params.d_hat);
++        f.write(reinterpret_cast<const char*>(&dh), sizeof dh);
++        if (!n_pairs) return;
++        auto put = [&](const auto& arr) {
++            using T = typename std::decay_t<decltype(arr)>::value_type;
++            std::vector<T> h(n_pairs); arr.download(h.data(), size_t(n_pairs));
++            f.write(reinterpret_cast<const char*>(h.data()), sizeof(T) * size_t(n_pairs));
++        };
++        put(key); put(type); put(idx); put(xi); put(lambda); put(ninact);
++    }
++    int load_state(const std::string& path) {
++        std::ifstream f(path, std::ios::binary);
++        if (!f) throw std::runtime_error("contact load_state: cannot read " + path);
++        int hdr[6]; f.read(reinterpret_cast<char*>(hdr), sizeof hdr);
++        if (hdr[0] != 0x43504b31 || hdr[5] != int(sizeof(real))) throw std::runtime_error("contact load_state: bad header in " + path);
++        double dh; f.read(reinterpret_cast<char*>(&dh), sizeof dh);
++        const int n = hdr[1];
++        auto get = [&](auto& arr) {
++            using T = typename std::decay_t<decltype(arr)>::value_type;
++            std::vector<T> h(size_t(std::max(n, 0))); f.read(reinterpret_cast<char*>(h.data()), sizeof(T) * size_t(n));
++            arr.loose_resize(size_t(std::max(1, n))); if (n) arr.upload(h.data(), size_t(n)); arr.loose_resize(size_t(std::max(1, n)));
++        };
++        get(key); get(type); get(idx); get(xi); get(lambda); get(ninact);
++        if (!f) throw std::runtime_error("contact load_state: truncated " + path);
++        n_pairs = n; n_pt = hdr[2]; n_ee = hdr[3]; n_ph = hdr[4];
++        resize_pair_scratch(std::max(1, n));
++        return n;
++    }
++
+     void resize_pair_scratch(int n) {
+         gap.loose_resize(n); gap_folded.loose_resize(n); slack.loose_resize(n);
+         coeff.loose_resize(n); pair_scalar.loose_resize(n); grad4.loose_resize(size_t(4) * n);
+@@ -1504,6 +1540,8 @@
+ ContactParams& ContactSystem::params() { return impl_->params; }
+ const ContactParams& ContactSystem::params() const { return impl_->params; }
+ 
++void ContactSystem::save_state(const std::string& path) const { impl_->save_state(path); }
++int ContactSystem::load_state(const std::string& path) { return impl_->load_state(path); }
+ void ContactSystem::begin_step(const real3* x_anchor, const real3* x_hat, real mu) { impl_->begin_step(x_anchor, x_hat, mu); }
+ void ContactSystem::linearize(const real3* x_anchor) { impl_->linearize(x_anchor); }
+ void ContactSystem::update_slack(const real3* x_hat, const real3* x_anchor) { impl_->update_slack(x_hat, x_anchor); }
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude src/src/contact/contact_system.cuh solver_ckpt/src/contact/contact_system.cuh
+--- src/src/contact/contact_system.cuh	2026-11-23 01:12:11.000000000 +0000
++++ solver_ckpt/src/contact/contact_system.cuh	2026-11-30 10:38:19.000000000 +0000
+@@ -17,6 +17,7 @@
+ #include "scene/scene_desc.h"
+ #include <memory>
+ #include <vector>
++#include <string>
+ 
+ namespace cs {
+ 
+@@ -109,6 +110,9 @@
+     void set_mu(real mu);
+ 
+     int n_pairs() const;
++    // cardpyr_hands patch: the active set (keys, indices, xi, AL multipliers, inactivity counters) survives a restart
++    void save_state(const std::string& path) const;
++    int load_state(const std::string& path);
+     int n_free() const;
+     bool has_friction_pairs() const;
+ 
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude src/src/scene/scene_desc.cpp solver_ckpt/src/scene/scene_desc.cpp
+--- src/src/scene/scene_desc.cpp	2026-11-25 03:43:19.000000000 +0000
++++ solver_ckpt/src/scene/scene_desc.cpp	2026-11-30 10:38:26.000000000 +0000
+@@ -239,6 +239,7 @@
+         d.restart_velocities = rr.string("velocities", "");
+         d.restart_plastic = rr.string("plastic", "");
+         d.restart_strings = rr.string("strings", "");
++        d.restart_contact = rr.string("contact", "");
+         rr.finish();
+         check(d.restart_step >= 1, rr.key_path("step"), "must be >= 1 (step 0 is the scene's own initial state)");
+         check(!d.restart_positions.empty(), rr.key_path("positions"), "must name an npy file");
+@@ -1038,6 +1039,8 @@
+             else rs["velocities"] = d.simulation.restart_velocities;
+             if (d.simulation.restart_plastic.empty()) rs["plastic"] = nullptr;
+             else rs["plastic"] = d.simulation.restart_plastic;
++            if (d.simulation.restart_contact.empty()) rs["contact"] = nullptr;
++            else rs["contact"] = d.simulation.restart_contact;
+             if (d.simulation.restart_strings.empty()) rs["strings"] = nullptr;
+             else rs["strings"] = d.simulation.restart_strings;
+         } else {
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude src/src/scene/scene_desc.h solver_ckpt/src/scene/scene_desc.h
+--- src/src/scene/scene_desc.h	2026-11-25 03:43:19.000000000 +0000
++++ solver_ckpt/src/scene/scene_desc.h	2026-11-30 10:38:26.000000000 +0000
+@@ -30,6 +30,7 @@
+     std::string restart_positions;
+     std::string restart_velocities;
+     std::string restart_plastic;        // ckpt_plastic_<step>.npy of the run being continued; empty = pristine folds
++    std::string restart_contact;        // cardpyr_hands patch: ckpt_contact_<step>.bin (active set + AL multipliers); empty = none
+     std::string restart_strings;        // ckpt_strings_<step>.npy of the run being continued (doc/strings.md); empty = strings at rest
+     int abort_after_capped_steps = 0;
+ };
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude src/src/solver/run.cu solver_ckpt/src/solver/run.cu
+--- src/src/solver/run.cu	2026-11-25 00:37:06.000000000 +0000
++++ solver_ckpt/src/solver/run.cu	2026-11-30 10:38:35.000000000 +0000
+@@ -4,6 +4,7 @@
+ #include <cstdlib>
+ #include <string>
+ #include "solver/stepper.h"
++#include "contact/contact_system.cuh"
+ #include "strings/string_system.cuh"
+ #include "scene/scene.h"
+ #include "io/mesh_io.h"
+@@ -122,6 +123,7 @@
+         cnpy::npy_save((out_dir / ("ckpt_v_" + std::to_string(f) + ".npy")).string(), Vc.data(), {size_t(Vc.cols()), size_t(3)});
+         save_plastic(out_dir / ("ckpt_plastic_" + std::to_string(f) + ".npy"), /*f64=*/true);
+         save_strings(out_dir / ("ckpt_strings_" + std::to_string(f) + ".npy"), /*with_velocities=*/true);
++        if (stepper->contact_system()) stepper->contact_system()->save_state((out_dir / ("ckpt_contact_" + std::to_string(f) + ".bin")).string());
+     }
+ };
+ 
+@@ -234,6 +236,15 @@
+             } else if (stepper.plastic()) {
+                 log().warn("restart: no simulation.restart.plastic file; the plastic bending state starts pristine (no kept folds)");
+             }
++            // cardpyr_hands patch: the contact active set with its AL multipliers (the lagged friction normal forces come from
++            // them), so a restart does not run its first step frictionless with a cold multiplier set.
++            if (!desc.simulation.restart_contact.empty()) {
++                const fs::path file = resolve(desc.simulation.restart_contact);
++                if (!stepper.contact_system()) throw std::runtime_error("simulation.restart.contact: the scene has no contact");
++                if (!fs::exists(file)) throw std::runtime_error("simulation.restart.contact: no such file: " + file.string());
++                const int n = stepper.contact_system()->load_state(file.string());
++                log().info("restart: {} contact pairs with their multipliers from {}", n, desc.simulation.restart_contact);
++            }
+             // doc/strings.md: the strings' state (positions and velocities of every node) is part of the state too.
+             if (StringSystem* st = stepper.strings()) {
+                 if (!desc.simulation.restart_strings.empty()) {

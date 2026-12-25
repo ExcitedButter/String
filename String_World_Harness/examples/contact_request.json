@@ -1,0 +1,14 @@
+{
+  "provenance": {"source": "analytic two-point load fixture", "frame": "world SI", "real_object_measurement": false},
+  "arguments": {
+    "entity": "object", "origin_world_m": [0, 0, 0],
+    "packet": {
+      "identity": "analytic_fixture_two_loads", "coverage": "all_contacts", "force_time_s": 0, "contact_geometry_time_s": 0,
+      "entities": ["finger_left", "finger_right", "object"], "material_regions": {"object": ["left", "right"]},
+      "contacts": [
+        {"side_a": {"entity": "finger_left"}, "side_b": {"entity": "object", "material_region": "left"}, "position_world_m": [-0.01, 0, 0], "force_on_b_world_N": [0, 0, 5], "couple_on_b_world_Nm": [0, 0, 0], "normal_load_N": 5},
+        {"side_a": {"entity": "finger_right"}, "side_b": {"entity": "object", "material_region": "right"}, "position_world_m": [0.01, 0, 0], "force_on_b_world_N": [0, 0, 5], "couple_on_b_world_Nm": [0, 0, 0], "normal_load_N": 5}
+      ]
+    }
+  }
+}

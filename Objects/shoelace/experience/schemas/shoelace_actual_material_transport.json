@@ -1,0 +1,109 @@
+{
+  "boundaries": {
+    "observed_scope": "Whole-interval tracked-section displacement reports for two original adjustments; summary observations are not synthetic time series.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No knot topology or full-task success inferred."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "large_relative_motion",
+        "smaller_relative_motion"
+      ],
+      "quantity": "Fixed material and actual wrist motion over the same interval",
+      "why_it_matters": "Rejects wrist-only progress when the lace slips"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "large_relative_motion",
+      "numeric_refs": [
+        {
+          "channel": "0_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -25.89913852154821
+        },
+        {
+          "channel": "1_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -45.08590107153715
+        }
+      ],
+      "observation": "The refresh branch accumulates centimetre-scale material-to-wrist displacement.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "smaller_relative_motion",
+      "numeric_refs": [
+        {
+          "channel": "0_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.37989328515865284
+        },
+        {
+          "channel": "1_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -1.2967830452206703
+        }
+      ],
+      "observation": "The other original held-adjustment branch has millimetre-scale relative displacement.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "large_relative_motion",
+        "smaller_relative_motion"
+      ],
+      "statement": "Tracked lace sections move far relative to their wrists in one adjustment, while another held adjustment has much smaller relative material displacement."
+    }
+  ],
+  "id": "shoelace_actual_material_transport",
+  "name": "A moving wrist must be compared with fixed lace material",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "lace",
+            "run_id": "transport_main_E10_refresh_balanced_12p02_14p5_20261031"
+          },
+          {
+            "participant": "lace",
+            "run_id": "transport_held_green_deepen3_E50_gpu2_13p0_14p5_20261031"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Validate a held draw using fixed material sections in the moving-hand frame. Separate desired wrist motion from actual lace transport before attributing knot progress to the hands.",
+      "purpose": "diagnose",
+      "when_insufficient": "Endpoint aggregates can hide transient loss and recapture; branch controls/material differ and the tracked section does not represent every part of the lace."
+    }
+  ]
+}

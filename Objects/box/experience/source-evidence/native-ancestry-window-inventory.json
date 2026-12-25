@@ -1,0 +1,475 @@
+[
+  {
+    "run": "ingress_pace6183_run",
+    "samples": 80,
+    "window_s": [
+      4.599999999945224,
+      4.994999999935883
+    ],
+    "lid_delta_rad": 0.006674305314588742,
+    "backwall_delta_rad": 0.003730397151041287,
+    "base_z_delta_m": 0.0007637073817889223
+  },
+  {
+    "run": "world_support6244_run",
+    "samples": 20,
+    "window_s": [
+      4.999999999935765,
+      5.094999999933519
+    ],
+    "lid_delta_rad": -0.0016293443731564272,
+    "backwall_delta_rad": -0.0008159576882246222,
+    "base_z_delta_m": -0.00023972957727393107
+  },
+  {
+    "run": "bilateral_mu0808279_run",
+    "samples": 50,
+    "window_s": [
+      5.0999999999334005,
+      5.344999999927607
+    ],
+    "lid_delta_rad": 0.027034945643614944,
+    "backwall_delta_rad": 0.019561600460946127,
+    "base_z_delta_m": 0.004019248891042944
+  },
+  {
+    "run": "upper_lead_receiver_mu1009089_run",
+    "samples": 350,
+    "window_s": [
+      5.349999999927489,
+      7.094999999886225
+    ],
+    "lid_delta_rad": 0.14703733738139163,
+    "backwall_delta_rad": 0.14474993164934058,
+    "base_z_delta_m": 0.020313384200390153
+  },
+  {
+    "run": "coordinated_support_mu1009331_run",
+    "samples": 116,
+    "window_s": [
+      7.099999999886107,
+      7.67499999987251
+    ],
+    "lid_delta_rad": 0.006838435460679665,
+    "backwall_delta_rad": -0.006718956192690917,
+    "base_z_delta_m": 0.008864849675810998
+  },
+  {
+    "run": "early_handoff_native11358_run",
+    "samples": 116,
+    "window_s": [
+      7.679999999872392,
+      8.254999999916775
+    ],
+    "lid_delta_rad": -0.0021104798960119575,
+    "backwall_delta_rad": -0.0008390087907816923,
+    "base_z_delta_m": 0.0019368752498704345
+  },
+  {
+    "run": "early_no_extra_shift_native11395_run",
+    "samples": 197,
+    "window_s": [
+      8.259999999917794,
+      9.240000000117446
+    ],
+    "lid_delta_rad": 0.04710828023972741,
+    "backwall_delta_rad": 0.034332125121460444,
+    "base_z_delta_m": 0.005537126774168358
+  },
+  {
+    "run": "unpaced_U_role_native11504_run",
+    "samples": 60,
+    "window_s": [
+      9.245000000118464,
+      9.540000000178564
+    ],
+    "lid_delta_rad": -0.02415055200839944,
+    "backwall_delta_rad": 0.026323448190818555,
+    "base_z_delta_m": -0.0005414570214331282
+  },
+  {
+    "run": "press_supported_A_native11538_run",
+    "samples": 44,
+    "window_s": [
+      9.545000000179582,
+      9.760000000223384
+    ],
+    "lid_delta_rad": 0.017775549591900003,
+    "backwall_delta_rad": -0.004293382696775261,
+    "base_z_delta_m": 0.0004698433430208454
+  },
+  {
+    "run": "observed_U_final_native11660_run",
+    "samples": 16,
+    "window_s": [
+      9.765000000224402,
+      9.840000000239682
+    ],
+    "lid_delta_rad": 0.00666003074285304,
+    "backwall_delta_rad": -5.1195168907502975e-05,
+    "base_z_delta_m": -0.00031560682186500266
+  },
+  {
+    "run": "pressside_only_U_native11991_run",
+    "samples": 20,
+    "window_s": [
+      9.8450000002407,
+      9.940000000260055
+    ],
+    "lid_delta_rad": 0.007510779029893999,
+    "backwall_delta_rad": -0.0010170982060953015,
+    "base_z_delta_m": -0.00017031451323559765
+  },
+  {
+    "run": "response_stick_native12064_run",
+    "samples": 96,
+    "window_s": [
+      9.945000000261073,
+      10.420000000357843
+    ],
+    "lid_delta_rad": -0.02958795884948645,
+    "backwall_delta_rad": -0.03693837184550397,
+    "base_z_delta_m": 0.010547410429870327
+  },
+  {
+    "run": "U_priority_native12250_run",
+    "samples": 13,
+    "window_s": [
+      10.425000000358862,
+      10.485000000371086
+    ],
+    "lid_delta_rad": 0.004640782854382908,
+    "backwall_delta_rad": 0.002941198930220046,
+    "base_z_delta_m": 0.0009786272101031945
+  },
+  {
+    "run": "press_admittance_execution13165_run",
+    "samples": 120,
+    "window_s": [
+      10.490000000372104,
+      11.085000000371775
+    ],
+    "lid_delta_rad": -0.01609037163481189,
+    "backwall_delta_rad": -0.010160741266288076,
+    "base_z_delta_m": -0.004575724326520175
+  },
+  {
+    "run": "receiving_lead_execution13235_run",
+    "samples": 120,
+    "window_s": [
+      11.090000000371772,
+      11.685000000371442
+    ],
+    "lid_delta_rad": 0.01919741882119702,
+    "backwall_delta_rad": 0.02429278796278911,
+    "base_z_delta_m": -0.015760404685376733
+  },
+  {
+    "run": "press_followthrough13270_run",
+    "samples": 120,
+    "window_s": [
+      11.69000000037144,
+      12.28500000037111
+    ],
+    "lid_delta_rad": -0.03590328234265433,
+    "backwall_delta_rad": 0.015211664626590737,
+    "base_z_delta_m": -0.0004961434555454391
+  },
+  {
+    "run": "projected_progress13296_run",
+    "samples": 120,
+    "window_s": [
+      12.290000000371107,
+      12.885000000370777
+    ],
+    "lid_delta_rad": -0.05866705348867665,
+    "backwall_delta_rad": 0.028640819105247406,
+    "base_z_delta_m": -0.003049080187695133
+  },
+  {
+    "run": "ingress_execution13345_run",
+    "samples": 120,
+    "window_s": [
+      12.890000000370774,
+      13.485000000370444
+    ],
+    "lid_delta_rad": 0.058757666993555724,
+    "backwall_delta_rad": 0.055059615163688846,
+    "base_z_delta_m": 0.0006991139627591375
+  },
+  {
+    "run": "lower_ingress13355_run",
+    "samples": 120,
+    "window_s": [
+      13.490000000370442,
+      14.085000000370112
+    ],
+    "lid_delta_rad": -0.04172127018270988,
+    "backwall_delta_rad": 0.058651940477667086,
+    "base_z_delta_m": -0.0024490963377836045
+  },
+  {
+    "run": "native_corrected_execution13390_run",
+    "samples": 120,
+    "window_s": [
+      14.09000000037011,
+      14.68500000036978
+    ],
+    "lid_delta_rad": -0.017476309783059085,
+    "backwall_delta_rad": 0.061750770887925244,
+    "base_z_delta_m": -0.0012040531071359772
+  },
+  {
+    "run": "continuous_thumb_execution13535_run",
+    "samples": 360,
+    "window_s": [
+      14.690000000369777,
+      16.485000000369645
+    ],
+    "lid_delta_rad": -0.001584362759466551,
+    "backwall_delta_rad": -0.06917543610513155,
+    "base_z_delta_m": -0.0017233965487771369
+  },
+  {
+    "run": "thumb_press_execution13560_run",
+    "samples": 360,
+    "window_s": [
+      16.49000000036965,
+      18.285000000371845
+    ],
+    "lid_delta_rad": -0.0008635314146886175,
+    "backwall_delta_rad": 0.13352405625620012,
+    "base_z_delta_m": -0.007667522395111551
+  },
+  {
+    "run": "native_loaded_U_execution13631_run",
+    "samples": 260,
+    "window_s": [
+      18.29000000037185,
+      19.585000000373434
+    ],
+    "lid_delta_rad": 0.00017811573841838846,
+    "backwall_delta_rad": 0.01215934208490288,
+    "base_z_delta_m": 0.004716526129190601
+  },
+  {
+    "run": "receiving_attempt14259_run",
+    "samples": 480,
+    "window_s": [
+      19.59000000037344,
+      21.985000000376367
+    ],
+    "lid_delta_rad": 0.002128907968148658,
+    "backwall_delta_rad": -0.06848581449649549,
+    "base_z_delta_m": -0.008710068174982613
+  },
+  {
+    "run": "receiving_continuation14440_run",
+    "samples": 240,
+    "window_s": [
+      21.990000000376373,
+      23.185000000377833
+    ],
+    "lid_delta_rad": -0.0016713447413958527,
+    "backwall_delta_rad": 0.02400481034278079,
+    "base_z_delta_m": 0.0024216152284819575
+  },
+  {
+    "run": "receiving_handoff14603_run",
+    "samples": 480,
+    "window_s": [
+      23.19000000037784,
+      25.585000000380766
+    ],
+    "lid_delta_rad": 0.0011517978926772199,
+    "backwall_delta_rad": -0.01933402522364136,
+    "base_z_delta_m": -0.004693439301802424
+  },
+  {
+    "run": "table_execution14888_run",
+    "samples": 480,
+    "window_s": [
+      25.590000000380773,
+      27.9850000003837
+    ],
+    "lid_delta_rad": -0.0011906747645732685,
+    "backwall_delta_rad": 0.027614358827085628,
+    "base_z_delta_m": 0.008489092900116235
+  },
+  {
+    "run": "supported_execution15017_run",
+    "samples": 480,
+    "window_s": [
+      27.990000000383706,
+      30.385000000386633
+    ],
+    "lid_delta_rad": -0.0006115005542452756,
+    "backwall_delta_rad": 0.047376263107539174,
+    "base_z_delta_m": -0.0004214749229920489
+  },
+  {
+    "run": "ingress_execution15111_run",
+    "samples": 480,
+    "window_s": [
+      30.39000000038664,
+      32.78500000038677
+    ],
+    "lid_delta_rad": 0.0008856280510430303,
+    "backwall_delta_rad": 0.1605019752554966,
+    "base_z_delta_m": 0.00024788823311264196
+  },
+  {
+    "run": "rollover_contact17003_run",
+    "samples": 481,
+    "window_s": [
+      32.79000000038676,
+      35.19000000038117
+    ],
+    "lid_delta_rad": -0.00010732112346492628,
+    "backwall_delta_rad": -0.005961319741194959,
+    "base_z_delta_m": 0.00011098646420705516
+  },
+  {
+    "run": "connected_manual_actual17824_run",
+    "samples": 801,
+    "window_s": [
+      35.19500000038116,
+      39.195000000371834
+    ],
+    "lid_delta_rad": -0.001891443324399028,
+    "backwall_delta_rad": -0.029433343544032375,
+    "base_z_delta_m": 0.004779914516002265
+  },
+  {
+    "run": "late_flat_actual17893_run",
+    "samples": 801,
+    "window_s": [
+      39.20000000037182,
+      43.2000000003625
+    ],
+    "lid_delta_rad": 0.001424115083418942,
+    "backwall_delta_rad": -0.037889059521108104,
+    "base_z_delta_m": -0.0036750830220269592
+  },
+  {
+    "run": "thumb_withdraw_actual17962_run",
+    "samples": 801,
+    "window_s": [
+      43.20500000036249,
+      47.20500000035317
+    ],
+    "lid_delta_rad": 0.0007065269147901454,
+    "backwall_delta_rad": -0.009937877476941193,
+    "base_z_delta_m": -0.002105171368678299
+  },
+  {
+    "run": "manual_closed_ear_actual18085_run",
+    "samples": 794,
+    "window_s": [
+      47.210000000353155,
+      51.175000000343914
+    ],
+    "lid_delta_rad": 5.0372204788068364e-05,
+    "backwall_delta_rad": -0.02135620139768646,
+    "base_z_delta_m": -0.0011010232743674242
+  },
+  {
+    "run": "table_setdown_actual18101_run",
+    "samples": 401,
+    "window_s": [
+      51.1800000003439,
+      53.18000000033924
+    ],
+    "lid_delta_rad": 0.005166956200021028,
+    "backwall_delta_rad": 0.0001921491330725278,
+    "base_z_delta_m": -0.011576404085368613
+  },
+  {
+    "run": "right_reorientation_actual18182_run",
+    "samples": 601,
+    "window_s": [
+      53.18500000033923,
+      56.18500000033224
+    ],
+    "lid_delta_rad": -0.00017690436756742645,
+    "backwall_delta_rad": 0.0040827845132598295,
+    "base_z_delta_m": -0.00013052791736802016
+  },
+  {
+    "run": "compact_free_arm_actual18255_run",
+    "samples": 1601,
+    "window_s": [
+      56.190000000332226,
+      64.19000000031494
+    ],
+    "lid_delta_rad": -0.000597559659963387,
+    "backwall_delta_rad": -4.680031897130732e-06,
+    "base_z_delta_m": 0.0011771014568334737
+  },
+  {
+    "run": "coordinated_setdown_actual18333_run",
+    "samples": 1601,
+    "window_s": [
+      64.19500000031496,
+      72.19500000035316
+    ],
+    "lid_delta_rad": 0.015845374496362252,
+    "backwall_delta_rad": 0.011551168508870946,
+    "base_z_delta_m": -0.02941565596661465
+  },
+  {
+    "run": "table_received_actual18415_run",
+    "samples": 1001,
+    "window_s": [
+      72.20000000035319,
+      77.20000000037706
+    ],
+    "lid_delta_rad": 0.02201560425289034,
+    "backwall_delta_rad": 0.017739312908177096,
+    "base_z_delta_m": -0.037029652829762366
+  },
+  {
+    "run": "left_unload_actual18484_run",
+    "samples": 401,
+    "window_s": [
+      77.20500000037708,
+      79.20500000038663
+    ],
+    "lid_delta_rad": -2.6082508569919005e-05,
+    "backwall_delta_rad": -9.869654126259952e-05,
+    "base_z_delta_m": -4.42012437663797e-05
+  },
+  {
+    "run": "task_relevant_entry_actual18601_run",
+    "samples": 801,
+    "window_s": [
+      79.21000000038666,
+      83.21000000040576
+    ],
+    "lid_delta_rad": -2.235841987049958e-05,
+    "backwall_delta_rad": -0.00011322496590993048,
+    "base_z_delta_m": -1.9995636444997155e-05
+  },
+  {
+    "run": "moment_driven_lid_actual18616_run",
+    "samples": 401,
+    "window_s": [
+      83.21500000040578,
+      85.21500000041533
+    ],
+    "lid_delta_rad": 0.2552895288839865,
+    "backwall_delta_rad": 0.08482761759910473,
+    "base_z_delta_m": 0.00019015717827719893
+  },
+  {
+    "run": "continuing_lid_actual18631_run",
+    "samples": 451,
+    "window_s": [
+      85.22000000041535,
+      87.4700000004261
+    ],
+    "lid_delta_rad": 0.7763679733519069,
+    "backwall_delta_rad": -0.004334512048366879,
+    "base_z_delta_m": -0.00029204766796554006
+  }
+]

@@ -1,0 +1,103 @@
+{
+ "camera": {
+  "pass": 0
+ },
+ "materials": [
+  [
+   "^/platform$",
+   {
+    "name": "Grey stand block",
+    "rgba": [
+     0.2,
+     0.21,
+     0.24
+    ],
+    "rough": 0.6
+   }
+  ],
+  [
+   "^/sheet0$",
+   {
+    "name": "Card white",
+    "rgba": [
+     0.93,
+     0.92,
+     0.88
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/sheet1$",
+   {
+    "name": "Card pale blue",
+    "rgba": [
+     0.8,
+     0.87,
+     0.94
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/sheet2$",
+   {
+    "name": "Card pale green",
+    "rgba": [
+     0.86,
+     0.91,
+     0.84
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/sheet3$",
+   {
+    "name": "Card pale peach",
+    "rgba": [
+     0.95,
+     0.88,
+     0.82
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/sheet4$",
+   {
+    "name": "Card pale lilac",
+    "rgba": [
+     0.88,
+     0.87,
+     0.93
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ],
+  [
+   "^/sheet5$",
+   {
+    "name": "Card pale yellow",
+    "rgba": [
+     0.93,
+     0.92,
+     0.8
+    ],
+    "rough": 0.8,
+    "sheen": 0.2
+   }
+  ]
+ ],
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "n_passes": 3
+}

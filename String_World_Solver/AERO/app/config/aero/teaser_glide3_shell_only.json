@@ -1,0 +1,217 @@
+{
+  "_comment": "S5 Task 4c's shell-only validation of the glide3 throw (S4 sec. 4 item 3 with the clip plane on the stage): the staged scene without its air and coupling sections; the glide3 throw (S5 Task 4c; the glide2 throw 0.5 m to the +y side of the jet's axis, doc/aero-s4-teaser.md sec. 6.6): the pinch frame held at (0.85, 1.5, 1.15) m from 0.5 s, a 0.5 m thrust of 0.35 s that also rises 0.1 m, released at release_time 1.05 s at 2.8 m/s ALONG THE NOSE, (2.7893, 0, 0.2440) m/s, 5 deg above the horizon with the plane pitched 5 deg nose-up, from (1.35, 1.5, 1.25) m, 0.25 m above the jet's axis and 0.5 m beside it, on the +y side (the jet's axis is y = 1 m); the floor plane at z = 0.0625 m; 2000 frames of 0.001 s, cs_run's step: at the release speed the held strip moves 2.8 mm per step (0.56 of the mesh's 5 mm edge); 2.5 ms steps (1.4 edges at 2.8 m/s) snapped the keel crease ahead of the strip through at 1.8 to 2.1 m/s in two plane-only thrust tests, S4's F2 over again (at 5 ms, 1.1 edges at 1.5 m/s). The stage (S5 Task 1): static colliders after the right hand, hand_left, dryer, table, block (hand_meta_glide3.json scene.static_colliders; no motion), the table a box mesh with its top at z = 0.4063 m; the arms are only drawn. The right arm's base stands on a block on the table (S5 Task 4b), the collider \"block\": a box mesh under the base, 0.2 x 0.2 x 0.15 m, z 0.4063 to 0.5563 m. The plane carries a nose clip of 1.94 g (S5 Task 2): the body's mass_scale puts the factor 8.55821 on its 302 triangles within 40 mm of the nose in 60 ranges, so that its centre of mass is at 40.0 % of the length from the nose instead of 52.0 % (tool/plane/gen_teaser_scene.py --clip-mass). Written by tool/plane/gen_teaser_scene.py from asset/aero/plane_a4.json and hand_meta_glide3.json; regenerate rather than edit.",
+  "simulation": {
+    "dt": 0.001,
+    "frames": 2000,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s5/teaser_glide3_shell_only",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.0001,
+    "epsilon": 0.001,
+    "K_min": 6,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 0
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 3.162e-05,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12,
+      "batched": true
+    },
+    "early_accept_velocity_tol": 0.0,
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 1e-08,
+    "max_iters": 10000,
+    "check_interval": 8,
+    "graph": true,
+    "fused": true,
+    "fused_max_rows": 65536
+  },
+  "materials": {
+    "paper": {
+      "model": "cloth_stvk",
+      "mu_mem": 76923.07692307692,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.0001,
+      "k_bend": 0.000915750915750916
+    }
+  },
+  "bodies": [
+    {
+      "name": "plane",
+      "type": "cloth",
+      "file": "aero/plane_a4.obj",
+      "material": "paper",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.7011174428396652, 1.5, 1.0459999999999998],
+      "initial_velocity": [0.0, 0.0, 0.0],
+      "thickness": 5e-05,
+      "friction": 0.3,
+      "self_collision": true,
+      "dirichlet": [
+        {
+          "select": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610, 1611, 1612],
+          "motion": {
+            "type": "keyframes",
+            "file": "aero/plane_held_glide3_kf.npy",
+            "substeps": 5
+          },
+          "release_time": 1.05
+        }
+      ],
+      "mass_scale": [
+        [0, 2, 8.55820782309846],
+        [5, 6, 8.55820782309846],
+        [20, 20, 8.55820782309846],
+        [43, 1, 8.55820782309846],
+        [94, 11, 8.55820782309846],
+        [199, 9, 8.55820782309846],
+        [336, 10, 8.55820782309846],
+        [460, 2, 8.55820782309846],
+        [587, 1, 8.55820782309846],
+        [639, 2, 8.55820782309846],
+        [765, 1, 8.55820782309846],
+        [767, 1, 8.55820782309846],
+        [770, 10, 8.55820782309846],
+        [806, 3, 8.55820782309846],
+        [2417, 17, 8.55820782309846],
+        [2480, 4, 8.55820782309846],
+        [2488, 14, 8.55820782309846],
+        [2504, 2, 8.55820782309846],
+        [2510, 2, 8.55820782309846],
+        [2514, 13, 8.55820782309846],
+        [2548, 1, 8.55820782309846],
+        [2566, 1, 8.55820782309846],
+        [2568, 1, 8.55820782309846],
+        [2605, 3, 8.55820782309846],
+        [2610, 3, 8.55820782309846],
+        [2737, 2, 8.55820782309846],
+        [2741, 1, 8.55820782309846],
+        [2744, 1, 8.55820782309846],
+        [2780, 3, 8.55820782309846],
+        [2817, 4, 8.55820782309846],
+        [2859, 2, 8.55820782309846],
+        [2864, 6, 8.55820782309846],
+        [2879, 20, 8.55820782309846],
+        [2902, 1, 8.55820782309846],
+        [2953, 11, 8.55820782309846],
+        [3058, 9, 8.55820782309846],
+        [3195, 10, 8.55820782309846],
+        [3319, 2, 8.55820782309846],
+        [3446, 1, 8.55820782309846],
+        [3498, 2, 8.55820782309846],
+        [3624, 1, 8.55820782309846],
+        [3626, 1, 8.55820782309846],
+        [3629, 10, 8.55820782309846],
+        [3665, 3, 8.55820782309846],
+        [5276, 17, 8.55820782309846],
+        [5339, 4, 8.55820782309846],
+        [5347, 14, 8.55820782309846],
+        [5363, 2, 8.55820782309846],
+        [5369, 2, 8.55820782309846],
+        [5373, 13, 8.55820782309846],
+        [5407, 1, 8.55820782309846],
+        [5425, 1, 8.55820782309846],
+        [5427, 1, 8.55820782309846],
+        [5464, 3, 8.55820782309846],
+        [5469, 3, 8.55820782309846],
+        [5596, 2, 8.55820782309846],
+        [5600, 1, 8.55820782309846],
+        [5603, 1, 8.55820782309846],
+        [5639, 3, 8.55820782309846],
+        [5676, 4, 8.55820782309846]
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "hand_right",
+      "type": "tri",
+      "file": "aero/hand_right_glide3.obj",
+      "thickness": 0.0,
+      "friction": 0.5,
+      "motion": {
+        "type": "keyframes",
+        "file": "aero/hand_right_glide3_kf.npy",
+        "substeps": 20
+      }
+    },
+    {
+      "name": "hand_left",
+      "type": "tri",
+      "file": "aero/hand_left.obj",
+      "thickness": 0.0,
+      "friction": 0.5
+    },
+    {
+      "name": "dryer",
+      "type": "tri",
+      "file": "aero/dryer.obj",
+      "thickness": 0.0,
+      "friction": 0.5
+    },
+    {
+      "name": "table",
+      "type": "tri",
+      "file": "aero/table_top.obj",
+      "thickness": 0.0,
+      "friction": 0.5
+    },
+    {
+      "name": "block",
+      "type": "tri",
+      "file": "aero/block_glide3.obj",
+      "thickness": 0.0,
+      "friction": 0.5
+    }
+  ],
+  "planes": [
+    {
+      "point": [0.0, 0.0, 0.0625],
+      "normal": [0.0, 0.0, 1.0],
+      "friction": 0.5
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": false,
+    "debug_check_penetration": true
+  }
+}

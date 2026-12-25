@@ -1,0 +1,43 @@
+{
+ "objects": {
+  "board_strip": [
+   0,
+   56
+  ],
+  "brass_plate_l": [
+   56,
+   4060
+  ],
+  "brass_plate_r": [
+   4060,
+   8064
+  ],
+  "brass_discs_pins": [
+   8064,
+   15208
+  ],
+  "wood_column_ring": [
+   15208,
+   15592
+  ],
+  "wood_capital_ring": [
+   15592,
+   15976
+  ],
+  "wood_crown": [
+   15976,
+   16424
+  ],
+  "dark_pedals": [
+   16424,
+   16816
+  ],
+  "wood_body": [
+   16816,
+   25511
+  ]
+ },
+ "body_watertight": false,
+ "n_vertices": 25511,
+ "union": true
+}

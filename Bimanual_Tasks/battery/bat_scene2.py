@@ -1,0 +1,88 @@
+"""Battery task v2 (bimanual) scene dict without hands: battery (free tet), spring plate (free tet, 4 springs to the box's back wall), box
+(ONE free stiff tet body incl. snap tabs and handle; held by the left hand), static colliders: the battery's cradle and the box's pedestal.
+Frames: the NOMINAL box frame = bat_geom's compartment frame placed at ORIGIN (world, m) = where the box is after the left hand has lifted
+it by LIFT. At t = 0 the box stands on the pedestal LIFT lower, moved by the HIDDEN offset (dx, dy) and yaw (deg, about z through the
+seated battery's centre)."""
+import os
+import numpy as np
+import bat_geom as G, bat_box as BX
+from bat_scene import solver_block, D_HAT
+ORIGIN = np.array([-0.05, 0.32, 0.12])
+LIFT = 0.012
+C_YAW = np.array([0.5 * (G.X_P0 - G.SEAT_C + G.X_W), 0, 0])
+
+
+def box_start(P, off=(0, 0), yaw=0.0):
+    """box frame (m) -> world at t = 0 (on the pedestal, hidden offset/yaw)."""
+    return (np.asarray(P) - C_YAW) @ G.rot_z(yaw).T + C_YAW + ORIGIN + np.array([off[0], off[1], -LIFT])
+
+
+def make_scene(scene_dir, bat_pts_w, off=(0, 0), yaw=0.0, k_scale=1.0, lip_scale=1.0, mu_bc=0.3, extra_w=(), **sol):
+    """bat_pts_w: battery vertices at t = 0 (world m). extra_w: static colliders [(name, V world m, F)]."""
+    os.makedirs(scene_dir, exist_ok=True)
+    Vb, Tb = G.battery_mesh(); Vp, Tp = G.plate_mesh(); Vx, Tx, dx_ = BX.box_mesh(lip_scale)
+    W = lambda P: box_start(P, off, yaw)
+    base = {"move_to_origin": False, "scale": [1, 1, 1], "rotation": [0, 0, 0], "translation": [0, 0, 0], "initial_velocity": [0, 0, 0], "thickness": 0.0, "self_collision": False}
+    G.write_msh(os.path.join(scene_dir, "battery.msh"), bat_pts_w, Tb); G.write_msh(os.path.join(scene_dir, "plate.msh"), W(Vp), Tp); G.write_msh(os.path.join(scene_dir, "box.msh"), W(Vx), Tx)
+    np.save(os.path.join(scene_dir, "battery_rest_local.npy"), Vb); np.save(os.path.join(scene_dir, "box_rest_local.npy"), Vx); np.save(os.path.join(scene_dir, "box_rigid_idx.npy"), dx_["rigid"]); np.save(os.path.join(scene_dir, "box_lip_idx.npy"), dx_["lip"])
+    for nm, V, T in (("battery", Vb, Tb), ("plate", Vp, Tp), ("box", Vx, Tx)): G.write_obj(os.path.join(scene_dir, nm + "_surface_local.obj"), V, G.surface_tris(T))
+    bodies = [{"name": "battery", "type": "tet", "file": os.path.join(scene_dir, "battery.msh"), "material": "battery", **base, "friction": 0.3},
+              {"name": "plate", "type": "tet", "file": os.path.join(scene_dir, "plate.msh"), "material": "plate", **base, "friction": 0.1},
+              {"name": "box", "type": "tet", "file": os.path.join(scene_dir, "box.msh"), "material": "box", **base, "friction": 0.5}]
+    colliders = []
+    for nm, Ve, Fe in extra_w:
+        G.write_obj(os.path.join(scene_dir, nm + ".obj"), Ve, Fe)
+        colliders.append({"name": nm, "type": "tri", "file": os.path.join(scene_dir, nm + ".obj"), "thickness": 0.0, "friction": 0.3, "scale": [1, 1, 1], "rotation": [0, 0, 0], "translation": [0, 0, 0]})
+    # spring plate: 4 springs from the plate's back face to the box's back wall front face (rest length = initial distance: no preload)
+    # v2c: 4 straight springs (along x) + 4 springs crossing in y (the plate's lateral / roll stiffness: with straight springs only the free
+    # plate in the hand-held box rolled over in the V-groove, v4n). Stiffnesses chosen so that the plate's x stiffness is K_TOT x k_scale.
+    springs = []; Wx = W(Vx); Vpw = W(Vp)
+    def anchor_b(y, z): return int(np.argmin(np.linalg.norm(Vx - np.array([BX.XBW1, y, z]), axis=1)))
+    pairs = []
+    for y in (-0.009, 0.009):
+        for z in (G.GAP_F + 0.004, G.GAP_F + 0.022):
+            pairs.append(((y, z), (y, z), "s")); pairs.append(((y, z), (-y, z), "c"))
+    geo = []
+    for (ya, za), (yb, zb), kind in pairs:
+        aw = W(np.array([[G.X_P0 - G.PLATE_T, ya, za]]))[0]; ia = int(np.argmin(np.linalg.norm(Vpw - aw, axis=1))); ib = anchor_b(yb, zb); d = Wx[ib] - Vpw[ia]
+        geo.append((ia, ib, kind, d))
+    cx = np.mean([(d[0] / np.linalg.norm(d)) ** 2 for ia, ib, kind, d in geo if kind == "c"])
+    k_c = 100.0 * k_scale; k_s = (G.K_TOT * k_scale - 4 * cx * k_c) / 4.0
+    for ia, ib, kind, d in geo:
+        springs.append({"a": {"body": "plate", "vertex": ia}, "b": {"body": "box", "vertex": ib}, "stiffness": float(k_s if kind == "s" else k_c), "rest_length": float(np.linalg.norm(d)), "damping": 0.2})
+    mats = {"battery": {"model": "NH", "E": G.E_BAT, "nu": 0.3, "density": G.DENS_BAT}, "plate": {"model": "NH", "E": G.E_PLATE, "nu": 0.3, "density": G.DENS_PLATE},
+            "box": {"model": "NH", "E": BX.E_BOX, "nu": 0.3, "density": BX.DENS_BOX}}
+    excl = [["plate", c["name"]] for c in colliders]
+    fr = [["battery", "box", mu_bc], ["battery", "plate", 0.3], ["plate", "box", 0.2]] + [["battery", c["name"], 0.3] for c in colliders] + [["box", c["name"], 0.5] for c in colliders]
+    cfg = {"_comment": "Battery into a hand-held box (battery/, v2 bimanual). Generated by bat_scene2.py, outside the repository.",
+           "simulation": {"gravity": [0, 0, -9.81], "abort_after_capped_steps": 20}, "materials": mats, "bodies": bodies, "colliders": colliders,
+           "springs": springs, "contact_table": {"exclude": excl, "friction": fr}, **solver_block(**sol)}
+    info = dict(origin=list(map(float, ORIGIN)), lift=LIFT, off=list(map(float, off)), yaw=float(yaw), k_scale=float(k_scale), lip_scale=float(lip_scale), tab_t_mm=1e3 * dx_["tab_t"],
+                n_battery=len(Vb), n_plate=len(Vp), n_box=len(Vx), m_battery=float(G.tet_volumes(Vb, Tb).sum() * G.DENS_BAT), m_box=float(G.tet_volumes(Vx, Tx).sum() * BX.DENS_BOX), scene_dir=scene_dir, k_tot=G.K_TOT * k_scale)
+    return cfg, info
+
+
+def slices(info):
+    o = 0; out = {}
+    for nm in ("battery", "plate", "box"): n = info["n_" + nm]; out[nm] = slice(o, o + n); o += n
+    return out
+
+
+def truth(X, info, cache={}):
+    """Battery pose in the box's frame (rigid fit of the box's floor/handle-top vertices): seated = both end centres within 1.5 mm of the
+    seated height (below the lips), |y| < 1.2 mm, tilt < 2 deg, + end within 2.5 mm of the post. Also the box pose (world) and lip opening."""
+    key = info["scene_dir"]
+    if key not in cache:
+        cache[key] = (np.load(os.path.join(key, "battery_rest_local.npy")), np.load(os.path.join(key, "box_rest_local.npy")), np.load(os.path.join(key, "box_rigid_idx.npy")), np.load(os.path.join(key, "box_lip_idx.npy")))
+    Vb, Vx, rig, lip = cache[key]; sl = slices(info); Xx = X[sl["box"]]
+    Rx, tx = G.rigid_fit(Vx[rig], Xx[rig])                                   # box frame -> world
+    Lb = (X[sl["battery"]] - tx) @ Rx                                        # battery in the box frame
+    Rb, tb = G.rigid_fit(Vb, Lb); e_m = tb; e_p = Rb @ [G.L_B, 0, 0] + tb; ax = (e_p - e_m) / np.linalg.norm(e_p - e_m)
+    tilt = float(np.degrees(np.arcsin(np.clip(ax[2], -1, 1)))); yaw = float(np.degrees(np.arctan2(ax[1], ax[0])))
+    dz = [float(e_m[2] - G.C_Z), float(e_p[2] - G.C_Z)]; dy = [float(e_m[1]), float(e_p[1])]
+    seated = bool(max(dz) < 1.5e-3 and max(abs(v) for v in dy) < 1.2e-3 and abs(tilt) < 2.0 and e_p[0] > G.X_W - 2.5e-3)
+    Ll = (Xx[lip] - tx) @ Rx; lip_open = float(1e3 * (np.abs(Ll[:, 1]) - np.abs(Vx[lip, 1])).mean())
+    box_pitch = float(np.degrees(np.arcsin(np.clip(Rx[2, 0], -1, 1)))); box_roll = float(np.degrees(np.arctan2(Rx[2, 1], Rx[2, 2]))); box_yaw = float(np.degrees(np.arctan2(Rx[1, 0], Rx[0, 0])))
+    Lp = (X[sl["plate"]] - tx) @ Rx
+    return dict(seated=seated, minus_end=e_m.tolist(), plus_end=e_p.tolist(), dz_mm=[1e3 * v for v in dz], dy_mm=[1e3 * v for v in dy], tilt=tilt, yaw=yaw,
+                plus_gap_to_post_mm=float(1e3 * (G.X_W - e_p[0])), lip_open_mm=lip_open, box_pos=tx.tolist(), box_rpy=[box_roll, box_pitch, box_yaw], plate_x_mm=float(1e3 * Lp[:, 0].max()))

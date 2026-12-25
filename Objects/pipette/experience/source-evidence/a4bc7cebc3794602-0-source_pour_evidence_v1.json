@@ -1,0 +1,298 @@
+{
+  "candidate_id": "pipette_source_full_review_v1",
+  "comparisons": [
+    {
+      "bytes": 5106,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/actual_phase_recovery_plunger_v1.json",
+      "role": "evidence",
+      "sha256": "4640969b014f1086cd87a671dc5ff5c90e2974b2ec07dde6f174fdb53b531dd2"
+    },
+    {
+      "bytes": 5143,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/actual_phase_recovery_plunger_matched_checkpoint_v1.json",
+      "role": "evidence",
+      "sha256": "c1096524242a0acd3e7196fb86461520d632c38a186b056cb5e2ef0b2bc73f94"
+    },
+    {
+      "bytes": 13272,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/plunger_repeatability_contrasts_v1.json",
+      "role": "evidence",
+      "sha256": "e244bff16a2b8776a2e1f10a2fadf05fef8b665b6213be0c981c1724bf0892c3"
+    },
+    {
+      "bytes": 5043,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/actual_phase_recovery_pour_v1.json",
+      "role": "evidence",
+      "sha256": "b1cf1cd28c0146db3d9956d2a4530868ba5773d19c47820f353fb9012bbdfb79"
+    },
+    {
+      "bytes": 4046,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/actual_phase_recovery_pour_observables_v1.json",
+      "role": "evidence",
+      "sha256": "096065719d35ff878695adb661088b9dcef67f047a63c797a0a1740d7f649173"
+    },
+    {
+      "bytes": 2476,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/inlet_time_refinement_v1.json",
+      "role": "evidence",
+      "sha256": "5df5e805bcdae43f232b6b38aa7086fcc2c523169bd28bbb121f873f678d29ea"
+    },
+    {
+      "bytes": 8880,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/mls_wet_refinement_v1.json",
+      "role": "evidence",
+      "sha256": "e25ba3a150e10a1d0a66cf86c74d0122c02c83b221e4ca57349f1211abed851f"
+    },
+    {
+      "bytes": 2256,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/mls_static_grid_assessment_v1.json",
+      "role": "evidence",
+      "sha256": "dcb8e0e681df012d21f957f68657ca1435520007586622e7d9e8283eebee26ac"
+    },
+    {
+      "bytes": 17292,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/recovery_repeat_assessment_v1.json",
+      "role": "evidence",
+      "sha256": "8e4572baccd5845a2c0dd995d86964493fe66333ae132c7344fcdda0cfd79483"
+    }
+  ],
+  "core": [
+    {
+      "bytes": 3861,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "30a5dca39b197fe4a465b3cdf91e445e5b13126bc8afe1e4ccfde076c3ac32ea"
+    },
+    {
+      "bytes": 1415,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/recovery_lineage.json",
+      "role": "evidence",
+      "sha256": "b0144c4402f6480030b8b01e76a28630fe754153eada29d9ab6cbbe1911e8fcc"
+    },
+    {
+      "bytes": 159974,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/run.json",
+      "role": "evidence",
+      "sha256": "e9f8d8f4760581b1fa6a0823bc46578c6b97fff1a9f7e5efff2f82b36e75c745"
+    },
+    {
+      "bytes": 4404,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/result.json",
+      "role": "evidence",
+      "sha256": "7e9f3cb018ab41a3e4d7a080db5dead32e6eded86ce9480a2880e5a70d186256"
+    },
+    {
+      "bytes": 16304,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_full_chain_checks_v1.json",
+      "role": "evidence",
+      "sha256": "2408ceac777d1538da6a0d0e4ba06055bb4c61bf761a6db71d9ac4664351a202"
+    },
+    {
+      "bytes": 24251,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_pour_hold_checks_v1.json",
+      "role": "evidence",
+      "sha256": "cc0a65f88a4a3d44a7230c0f4f5c4b31a4fe0240f913056b7517f508348d4480"
+    },
+    {
+      "bytes": 779130,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_spatial_checks_v1.json",
+      "role": "evidence",
+      "sha256": "0f70d45de56f6968c5d5eb087757b981daaecab039aee38d7ac029e6821f9ca6"
+    },
+    {
+      "bytes": 3954,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/reaction_transport_checks_v1.json",
+      "role": "evidence",
+      "sha256": "3f11c1f5a60a38bce7bd7ab3719213c455f6d1ddbd5e256bc50b8efb1a5524b9"
+    },
+    {
+      "bytes": 3903,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/policy_continuity_check_v1.json",
+      "role": "evidence",
+      "sha256": "41e2c0d7949c98b9836f62320d0a969da9227ccc9a121bb0deb5b101ef479fa5"
+    },
+    {
+      "bytes": 1466,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/local_import_identity_v1.json",
+      "role": "evidence",
+      "sha256": "dc90ee2db35c037a9ca4695e2403898dd30dcae5754f5bad7b80342a8092fa77"
+    },
+    {
+      "bytes": 5301,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_return_location_diagnosis_v1.json",
+      "role": "evidence",
+      "sha256": "5454f978cf7100875731b22a34c464c43d067e6228dd1caf876b9f5484609879"
+    },
+    {
+      "bytes": 9321,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/free_stream_obstacle_query_v1.json",
+      "role": "evidence",
+      "sha256": "8f6f8d04c3c9290f9f3169bd8ea21913dab2d122169708553f6a724654ebbe55"
+    },
+    {
+      "bytes": 7447,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/main_visual_review_v1.json",
+      "role": "evidence",
+      "sha256": "ac3169bbd633e9f11f576108cc6cc24e016dbbf338e9cb3ea5704d16659ac8aa"
+    },
+    {
+      "bytes": 5063,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/full_task_candidate_decor_batch_v1_render_identity.json",
+      "role": "evidence",
+      "sha256": "9cd5d799da69b2a0180746a50f834da8134f40a5818f759c58644f2008cf9d69"
+    },
+    {
+      "bytes": 1268079,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/full_task_candidate_decor_batch_v1_frame_map.json",
+      "role": "evidence",
+      "sha256": "23f7795368108651366a4a6ac04e13e93a0dbeb6a8ed223bf86a05d5779db048"
+    },
+    {
+      "bytes": 3787,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_cycle_evidence_v2.json",
+      "role": "evidence",
+      "sha256": "3e07e3660fa08050c193fe8149f9c988afc89d864844ff65af4b0fe592279be0"
+    },
+    {
+      "bytes": 196305,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_cycle_evidence_v2.png",
+      "role": "evidence",
+      "sha256": "6e6d0fdd9fbd0b11d6cd0dd729f157de056e8463916ce9941c1f587598ed1121"
+    },
+    {
+      "bytes": 30319,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_cycle_evidence_v2.pdf",
+      "role": "evidence",
+      "sha256": "a11a42300e68414748175ef22a7933784a8fdbd0f9156d22ddb06a0b545542d6"
+    }
+  ],
+  "failed_full_chain_checks": [
+    "large_source_tube_returned"
+  ],
+  "formal_final_candidate": null,
+  "last_reference_environment": {
+    "bytes": 1204,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/runtime/source_recovery_pour_ref_v1-environment.json",
+    "role": "evidence",
+    "sha256": "1bed0bb444103e781b65e892eaab1279fd81078133c1d3b2a1d5bca1a8a14f96"
+  },
+  "physical_time_window_s": [
+    0,
+    90.53906249829103
+  ],
+  "raw_identity_scope": "Checksums inherited from explicit closed-run audits; local import and final media repair rehashed both complete HDF5 files. This index checks current sizes and binds those audit records; it is not an additional full raw-file rehash.",
+  "reference_event_window_s": [
+    220,
+    243
+  ],
+  "reference_mapping": "Semantic pipetting event association only. No measured cross-clock or pose alignment; subsequent source pouring is a user extension.",
+  "referenced_raw_artifacts": [
+    {
+      "bytes": 4404,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/result.json",
+      "role": "result",
+      "sha256": "7e9f3cb018ab41a3e4d7a080db5dead32e6eded86ce9480a2880e5a70d186256"
+    },
+    {
+      "bytes": 13456,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/final_state.npz",
+      "role": "evidence",
+      "sha256": "169e34b29f928d4f573c1579e28bcfebad7b8af69cbef8b0852c1e52bb06727e"
+    },
+    {
+      "bytes": 5528584831,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/states.h5",
+      "role": "evidence",
+      "sha256": "0eeefb0ade2adc3833244295663d53c8da0d58f869af9fa9099cadde35ad1611"
+    },
+    {
+      "bytes": 3861,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "30a5dca39b197fe4a465b3cdf91e445e5b13126bc8afe1e4ccfde076c3ac32ea"
+    },
+    {
+      "bytes": 1415,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/recovery_lineage.json",
+      "role": "evidence",
+      "sha256": "b0144c4402f6480030b8b01e76a28630fe754153eada29d9ab6cbbe1911e8fcc"
+    },
+    {
+      "bytes": 15644010,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/coupled_final_checkpoint/fluid_state.npz",
+      "role": "result",
+      "sha256": "5fe89e57a5f7723e7b198e121e7a154d13726fd81d05ece2040ccf11451556fa"
+    },
+    {
+      "bytes": 464,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/physics_usage.json",
+      "role": "physics_usage",
+      "sha256": "9b76adf675924cd983a9010405d5f2d8340220fae3aa6c9b07e94a5c5d61f18e"
+    },
+    {
+      "bytes": 13456,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/continuation_start_state.npz",
+      "role": "evidence",
+      "sha256": "39c022e903a4ffc71cd2331e0ec5955aae401aa760bac6c06bc18b9ea4d2259d"
+    },
+    {
+      "bytes": 4657046507,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/fluid_frames.h5",
+      "role": "evidence",
+      "sha256": "c228d34a9b487845d5149ddccc05962abf3ffbdf76abfb094c751aad36d57f0e"
+    },
+    {
+      "bytes": 779130,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/source_spatial_checks_v1.json",
+      "role": "evidence",
+      "sha256": "0f70d45de56f6968c5d5eb087757b981daaecab039aee38d7ac029e6821f9ca6"
+    },
+    {
+      "bytes": 174897317,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/native_timeseries.npz",
+      "role": "evidence",
+      "sha256": "51bc08433a3900ea041d6d692c2f5412c23eb945da7880a0fc748a993e7e7968"
+    },
+    {
+      "bytes": 30283862,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/liquid_timeseries.npz",
+      "role": "evidence",
+      "sha256": "2185fd7e2dacb4547aec78d80771e0cf6024568268ad2cefa9414f488fa4656d"
+    },
+    {
+      "bytes": 263019135,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/contacts.json",
+      "role": "evidence",
+      "sha256": "bdb9f6e77e50a873993a58bb62e4b791f1e0e637c0b08c7dc437b4a6dca5a5ff"
+    },
+    {
+      "bytes": 6091583,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/pour_controller.json",
+      "role": "evidence",
+      "sha256": "f16408c4de2496703250fb9626adea07d35c2fb0f62e5f7642dbc8e6175a3d1f"
+    }
+  ],
+  "run": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1",
+  "schema": 1,
+  "solver_source": {
+    "bytes": 835,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/coupled_pour/v1/solver_source.json",
+    "role": "evidence",
+    "sha256": "cb8e932bde1ff7089e83514db3d45e4e4c3882fdc75f15835c5115671274ffee"
+  },
+  "status": "CLOSED_CANDIDATE_WITH_FAILED_GATES",
+  "task_revision": 18,
+  "utc": "2026-11-15T02:58:08.002169+00:00",
+  "video": {
+    "bytes": 63505261,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_pose_alignment_recovery_v1/full_task_candidate_decor_batch_v1.mp4",
+    "role": "evidence",
+    "sha256": "ae994a19cbdd19225a26d8fc362f9f125bee3c4e475ad3c7c2abc3974e7de3cb"
+  },
+  "writer": {
+    "bytes": 29696,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/finalize_source_pour_review_v1.py",
+    "role": "evidence",
+    "sha256": "e65991c21567354bda1766c9a8c1e1a581eaca8edc969e98db26bedcceffe14b"
+  }
+}

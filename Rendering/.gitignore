@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+unpacked/
+outputs/
+frames/
+*.mp4
+*.avi

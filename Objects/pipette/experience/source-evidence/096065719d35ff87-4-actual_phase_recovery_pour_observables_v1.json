@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "bytes": 3379,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "ef26813bd9a4f758f5a21d2bb357b6703eb4fb4b9643160a13383fbf085b148d"
+    },
+    {
+      "bytes": 13456,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/final_state.npz",
+      "role": "evidence",
+      "sha256": "290c41e8c4e3f9b63e6fa04b00ba561d37b3bb6d8ce737a05d4e0c27f7c497bf"
+    },
+    {
+      "bytes": 15401202,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/coupled_final_checkpoint/fluid_state.npz",
+      "role": "evidence",
+      "sha256": "216597160c4eb921a8297e25e603cef3404f2768ed83fa6e2cb685772abd732a"
+    },
+    {
+      "bytes": 3381,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "0cb1105f87109bd53808787f9cabacfb410cadd63e44ffde4f51a78d28690323"
+    },
+    {
+      "bytes": 13456,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/final_state.npz",
+      "role": "evidence",
+      "sha256": "bfa8e0434d68628446b3f6b93a41ba820ceaf989ceab4b119ace4f2c25286b01"
+    },
+    {
+      "bytes": 15401021,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/coupled_final_checkpoint/fluid_state.npz",
+      "role": "evidence",
+      "sha256": "3f92e1236f99ad80128f637454e534be5164082916743bf7c8e487e5213824ee"
+    }
+  ],
+  "limitations": [
+    "A/B and reference used different physical V100 cards/nodes.",
+    "Region classification is based on reference particle volumes; spatial material-volume errors remain separate.",
+    "Macroscopic inventory similarity cannot override failed microscopic recovery gates."
+  ],
+  "physics_steps": 0,
+  "rows": [
+    {
+      "reference_inventory_uL": {
+        "beaker": 4490.446898180305,
+        "large_tube": 32895.18303500882,
+        "outside_near_table": 0.0,
+        "outside_vessels": 1582.215135902121,
+        "total_spatial": 38967.84506909124
+      },
+      "run": "source_recovery_pour_b_v1",
+      "source_pose": [
+        -0.07641392573441885,
+        0.5303356003115827,
+        0.08087714045828841,
+        0.7006766510018162,
+        0.12353407288502363,
+        0.7027029118426219,
+        -0.00042575253068694903
+      ],
+      "time_s": 72.00006249872942
+    },
+    {
+      "reference_inventory_uL": {
+        "beaker": 4489.477718110772,
+        "large_tube": 32895.425330026206,
+        "outside_near_table": 0.0,
+        "outside_vessels": 1582.94202095427,
+        "total_spatial": 38967.84506909124
+      },
+      "run": "source_recovery_pour_ref_v1",
+      "source_pose": [
+        -0.07641392570069323,
+        0.5303356001938863,
+        0.08087714042910057,
+        0.7006766511271123,
+        0.12353407238431684,
+        0.7027029118058925,
+        -0.0004257522295274042
+      ],
+      "time_s": 72.00006249872942
+    }
+  ],
+  "scope": "Final saved72s state only, while pouring is still in progress; not completed-pour capture accuracy or statistical repeatability.",
+  "source_rotation_difference_deg": 6.860700360388581e-08,
+  "source_translation_difference_mm": [
+    -3.372561951930919e-08,
+    1.1769640817504978e-07,
+    2.9187832706334405e-08
+  ],
+  "split_minus_reference_uL": {
+    "beaker": 0.9691800695327402,
+    "large_tube": -0.24229501738591352,
+    "outside_near_table": 0.0,
+    "outside_vessels": -0.7268850521491004,
+    "total_spatial": 0.0
+  },
+  "status": "DESCRIPTIVE_ORIGINAL_STRICT_GATES_UNCHANGED",
+  "verifier": {
+    "bytes": 3793,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/describe_source_pour_recovery_v1.py",
+    "role": "evidence",
+    "sha256": "4cbfb3834f71779b730e9cb0e9f1ddd96328c5259b70be9cb989ba0702d2bc8e"
+  }
+}

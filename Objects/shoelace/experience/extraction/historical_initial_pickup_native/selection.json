@@ -1,0 +1,40 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 121,
+      "evidence": [
+        {
+          "channel": "A_centerline_length_m",
+          "end_index": 121,
+          "start_index": 0
+        },
+        {
+          "channel": "A_minimum_detF",
+          "end_index": 121,
+          "start_index": 0
+        },
+        {
+          "channel": "B_centerline_length_m",
+          "end_index": 121,
+          "start_index": 0
+        },
+        {
+          "channel": "B_minimum_detF",
+          "end_index": 121,
+          "start_index": 0
+        }
+      ],
+      "observation": "Both strands retain their complete supplied length and deformation diagnostics throughout the initial1.2s attempt.",
+      "participants": [
+        "laceA",
+        "laceB"
+      ],
+      "start_index": 0,
+      "title": "Saved native response during an initial pickup attempt",
+      "why_record": "Keep the beginning-of-task native response and its limitation separately from the later held-draw and release branches.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,135 @@
+{
+  "boundaries": {
+    "observed_scope": "Same latest bomex250_guided_release_v6 run, with two differently sampled observations; not independent repetitions.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "Late stray particles remain; material model uses operator-split coupling and has unresolved full energy/momentum validation."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "actual_tilt",
+        "receiver_partition"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Check receiver capture and material outside the receiver after tilt and settling, alongside grasp and vessel-pose records."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "actual_tilt",
+      "numeric_refs": [
+        {
+          "channel": "tilt_rad",
+          "end_index": 1880,
+          "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 1.832812993923267
+        },
+        {
+          "channel": "pinch_thumb_N",
+          "end_index": 1280,
+          "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+          "start_index": 1280,
+          "statistic": "first",
+          "value": 2.5495782059003167
+        },
+        {
+          "channel": "pinch_index_N",
+          "end_index": 1280,
+          "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+          "start_index": 1280,
+          "statistic": "first",
+          "value": 2.6162044049542246
+        }
+      ],
+      "observation": "Actual tube tilt and retained pinch feedback are recorded during the commanded pour.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "spatial_partition"
+      ],
+      "id": "receiver_partition",
+      "numeric_refs": [
+        {
+          "channel": "receiver_reference_ml",
+          "end_index": 10,
+          "event_id": "event_e8b289fffa69707fe8c1cfd03b8503476f78e1b73ac3ca59d27ab1eb661fe05e",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "receiver_reference_ml",
+          "end_index": 10,
+          "event_id": "event_e8b289fffa69707fe8c1cfd03b8503476f78e1b73ac3ca59d27ab1eb661fe05e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 38.46262188744731
+        }
+      ],
+      "observation": "Most spatial reference volume enters the receiver partition, while some remains outside.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "actual_tilt",
+        "receiver_partition"
+      ],
+      "statement": "A held vessel reaching the pour orientation does not by itself establish complete receiver capture; this run places most, but not all, spatial reference volume inside the beaker region."
+    }
+  ],
+  "id": "pipette_pour_capture_accounting",
+  "name": "Executed tilt and receiver capture are separate",
+  "physical_context": {
+    "interaction": "Grasped vessel pours spatial fluid toward a receiving vessel",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "large_tube",
+            "run_id": "bomex250_guided_release_v6_pour"
+          }
+        ],
+        "meaning": "Native held large tube",
+        "role": "source_vessel"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "beaker",
+            "run_id": "bomex250_guided_release_v6_spatial_partition"
+          }
+        ],
+        "meaning": "BOMEX250mL receiving vessel",
+        "role": "receiver"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "water",
+            "run_id": "bomex250_guided_release_v6_spatial_partition"
+          }
+        ],
+        "meaning": "Spatial MPM reference volumes",
+        "role": "fluid"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Check receiver capture and material outside the receiver after tilt and settling, alongside grasp and vessel-pose records.",
+      "purpose": "diagnose",
+      "when_insufficient": "The geometric partition is a sparse reference-volume query, not measured fill volume or complete spill accounting; it does not establish a generally safe pour angle."
+    }
+  ]
+}

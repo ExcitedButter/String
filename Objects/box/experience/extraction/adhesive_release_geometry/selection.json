@@ -1,0 +1,29 @@
+{
+  "coverage_note": "Original Harness late continuation only; observation, assisted boundary and unassisted alternative are kept separate. No replay or new physics.",
+  "events": [
+    {
+      "end_index": 900,
+      "evidence": [
+        {
+          "channel": "maximum_lid_gap_mm",
+          "end_index": 900,
+          "start_index": 0
+        },
+        {
+          "channel": "glue_position_error_mm",
+          "end_index": 900,
+          "start_index": 0
+        }
+      ],
+      "observation": "The stored rim gap and internal-glue residuals remain small across the recorded final release geometry window.",
+      "participants": [
+        "box"
+      ],
+      "start_index": 0,
+      "title": "Rim geometry during adhesive-assisted release",
+      "why_record": "Preserve the exact assisted boundary when comparing with the unassisted opening response.",
+      "why_window": "Full saved physical episode; geometric samples and force clocks retain their native coverage."
+    }
+  ],
+  "omitted": []
+}

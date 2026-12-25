@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 5700,
+      "evidence": [
+        {
+          "channel": "right_target_N",
+          "end_index": 5700,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad0_N",
+          "end_index": 5700,
+          "start_index": 0
+        },
+        {
+          "channel": "right_pad1_N",
+          "end_index": 5700,
+          "start_index": 0
+        },
+        {
+          "channel": "right_gap_m",
+          "end_index": 5700,
+          "start_index": 0
+        }
+      ],
+      "observation": "During the complete sleeve-handling interval, recorded right-pad compression persists for part of the zero-demand period and changes during subsequent motion.",
+      "participants": [
+        "cloth",
+        "left",
+        "right"
+      ],
+      "start_index": 0,
+      "title": "Zero target with transient loaded cloth contact",
+      "why_record": "Avoid treating a zero commanded load as proof that the tool is separated from cloth.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}
