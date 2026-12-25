@@ -1,0 +1,111 @@
+{
+  "checks": {
+    "fluid_J_within_0_0005": false,
+    "fluid_position_within_5um": false,
+    "fluid_velocity_within_0_005m_s": false,
+    "inherited_native_prefix_exact": true,
+    "native_motor_targets_within_10urad": true,
+    "native_qpos_component_difference_below_1e_5": true,
+    "native_qvel_within_0_005": true,
+    "particle_mass_and_reference_volume_exact": true,
+    "same_execution_lineage": true,
+    "same_fluid_frame_indices_and_times": true,
+    "same_initial_file": true,
+    "same_native_rows_and_times": true,
+    "wall_impulse_component_difference_below_1e_4Ns": true
+  },
+  "differences": {
+    "cumulative_wall_impulse_Ns": 2.921952642702646e-07,
+    "fluid_advection_remainder_fp64": 2.9696849302860137e-08,
+    "fluid_constitutive_J_fp64": 1.258592876595003,
+    "fluid_emitted_reference_volume": 0.0,
+    "fluid_n": 0.0,
+    "fluid_nwall": 0.0,
+    "fluid_particle_C": 11.914458751678467,
+    "fluid_particle_F": 0.03892672061920166,
+    "fluid_particle_F_trial": 0.0389326810836792,
+    "fluid_particle_density": 0.0,
+    "fluid_particle_mass": 0.0,
+    "fluid_particle_selection": 0.0,
+    "fluid_particle_v": 0.026859819889068604,
+    "fluid_particle_vol": 0.0,
+    "fluid_particle_x": 0.001271069049835205,
+    "fluid_regularization_budget": 0.0,
+    "fluid_time": 0.0,
+    "native_ctrl": 1.1444519332215464e-08,
+    "native_final_qvel": 8.08768762328298e-05,
+    "native_integration_state": 2.1806486445508604,
+    "native_qpos": 2.7269491198383704e-08
+  },
+  "evidence": [
+    {
+      "bytes": 3379,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_a_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "e273c3608f7f14a25cfa9dfd794c68e6d2cee179ba9e55144b27437b04390867"
+    },
+    {
+      "bytes": 3379,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "ef26813bd9a4f758f5a21d2bb357b6703eb4fb4b9643160a13383fbf085b148d"
+    },
+    {
+      "bytes": 3381,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "0cb1105f87109bd53808787f9cabacfb410cadd63e44ffde4f51a78d28690323"
+    },
+    {
+      "bytes": 4403474898,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/states.h5",
+      "role": "evidence",
+      "sha256": "212c43fe1cc2acabc1b0b99f130d19eea65f7697ef1d96410ff730d4d7c00e8b"
+    },
+    {
+      "bytes": 4403478793,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/states.h5",
+      "role": "evidence",
+      "sha256": "d54bbc2ea9612c0eba76316a265cd75c39ef2a947359c4090e740c3bf320bafb"
+    },
+    {
+      "bytes": 15401202,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_b_v1/coupled_final_checkpoint/fluid_state.npz",
+      "role": "evidence",
+      "sha256": "216597160c4eb921a8297e25e603cef3404f2768ed83fa6e2cb685772abd732a"
+    },
+    {
+      "bytes": 15401021,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1/coupled_final_checkpoint/fluid_state.npz",
+      "role": "evidence",
+      "sha256": "3f92e1236f99ad80128f637454e534be5164082916743bf7c8e487e5213824ee"
+    }
+  ],
+  "lineage": {
+    "checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_a_v1/checkpoints/final",
+    "checkpoint_complete_sha256": "c667cabb64e6846741f498a3f704011733a6f427e334f6c186f4e3c5d286c106",
+    "continuation_validation": "Required separately; serialization alone is not validation",
+    "inherited_fluid_frames": 2131,
+    "inherited_native_rows": 1136001,
+    "kind": "same-execution checkpoint continuation",
+    "no_independent_trajectory_splicing": true,
+    "schema": 1,
+    "source_attempt": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_a_v1",
+    "source_time_s": 71.00006249875307
+  },
+  "reference": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_pour_ref_v1",
+  "scope": "Actual-phase split continuation compared with a locally uninterrupted continuation from the same complete checkpoint. Original strict thresholds retained; no full-task or real-water validity follows.",
+  "status": "FAIL",
+  "verifier": {
+    "bytes": 5695,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/verify_source_actual_phase_recovery_v1.py",
+    "role": "evidence",
+    "sha256": "ffd80c3a558536763000d976ce57b9c6c634f9485e8b536c550dc79c3d140aa2"
+  },
+  "window": {
+    "common_start_checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1/checkpoints/t_0070.000",
+    "end_time_s": 72.00006249872942,
+    "label": "pour",
+    "split_time_s": 71.00006249875307
+  }
+}

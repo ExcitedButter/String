@@ -1,0 +1,2371 @@
+{
+ "generator": "tool/plane/bake_hand.py",
+ "motion": "throw_motion_rig_h100.npz",
+ "plane": "plane_a4.json",
+ "robot": "robot/yam_sharpa_right.urdf",
+ "paths_relative_to": "asset/aero for the inputs (motion, plane, robot), this JSON's directory for the outputs",
+ "units": "m, s; the rig's frame (Z up; the air's floor at z = 0.0625)",
+ "fps": 50.0,
+ "n_frames": 121,
+ "t_r": 1.05,
+ "release_frame_fraction": 52.5,
+ "phases": [
+  {
+   "name": "reach",
+   "t0": 0.0,
+   "t1": 0.5,
+   "first_frame": 0,
+   "last_frame": 24
+  },
+  {
+   "name": "hold",
+   "t0": 0.5,
+   "t1": 0.7,
+   "first_frame": 25,
+   "last_frame": 34
+  },
+  {
+   "name": "thrust",
+   "t0": 0.7,
+   "t1": 1.05,
+   "first_frame": 35,
+   "last_frame": 52
+  },
+  {
+   "name": "release",
+   "t0": 1.05,
+   "t1": 1.05,
+   "first_frame": -1,
+   "last_frame": -1
+  },
+  {
+   "name": "follow-through",
+   "t0": 1.05,
+   "t1": 1.1,
+   "first_frame": 53,
+   "last_frame": 54
+  },
+  {
+   "name": "retract",
+   "t0": 1.1,
+   "t1": 1.5,
+   "first_frame": 55,
+   "last_frame": 75
+  }
+ ],
+ "release": {
+  "t_r": 1.05,
+  "follow_through_s": 0.05,
+  "open_m": 0.03,
+  "open_time_s": 0.05,
+  "retract_m": [
+   -0.2,
+   0.0,
+   -0.2
+  ],
+  "drop_time_s": 0.15,
+  "retract_end_s": 1.5,
+  "schedule": "for follow_through_s after t_r the hand moves on the released plane's own path, p_r + v_r tau + g tau^2 / 2 (the release velocity under gravity), while the thumb and index open by open_m (minimum jerk over open_time_s); then from that state x by the quintic to rest retract_m[0] further at retract_end_s, and z by the quintic to rest retract_m[2] further in drop_time_s",
+  "ruling": "R14 as amended (S4); S5 Task 3 keeps the follow-through's and the retract's shape with the rig_h100 throw's numbers (release at 2.8 m/s)",
+  "reason": "the hand pinches the keel from below, palm up, its middle, ring and pinky curled under the keel. On the release velocity alone (R14's letter: the hand going on at v_r for 0.05 s, then back and down by 20 cm over 1.0-1.4 s) the freely falling plane drops onto those fingers within 0.04 s (7.8 mm below the hand by then), and a 20 cm drop over 0.4 s from rest is slower than gravity, so the plane would land on the palm after the follow-through too: gen_throw_motion.py's own check refuses that schedule (the hand within -0.05 mm of the free-falling plane, index_MP at t = 1.05 s), and a 0.1 s follow-through drops the plane 4.9 cm onto the hand. Following gravity for the 0.05 s, then dropping 20 cm in 0.15 s (faster than the plane falls), keeps the free-falling plane clear of the hand after t_r (clearance.plane_free_fall). (S4's argument, at 1.5 m/s; the rig_h100 throw keeps the follow-through and the drop and measures the free-falling plane's clearance again: clearance.plane_free_fall)"
+ },
+ "hand": {
+  "obj": "hand_right_rig_h100.obj",
+  "keyframes": "hand_right_rig_h100_kf.npy",
+  "dtype": "float32",
+  "fps": 50.0,
+  "n_frames": 121,
+  "keyframe_dt_s": 0.02,
+  "substeps": 4,
+  "simulation_dt_s": 0.005,
+  "motion_frames": 76,
+  "held_after_s": 1.5,
+  "n_vertices": 2083,
+  "n_triangles": 4526,
+  "open_edges": 223,
+  "nonmanifold_edges": 701,
+  "links": {
+   "right_hand_flange": {
+    "vertices": [
+     0,
+     84
+    ],
+    "faces": [
+     0,
+     191
+    ],
+    "source_vertices": 2473,
+    "source_faces": 4994,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 16,
+    "nonmanifold_edges": 21
+   },
+   "right_hand_wrist": {
+    "vertices": [
+     84,
+     196
+    ],
+    "faces": [
+     191,
+     481
+    ],
+    "source_vertices": 5082,
+    "source_faces": 10260,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 16,
+    "nonmanifold_edges": 52
+   },
+   "right_hand_C_MC": {
+    "vertices": [
+     196,
+     552
+    ],
+    "faces": [
+     481,
+     1273
+    ],
+    "source_vertices": 6928,
+    "source_faces": 13842,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 18,
+    "nonmanifold_edges": 85
+   },
+   "right_thumb_CMC_VL": {
+    "vertices": [
+     552,
+     576
+    ],
+    "faces": [
+     1273,
+     1317
+    ],
+    "source_vertices": 3175,
+    "source_faces": 6358,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 9,
+    "nonmanifold_edges": 12
+   },
+   "right_thumb_MC": {
+    "vertices": [
+     576,
+     709
+    ],
+    "faces": [
+     1317,
+     1611
+    ],
+    "source_vertices": 7378,
+    "source_faces": 12505,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 48,
+    "nonmanifold_edges": 64
+   },
+   "right_thumb_MCP_VL": {
+    "vertices": [
+     709,
+     727
+    ],
+    "faces": [
+     1611,
+     1641
+    ],
+    "source_vertices": 3007,
+    "source_faces": 6014,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 11,
+    "nonmanifold_edges": 7
+   },
+   "right_thumb_PP": {
+    "vertices": [
+     727,
+     787
+    ],
+    "faces": [
+     1641,
+     1798
+    ],
+    "source_vertices": 8543,
+    "source_faces": 14395,
+    "cells_m": [
+     0.005,
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 53
+   },
+   "right_thumb_DP": {
+    "vertices": [
+     787,
+     882
+    ],
+    "faces": [
+     1798,
+     1996
+    ],
+    "source_vertices": 3363,
+    "source_faces": 6722,
+    "cells_m": [
+     0.002,
+     0.005,
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 12,
+    "nonmanifold_edges": 15
+   },
+   "right_thumb_elastomer": {
+    "vertices": [
+     882,
+     1204
+    ],
+    "faces": [
+     1996,
+     2647
+    ],
+    "source_vertices": 2115,
+    "source_faces": 4226,
+    "cells_m": [
+     0.00075,
+     0.002,
+     0.005
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 8,
+    "nonmanifold_edges": 15
+   },
+   "right_index_MCP_VL": {
+    "vertices": [
+     1204,
+     1232
+    ],
+    "faces": [
+     2647,
+     2705
+    ],
+    "source_vertices": 3223,
+    "source_faces": 6450,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 15
+   },
+   "right_index_PP": {
+    "vertices": [
+     1232,
+     1281
+    ],
+    "faces": [
+     2705,
+     2822
+    ],
+    "source_vertices": 6551,
+    "source_faces": 11213,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 6,
+    "nonmanifold_edges": 40
+   },
+   "right_index_MP": {
+    "vertices": [
+     1281,
+     1317
+    ],
+    "faces": [
+     2822,
+     2907
+    ],
+    "source_vertices": 3976,
+    "source_faces": 7386,
+    "cells_m": [
+     0.005,
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 1,
+    "nonmanifold_edges": 26
+   },
+   "right_index_DP": {
+    "vertices": [
+     1317,
+     1365
+    ],
+    "faces": [
+     2907,
+     3012
+    ],
+    "source_vertices": 3985,
+    "source_faces": 7974,
+    "cells_m": [
+     0.005,
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 19
+   },
+   "right_index_elastomer": {
+    "vertices": [
+     1365,
+     1603
+    ],
+    "faces": [
+     3012,
+     3486
+    ],
+    "source_vertices": 1500,
+    "source_faces": 2996,
+    "cells_m": [
+     0.00075,
+     0.002,
+     0.005
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 5,
+    "nonmanifold_edges": 7
+   },
+   "right_middle_MCP_VL": {
+    "vertices": [
+     1603,
+     1631
+    ],
+    "faces": [
+     3486,
+     3544
+    ],
+    "source_vertices": 3223,
+    "source_faces": 6450,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 15
+   },
+   "right_middle_PP": {
+    "vertices": [
+     1631,
+     1680
+    ],
+    "faces": [
+     3544,
+     3661
+    ],
+    "source_vertices": 6551,
+    "source_faces": 11213,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 6,
+    "nonmanifold_edges": 40
+   },
+   "right_middle_MP": {
+    "vertices": [
+     1680,
+     1710
+    ],
+    "faces": [
+     3661,
+     3733
+    ],
+    "source_vertices": 3976,
+    "source_faces": 7386,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 24
+   },
+   "right_middle_DP": {
+    "vertices": [
+     1710,
+     1723
+    ],
+    "faces": [
+     3733,
+     3757
+    ],
+    "source_vertices": 3985,
+    "source_faces": 7974,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 5
+   },
+   "right_middle_elastomer": {
+    "vertices": [
+     1723,
+     1733
+    ],
+    "faces": [
+     3757,
+     3771
+    ],
+    "source_vertices": 1500,
+    "source_faces": 2996,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 3,
+    "nonmanifold_edges": 2
+   },
+   "right_ring_MCP_VL": {
+    "vertices": [
+     1733,
+     1761
+    ],
+    "faces": [
+     3771,
+     3829
+    ],
+    "source_vertices": 3223,
+    "source_faces": 6450,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 15
+   },
+   "right_ring_PP": {
+    "vertices": [
+     1761,
+     1810
+    ],
+    "faces": [
+     3829,
+     3946
+    ],
+    "source_vertices": 6551,
+    "source_faces": 11213,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 6,
+    "nonmanifold_edges": 40
+   },
+   "right_ring_MP": {
+    "vertices": [
+     1810,
+     1840
+    ],
+    "faces": [
+     3946,
+     4018
+    ],
+    "source_vertices": 3976,
+    "source_faces": 7386,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 24
+   },
+   "right_ring_DP": {
+    "vertices": [
+     1840,
+     1853
+    ],
+    "faces": [
+     4018,
+     4042
+    ],
+    "source_vertices": 3985,
+    "source_faces": 7974,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 5
+   },
+   "right_ring_elastomer": {
+    "vertices": [
+     1853,
+     1863
+    ],
+    "faces": [
+     4042,
+     4056
+    ],
+    "source_vertices": 1500,
+    "source_faces": 2996,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 3,
+    "nonmanifold_edges": 2
+   },
+   "right_pinky_MC": {
+    "vertices": [
+     1863,
+     1953
+    ],
+    "faces": [
+     4056,
+     4241
+    ],
+    "source_vertices": 2190,
+    "source_faces": 4364,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 4,
+    "nonmanifold_edges": 12
+   },
+   "right_pinky_MCP_VL": {
+    "vertices": [
+     1953,
+     1981
+    ],
+    "faces": [
+     4241,
+     4299
+    ],
+    "source_vertices": 3223,
+    "source_faces": 6450,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 7,
+    "nonmanifold_edges": 15
+   },
+   "right_pinky_PP": {
+    "vertices": [
+     1981,
+     2030
+    ],
+    "faces": [
+     4299,
+     4416
+    ],
+    "source_vertices": 6551,
+    "source_faces": 11213,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 6,
+    "nonmanifold_edges": 40
+   },
+   "right_pinky_MP": {
+    "vertices": [
+     2030,
+     2060
+    ],
+    "faces": [
+     4416,
+     4488
+    ],
+    "source_vertices": 3976,
+    "source_faces": 7386,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 24
+   },
+   "right_pinky_DP": {
+    "vertices": [
+     2060,
+     2073
+    ],
+    "faces": [
+     4488,
+     4512
+    ],
+    "source_vertices": 3985,
+    "source_faces": 7974,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 5
+   },
+   "right_pinky_elastomer": {
+    "vertices": [
+     2073,
+     2083
+    ],
+    "faces": [
+     4512,
+     4526
+    ],
+    "source_vertices": 1500,
+    "source_faces": 2996,
+    "cells_m": [
+     0.009
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 3,
+    "nonmanifold_edges": 2
+   }
+  }
+ },
+ "strip": {
+  "keyframes": "plane_held_rig_h100_stage_kf.npy",
+  "dtype": "float64",
+  "fps": 200.0,
+  "n_frames": 481,
+  "keyframe_dt_s": 0.005,
+  "substeps": 1,
+  "simulation_dt_s": 0.005,
+  "vertices": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   1601,
+   1602,
+   1603,
+   1604,
+   1605,
+   1606,
+   1607,
+   1608,
+   1609,
+   1610,
+   1611,
+   1612
+  ],
+  "vertex_order": "sorted and unique (checked by the bake): the order of the keys' columns, which is the scene's, since it sorts and dedups a dirichlet selection (src/geometry/mesh.cpp select_vertices)",
+  "n_triangles": 46,
+  "release_key": 210.0,
+  "release_frame": 210,
+  "construction": "keys k <= t_r / dt: the rest positions x moved by the analytic pinch frame (gen_throw_motion.Schedule.carry), R (x - pinch_in_plane_m) + p; after t_r: R_r (x - pinch_in_plane_m) + release_p + release_v (t - t_r) (ruling R10)",
+  "release_p": [
+   1.4698463103929544,
+   0.8210100716628344,
+   1.1
+  ],
+  "release_v": [
+   2.6211270586560067,
+   0.9540122295805086,
+   0.244036079693445
+  ],
+  "hand_free": {
+   "file": "plane_held_cross_h100_kf.npy",
+   "n_keys": 231,
+   "max_abs_diff_m": 6.661338147750939e-16,
+   "tolerance_m": 1e-12,
+   "note": "ruling R18's proof that the staged throw is the measured one: the first n_keys of plane_held_rig_h100_stage_kf.npy (the turned schedule's strip keys) against the hand-free crossing scene's keys, which the generator built as this bake builds them and then turned about the hold's vertical; refused above tolerance_m"
+  }
+ },
+ "arm": {
+  "obj": "arm_right_rig_h100.obj",
+  "keyframes": "arm_right_rig_h100_kf.npy",
+  "dtype": "float32",
+  "fps": 50.0,
+  "n_frames": 121,
+  "cell_m": 0.012,
+  "n_vertices": 966,
+  "n_triangles": 1989,
+  "links": {
+   "right_base": {
+    "vertices": [
+     0,
+     170
+    ],
+    "faces": [
+     0,
+     383
+    ],
+    "source_vertices": 4359,
+    "source_faces": 8754,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 5,
+    "nonmanifold_edges": 32
+   },
+   "right_link1": {
+    "vertices": [
+     170,
+     259
+    ],
+    "faces": [
+     383,
+     586
+    ],
+    "source_vertices": 3088,
+    "source_faces": 6172,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 5,
+    "nonmanifold_edges": 30
+   },
+   "right_link2": {
+    "vertices": [
+     259,
+     503
+    ],
+    "faces": [
+     586,
+     1078
+    ],
+    "source_vertices": 14957,
+    "source_faces": 29914,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 4,
+    "nonmanifold_edges": 6
+   },
+   "right_link3": {
+    "vertices": [
+     503,
+     809
+    ],
+    "faces": [
+     1078,
+     1689
+    ],
+    "source_vertices": 15077,
+    "source_faces": 30150,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 2,
+    "nonmanifold_edges": 3
+   },
+   "right_link4": {
+    "vertices": [
+     809,
+     900
+    ],
+    "faces": [
+     1689,
+     1861
+    ],
+    "source_vertices": 1856,
+    "source_faces": 3708,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 8,
+    "nonmanifold_edges": 2
+   },
+   "right_link5": {
+    "vertices": [
+     900,
+     966
+    ],
+    "faces": [
+     1861,
+     1989
+    ],
+    "source_vertices": 570,
+    "source_faces": 1136,
+    "cells_m": [
+     0.012
+    ],
+    "dropped_by_orientation": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  },
+  "note": "viewer only (no collider)"
+ },
+ "base": {
+  "position_m": [
+   1.5,
+   0.4,
+   0.4
+  ],
+  "yaw_deg": 45.0,
+  "base_T": [
+   [
+    0.7071066968928557,
+    -0.7071066968928557,
+    0.0,
+    1.5
+   ],
+   [
+    0.7071066968928555,
+    0.7071066968928555,
+    0.0,
+    0.4
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.4
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "pedestal": {
+  "top_z_m": 0.4063001506338242,
+  "floor_z_m": 0.0625,
+  "base_xy_min_m": [
+   1.4086964672537374,
+   0.3086964191859448
+  ],
+  "base_xy_max_m": [
+   1.5913035998155163,
+   0.49130355075986903
+  ],
+  "note": "the base mesh's underside (ruling R11): a pedestal from the floor to top_z_m"
+ },
+ "plane_pose_from_pinch": {
+  "pinch_in_plane_m": [
+   0.14888255716033488,
+   0.0,
+   0.004
+  ],
+  "rule": "while t <= t_r: x_world = R_pinch (x_plane - pinch_in_plane_m) + p_pinch, i.e. plane_R = R_pinch, plane_p = p_pinch - R_pinch pinch_in_plane_m (the npz's pinch_R / pinch_p; after t_r they are the hand's retract frame, not the plane's)",
+  "t0_translation_m": [
+   0.860096159672697,
+   0.5990791664613302,
+   0.896
+  ],
+  "t0_rotation_deg": [
+   0.0,
+   0.0,
+   20.0
+  ]
+ },
+ "decimation": {
+  "method": "vertex clustering per link (cells by the vertex's distance to the plane in the hold pose), coincident faces merged, the winding made consistent per piece",
+  "bands": [
+   {
+    "distance_below_m": 0.003,
+    "cell_m": 0.00075
+   },
+   {
+    "distance_below_m": 0.008,
+    "cell_m": 0.002
+   },
+   {
+    "distance_below_m": 0.02,
+    "cell_m": 0.005
+   },
+   {
+    "distance_below_m": null,
+    "cell_m": 0.009
+   }
+  ],
+  "hold_frame": 25,
+  "grip_drift_while_attached": {
+   "link_origin_m": 5.909068604107014e-08,
+   "rotation_deg": 2.51959562059823e-07
+  },
+  "source_triangles": 227756,
+  "triangles": 4526,
+  "vertices": 2083,
+  "fingertips": {
+   "right_thumb_DP": {
+    "source_to_collider_max_m": 0.0030598433951161243,
+    "collider_to_source_max_m": 0.0009976518736285788,
+    "pinch_source_to_collider_max_m": null,
+    "pinch_collider_to_source_max_m": null,
+    "pinch_vertices": [
+     0,
+     0
+    ]
+   },
+   "right_thumb_elastomer": {
+    "source_to_collider_max_m": 0.0018066284796142535,
+    "collider_to_source_max_m": 0.00012833464322043362,
+    "pinch_source_to_collider_max_m": 4.8931007962303434e-05,
+    "pinch_collider_to_source_max_m": 3.957935237392406e-06,
+    "pinch_vertices": [
+     300,
+     176
+    ]
+   },
+   "right_index_DP": {
+    "source_to_collider_max_m": 0.0031049435066009233,
+    "collider_to_source_max_m": 0.0006924676481381798,
+    "pinch_source_to_collider_max_m": null,
+    "pinch_collider_to_source_max_m": null,
+    "pinch_vertices": [
+     0,
+     0
+    ]
+   },
+   "right_index_elastomer": {
+    "source_to_collider_max_m": 0.0015128382767882129,
+    "collider_to_source_max_m": 0.00020623469431830634,
+    "pinch_source_to_collider_max_m": 7.304788060565162e-05,
+    "pinch_collider_to_source_max_m": 7.286976402200452e-06,
+    "pinch_vertices": [
+     198,
+     110
+    ]
+   }
+  },
+  "strip_clearance_in_hold_m": {
+   "source_meshes": 0.0017513594699516675,
+   "collider": 0.0017547879137485456
+  }
+ },
+ "clearance": {
+  "d_hat_m": 0.0001,
+  "xi_m": 5e-05,
+  "refuse_below_m": 0.0012,
+  "cutoff_m": 0.01,
+  "measure": "exact mesh distances (vertex-triangle both ways, edge-edge, edge-triangle crossings) to the paper's faces (the keyed mid-surface less xi), with the collider and the strip interpolated as the scene plays their keys",
+  "strip": {
+   "min_m": 0.0017312039296735076,
+   "t_s": 0.77,
+   "frame": 38.5,
+   "link": "right_thumb_elastomer",
+   "kind": "collider vertex - strip face",
+   "sample_hz": 400.0,
+   "per_frame_min_m": [
+    0.001752152797078593,
+    0.0017471457259840791,
+    0.0017431200855664171,
+    0.0017404742850821938,
+    0.0017390695283350504,
+    0.0017387692049207703,
+    0.0017394406341857424,
+    0.0017409433981350052,
+    0.001743135555737288,
+    0.0017458798572289984,
+    0.0017490410177207103,
+    0.0017519807141649034,
+    0.001754590435911376,
+    0.0017547654616663752,
+    0.00175476605309061,
+    0.001754768052651442,
+    0.0017547688587356894,
+    0.0017547675251653905,
+    0.0017547631183756308,
+    0.0017547641181737924,
+    0.001754763724906172,
+    0.0017547653444267744,
+    0.0017547667864287273,
+    0.0017547667772772277,
+    0.0017547652425513572,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017547879137485456,
+    0.0017497358934154901,
+    0.0017400239117268451,
+    0.0017339709705739145,
+    0.0017312039296735076,
+    0.0017312995648086531,
+    0.0017337884290252895,
+    0.0017381682580902406,
+    0.0017438846932944412,
+    0.001750378381524607,
+    0.0017547611392830455,
+    0.0017547586342111145,
+    0.0017547080224310056,
+    0.0017547585574331484,
+    0.001754763596144699,
+    0.0017547492861606912,
+    0.0017547339809789561,
+    0.0017547465315171011,
+    0.001754718808377776
+   ],
+   "per_frame_note": "per collider keyframe interval [j, j + 1) / fps up to t_r"
+  },
+  "plane_until_release": {
+   "min_m": 0.0017271384211240337,
+   "t_s": 0.77,
+   "frame": 38.5,
+   "link": "right_index_elastomer",
+   "kind": "collider vertex - plane face",
+   "sample_hz": 200.0,
+   "below_refusal_threshold": false,
+   "per_frame_min_m": [
+    0.001748667948012008,
+    0.001743118759276904,
+    0.0017390886485106974,
+    0.0017364428480266282,
+    0.0017350425616276444,
+    0.0017347467085619484,
+    0.0017354181378268685,
+    0.0017369164314277232,
+    0.0017391085890300496,
+    0.0017418528905216858,
+    0.001745009580665049,
+    0.0017484470834010584,
+    0.001751796603501873,
+    0.0017520212451845618,
+    0.0017520220042643944,
+    0.001752024570656543,
+    0.0017520256052478557,
+    0.001752023893639817,
+    0.001752017619755788,
+    0.0017520195208415436,
+    0.0017520183982856453,
+    0.001752021094710129,
+    0.0017520229454876604,
+    0.001752022933741989,
+    0.0017520209639552554,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017520442316137767,
+    0.0017457191830559382,
+    0.001735970606522084,
+    0.0017299183042424416,
+    0.0017271384211240337,
+    0.0017272453889056855,
+    0.0017297114022746182,
+    0.0017340922703428425,
+    0.0017398527840759301,
+    0.0017463948862189165,
+    0.0017520172908141482,
+    0.0017520146219905633,
+    0.0017519603582384431,
+    0.0017520123891633529,
+    0.0017520208481700257,
+    0.001752004428593516,
+    0.00175198484658195,
+    0.0017520037639959499,
+    0.0017519726261981806
+   ],
+   "note": "the plane's rest mesh carried by the pinch frame; reported, not refused"
+  },
+  "plane_free_fall": {
+   "min_m": 0.00216953616351209,
+   "t_s": 1.0525,
+   "frame": 52.625,
+   "link": "right_thumb_elastomer",
+   "kind": "collider vertex - plane face",
+   "is_lower_bound": false,
+   "sampling": "400 Hz for 0.05 s after t_r, then 200 Hz to 1.5 s",
+   "note": "after t_r the plane falls freely from the release state (the shell-only throw, no air); reported"
+  },
+  "floor": {
+   "floor_z_m": 0.0625,
+   "min_m": 0.6765972971916199,
+   "frame": 63,
+   "t_s": 1.26,
+   "link": "right_hand_flange"
+  },
+  "dryer": {
+   "center_m": [
+    0.8,
+    1.0,
+    1.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius_m": 0.02,
+   "length_m": 0.15,
+   "min_m": 0.3285764613717757,
+   "frame": 37,
+   "t_s": 0.74,
+   "link": "right_index_MP",
+   "sampling_m": 0.001,
+   "jet_shift_m": 0.2
+  },
+  "collider_strays_from_grip": {
+   "max_m": 0.0006045990184149542,
+   "t_s": 0.85,
+   "note": "the collider's 50 Hz interpolation against the rigid grip, in the plane's frame (the pinch region's vertices); mostly along the keel"
+  }
+ },
+ "scene": {
+  "simulation_dt_s": 0.005,
+  "hand_collider": {
+   "name": "hand_right",
+   "type": "tri",
+   "file": "hand_right_rig_h100.obj",
+   "motion": {
+    "type": "keyframes",
+    "file": "hand_right_rig_h100_kf.npy",
+    "substeps": 4
+   }
+  },
+  "held_strip": {
+   "select": "plane_a4.json held_strip.vertices (sorted and unique: the keys' column order, which the scene's sorted selection keeps)",
+   "motion": {
+    "type": "keyframes",
+    "file": "plane_held_rig_h100_stage_kf.npy",
+    "substeps": 1
+   },
+   "release_time": 1.05,
+   "dev_parser_alternative": {
+    "release_frame": 210,
+    "note": "for a scene parser without release_time (dev before the S3 merge): release_frame in its place; never both, the s3-shell parser refuses the two on one dirichlet entry"
+   }
+  },
+  "plane_body": {
+   "file": "plane_a4.obj",
+   "translation": [
+    0.860096159672697,
+    0.5990791664613302,
+    0.896
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "note": "the plane at t = 0 (the pinch frame at home is turned by the throw's heading, R_z(20 deg), about the hold's vertical, S8 Task 7a): the body's Euler XYZ rotation [0, 0, 20] and the translation home - R_z c put its strip at key 0 of plane_held_rig_h100_stage_kf.npy"
+  },
+  "static_colliders": [
+   {
+    "name": "hand_left",
+    "type": "tri",
+    "file": "hand_left_rig.obj",
+    "thickness": 0.0,
+    "friction": 0.5
+   },
+   {
+    "name": "dryer",
+    "type": "tri",
+    "file": "dryer_rig.obj",
+    "thickness": 0.0,
+    "friction": 0.5
+   },
+   {
+    "name": "table",
+    "type": "tri",
+    "file": "table_top_rig.obj",
+    "thickness": 0.0,
+    "friction": 0.5
+   }
+  ]
+ },
+ "left": {
+  "robot": "robot/yam_sharpa_left.urdf",
+  "pose": "dryer_arm_pose_rig.npz",
+  "hand": {
+   "obj": "hand_left_rig.obj",
+   "keyframes": "hand_left_rig_kf.npy",
+   "dtype": "float32",
+   "n_keys": 1,
+   "fps": 50.0,
+   "n_vertices": 3075,
+   "n_triangles": 6973,
+   "open_edges": 513,
+   "nonmanifold_edges": 1294,
+   "cell_m": 0.006,
+   "links": {
+    "left_hand_flange": {
+     "vertices": [
+      0,
+      207
+     ],
+     "faces": [
+      0,
+      495
+     ],
+     "source_vertices": 2473,
+     "source_faces": 4994,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 36
+    },
+    "left_hand_wrist": {
+     "vertices": [
+      207,
+      393
+     ],
+     "faces": [
+      495,
+      951
+     ],
+     "source_vertices": 5082,
+     "source_faces": 10260,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 34,
+     "nonmanifold_edges": 95
+    },
+    "left_hand_C_MC": {
+     "vertices": [
+      393,
+      1123
+     ],
+     "faces": [
+      951,
+      2524
+     ],
+     "source_vertices": 6900,
+     "source_faces": 13786,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 44,
+     "nonmanifold_edges": 109
+    },
+    "left_thumb_CMC_VL": {
+     "vertices": [
+      1123,
+      1187
+     ],
+     "faces": [
+      2524,
+      2666
+     ],
+     "source_vertices": 3175,
+     "source_faces": 6358,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 10,
+     "nonmanifold_edges": 33
+    },
+    "left_thumb_MC": {
+     "vertices": [
+      1187,
+      1481
+     ],
+     "faces": [
+      2666,
+      3320
+     ],
+     "source_vertices": 6721,
+     "source_faces": 11600,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 88,
+     "nonmanifold_edges": 104
+    },
+    "left_thumb_MCP_VL": {
+     "vertices": [
+      1481,
+      1509
+     ],
+     "faces": [
+      3320,
+      3354
+     ],
+     "source_vertices": 3007,
+     "source_faces": 6014,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 27,
+     "nonmanifold_edges": 10
+    },
+    "left_thumb_PP": {
+     "vertices": [
+      1509,
+      1600
+     ],
+     "faces": [
+      3354,
+      3599
+     ],
+     "source_vertices": 9301,
+     "source_faces": 15442,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 27,
+     "nonmanifold_edges": 89
+    },
+    "left_thumb_DP": {
+     "vertices": [
+      1600,
+      1646
+     ],
+     "faces": [
+      3599,
+      3694
+     ],
+     "source_vertices": 3363,
+     "source_faces": 6722,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 6,
+     "nonmanifold_edges": 12
+    },
+    "left_thumb_elastomer": {
+     "vertices": [
+      1646,
+      1686
+     ],
+     "faces": [
+      3694,
+      3770
+     ],
+     "source_vertices": 2115,
+     "source_faces": 4226,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    },
+    "left_index_MCP_VL": {
+     "vertices": [
+      1686,
+      1718
+     ],
+     "faces": [
+      3770,
+      3814
+     ],
+     "source_vertices": 3223,
+     "source_faces": 6450,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 28,
+     "nonmanifold_edges": 15
+    },
+    "left_index_PP": {
+     "vertices": [
+      1718,
+      1834
+     ],
+     "faces": [
+      3814,
+      4122
+     ],
+     "source_vertices": 6543,
+     "source_faces": 11197,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 25,
+     "nonmanifold_edges": 104
+    },
+    "left_index_MP": {
+     "vertices": [
+      1834,
+      1917
+     ],
+     "faces": [
+      4122,
+      4325
+     ],
+     "source_vertices": 3976,
+     "source_faces": 7386,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 58
+    },
+    "left_index_DP": {
+     "vertices": [
+      1917,
+      1964
+     ],
+     "faces": [
+      4325,
+      4433
+     ],
+     "source_vertices": 3985,
+     "source_faces": 7974,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 20
+    },
+    "left_index_elastomer": {
+     "vertices": [
+      1964,
+      1988
+     ],
+     "faces": [
+      4433,
+      4477
+     ],
+     "source_vertices": 1500,
+     "source_faces": 2996,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    },
+    "left_middle_MCP_VL": {
+     "vertices": [
+      1988,
+      2020
+     ],
+     "faces": [
+      4477,
+      4521
+     ],
+     "source_vertices": 3223,
+     "source_faces": 6450,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 28,
+     "nonmanifold_edges": 15
+    },
+    "left_middle_PP": {
+     "vertices": [
+      2020,
+      2136
+     ],
+     "faces": [
+      4521,
+      4829
+     ],
+     "source_vertices": 6543,
+     "source_faces": 11197,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 25,
+     "nonmanifold_edges": 104
+    },
+    "left_middle_MP": {
+     "vertices": [
+      2136,
+      2219
+     ],
+     "faces": [
+      4829,
+      5032
+     ],
+     "source_vertices": 3976,
+     "source_faces": 7386,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 58
+    },
+    "left_middle_DP": {
+     "vertices": [
+      2219,
+      2266
+     ],
+     "faces": [
+      5032,
+      5140
+     ],
+     "source_vertices": 3985,
+     "source_faces": 7974,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 20
+    },
+    "left_middle_elastomer": {
+     "vertices": [
+      2266,
+      2290
+     ],
+     "faces": [
+      5140,
+      5184
+     ],
+     "source_vertices": 1500,
+     "source_faces": 2996,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    },
+    "left_ring_MCP_VL": {
+     "vertices": [
+      2290,
+      2322
+     ],
+     "faces": [
+      5184,
+      5228
+     ],
+     "source_vertices": 3223,
+     "source_faces": 6450,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 28,
+     "nonmanifold_edges": 15
+    },
+    "left_ring_PP": {
+     "vertices": [
+      2322,
+      2438
+     ],
+     "faces": [
+      5228,
+      5536
+     ],
+     "source_vertices": 6543,
+     "source_faces": 11197,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 25,
+     "nonmanifold_edges": 104
+    },
+    "left_ring_MP": {
+     "vertices": [
+      2438,
+      2521
+     ],
+     "faces": [
+      5536,
+      5739
+     ],
+     "source_vertices": 3976,
+     "source_faces": 7386,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 58
+    },
+    "left_ring_DP": {
+     "vertices": [
+      2521,
+      2568
+     ],
+     "faces": [
+      5739,
+      5847
+     ],
+     "source_vertices": 3985,
+     "source_faces": 7974,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 20
+    },
+    "left_ring_elastomer": {
+     "vertices": [
+      2568,
+      2592
+     ],
+     "faces": [
+      5847,
+      5891
+     ],
+     "source_vertices": 1500,
+     "source_faces": 2996,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    },
+    "left_pinky_MC": {
+     "vertices": [
+      2592,
+      2773
+     ],
+     "faces": [
+      5891,
+      6266
+     ],
+     "source_vertices": 1940,
+     "source_faces": 3872,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 18
+    },
+    "left_pinky_MCP_VL": {
+     "vertices": [
+      2773,
+      2805
+     ],
+     "faces": [
+      6266,
+      6310
+     ],
+     "source_vertices": 3223,
+     "source_faces": 6450,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 28,
+     "nonmanifold_edges": 15
+    },
+    "left_pinky_PP": {
+     "vertices": [
+      2805,
+      2921
+     ],
+     "faces": [
+      6310,
+      6618
+     ],
+     "source_vertices": 6543,
+     "source_faces": 11197,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 25,
+     "nonmanifold_edges": 104
+    },
+    "left_pinky_MP": {
+     "vertices": [
+      2921,
+      3004
+     ],
+     "faces": [
+      6618,
+      6821
+     ],
+     "source_vertices": 3976,
+     "source_faces": 7386,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 58
+    },
+    "left_pinky_DP": {
+     "vertices": [
+      3004,
+      3051
+     ],
+     "faces": [
+      6821,
+      6929
+     ],
+     "source_vertices": 3985,
+     "source_faces": 7974,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 20
+    },
+    "left_pinky_elastomer": {
+     "vertices": [
+      3051,
+      3075
+     ],
+     "faces": [
+      6929,
+      6973
+     ],
+     "source_vertices": 1500,
+     "source_faces": 2996,
+     "cells_m": [
+      0.006
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    }
+   },
+   "note": "a static collider (the scene gives it no motion); the one key is the OBJ's vertices, for the viewer"
+  },
+  "arm": {
+   "obj": "arm_left_rig.obj",
+   "keyframes": "arm_left_rig_kf.npy",
+   "dtype": "float32",
+   "n_keys": 1,
+   "fps": 50.0,
+   "cell_m": 0.012,
+   "n_vertices": 966,
+   "n_triangles": 1989,
+   "links": {
+    "left_base": {
+     "vertices": [
+      0,
+      170
+     ],
+     "faces": [
+      0,
+      383
+     ],
+     "source_vertices": 4359,
+     "source_faces": 8754,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 32
+    },
+    "left_link1": {
+     "vertices": [
+      170,
+      259
+     ],
+     "faces": [
+      383,
+      586
+     ],
+     "source_vertices": 3088,
+     "source_faces": 6172,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 5,
+     "nonmanifold_edges": 30
+    },
+    "left_link2": {
+     "vertices": [
+      259,
+      503
+     ],
+     "faces": [
+      586,
+      1078
+     ],
+     "source_vertices": 14957,
+     "source_faces": 29914,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 4,
+     "nonmanifold_edges": 6
+    },
+    "left_link3": {
+     "vertices": [
+      503,
+      809
+     ],
+     "faces": [
+      1078,
+      1689
+     ],
+     "source_vertices": 15077,
+     "source_faces": 30150,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 2,
+     "nonmanifold_edges": 3
+    },
+    "left_link4": {
+     "vertices": [
+      809,
+      900
+     ],
+     "faces": [
+      1689,
+      1861
+     ],
+     "source_vertices": 1856,
+     "source_faces": 3708,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 8,
+     "nonmanifold_edges": 2
+    },
+    "left_link5": {
+     "vertices": [
+      900,
+      966
+     ],
+     "faces": [
+      1861,
+      1989
+     ],
+     "source_vertices": 570,
+     "source_faces": 1136,
+     "cells_m": [
+      0.012
+     ],
+     "dropped_by_orientation": 0,
+     "open_edges": 0,
+     "nonmanifold_edges": 0
+    }
+   },
+   "note": "viewer only (no collider)"
+  },
+  "base": {
+   "position_m": [
+    1.1228292429,
+    0.7771707571,
+    0.4
+   ],
+   "yaw_deg": 45.0,
+   "base_T": [
+    [
+     0.7071066968928557,
+     -0.7071066968928557,
+     0.0,
+     1.1228292429
+    ],
+    [
+     0.7071066968928555,
+     0.7071066968928555,
+     0.0,
+     0.7771707571
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "clearance": {
+   "dryer": {
+    "hand": {
+     "min_m": 0.0010894671086484542,
+     "capped": false,
+     "kind": "left edge - dryer edge",
+     "link": "left_index_MP"
+    },
+    "arm": {
+     "min_m": 0.05,
+     "capped": true,
+     "kind": "nothing within the cutoff",
+     "link": ""
+    },
+    "cutoff_m": 0.05
+   },
+   "jet_axis": {
+    "required_m": 0.15,
+    "outlet_x_m": 0.875,
+    "max_x_m": 1.2131447792053223,
+    "downstream_min_m": 0.09182277885418319,
+    "link": "left_link4",
+    "note": "the distance from the jet's axis (y = z = 1 m, along +x) to the faces of the left hand collider and arm over their part downstream of x = outlet_x_m; null: nothing of them reaches the outlet plane",
+    "rule": "R32 (b): every vertex of the left hand collider and arm downstream of the outlet keeps the plume's measured edge (plume_edge_rig.json, the rig's curve) plus 0.05 m from the axis; required_m is S4's fixed radius, no longer this arm's rule",
+    "plume_edge": "plume_edge_rig.json",
+    "margin_m": 0.05,
+    "edge_margin_min_m": 0.010186330980654704,
+    "edge_at": {
+     "link": "left_link4",
+     "x_m": 0.882986307144165,
+     "axis_m": 0.09518633098065471,
+     "edge_m": 0.035,
+     "keep_out_m": 0.085
+    }
+   },
+   "right_arm_path": {
+    "min_m": 0.12608819683878397,
+    "capped": false,
+    "t_s": 0.0,
+    "required_m": 0.1,
+    "vertex_pairs_m": 0.12612537378096253,
+    "vertex_pairs_t_s": 0.0,
+    "left_link": "left_link3",
+    "right_link": "right_index_PP",
+    "sample_hz": 200.0,
+    "cutoff_m": 0.15,
+    "note": "min_m: the exact mesh distance between the left hand collider and arm (static) and the right collider and arm as the scene and the viewer play them (their 50 Hz keys, linear between) over the throw's 71 frames, exact below cutoff_m and cutoff_m when capped (then: at least that); vertex_pairs_m: the nearest vertex pair over the samples, an upper bound of the distance, and the links of that pair"
+   },
+   "plane_until_release": {
+    "min_m": 0.10836956466679605,
+    "capped": false,
+    "t_s": 0.0,
+    "vertex_pairs_m": 0.10836956466679605,
+    "vertex_pairs_t_s": 0.0,
+    "sample_hz": 200.0,
+    "cutoff_m": 0.15,
+    "note": "the plane's rest mesh carried by the pinch frame until t_r, against the left hand collider and arm: min_m exact below cutoff_m (at least that when capped), vertex_pairs_m the nearest vertex pair, an upper bound",
+    "required_m": 0.05,
+    "rule": "S8 Task 8d, ruling R33: the carried plane >= required_m from the left hand and arm before the release (the shell-only run's exact contact check is the proof; S5's and phase 2's 0.10 m was a plausibility margin)"
+   },
+   "table": {
+    "arm_min_z_above_top_m": 0.08177322816752164
+   }
+  },
+  "scene": {
+   "hand_collider": {
+    "name": "hand_left",
+    "type": "tri",
+    "file": "hand_left_rig.obj",
+    "static": true
+   }
+  },
+  "dryer": {
+   "obj": "dryer_rig.obj",
+   "keyframes": "dryer_rig_kf.npy",
+   "task": "S8 Task 8a",
+   "note": "the dryer mesh the left hand holds and the scenes collide (gen_dryer.py --scale-factor 1.6 --mouth-at-outlet --tag rig --jet-shift ...); the air's dryer is the jet's cylinder of the record's `jet` (R25: the jet itself unchanged; R29: translated along its axis)"
+  }
+ },
+ "table": {
+  "top_z_m": 0.4063001506338242,
+  "thickness_m": 0.02,
+  "legs_m": [
+   [
+    [
+     1.7156787033307117,
+     0.1655345264424513,
+     0.0625
+    ],
+    [
+     1.7556787033307117,
+     0.2055345264424513,
+     0.38630015063382417
+    ]
+   ],
+   [
+    [
+     2.1837833924762062,
+     0.6336392155879458,
+     0.0625
+    ],
+    [
+     2.2237833924762063,
+     0.6736392155879458,
+     0.38630015063382417
+    ]
+   ],
+   [
+    [
+     0.8883637693424512,
+     0.9928494604307119,
+     0.0625
+    ],
+    [
+     0.9283637693424512,
+     1.032849460430712,
+     0.38630015063382417
+    ]
+   ],
+   [
+    [
+     1.3564684584879456,
+     1.4609541495762064,
+     0.0625
+    ],
+    [
+     1.3964684584879457,
+     1.5009541495762064,
+     0.38630015063382417
+    ]
+   ]
+  ],
+  "leg_m": 0.04,
+  "leg_inset_m": 0.03,
+  "collider": {
+   "obj": "table_top_rig.obj",
+   "n_vertices": 8,
+   "n_triangles": 12,
+   "note": "a closed box mesh: the scene schema has no box primitive; static (no motion)"
+  },
+  "floor_z_m": 0.0625,
+  "air_solid": false,
+  "bases_m": {
+   "right": [
+    1.5,
+    0.4,
+    0.4
+   ],
+   "left": [
+    1.1228292429,
+    0.7771707571,
+    0.4
+   ]
+  },
+  "left_base_underside_z_m": 0.4063001506338242,
+  "left_base_xy_min_m": [
+   1.0315257101537374,
+   0.6858671762859448
+  ],
+  "left_base_xy_max_m": [
+   1.2141328427155162,
+   0.8684743078598691
+  ],
+  "left_arm_min_z_above_top_m": 0.08177322816752164,
+  "rule": "S8 Task 8d (ruling R32 (d), as the owner amended it): the hand demo's bench top (tool/robot/robot_scene.py) turned to the base line with the arms at its EDGE: 1.27 m along the line centred on the pair, 0.762 m across it in the facing direction from its near edge, the line through the back edges of the two base plates (0.0350 m behind the base centres, the base link's mesh footprint), 0.02 m thick with its top at the bases' level (the pedestal's top, the base mesh's underside, as before); no rail plate; four legs drawn only; not an air solid",
+  "bench": {
+   "frame": {
+    "origin_m": [
+     1.31141462145,
+     0.58858537855
+    ],
+    "u": [
+     -0.7071067811865476,
+     0.7071067811865476
+    ],
+    "n": [
+     0.7071067811865476,
+     0.7071067811865476
+    ],
+    "yaw_deg": 45.0
+   },
+   "top_along_m": 1.27,
+   "top_across_m": 0.762,
+   "back_half_width_m": 0.03499998137652799,
+   "top_local_box_m": [
+    [
+     -0.635,
+     -0.03499998137652799,
+     0.38630015063382417
+    ],
+    [
+     0.635,
+     0.727000018623472,
+     0.4063001506338242
+    ]
+   ],
+   "top_corners_m": [
+    [
+     1.735678703330712,
+     0.1148238483237965
+    ],
+    [
+     0.8376530912237965,
+     1.0128494604307121
+    ],
+    [
+     1.3764684584879456,
+     1.5516648276948612
+    ],
+    [
+     2.2744940705948613,
+     0.6536392155879457
+    ]
+   ],
+   "edge_coincidence": {
+    "left_m": 0.0,
+    "right_m": 4.163336342344337e-17,
+    "tolerance_m": 0.001,
+    "left_back_half_width_m": 0.03499998137652799,
+    "right_back_half_width_m": 0.03499998137652803,
+    "footprints_m": {
+     "left": {
+      "along_line": [
+       0.166699970864471,
+       0.3666999537281466
+      ],
+      "along_facing": [
+       -0.03499998137652799,
+       0.03500000964560921
+      ]
+     },
+     "right": {
+      "along_line": [
+       -0.36670002915687744,
+       -0.1667000462932018
+      ],
+      "along_facing": [
+       -0.03499998137652803,
+       0.0350000096456092
+      ]
+     }
+    },
+    "note": "the base plates' back edges against the table's near edge (positive: behind it), both from the base links' visual meshes at their poses: the left's defines the edge; the footprints in the bench frame (a along the line, b along the facing, about the pair's midpoint)"
+   },
+   "spare_m": {
+    "base_centres_to_near_edge": 0.03499998137652799,
+    "base_plates_to_near_edge": 0.0,
+    "base_centres_to_end_along_line": 0.3683,
+    "base_plates_to_end_along_line": 0.3333
+   },
+   "note": "the bench frame: a along u (the base line, from the thrower to the dryer's arm), b along n (the facing); the top from b = -back_half_width_m (the near edge: the base plates' back edges) to top_across_m - back_half_width_m; the legs axis-aligned 0.04 m boxes at the turned corners (drawn only)"
+  }
+ },
+ "rig": {
+  "spacing_m": 0.5334000000213484,
+  "line_angle_from_x_edge_deg": 45.0,
+  "facing_yaw_deg": 45.0,
+  "left_facing_yaw_deg": 45.0,
+  "right_base_m": [
+   1.5,
+   0.4,
+   0.4
+  ],
+  "left_base_m": [
+   1.1228292429,
+   0.7771707571,
+   0.4
+  ],
+  "right_block_h_m": 0.0,
+  "plate_h_m": 0.0,
+  "left_block_h_m": 0.0,
+  "left_level_m": 0.0,
+  "jet": {
+   "shift_m": 0.2,
+   "center_m": [
+    0.8,
+    1.0,
+    1.0
+   ],
+   "outlet_x_m": 0.875,
+   "radius_m": 0.02,
+   "length_m": 0.15
+  },
+  "note": "R25 (a) and R29 (b): both bases on the table on one line (the dryer's arm's base spacing_m from the thrower's, upstream and toward the jet, the line line_angle_from_x_edge_deg from the x edge), both facing the line's normal toward the jet's axis (facing_yaw_deg); the thrower's base is right_base_m less its block (right_block_h_m); the jet's cylinder translated along its axis by jet.shift_m (R29 (a)): the dryer mesh's mouth on its outlet, the scenes' air source there"
+ },
+ "jet": {
+  "shift_m": 0.2,
+  "center_m": [
+   0.8,
+   1.0,
+   1.0
+  ],
+  "outlet_x_m": 0.875,
+  "radius_m": 0.02,
+  "length_m": 0.15
+ },
+ "glide": {
+  "throw": {
+   "name": "rig_h100",
+   "phases": [
+    [
+     "reach",
+     0.0,
+     0.5
+    ],
+    [
+     "hold",
+     0.5,
+     0.7
+    ],
+    [
+     "thrust",
+     0.7,
+     1.05
+    ],
+    [
+     "release",
+     1.05,
+     1.05
+    ],
+    [
+     "follow-through",
+     1.05,
+     1.1
+    ],
+    [
+     "retract",
+     1.1,
+     1.5
+    ]
+   ],
+   "t_release": 1.05,
+   "follow_time": 0.05,
+   "t_end": 1.5,
+   "hold_p": [
+    1.0,
+    0.65,
+    1.0
+   ],
+   "home_offset": [
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "thrust_dx": 0.5,
+   "thrust_dz": 0.1,
+   "end_speed": 2.8,
+   "pitch_deg": 5.0,
+   "open_m": 0.03,
+   "open_time": 0.05,
+   "retract": [
+    -0.2,
+    0.0,
+    -0.2
+   ],
+   "drop_time": 0.15,
+   "base": [
+    1.5,
+    0.4,
+    0.4
+   ],
+   "yaw_deg": 45.0,
+   "jet_keep_out": 0.1,
+   "peak_acc_max": 25.0,
+   "grip": "throw_motion.npz",
+   "motion_file": "throw_motion_rig_h100.npz",
+   "report_file": "throw_motion_rig_h100_report.json",
+   "free_fall_interp": "vertex",
+   "end_elevation_deg": 5.0,
+   "heading_deg": 20.0,
+   "jet_x_shift": 0.2
+  },
+  "release": {
+   "strip_key": 210,
+   "t_s": 1.05,
+   "target_speed_m_s": 2.8,
+   "tolerance": 0.1,
+   "speed_m_s": 2.799529250796198,
+   "velocity_m_s": [
+    2.6206601729270584,
+    0.9538422970723159,
+    0.24431364352661689
+   ],
+   "velocity_after_m_s": [
+    2.621127058655892,
+    0.954012229580492,
+    0.24403607969341046
+   ],
+   "analytic_velocity_m_s": [
+    2.6211270586560067,
+    0.9540122295805086,
+    0.244036079693445
+   ],
+   "peak_acceleration_m_s2": 12.100559430575329,
+   "peak_acceleration_at_s": 0.86,
+   "peak_acceleration_limit_m_s2": 25.0,
+   "pinch_50hz_peak_acceleration_m_s2": 12.073668178416494,
+   "position_m": [
+    1.4698463103929544,
+    0.8210100716628344,
+    1.1
+   ],
+   "pitch_deg": 4.999999999999999,
+   "note": "from the strip's keys (the 200 Hz strip file, the scene's linear interpolation): the centroid's velocity over the last key interval before t_r, and the second differences of the centroid over the thrust; beside them the pinch frame's 50 Hz keys"
+  },
+  "right_arm_dryer": {
+   "min_m": 0.25,
+   "t_s": 0.0,
+   "capped": true,
+   "required_m": 0.1,
+   "vertex_pairs_m": 0.3311000355714569,
+   "vertex_pairs_t_s": 0.75,
+   "vertex_pairs_link": "right_index_MP",
+   "sample_hz": 200.0,
+   "cutoff_m": 0.25,
+   "note": "the exact mesh distance between the baked right collider and arm (their keys interpolated linearly, as the scene and the viewer play them) and the dryer's mesh, over the throw; the arm mesh is clustered at ARM_CELL, which rounds its surface by up to half a cell; vertex_pairs: the nearest vertex pair (an upper bound) and its link"
+  },
+  "carried_plane_dryer": {
+   "min_m": 0.25,
+   "t_s": 0.0,
+   "required_m": 0.01,
+   "sample_hz": 200.0,
+   "note": "the plane's rest mesh carried by the pinch frame until t_r against the dryer's mesh (mid-surface distance: the contact offsets xi + d_hat are 0.15 mm)"
+  },
+  "right_arm_table": {
+   "arm_min_above_top_m": 0.08154535961054532,
+   "hand_min_above_top_m": 0.3327971465577957,
+   "required_m": 0.02,
+   "note": "the right arm's links beyond link1 (the baked arm mesh) and the hand collider, over their keys, against the table's top (the base and link1 stand on it)"
+  },
+  "flight_over_table": {
+   "min_gap_m": 0.32361976534331127,
+   "min_gap_at_s": 0.3475,
+   "required_m": 0.05,
+   "footprint_left_at_s": 0.2475,
+   "lowest_vertex_above_top_when_footprint_left_m": 0.43667612419645696,
+   "centre_x_at_landing_m": 2.726330476853436,
+   "landing_at_s": 0.4825,
+   "lowest_vertex_at_end_m": 0.05887200355824085,
+   "note": "the plane's rest mesh carried by the release state (R_r, p_r, v_r) and falling under gravity, no air: the closest any vertex comes to the table's box from t_r until the lowest vertex reaches the floor plane, and the lowest vertex's height above the table's top when the whole plane has passed the table's far edge (R32 (d): the bench's top turned to the base line; the edge is left when no vertex is over its footprint)"
+  },
+  "jet_axis": {
+   "required_m": 0.1,
+   "s4_required_m": 0.15,
+   "note": "the arm links' keep-out from the jet's axis: this throw's and S4's; the measurement is in throw_motion_rig_h100_report.json (arm_to_jet_axis)"
+  }
+ }
+}

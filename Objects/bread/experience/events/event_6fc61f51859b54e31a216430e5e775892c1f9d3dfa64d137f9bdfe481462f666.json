@@ -1,0 +1,275 @@
+{
+  "action": {
+    "scope": "Originalmass/core/damage/reaction/physicalplatecriteria ononefreshwhole72915points. Requiresindependentfullassessmentandvisualreview, not scientificadoption.",
+    "source_run": "registered_postcut_currentfresh_3mms_v2776/"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Terminal local continuation only; not fresh whole-task replication. Plate-footprint mass alone is not contact, and native gate separately checked physical support."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread",
+    "hands",
+    "knife",
+    "plates",
+    "table"
+  ],
+  "physics": {
+    "channels": {
+      "final_max_robot_bread_reaction_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal diagnostic: final_max_robot_bread_reaction_N",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "hand_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal knife diagnostic",
+          "participants": [
+            "knife",
+            "table",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "knife_angular_speed_rad_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal knife diagnostic",
+          "participants": [
+            "knife",
+            "table",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "rad/s"
+        },
+        "values": [
+          0.025670622982486086
+        ]
+      },
+      "knife_speed_m_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal knife diagnostic",
+          "participants": [
+            "knife",
+            "table",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m/s"
+        },
+        "values": [
+          0.00042270351492180677
+        ]
+      },
+      "plate0_inner_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Mass fraction inside declared plate footprint",
+          "participants": [
+            "bread",
+            "plates"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.4239456901872041
+        ]
+      },
+      "plate0_outer_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Mass fraction inside declared plate footprint",
+          "participants": [
+            "bread",
+            "plates"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.475800589727765
+        ]
+      },
+      "plate1_inner_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Mass fraction inside declared plate footprint",
+          "participants": [
+            "bread",
+            "plates"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.5091819241582662
+        ]
+      },
+      "plate1_outer_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Mass fraction inside declared plate footprint",
+          "participants": [
+            "bread",
+            "plates"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.5162586573407391
+        ]
+      },
+      "postcut_mass_fraction_damage_increase_gt01": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal diagnostic: postcut_mass_fraction_damage_increase_gt01",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0044709593362133974
+        ]
+      },
+      "postcut_mean_damage": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal diagnostic: postcut_mean_damage",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.00256618951007735
+        ]
+      },
+      "table_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved terminal knife diagnostic",
+          "participants": [
+            "knife",
+            "table",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.5731262195415486
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      216.5
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "All72915 original particles",
+        "native_name": "bread"
+      },
+      "hands": {
+        "description": "Finite-drive hands",
+        "native_name": "hands"
+      },
+      "knife": {
+        "description": "Free knife",
+        "native_name": "knife"
+      },
+      "plates": {
+        "description": "Receiving plates",
+        "native_name": "plates"
+      },
+      "table": {
+        "description": "Table",
+        "native_name": "table"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "99bd9f19e065dfb19c8b04f09546afb5554a585112a58e19f6e1d9d0eb474471",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "dbcce00437767f6ae7b18d9fcee033047b4f8fb394245974d986b2e8d8c2ba2b"
+    },
+    "sources": [
+      {
+        "bytes": 849,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/01518-final_food_gate.json",
+        "role": "saved original Harness evidence",
+        "sha256": "216f2c00b14115403fb6e2f7b18622e4c84073dffddcf5e4ccd64ec81e77affb"
+      },
+      {
+        "bytes": 433,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/01521-local_passive_knife_gate.json",
+        "role": "saved original Harness evidence",
+        "sha256": "53d6bbd06d47b536801952a83befbadfe34eb4a56e10e932e9104cbc93d809c8"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "latest_served_and_unloaded",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

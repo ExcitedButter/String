@@ -1,0 +1,271 @@
+{
+  "kind": "demo_presentation_mapping_not_a_new_event_log",
+  "video": {
+    "filename": "Rope-to-Card-Shuffle-Transfer-Demo.mp4",
+    "sha256": "26c1d85f0d2f02fc99981ba12bb9ca36de73dbea964b4ddb17cb02e0f8029075",
+    "duration_s": 72.85,
+    "fps": 20
+  },
+  "physical_record_counts": {
+    "schemas": 3,
+    "card_events": 2
+  },
+  "display_node_counts": {
+    "retained_rope_event_groups": 6,
+    "card_phase_or_event_nodes": 3,
+    "total_event_layer_nodes": 9
+  },
+  "schemas": [
+    {
+      "code": "S3",
+      "file": "schema_S3.json",
+      "schema_id": "schema_vertical_support"
+    },
+    {
+      "code": "H1",
+      "file": "schema_H1.json",
+      "schema_id": "schema_contact_partner_identity"
+    },
+    {
+      "code": "S5",
+      "file": "schema_S5.json",
+      "schema_id": "schema_environment_support_handoff"
+    }
+  ],
+  "event_files": [
+    "event_01_bending_relaxes.json",
+    "event_02_hand_release.json"
+  ],
+  "event_memory": {
+    "clear_on_new_object": false,
+    "new_nodes_are_appended": true,
+    "retained_rope_groups": [
+      {
+        "display_id": "r_stall",
+        "label": "Lift stalls",
+        "source_event_ids": [],
+        "schemas": [
+          "S3"
+        ],
+        "basis": "Early no-lift saved replay; illustrative episode label, no new Event log."
+      },
+      {
+        "display_id": "r_lost",
+        "label": "Grip lost",
+        "source_event_ids": [
+          "event_f5c4b8cf17e7e680ce06934f67af6c5b66bf3f0a8a7f0a2f9ef7734ba66c570a",
+          "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+          "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5"
+        ],
+        "schemas": [
+          "S3",
+          "H1"
+        ],
+        "basis": "Early single-end drop and later logged grip-loss episodes, grouped for the demo."
+      },
+      {
+        "display_id": "r_supported",
+        "label": "Lift supported",
+        "source_event_ids": [
+          "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8"
+        ],
+        "schemas": [
+          "S3"
+        ],
+        "basis": "Saved lift and carry scenes plus logged lowering episode; application highlights are illustrative."
+      },
+      {
+        "display_id": "r_shift",
+        "label": "Contact shifts",
+        "source_event_ids": [
+          "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46"
+        ],
+        "schemas": [
+          "H1"
+        ],
+        "basis": "Saved grasp changes and logged fingertip loss; grouped interpretation, not new measured transitions."
+      },
+      {
+        "display_id": "r_transfer",
+        "label": "Load transfer",
+        "source_event_ids": [
+          "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f"
+        ],
+        "schemas": [
+          "S5"
+        ],
+        "basis": "Illustrative early support setup and later logged environmental handoff."
+      },
+      {
+        "display_id": "r_release",
+        "label": "Hand release",
+        "source_event_ids": [
+          "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b"
+        ],
+        "schemas": [
+          "S5"
+        ],
+        "basis": "Saved hand release episodes; reuse interpretation is illustrative."
+      }
+    ],
+    "rope_source_events_included_in_this_zip": false
+  },
+  "card_nodes": [
+    {
+      "display_id": "c_build",
+      "title": "Bending builds",
+      "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+      "source_display_frames_inclusive": [
+        0,
+        32
+      ],
+      "appear_demo_time_s": 63.06666666666667,
+      "not_a_separate_logged_episode": true,
+      "source_event_file": "event_01_bending_relaxes.json",
+      "source_display_time_window_s": [
+        0.0,
+        1.0666666666666667
+      ],
+      "evidence_channels": [
+        "packet_vertex_centroid_x_m",
+        "packet_vertex_centroid_y_m",
+        "median_card_plane_rms_mm"
+      ],
+      "observation": "During recorded hand manipulation, saved card shapes show increasing departure from their best-fit planes.",
+      "interpretation_limit": "This is a geometric loading-phase label, not a measured hand force or inferred force increase."
+    },
+    {
+      "display_id": "c_relax",
+      "title": "Bending relaxes",
+      "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+      "source_display_frames_inclusive": [
+        32,
+        105
+      ],
+      "appear_demo_time_s": 64.22222222222223,
+      "not_a_separate_logged_episode": true,
+      "source_event_file": "event_01_bending_relaxes.json",
+      "source_display_time_window_s": [
+        1.0666666666666667,
+        3.5
+      ],
+      "evidence_channels": [
+        "median_card_plane_rms_mm",
+        "max_vertex_fd_speed_m_s"
+      ],
+      "observation": "The saved shapes subsequently return closer to their own best-fit planes."
+    },
+    {
+      "display_id": "c_release",
+      "title": "Hand release",
+      "source_event_id": "demo_event_29d13966433b97c865e5781563b5f37089b49e619b6804194b97d9fb917e10c0",
+      "source_display_frames_inclusive": [
+        105,
+        209
+      ],
+      "appear_demo_time_s": 71.33333333333333,
+      "not_a_separate_logged_episode": false,
+      "source_event_file": "event_02_hand_release.json",
+      "source_display_time_window_s": [
+        3.5,
+        6.966666666666667
+      ],
+      "linked_schema_code": "S5",
+      "schema_link_is_validated_transfer": false
+    }
+  ],
+  "shared_event_note": {
+    "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+    "display_nodes": [
+      "c_build",
+      "c_relax"
+    ],
+    "meaning": "One complete bending/relaxation Event is shown as two physical phases. These nodes are not independent Event records or repeated experiments."
+  },
+  "time_mapping": {
+    "rope": {
+      "demo_window_s": [
+        0,
+        60.0
+      ],
+      "source_video_start_s": 0,
+      "speed": 1,
+      "all_1200_source_frames_preserved": true,
+      "encoded_stream_copied": true
+    },
+    "task_switch_hold": {
+      "demo_window_s": [
+        60.0,
+        62.0
+      ],
+      "source_card_frame": 0,
+      "retained_event_display_groups": 6,
+      "retained_schemas": 3
+    },
+    "cards_continuous": {
+      "demo_window_s": [
+        62.0,
+        71.33333333333333
+      ],
+      "source_display_window_s": [
+        0,
+        7
+      ],
+      "speed": 0.75,
+      "video_output_fps": 20,
+      "source_video_fps": 30,
+      "all_geometry_samples_archived": 210
+    },
+    "final_hold": {
+      "demo_window_s": [
+        71.33333333333333,
+        72.85
+      ],
+      "source_card_frame": 209
+    }
+  },
+  "clock_note": "All card source times and Event times are the saved replay/display clock, not native solver time. Slowing the demo does not alter physical-log timestamps.",
+  "schema_recall_cues": [
+    {
+      "demo_time_window_s": [
+        60.3,
+        61.4
+      ],
+      "schema_code": "S5",
+      "retrieve_rope_event_groups": [
+        "r_transfer",
+        "r_release"
+      ],
+      "retrieve_rope_event_ids": [
+        "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+        "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b"
+      ],
+      "highlight_nodes_and_edges": true,
+      "historical_agent_decision_recorded": false
+    },
+    {
+      "demo_time_window_s": [
+        68.93333333333334,
+        70.13333333333333
+      ],
+      "schema_code": "S5",
+      "retrieve_rope_event_groups": [
+        "r_transfer",
+        "r_release"
+      ],
+      "retrieve_rope_event_ids": [
+        "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+        "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b"
+      ],
+      "highlight_nodes_and_edges": true,
+      "historical_agent_decision_recorded": false
+    }
+  ],
+  "missing_physical_measurements": [
+    "card force and torque",
+    "hand-card contact identities",
+    "support force balance",
+    "native solver time"
+  ],
+  "scope_note": "Presentation and illustrative retrieval only. No simulation or live Harness registration. Shape change does not measure hand force, and the video does not establish causal cross-object transfer."
+}

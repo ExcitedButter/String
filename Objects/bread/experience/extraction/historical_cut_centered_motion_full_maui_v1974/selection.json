@@ -1,0 +1,211 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "thumb_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "index_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "index_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "index_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "index_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "index_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "little_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "little_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "little_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "little_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "little_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_palm_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_palm_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_palm_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_palm_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_palm_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_hand_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_hand_maximum_contact_normal_sum_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_hand_normal_impulse_Ns",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_hand_active_fraction_above_original10mN",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_hand_maximum_net_contact_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "bread_maximum_force_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "bread_RMS_force_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "bread_maximum_moment_about_knife_COM_Nm",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The full cut interval has recorded digit loads and bread reaction on the free knife.",
+      "participants": [
+        "bread",
+        "knife",
+        "hand"
+      ],
+      "start_index": 0,
+      "title": "Knife-hand load distribution through an executed cut",
+      "why_record": "Distinguish contacting several fingers from actual load distribution; retain the failed complete-run context.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

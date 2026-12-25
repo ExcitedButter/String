@@ -1,0 +1,18 @@
+{
+  "id": "dual_hand_yam_box_sharpa",
+  "profile": "human_object_transfer",
+  "physics_workflow": "joint_robot",
+  "require_mano_physics": false,
+  "capture_setup_id": "three_view_rgb_ir",
+  "human_hand_model": "MANO",
+  "hand_count": 2,
+  "robot_setup_kind": "yam_box",
+  "robot_arms": "YAM",
+  "arm_count": 2,
+  "end_effectors": "Sharpa",
+  "fixed_station_tree": true,
+  "public_layout_reference": "https://github.com/i2rt-robotics/i2rt/blob/120c3c81400171174604e503943f8d1ebc891058/i2rt/robot_models/station/yambox_linear_4310_d405_decxin/README.md",
+  "compiled_assets": null,
+  "world_registration": null,
+  "status": "shared_setup_requirements_not_a_task_acceptance"
+}

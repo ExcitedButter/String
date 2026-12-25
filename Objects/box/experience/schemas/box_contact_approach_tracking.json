@@ -1,0 +1,151 @@
+{
+  "boundaries": {
+    "observed_scope": "31 saved5ms diagnostic boundaries,1.335–1.485s, from original failure_trace1844_native as reported by failure_motion1845; a failed execution, not a successful controller demonstration.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "Other controller constraints and contact geometry change within the record; causal attribution among them is unresolved."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "command_tracking"
+      ],
+      "quantity": "Executed and achieved relative normal velocity in the same contact convention",
+      "why_it_matters": "Distinguishes the action sent to the servo from actual approach"
+    },
+    {
+      "evidence_ids": [
+        "orientation_counterexample"
+      ],
+      "quantity": "Actual normal load and orientation error over the same interval",
+      "why_it_matters": "Detects the counterexample to accepting improved alignment alone"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "command_tracking",
+      "numeric_refs": [
+        {
+          "channel": "left_thumb_command_relative_approach_mm_s",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.6137650605236646
+        },
+        {
+          "channel": "left_thumb_actual_relative_approach_mm_s",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -1.8266214890403503
+        },
+        {
+          "channel": "right_index_command_relative_approach_mm_s",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 2.7876712037517675
+        },
+        {
+          "channel": "right_index_actual_relative_approach_mm_s",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -6.113342596440512
+        }
+      ],
+      "observation": "At the first saved boundary, closing commands coexist with separating achieved relative motion at the left thumb and right index.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "orientation_counterexample",
+      "numeric_refs": [
+        {
+          "channel": "left_thumb_support_orientation_error_deg",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 12.334222307746348
+        },
+        {
+          "channel": "left_thumb_support_orientation_error_deg",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 7.013512683261826
+        },
+        {
+          "channel": "left_thumb_normal_N",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.5522163484413907
+        },
+        {
+          "channel": "left_thumb_normal_N",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.18164522487621917
+        },
+        {
+          "channel": "left_thumb_force_correction_mm_s",
+          "end_index": 30,
+          "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 15.0
+        }
+      ],
+      "observation": "Across the complete150ms record, the left thumb orientation error decreases while its normal load decreases and the force-correction demand reaches15mm/s.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "command_tracking",
+        "orientation_counterexample"
+      ],
+      "statement": "During this failed continuation, commanded closing can coexist with achieved separation; improving the thumb orientation also fails to preserve its load."
+    }
+  ],
+  "id": "box_contact_approach_tracking",
+  "name": "Closing commands need achieved relative approach",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "failure_motion1845"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before increasing a grip target or changing alignment, compare actual finger-minus-material normal velocity with the executed command. If they disagree, investigate servo tracking and material motion; alignment progress alone is not a reason to accept the grasp.",
+      "purpose": "diagnose",
+      "when_insufficient": "The signs apply to the recorded contact-normal convention. This trace does not isolate a single cause of force loss or establish a universal speed/force limit."
+    }
+  ]
+}

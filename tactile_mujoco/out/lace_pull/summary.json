@@ -1,0 +1,35 @@
+{
+ "scene": "lace_pull",
+ "title": "Pulling A Shoelace Tight",
+ "notes": "",
+ "duration_s": 4.980999999999998,
+ "frames": 250,
+ "fingertips": {
+  "thumb": {
+   "peak_normal_N": 0.7130112684364496,
+   "peak_tangential_N": 0.577348378327419,
+   "peak_depth_mm": 0.48281765792147996,
+   "peak_level": 94,
+   "frames_in_contact": 114,
+   "corr_depth_force": 0.5064837296131471,
+   "corr_depth_mj_penetration": 0.9999941794470438,
+   "max_abs_depth_minus_mj_penetration_mm": 0.0022731720682626078,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  },
+  "index": {
+   "peak_normal_N": 0.8327203542917299,
+   "peak_tangential_N": 0.832259722138387,
+   "peak_depth_mm": 0.4202587021867501,
+   "peak_level": 81,
+   "frames_in_contact": 135,
+   "corr_depth_force": 0.8069889909122835,
+   "corr_depth_mj_penetration": 0.9999896233305281,
+   "max_abs_depth_minus_mj_penetration_mm": 0.002786793596274477,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}

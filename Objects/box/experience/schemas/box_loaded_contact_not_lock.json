@@ -1,0 +1,99 @@
+{
+  "boundaries": {
+    "observed_scope": "Only the historical terminal1s observation from an incomplete carton run; does not describe current final152s renderer as failed or successful.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "Manual ear placements and ideal side latch assumptions exist earlier in this lineage; no autonomous closure claim."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "loaded_relative_motion"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Pair load readback with relative motion and insertion geometry before labeling contact a retained lock."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "historical_scope"
+      ],
+      "id": "loaded_relative_motion",
+      "numeric_refs": [
+        {
+          "channel": "hand0_max_tangent_speed_m_s",
+          "end_index": 124,
+          "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+          "start_index": 124,
+          "statistic": "first",
+          "value": 0.0617984730387215
+        },
+        {
+          "channel": "hand0_normal_N",
+          "end_index": 124,
+          "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+          "start_index": 124,
+          "statistic": "first",
+          "value": 0.5677133877496281
+        },
+        {
+          "channel": "hand0_count",
+          "end_index": 124,
+          "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+          "start_index": 124,
+          "statistic": "first",
+          "value": 2.0
+        }
+      ],
+      "observation": "A sample with maximum tangential speed retains positive recorded normal load and contact rows.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "loaded_relative_motion"
+      ],
+      "statement": "Positive normal load can coexist with relative tangential movement; aggregate force alone does not establish a stationary grasp or locked tab."
+    }
+  ],
+  "id": "box_loaded_contact_not_lock",
+  "name": "Loaded contact is not a kinematic lock",
+  "physical_context": {
+    "interaction": "Carton contacted by moving gripper",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "historical_terminal_contact_window"
+          }
+        ],
+        "meaning": "Folded shell",
+        "role": "carton"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "hand0",
+            "run_id": "historical_terminal_contact_window"
+          }
+        ],
+        "meaning": "Moving loaded hand",
+        "role": "gripper"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Pair load readback with relative motion and insertion geometry before labeling contact a retained lock.",
+      "purpose": "diagnose",
+      "when_insufficient": "Tangential movement may be intentional sliding; this window cannot establish unintended slip or distinguish contact mechanisms."
+    }
+  ]
+}

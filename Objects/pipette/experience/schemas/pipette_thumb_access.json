@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Original v46 and v46_imp20 sparse native press diagnostics; successful fluid response remains in the retained latest-version Events.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No universal stroke threshold or thumb reach model is identified."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "missed_actuation",
+        "changed_drive_boundary"
+      ],
+      "quantity": "Achieved button contact and plunger stroke separately from body grip",
+      "why_it_matters": "Separates access failure from hydraulic response"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "missed_actuation",
+      "numeric_refs": [
+        {
+          "channel": "thumb_normal_N",
+          "end_index": 7,
+          "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0
+        },
+        {
+          "channel": "plunger_m",
+          "end_index": 7,
+          "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0005721932570350596
+        },
+        {
+          "channel": "middle_normal_N",
+          "end_index": 7,
+          "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 2.1037785498888235
+        }
+      ],
+      "observation": "The original press has zero reported thumb force at every supplied sample and limited stroke.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "changed_drive_boundary",
+      "numeric_refs": [
+        {
+          "channel": "thumb_normal_N",
+          "end_index": 7,
+          "event_id": "event_5308c886d1210da0d05d75a5188c0dbe8a69b577bbff11d4ca2b219be3d0d24a",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0
+        },
+        {
+          "channel": "plunger_m",
+          "end_index": 7,
+          "event_id": "event_5308c886d1210da0d05d75a5188c0dbe8a69b577bbff11d4ca2b219be3d0d24a",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0002933327396569002
+        }
+      ],
+      "observation": "Changing drive impedance still leaves the reported thumb load zero and limited stroke.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "missed_actuation",
+        "changed_drive_boundary"
+      ],
+      "statement": "These earlier press attempts keep non-thumb tool contact while the reported thumb contact stays zero and achieved plunger travel remains small."
+    }
+  ],
+  "id": "pipette_thumb_access",
+  "name": "A held pipette need not give the thumb plunger access",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "historical_plunger_supplied_scene_cycle_v46"
+          },
+          {
+            "participant": "pipette",
+            "run_id": "historical_plunger_supplied_scene_cycle_v46_imp20"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "When a press fails, inspect thumb-to-button contact and achieved plunger stroke before increasing the commanded press or inferring a fluid problem.",
+      "purpose": "diagnose",
+      "when_insufficient": "Sparse zero thumb readback does not prove no contact anywhere between samples; these are geometric/controller branches with changed impedance, not an isolated material test."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic4d-harness-general"
+version = "0.1.0"
+description = "Goal-driven research ledger and mechanics evidence tools"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+mujoco = ["mujoco==3.3.7"]
+validation = ["PyYAML>=6", "tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+h4d = "h4d.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["h4d*"]
+
+[tool.setuptools.package-data]
+h4d = ["schemas/*.json"]

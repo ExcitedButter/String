@@ -1,0 +1,268 @@
+{
+  "boundaries": {
+    "observed_scope": "同一Rope的预加载下降及最终左手释放窗口；两者接触布局和初始状态不同，不用于比较释放动作的独立效果。 新增同一检查点的原平移1.8s与重布置后平移/保持4.4s对照；控制器身份相同，均无记录的禁止碰撞或关节超限。",
+    "transfer_hypothesis": "有方向性支撑需求的多接触操作中，可使用相同诊断区分挤压与垂直承托；迁移效果未验证。",
+    "unknowns": [
+      "未给出足以解释力方向变化的完整接触向量与相对几何。",
+      "重布置同时改变手指几何、实际载荷与等待时间；缺少等时等待对照和载荷匹配对照。"
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "support_lower",
+        "support_release"
+      ],
+      "quantity": "同一坐标系下施加在物体上的有符号垂直力",
+      "why_it_matters": "判断向上或向下作用，受力对象须统一为物体，世界竖直向上为正，避免把作用于机器人的反力直接混用。"
+    },
+    {
+      "evidence_ids": [
+        "support_release"
+      ],
+      "quantity": "其他支撑体受力及物体运动",
+      "why_it_matters": "决定是否可以撤去某个支撑；单只手的载荷不能确定整体承托状态。"
+    },
+    {
+      "evidence_ids": [
+        "layout_original",
+        "layout_reseated"
+      ],
+      "quantity": "目标材料区域的接触身份、法向载荷和有符号垂直力，以及准备段和移动段时序",
+      "why_it_matters": "区分目标绳段仍被承托与其他绳段仍有接触，并检验重新布置后的运动保持。"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "RUN_restart_robot_preloaded_axis_lower_r6"
+      ],
+      "id": "support_lower",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 79,
+          "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 8
+        },
+        {
+          "channel": "left_robot__normal_N",
+          "end_index": 79,
+          "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 20.291094058575567
+        },
+        {
+          "channel": "left_robot__force_z_N",
+          "end_index": 79,
+          "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.06853836445942951
+        },
+        {
+          "channel": "left_robot__force_z_N",
+          "end_index": 79,
+          "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+          "start_index": 0,
+          "statistic": "min",
+          "value": -0.2840382254872271
+        }
+      ],
+      "observation": "下降分支末样本，左手仍有8个接触及20.291094058575567 N法向载荷，但向上垂直力仅0.06853836445942951 N；全窗垂直力最小值为负。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_final_left_release_oct8_r6"
+      ],
+      "id": "support_release",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__normal_N",
+          "end_index": 55,
+          "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 8.241411233504873
+        },
+        {
+          "channel": "left_robot__force_z_N",
+          "end_index": 55,
+          "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -2.3910789707840348
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 55,
+          "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 12.788952268946492
+        }
+      ],
+      "observation": "最终左手释放窗口开始时，左手法向载荷为正，却对绳体施加向下垂直力，桌面施加向上垂直力。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_half_loop_slack4_oct7_r6"
+      ],
+      "id": "layout_original",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__on__rope_geom_051__count",
+          "end_index": 29,
+          "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+          "start_index": 29,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "left_robot__on__rope_geom_052__count",
+          "end_index": 29,
+          "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+          "start_index": 29,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "left_robot__count",
+          "end_index": 71,
+          "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        }
+      ],
+      "observation": "同起点原4cm平移中，材料51/52在样本29同时失触，左手整体仍有接触。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_half_support_challenge_oct7_r6",
+        "PLAN_restart_half_left_support_cone_oct7_r6",
+        "PLAN_restart_half_support_reseat_challenge_oct7_r6"
+      ],
+      "id": "layout_reseated",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__on__rope_geom_051__count",
+          "end_index": 175,
+          "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 4
+        },
+        {
+          "channel": "left_robot__on__rope_geom_052__count",
+          "end_index": 175,
+          "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 3
+        },
+        {
+          "channel": "left_robot__on__rope_geom_052__force_z_N",
+          "end_index": 175,
+          "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 0.12504094223152817
+        },
+        {
+          "channel": "left_robot__on__rope_geom_052__normal_N",
+          "end_index": 175,
+          "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 6.187115570132002
+        }
+      ],
+      "observation": "先重布置下方手指，再执行原平移并保持；材料51/52全窗接触持续，52所受垂直分力全窗向上。准备时间及法向载荷也改变，不能隔离方向的单独作用。",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "support_lower",
+        "support_release",
+        "layout_original",
+        "layout_reseated"
+      ],
+      "statement": "挤压力大不等于有效向上承托；在已有承托随运动丢失的一个对照中，先调整下方接触布局的组合方案保留了原运动中的目标绳段接触。布局、载荷与准备时间的贡献尚未分离。"
+    }
+  ],
+  "id": "schema_vertical_support",
+  "name": "承托要看方向与接触布局，不只看挤压力",
+  "physical_context": {
+    "interaction": "机械手与绳体接触并施加方向不同的接触力。",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_preloaded_axis_lower_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_final_left_release_oct8_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_half_loop_slack4_oct7_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_half_support_challenge_oct7_r6"
+          }
+        ],
+        "meaning": "对绳体施加接触力的机械手。",
+        "role": "接触手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_preloaded_axis_lower_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_final_left_release_oct8_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_half_loop_slack4_oct7_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_half_support_challenge_oct7_r6"
+          }
+        ],
+        "meaning": "接受接触力的绳体。",
+        "role": "柔性物体"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "需要判断某只手能否承担垂直支撑时，使用施加在绳体上的有符号垂直力，并结合其他手、桌面及绳体运动，避免因挤压载荷较大而提前撤去其他支撑。",
+      "purpose": "diagnose",
+      "when_insufficient": "单个垂直分量不足以判断完整力平衡、防滑能力或可承受的后续扰动。"
+    },
+    {
+      "guidance": "若目标材料区域在小幅搬运中失持，可考虑先重布置承托接触再重复原运动，同时检查各区域的有符号支撑分力与接触持续性。",
+      "purpose": "consider_adjustment",
+      "when_insufficient": "不能只凭“更朝上”选姿态；本例同时改变预紧与准备时长，未确定通用接触角或力阈值。"
+    }
+  ]
+}

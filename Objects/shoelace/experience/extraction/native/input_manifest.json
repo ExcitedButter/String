@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 727312,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/native/observation.json",
+      "role": "observation",
+      "sha256": "c5796eed0be768e2c59517e34f2a55cd28caa9980e5934489c5815a9e9efc0bc"
+    },
+    {
+      "bytes": 603473,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/native/model_input.json",
+      "role": "model_input",
+      "sha256": "3eaa613a76ebcf7b6c01fe34bd5da30ab2d42980bdeda7febc92fe346ddd11bd"
+    }
+  ],
+  "object_id": "shoelace",
+  "observation_sha256": "a7c54d09b7a8483a00ad30cfab5a87d5cfa9bb14ef9b30cb795b69fc32b89dce",
+  "run_id": "native",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 16,
+    "observation_sha256": "a7c54d09b7a8483a00ad30cfab5a87d5cfa9bb14ef9b30cb795b69fc32b89dce",
+    "sample_count": 1428,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

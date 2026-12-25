@@ -1,0 +1,44 @@
+[
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/diagnostics/observed_placing_full_pro_v1757_carry_timeline_v1741/result.json",
+    "sha256": "96af40fc765829e7f3fb45e92ec43b47c7160ca666d9a818fce7229f9c28759a",
+    "bytes": 94997,
+    "bundled": "source-evidence/96af40fc765829e7-00154-result.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/diagnostics/centered_motion_full_maui_v1974_knife_grip_loads_v1742/result.json",
+    "sha256": "5f401e4af316b706019eb7d88b30c379cab7679e79b11153ab5f40d8f6faa1e5",
+    "bytes": 12397,
+    "bundled": "source-evidence/5f401e4af316b706-00048-result.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/bread_thin_left_lift_v606/partial_damage_failure_assessment.json",
+    "sha256": "283d0bc5ad66e6ad33dd7f137006e41a674adb727b459b921958a0abd1a5b6ab",
+    "bytes": 670,
+    "bundled": "source-evidence/283d0bc5ad66e6ad-00623-partial_damage_failure_assessment.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/registered_postcut_currentfresh_3mms_v2776/final_food_gate.json",
+    "sha256": "216f2c00b14115403fb6e2f7b18622e4c84073dffddcf5e4ccd64ec81e77affb",
+    "bytes": 849,
+    "bundled": "source-evidence/216f2c00b1411540-01518-final_food_gate.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/registered_postcut_currentfresh_3mms_v2776/local_passive_knife_gate.json",
+    "sha256": "53d6bbd06d47b536801952a83befbadfe34eb4a56e10e932e9104cbc93d809c8",
+    "bytes": 433,
+    "bundled": "source-evidence/53d6bbd06d47b536-01521-local_passive_knife_gate.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/registered_postcut_currentfresh_3mms_v2776/actual_both_held_gate.json",
+    "sha256": "923b3fdd900fc44c3f684f7302834d46611598bcfa38b8516b9f793940750c85",
+    "bytes": 721,
+    "bundled": "source-evidence/923b3fdd900fc44c-01515-actual_both_held_gate.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/diagnostics/fresh_robust_four_early156_v2705_knife_grip_loads_v1742/result.json",
+    "sha256": "3e345d7fbcfc28792478d586eb66038caa8d3c2cd667b0c8457135916c975811",
+    "bytes": 13075,
+    "bundled": "source-evidence/3e345d7fbcfc2879-00120-result.json"
+  }
+]

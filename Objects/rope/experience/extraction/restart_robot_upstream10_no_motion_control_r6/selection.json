@@ -1,0 +1,47 @@
+{
+  "coverage_note": "主Agent应用现有 propose-physical-events skill，在完整历史审计后选择；不是隔离模型自动扫描全历史。完整仿真窗的末尾状态可能比最后接触样本晚25ms，本文仅记录实际保存的接触样本。",
+  "events": [
+    {
+      "end_index": 91,
+      "evidence": [
+        {
+          "channel": "left_robot__on__rope_geom_051__count",
+          "end_index": 91,
+          "start_index": 0
+        },
+        {
+          "channel": "left_robot__on__rope_geom_052__count",
+          "end_index": 91,
+          "start_index": 0
+        },
+        {
+          "channel": "left_robot__count",
+          "end_index": 91,
+          "start_index": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 91,
+          "start_index": 0
+        },
+        {
+          "channel": "nodeLast_z_m",
+          "end_index": 91,
+          "start_index": 0
+        }
+      ],
+      "observation": "左手整体仍有接触，但材料51和52的接触与载荷归零；右手始终未接触绳索。",
+      "participants": [
+        "left_robot",
+        "right_robot",
+        "rope",
+        "table"
+      ],
+      "start_index": 0,
+      "title": "静止命令下一个材料分支卸载",
+      "why_record": "区分整体有接触与所需材料支路被支撑，并检验右手接触是否是失效的必要条件。",
+      "why_window": "保留这次短测试从起始基线、内部变化到末段响应的完整有效保存窗；不把同一次失触过程的载荷、接触与运动变化再拆成多条。"
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,26 @@
+{
+  "method": "Primary-agent evidence review; no schema-count target, no physics execution",
+  "events": 12,
+  "candidate_schemas": 4,
+  "selection_rule": "Keep distinct episodes/lessons with evidence and a later use; not one schema per object, event, channel, or task stage",
+  "scope": "See each Event provenance and Schema observed_scope. Historical failure evidence remains historical, not a measurement of the final movie.",
+  "independent_model_inference": false,
+  "automatic_adoption": false,
+  "presentation": "README.md for GitHub; index.html for channel plots; immutable JSON for tools",
+  "full_history_review_20261116": {
+    "status": "reviewed_original_history_and_selected_physical_evidence",
+    "source_roots": [
+      "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched",
+      "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015"
+    ],
+    "original_files_indexed": 72360,
+    "result_reports_parsed": 4828,
+    "additional_decision_reports": 10,
+    "full_history_before_event_selection": true,
+    "selected_new_events": 10,
+    "scope_limit": "Full history was inventoried and all result/diagnostic summaries screened; coherent observed episodes and counterexamples were selected. Not every raw value or video frame interpreted, no claim of lossless summarization.",
+    "physics_steps": 0,
+    "source_archive_sha256": "0d1a4604fa07c69669cd8d08b07b51164669d40dc6ecb063e2a0cd3bc7ca67b8",
+    "candidate_only": true
+  }
+}

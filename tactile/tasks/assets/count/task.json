@@ -1,0 +1,51 @@
+{
+ "task": "count",
+ "note": "The fingertip sweeps across five strings 12 mm apart; each one crosses the pad in turn.",
+ "segments": [
+  [
+   0.3,
+   1.5,
+   "Sweep Across Five Strings"
+  ]
+ ],
+ "contact_z": 0.3,
+ "frames": 1000,
+ "dt": 0.002,
+ "strings": [
+  {
+   "name": "S1",
+   "y": -0.024,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "S2",
+   "y": -0.012,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "S3",
+   "y": 0.0,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "S4",
+   "y": 0.012,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "S5",
+   "y": 0.024,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  }
+ ]
+}

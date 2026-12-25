@@ -1,0 +1,129 @@
+{
+  "boundaries": {
+    "observed_scope": "Historical v2167 single-run knife preparation and cutting,95–176s; 100Hz exact subset with native1ms contact aggregation. Not a measurement of later repaired footage.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "No controlled force intervention; scalar normal magnitude and vector resultant differ by definition."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "before_cut",
+        "during_cut"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Separate blade–material reaction from tool–robot and tool–table reactions when diagnosing whether cutting contact has begun or selecting a force limit."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "before_cut",
+      "numeric_refs": [
+        {
+          "channel": "rigid_knife_sum_normal_N",
+          "end_index": 6790,
+          "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+          "start_index": 1300,
+          "statistic": "max",
+          "value": 68.16159733268414
+        },
+        {
+          "channel": "material_knife_force_norm_N",
+          "end_index": 6790,
+          "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+          "start_index": 1300,
+          "statistic": "max",
+          "value": 0.0
+        }
+      ],
+      "observation": "During the saved preparation interval, rigid normal load is present and the sampled material resultant is zero.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "during_cut",
+      "numeric_refs": [
+        {
+          "channel": "material_knife_force_norm_N",
+          "end_index": 9400,
+          "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+          "start_index": 6800,
+          "statistic": "max",
+          "value": 4.4622931480407715
+        },
+        {
+          "channel": "rigid_knife_sum_normal_N",
+          "end_index": 9400,
+          "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+          "start_index": 6800,
+          "statistic": "max",
+          "value": 48.11889621644099
+        }
+      ],
+      "observation": "Material reaction becomes nonzero in the later cutting interval while rigid contact remains loaded.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "before_cut",
+        "during_cut"
+      ],
+      "statement": "A knife can sustain substantial rigid-contact load while its material-contact resultant is zero; tool loading must be separated by contact source before interpreting cutting resistance."
+    }
+  ],
+  "id": "bread_force_source_separation",
+  "name": "Total tool loading does not isolate cutting resistance",
+  "physical_context": {
+    "interaction": "Grasped knife contacting environment and deformable food",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "knife",
+            "run_id": "v2167_knife_force_sources_100hz"
+          }
+        ],
+        "meaning": "Knife subjected to multiple contact sources",
+        "role": "tool"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "bread",
+            "run_id": "v2167_knife_force_sources_100hz"
+          }
+        ],
+        "meaning": "Cut deformable material",
+        "role": "food"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "robot",
+            "run_id": "v2167_knife_force_sources_100hz"
+          },
+          {
+            "participant": "table",
+            "run_id": "v2167_knife_force_sources_100hz"
+          }
+        ],
+        "meaning": "Robot and environment contacts",
+        "role": "other_supports"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Separate blade–material reaction from tool–robot and tool–table reactions when diagnosing whether cutting contact has begun or selecting a force limit.",
+      "purpose": "diagnose",
+      "when_insufficient": "Resultant cancellation, contact aggregation and different sample clocks prevent treating a total normal sum as blade resistance; no optimal cutting threshold is established."
+    }
+  ]
+}

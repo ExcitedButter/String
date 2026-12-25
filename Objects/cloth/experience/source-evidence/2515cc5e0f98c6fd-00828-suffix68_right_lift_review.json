@@ -1,0 +1,41 @@
+{
+  "scope": "Read-only native contact-material transport and actual pad geometry.",
+  "source_contacts": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix66_hem_contacts58p7.json",
+  "checkpoint": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/repaired_suffix68_run/checkpoints/step_00017760",
+  "commit_sha256": "6114432b685a1cad4882b648005939fbe828f540a3c7e5e34d76b3ab3cad8c66",
+  "source_time_s": 58.7,
+  "start_s": 58.7,
+  "end_s": 59.2,
+  "cloth_state_written": false,
+  "hands": {
+    "right": {
+      "right_handgeom_14": {
+        "active_source_pairs": 2,
+        "maximum_actual_pad_frame_drift_m": 0.037574704035655784,
+        "final_maximum_actual_pad_frame_drift_m": 0.037574704035655784,
+        "final_mean_translation_m": [
+          -0.0011260142672614541,
+          -0.0011691051211609182,
+          0.003576150849991279
+        ]
+      },
+      "right_handgeom_24": {
+        "active_source_pairs": 4,
+        "maximum_actual_pad_frame_drift_m": 0.03691690405555401,
+        "final_maximum_actual_pad_frame_drift_m": 0.03691690405555401,
+        "final_mean_translation_m": [
+          -0.0008248355532467968,
+          -3.9002129737453206e-05,
+          0.003884399702260271
+        ]
+      },
+      "actual_pad_compression_N": [
+        0.0,
+        0.0
+      ],
+      "pad_opposition_error_deg": 11.368239047218776,
+      "rigid_pad_clearance_m": -9.9966399679969e-08
+    }
+  },
+  "robot_collision_fraction": 1.0
+}

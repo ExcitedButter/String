@@ -1,0 +1,148 @@
+{
+  "action": {
+    "interval_s": [
+      9.740000000000041,
+      13.399999999998013
+    ],
+    "sample_dt_s": 0.019999999999988916,
+    "samples": 187,
+    "scope": "Independent actual-volume AABB clearance across saved released frames.\n\nPositive bounds certify separation of the saved meshes, not continuous-time\nseparation or a knot. Zero is inconclusive; it is not a penetration finding.\n"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_5edc29cf1200bb97b9e84591a52536dfec544b04db4e54eea05d01fd5f4fb465",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "AABB positive separation establishes saved-frame noncontact only. Zero bounds are inconclusive. No continuous sweep or knot certificate."
+  ],
+  "object_id": "shoelace",
+  "participants": [
+    "hand0",
+    "hand1",
+    "lace"
+  ],
+  "physics": {
+    "channels": {
+      "hand0_final_clearance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Final saved-mesh AABB separation lower bound",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          27.112592477855852
+        ]
+      },
+      "hand0_minimum_clearance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Minimum positive AABB separation bound over all declared saved frames",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          22.79233222717957
+        ]
+      },
+      "hand1_final_clearance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Final saved-mesh AABB separation lower bound",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          51.449516854555036
+        ]
+      },
+      "hand1_minimum_clearance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Minimum positive AABB separation bound over all declared saved frames",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          16.750843667647516
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      13.399999999998013
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "hand0": {
+        "description": "Left hand",
+        "native_name": "hand0"
+      },
+      "hand1": {
+        "description": "Right hand",
+        "native_name": "hand1"
+      },
+      "lace": {
+        "description": "FEM lace",
+        "native_name": "lace"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "db84b9dc3a123f216e3c49e81ea302e8c93c9b718e688278fe6ba105d0ddd996",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "87148df1f9142f9cead0a4ff4856d8e5de42f9738bc7aa7063af41b521ff489f"
+    },
+    "sources": [
+      {
+        "bytes": 760,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shoelace-diagnostics/1345-release_geometry_timeline.json",
+        "role": "saved original Harness evidence",
+        "sha256": "67426bfa104930da7e8ae88fedad8e22eead1c2fd1f2b8f1e6c8416f48e84ea9"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "release_NH10_extra_outward30mm_release_20261102",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

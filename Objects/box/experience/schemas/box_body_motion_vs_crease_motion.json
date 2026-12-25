@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Two distinct original Harness ancestry segments,30.39–32.785s and85.22–87.47s. They differ in control and configuration and are not a controlled test of table support.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "The comparison establishes a diagnostic distinction, not why the later branch rotates the lid better."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "body_motion",
+        "crease_motion"
+      ],
+      "quantity": "Native hinge coordinate and free-base orientation",
+      "why_it_matters": "Distinguishes relative crease rotation from whole-body motion"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "body_motion",
+      "numeric_refs": [
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 479,
+          "event_id": "event_6f9b682ba8d2c8b38f576ddd5c688ccb715e4a376eec5d62e755ecfcbace9d98",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 7.474767139993105
+        },
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 479,
+          "event_id": "event_6f9b682ba8d2c8b38f576ddd5c688ccb715e4a376eec5d62e755ecfcbace9d98",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 0.0008856280510430303
+        }
+      ],
+      "observation": "During the first segment, free-base tilt changes while the lid joint coordinate changes very little.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "crease_motion",
+      "numeric_refs": [
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 450,
+          "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 0.7763679733519069
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 450,
+          "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.3610743593487052
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 450,
+          "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 0.0032471280264936473
+        }
+      ],
+      "observation": "In the later branch, the lid coordinate changes substantially while base tilt stays close to level.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "body_motion",
+        "crease_motion"
+      ],
+      "statement": "Carton rotation can dominate visible motion without appreciable lid rotation; a later supported configuration exhibits the converse, with substantial lid rotation and little base tilt."
+    }
+  ],
+  "id": "box_body_motion_vs_crease_motion",
+  "name": "Whole-box motion and folding progress are different",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "native_ingress_execution15111_run"
+          },
+          {
+            "participant": "box",
+            "run_id": "native_continuing_lid_actual18631_run"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Measure the target crease angle relative to its parent panel before crediting folding progress. Track base pose separately so rigid-body reorientation does not satisfy the fold criterion.",
+      "purpose": "diagnose",
+      "when_insufficient": "A changing lid angle does not by itself prove seating, tab insertion or closure retention."
+    }
+  ]
+}

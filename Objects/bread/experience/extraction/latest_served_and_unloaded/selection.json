@@ -1,0 +1,78 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "final_max_robot_bread_reaction_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "postcut_mass_fraction_damage_increase_gt01",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "postcut_mean_damage",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "plate0_inner_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "plate0_outer_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "plate1_inner_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "plate1_outer_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand_normal_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "table_normal_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "knife_speed_m_s",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "knife_angular_speed_rad_s",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The terminal report records bread mass distribution, post-cut damage, zero robot-bread reaction and a slow table-supported knife.",
+      "participants": [
+        "bread",
+        "hands",
+        "plates",
+        "knife",
+        "table"
+      ],
+      "start_index": 0,
+      "title": "Terminal plate deposition and knife unloading",
+      "why_record": "Require deposition and unloading evidence beyond the earlier knife cut or held pose.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

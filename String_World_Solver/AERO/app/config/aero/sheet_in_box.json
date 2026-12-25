@@ -1,0 +1,95 @@
+{
+  "_comment": "S3 Task 6's smoke scene (doc/aero-s3-implementation-plan.md; test_couple_facade_smoke): a 10 x 10 cm paper sheet falls from rest under gravity -z in still air. The sheet is asset/air/plate_10x10.obj (20 x 20 quads, 441 vertices, 800 triangles, normal +z) at the centre (0.5, 0.5, 0.5) m of the air's box. Paper of 80 g/m^2: cloth_stvk, density 800 kg/m^3, thickness 1e-4 m (sigma_s 0.08 kg/m^2), nu 0.3 and E = 3.5 GPa, the design spec's paper (doc/aero-design-spec.md), in the card material's convention (doc/card-shuffle-reproduction.md): mu_mem = E t / (2 (1 + nu)) = 1.346e5 N/m, k_bend = E t^3 / (24 (1 - nu^2)) = 1.603e-4 N m. The air (S2's box scene, src/air/README.md): the plan's 0.5 m box is a 1 m box, since a box scene's domain is whole metres (as test_air_facade), all six sides open, still air, rho 1.2, fine_level 5 (L_b 5, dx_b = 1/256 m), band_cells 2, no seed region (no particles, as S2's V2 scenes), dump_stride 1 (fluid<NNNN>.airdump after every frame), the air's own ledger on. coupling: S3 section 5's defaults, written out; the coupled scenes' inner tolerances (newton.increment_velocity_tol 3e-6, linear_solver.rel_tol 1e-8, contact.K_min 6). simulation.dt is the output frame length (5 ms, 103 coupled steps of at most coupling.h0 = 4.9e-5 s); gravity along -z, the air's vertical.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 2,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "aero/sheet_in_box",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "K_min": 6
+  },
+  "newton": {
+    "increment_velocity_tol": 3e-6
+  },
+  "linear_solver": {
+    "rel_tol": 1e-8
+  },
+  "materials": {
+    "paper": {
+      "model": "cloth_stvk",
+      "mu_mem": 134615.38461538462,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 1e-4,
+      "k_bend": 1.6025641025641028e-4
+    }
+  },
+  "bodies": [
+    {
+      "name": "sheet",
+      "type": "cloth",
+      "file": "asset/air/plate_10x10.obj",
+      "material": "paper",
+      "thickness": 1e-4,
+      "friction": 0.3,
+      "self_collision": true
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "timing": false
+  },
+  "coupling": {
+    "h0": 4.9e-5,
+    "beta": {"rule": "sheet_mass", "alpha": 1.0},
+    "tau_min": 1e-3,
+    "eps_r": 1e-2,
+    "eps_a": 1e-6,
+    "k_max": 8,
+    "min_sweeps": 1,
+    "snapshot": "when_needed",
+    "n_redo": 3,
+    "c_s": 2.0,
+    "probe_stride": 20,
+    "resolve_warm": true,
+    "resolve_from_iterate": false,
+    "ledger_csv": "ledger.csv"
+  },
+  "air": {
+    "simulator": "euler",
+    "driver": {
+      "cfl": 0.5,
+      "first_frame": 0,
+      "fps": 200,
+      "last_frame": 2,
+      "min_step_frame_fraction": 0.0,
+      "output_base_dir": "output/aero/sheet_in_box",
+      "queue_size": 10,
+      "snapshot_stride": 0
+    },
+    "scene": {
+      "test": "box",
+      "coarse_level": 1,
+      "fine_level": 5,
+      "flowmap_stride": 5,
+      "refine_threshold": 0.1,
+      "gravity": 0.0,
+      "particle_life": 0.5,
+      "sdf_isovalue": 0.025,
+      "reserve_particles_m": 1,
+      "dump_stride": 1,
+      "box": {
+        "domain_tiles": [1, 1, 1],
+        "boundary": {"x-": "open", "x+": "open", "y-": "open", "y+": "open", "z-": "open", "z+": "open"},
+        "inflow_velocity": [0.0, 0.0, 0.0],
+        "rho": 1.2,
+        "band_cells": 2,
+        "dump_format": 2,
+        "ledger": true
+      }
+    }
+  }
+}

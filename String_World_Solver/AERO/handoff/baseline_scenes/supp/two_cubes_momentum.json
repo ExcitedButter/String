@@ -1,0 +1,147 @@
+{
+  "simulation": {
+    "dt": 0.02,
+    "frames": 100,
+    "gravity": [
+      0,
+      0,
+      0
+    ],
+    "output_dir": "output/s3/baseline/supp/two_cubes_momentum",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.001,
+    "epsilon": 0.001,
+    "K_min": 6,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 10
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "auto",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 0.001,
+      "normal_force": "paper"
+    }
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12
+    },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 0.0001,
+    "max_iters": 2000
+  },
+  "materials": {
+    "rubber": {
+      "model": "SNH",
+      "E": 1000000.0,
+      "nu": 0.3,
+      "density": 1000,
+      "snh_lambda_reparam": true
+    }
+  },
+  "bodies": [
+    {
+      "name": "cube_moving",
+      "type": "tet",
+      "file": "asset/basic/cube_tet.bgeo",
+      "material": "rubber",
+      "move_to_origin": true,
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.4,
+        0.05,
+        0
+      ],
+      "initial_velocity": [
+        2.0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.1
+    },
+    {
+      "name": "cube_resting",
+      "type": "tet",
+      "file": "asset/basic/cube_tet.bgeo",
+      "material": "rubber",
+      "move_to_origin": true,
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "rotation": [
+        0,
+        30,
+        0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.1
+    }
+  ],
+  "colliders": [],
+  "planes": [],
+  "contact_table": {
+    "exclude": [],
+    "friction": [
+      [
+        "cube_moving",
+        "cube_resting",
+        0.1
+      ]
+    ]
+  },
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": true,
+    "debug_check_penetration": true
+  }
+}

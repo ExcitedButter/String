@@ -1,0 +1,511 @@
+{
+  "scope": "Read actual archived contact reactions and material/robot velocities.\n\nPer-body force sums and patch slip are diagnostics, not a grip certificate.\nNo physical parameters, state or simulator steps are changed.\n",
+  "rows": [
+    {
+      "time_s": 13.81999999999778,
+      "fingers": [
+        {
+          "hand": 0,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.008817721806115359,
+            -0.021191606528824288,
+            0.02508401348967925
+          ],
+          "friction_net_N": [
+            0.006241122739041455,
+            0.006672867957155378,
+            0.005351789569823481
+          ],
+          "normal_vertex_magnitude_sum_N": 0.03418477300331214,
+          "friction_vertex_magnitude_sum_N": 0.02891890945407667,
+          "weighted_relative_tangent_speed_mm_s": 1.7620292085703644,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -1.6521156827098729,
+            0.2844138489878413,
+            -0.2862609032382419
+          ],
+          "body_friction_dot_mean_relative_velocity_W": -9.94520881160406e-06,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 0,
+          "finger": "index",
+          "normal_net_N": [
+            -0.002757446868812451,
+            0.024697270425683097,
+            -0.028673240982126046
+          ],
+          "friction_net_N": [
+            0.013572555814806753,
+            -0.009581989820824366,
+            -0.010401015909558931
+          ],
+          "normal_vertex_magnitude_sum_N": 0.03840342801463667,
+          "friction_vertex_magnitude_sum_N": 0.02006807573727164,
+          "weighted_relative_tangent_speed_mm_s": 0.1314506015525019,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.11081966579522246,
+            -0.03211084814223315,
+            -0.04042015350433661
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 2.232202579086222e-06,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "thumb",
+          "normal_net_N": [
+            0.018793070301289884,
+            -0.07782513318705266,
+            0.012107720822006306
+          ],
+          "friction_net_N": [
+            -0.037315113035764964,
+            -0.025094540532334696,
+            0.022585159597106202
+          ],
+          "normal_vertex_magnitude_sum_N": 0.09451080320229238,
+          "friction_vertex_magnitude_sum_N": 0.07951344120979459,
+          "weighted_relative_tangent_speed_mm_s": 1.1686396729580606,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -0.4524163889278101,
+            -0.4495156445562982,
+            0.7192741286853878
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 4.440727824473941e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "index",
+          "normal_net_N": [
+            -0.038808407306063775,
+            0.04885395597346073,
+            -0.017843116908635978
+          ],
+          "friction_net_N": [
+            -0.03397133132876998,
+            -0.022355140574574973,
+            0.02080301923532541
+          ],
+          "normal_vertex_magnitude_sum_N": 0.07000567671712812,
+          "friction_vertex_magnitude_sum_N": 0.0675300705092187,
+          "weighted_relative_tangent_speed_mm_s": 9.292425206284804,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -6.575286875848726,
+            -4.112325313929002,
+            4.026064846372456
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.00039905716396418953,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        }
+      ]
+    },
+    {
+      "time_s": 14.019999999997669,
+      "fingers": [
+        {
+          "hand": 0,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.013382093908497407,
+            -0.03074959748642872,
+            0.03586863923580647
+          ],
+          "friction_net_N": [
+            0.009231816371629205,
+            0.007774605528398143,
+            0.012113963720330037
+          ],
+          "normal_vertex_magnitude_sum_N": 0.049405388710925986,
+          "friction_vertex_magnitude_sum_N": 0.022084092855628394,
+          "weighted_relative_tangent_speed_mm_s": 0.6302293279778024,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.32534268777861786,
+            0.3165058939765212,
+            0.3794698373084392
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 1.0061096266618924e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 0,
+          "finger": "index",
+          "normal_net_N": [
+            -0.005675514096923734,
+            0.035367161131556864,
+            -0.04104224898713974
+          ],
+          "friction_net_N": [
+            0.04078602277424305,
+            0.012801702454505237,
+            0.0046358581268399045
+          ],
+          "normal_vertex_magnitude_sum_N": 0.055557593646194274,
+          "friction_vertex_magnitude_sum_N": 0.05328673596551065,
+          "weighted_relative_tangent_speed_mm_s": 8.056896799002045,
+          "weighted_relative_tangent_velocity_mm_s": [
+            7.9753819020024865,
+            0.30887966399686334,
+            -0.8018657110785039
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.0003255209577677572,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "thumb",
+          "normal_net_N": [
+            0.010017247101575935,
+            -0.06853809002081189,
+            0.009970915955620524
+          ],
+          "friction_net_N": [
+            0.0019592320236423858,
+            -0.0019393461003740077,
+            0.036647863378282394
+          ],
+          "normal_vertex_magnitude_sum_N": 0.08260263294983786,
+          "friction_vertex_magnitude_sum_N": 0.04210673253653138,
+          "weighted_relative_tangent_speed_mm_s": 0.8658307877664404,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.45397341596147206,
+            0.2932400513444407,
+            -0.4716740050193111
+          ],
+          "body_friction_dot_mean_relative_velocity_W": -1.6965099190649273e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "index",
+          "normal_net_N": [
+            -0.040993511950484715,
+            0.05126175506271832,
+            -0.019430101528857175
+          ],
+          "friction_net_N": [
+            0.015541232971791084,
+            0.0008733234158025123,
+            -0.019041999469776808
+          ],
+          "normal_vertex_magnitude_sum_N": 0.07339507408151105,
+          "friction_vertex_magnitude_sum_N": 0.05440474458195363,
+          "weighted_relative_tangent_speed_mm_s": 8.019999274438803,
+          "weighted_relative_tangent_velocity_mm_s": [
+            6.029854747788601,
+            2.1763632851188466,
+            -4.50603124615402
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.00018141589103969294,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        }
+      ]
+    },
+    {
+      "time_s": 14.219999999997558,
+      "fingers": [
+        {
+          "hand": 0,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.015386702077583836,
+            -0.03163904892814292,
+            0.0370080294597752
+          ],
+          "friction_net_N": [
+            0.022463699454823835,
+            0.000776193782605324,
+            0.0033719106754496707
+          ],
+          "normal_vertex_magnitude_sum_N": 0.05144285151056155,
+          "friction_vertex_magnitude_sum_N": 0.052944004285109404,
+          "weighted_relative_tangent_speed_mm_s": 1.9895413513423645,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.04286780105952007,
+            1.3704033123593775,
+            1.3277749154367233
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 6.503806341960699e-06,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 0,
+          "finger": "index",
+          "normal_net_N": [
+            -0.007082985540805237,
+            0.03837257208356061,
+            -0.044824565899444294
+          ],
+          "friction_net_N": [
+            -0.05017573081685872,
+            -0.013900540367538907,
+            -0.001064246009928579
+          ],
+          "normal_vertex_magnitude_sum_N": 0.0607539071666005,
+          "friction_vertex_magnitude_sum_N": 0.05827985374035497,
+          "weighted_relative_tangent_speed_mm_s": 0.4660172875009419,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -0.2606749243387984,
+            0.08114285086814924,
+            0.05374931845066471
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 1.1894422862601165e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.0017789076421714637,
+            -0.11443709462730654,
+            -0.011074404182691082
+          ],
+          "friction_net_N": [
+            -0.05752555100446396,
+            0.020045019055181117,
+            0.017461342110445182
+          ],
+          "normal_vertex_magnitude_sum_N": 0.12764122848717196,
+          "friction_vertex_magnitude_sum_N": 0.08557308881559655,
+          "weighted_relative_tangent_speed_mm_s": 0.5379040277286612,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -0.17850561522500152,
+            -0.061586028950096294,
+            -0.04199683411170341
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 8.300819661391359e-06,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "index",
+          "normal_net_N": [
+            -0.04575460658290938,
+            0.059280115202165834,
+            -0.027835337744952122
+          ],
+          "friction_net_N": [
+            0.0033276567446426488,
+            0.0034151951301141415,
+            0.0008338558069395959
+          ],
+          "normal_vertex_magnitude_sum_N": 0.08467118048694418,
+          "friction_vertex_magnitude_sum_N": 0.02657915096710211,
+          "weighted_relative_tangent_speed_mm_s": 0.42727799189597027,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.03800573669116906,
+            -0.017111461539542717,
+            -0.22829405337012332
+          ],
+          "body_friction_dot_mean_relative_velocity_W": -1.2233325617595576e-07,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        }
+      ]
+    },
+    {
+      "time_s": 14.419999999997447,
+      "fingers": [
+        {
+          "hand": 0,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.010135188386475803,
+            -0.014295162229022317,
+            0.016801120758235262
+          ],
+          "friction_net_N": [
+            0.023017007697841017,
+            -0.009441756829737549,
+            0.005802551887617059
+          ],
+          "normal_vertex_magnitude_sum_N": 0.024390620188690926,
+          "friction_vertex_magnitude_sum_N": 0.02561190311166628,
+          "weighted_relative_tangent_speed_mm_s": 15.286336863464069,
+          "weighted_relative_tangent_velocity_mm_s": [
+            13.115612024857844,
+            -0.14061998419750746,
+            7.842902779517722
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.00034871869296193125,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 0,
+          "finger": "index",
+          "normal_net_N": [
+            -0.00527262255471881,
+            0.01783052688071489,
+            -0.02098754578189501
+          ],
+          "friction_net_N": [
+            0.020314732743266572,
+            0.0027817102172464896,
+            -0.0030225463285972216
+          ],
+          "normal_vertex_magnitude_sum_N": 0.02830366604832736,
+          "friction_vertex_magnitude_sum_N": 0.023628017756598497,
+          "weighted_relative_tangent_speed_mm_s": 4.8380502257108,
+          "weighted_relative_tangent_velocity_mm_s": [
+            4.630023870192088,
+            -0.25449905686298624,
+            -1.3486103689906845
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 9.742599221064258e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "thumb",
+          "normal_net_N": [
+            -0.0027550507663424706,
+            -0.08545379696280807,
+            0.004916705095966182
+          ],
+          "friction_net_N": [
+            -0.04450526318445176,
+            0.004633354772678935,
+            -0.007864246899124249
+          ],
+          "normal_vertex_magnitude_sum_N": 0.09867743830857485,
+          "friction_vertex_magnitude_sum_N": 0.059391602975769814,
+          "weighted_relative_tangent_speed_mm_s": 4.314251226016735,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -3.991992728760265,
+            -0.033185156557103405,
+            0.6219432358238989
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.00017261981325661797,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "index",
+          "normal_net_N": [
+            -0.08057199015444592,
+            0.11851700023347712,
+            -0.04311692308055877
+          ],
+          "friction_net_N": [
+            -0.0253077149975215,
+            -0.0020568661188356094,
+            0.013619868066286503
+          ],
+          "normal_vertex_magnitude_sum_N": 0.16117187385927204,
+          "friction_vertex_magnitude_sum_N": 0.08733400115902432,
+          "weighted_relative_tangent_speed_mm_s": 7.274861783524628,
+          "weighted_relative_tangent_velocity_mm_s": [
+            -5.066084768997192,
+            -2.074063729957395,
+            1.3098873952852133
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.00015031759440699695,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        }
+      ]
+    },
+    {
+      "time_s": 14.619999999997336,
+      "fingers": [
+        {
+          "hand": 0,
+          "finger": "thumb",
+          "normal_net_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction_net_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal_vertex_magnitude_sum_N": 0.0,
+          "friction_vertex_magnitude_sum_N": 0.0,
+          "weighted_relative_tangent_speed_mm_s": null,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.0,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 0,
+          "finger": "index",
+          "normal_net_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "friction_net_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal_vertex_magnitude_sum_N": 0.0,
+          "friction_vertex_magnitude_sum_N": 0.0,
+          "weighted_relative_tangent_speed_mm_s": null,
+          "weighted_relative_tangent_velocity_mm_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 0.0,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "thumb",
+          "normal_net_N": [
+            0.008494764750373779,
+            -0.08604190223775342,
+            0.008080381313823473
+          ],
+          "friction_net_N": [
+            0.0332820282973344,
+            0.0008836667092507237,
+            -0.008663235706007556
+          ],
+          "normal_vertex_magnitude_sum_N": 0.09722521763041268,
+          "friction_vertex_magnitude_sum_N": 0.0821552855249514,
+          "weighted_relative_tangent_speed_mm_s": 1.971630801827537,
+          "weighted_relative_tangent_velocity_mm_s": [
+            1.2795130265757053,
+            0.14542815326030936,
+            -0.37633911773362694
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 4.597361325724189e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        },
+        {
+          "hand": 1,
+          "finger": "index",
+          "normal_net_N": [
+            -0.07003391185864784,
+            0.09313680484108434,
+            -0.04993773088264059
+          ],
+          "friction_net_N": [
+            0.007725344002929864,
+            0.007204989092990427,
+            -0.0021290534823931724
+          ],
+          "normal_vertex_magnitude_sum_N": 0.133567211330888,
+          "friction_vertex_magnitude_sum_N": 0.07783013489105295,
+          "weighted_relative_tangent_speed_mm_s": 2.602315129993852,
+          "weighted_relative_tangent_velocity_mm_s": [
+            1.0765325161143593,
+            1.166049161186236,
+            0.04239022201818593
+          ],
+          "body_friction_dot_mean_relative_velocity_W": 1.6627704455753288e-05,
+          "caution": "Body-summed reaction can mix locally opposed contact motions; not a per-pair work certificate."
+        }
+      ]
+    }
+  ],
+  "simulation_steps": 0
+}

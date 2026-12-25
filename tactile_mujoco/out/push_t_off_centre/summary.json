@@ -1,0 +1,22 @@
+{
+ "scene": "push_t_off_centre",
+ "title": "Push-T, Off-Centre Push",
+ "notes": "",
+ "duration_s": 3.981999999999783,
+ "frames": 200,
+ "fingertips": {
+  "index": {
+   "peak_normal_N": 2.934014011115036,
+   "peak_tangential_N": 1.7448027351358233,
+   "peak_depth_mm": 0.8266859890915752,
+   "peak_level": 110,
+   "frames_in_contact": 135,
+   "corr_depth_force": 0.9431310687474722,
+   "corr_depth_mj_penetration": 0.9999771991689099,
+   "max_abs_depth_minus_mj_penetration_mm": 0.007701480847188049,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 6,
+   "max_force_in_contact_without_map_N": 0.04568887600700548
+  }
+ }
+}

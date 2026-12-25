@@ -1,0 +1,13 @@
+{
+  "blocks": 400,
+  "controller_revision": 25571,
+  "feedback_period_s": 0.005,
+  "kind": "verified_full_native_robot_sequence",
+  "no_paper_commands": true,
+  "prediction": {
+    "bytes": 51584773,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/pad_followthrough25580_run/action_first20787.json",
+    "role": "evidence",
+    "sha256": "3c7375476f0f6ce6bd216d382fde3dafee6b65a0f149fb1a3868e4a91a724be8"
+  }
+}

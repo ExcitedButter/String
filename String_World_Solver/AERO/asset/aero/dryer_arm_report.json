@@ -1,0 +1,137 @@
+{
+ "generator": "tool/plane/pose_dryer_arm.py",
+ "base_m": [
+  0.45,
+  1.45,
+  0.4
+ ],
+ "yaw_deg": -70.15,
+ "grip": {
+  "ysign": 1,
+  "roll_deg": -10.0,
+  "slide_m": 0.035,
+  "fingers_on_handle": 3,
+  "rod_radius_m": 0.009,
+  "rod_axis_wrist_m": [
+   0.033034458654231914,
+   0.10811429502899689
+  ],
+  "template": {
+   "rod_radius_m": 0.009,
+   "rod_gap_m": 0.0005,
+   "cost": 0.2988016554825902,
+   "nfev": 62,
+   "rod_axis_wrist_m": [
+    0.033034458654231914,
+    0.10811429502899689
+   ],
+   "hand_q_deg": {
+    "index_MCP_FE": 83.09071878789601,
+    "index_PIP": 89.6701630819998,
+    "index_DIP": 72.21581214052519,
+    "middle_MCP_FE": 87.13541843449913,
+    "middle_PIP": 83.80292766333045,
+    "middle_DIP": 75.25417741077676,
+    "ring_MCP_FE": 76.07839431898331,
+    "ring_PIP": 96.26256453955176,
+    "ring_DIP": 61.7354664438737,
+    "pinky_MCP_FE": 66.21245930703151,
+    "pinky_PIP": 97.13353813402301,
+    "pinky_DIP": 72.11902073829596,
+    "thumb_CMC_FE": 26.73887987529661,
+    "thumb_CMC_AA": -17.13233456316569,
+    "thumb_MCP_FE": 74.07346014596006,
+    "thumb_MCP_AA": 3.5384417621289743,
+    "thumb_IP": 71.8645464691143
+   },
+   "joint_margin_deg": 2.8647889756541316
+  },
+  "polish": {
+   "cost_before": 0.054649392628494456,
+   "cost_after": 0.0008265097210759547,
+   "nfev": 40,
+   "hand_q_change_deg_max": 13.195997071729934
+  }
+ },
+ "final": {
+  "wrist_error_mm": 4.267725040179898e-05,
+  "wrist_error_deg": 4.193601716467279e-06,
+  "q_deg": {
+   "arm1": 0.0013601122520701218,
+   "arm2": 94.90706334527671,
+   "arm3": 109.68355881897268,
+   "arm4": -17.75162470015446,
+   "arm5": 10.271707038628383,
+   "arm6": 3.6721239434075716,
+   "thumb_CMC_FE": 39.934876947026545,
+   "thumb_CMC_AA": -14.509435864879087,
+   "thumb_MCP_FE": 75.69323551309841,
+   "thumb_MCP_AA": 0.2665215743728892,
+   "thumb_IP": 74.28815837598009,
+   "index_MCP_FE": 81.15092062890699,
+   "index_MCP_AA": 0.0,
+   "index_PIP": 88.06103609656701,
+   "index_DIP": 71.8469771087246,
+   "middle_MCP_FE": 87.13489583873375,
+   "middle_MCP_AA": 0.0,
+   "middle_PIP": 87.05289658418438,
+   "middle_DIP": 75.25417741077676,
+   "ring_MCP_FE": 69.89882274954704,
+   "ring_MCP_AA": 0.0,
+   "ring_PIP": 97.12517779442905,
+   "ring_DIP": 66.6650744017854,
+   "pinky_CMC": 0.0,
+   "pinky_MCP_FE": 66.21245930703151,
+   "pinky_MCP_AA": 0.0,
+   "pinky_PIP": 97.12637626931836,
+   "pinky_DIP": 72.11902073829596
+  },
+  "hand_dryer_m": 0.000976549909672154,
+  "arm_dryer_m": 0.03,
+  "jet_downstream_m": null,
+  "right_arm_path_m": 0.2642384618116069,
+  "table_min_z_above_top_m": 0.08151534328323556,
+  "joint_margin_deg": 70.3162959258219,
+  "joint_margin_joint": "arm3",
+  "elbow_rise_m": 0.15442563700405443
+ },
+ "scan": {
+  "candidates": 64,
+  "feasible": 31,
+  "by_ysign": {
+   "1": {
+    "candidates": 32,
+    "reach_the_wrist": 31,
+    "feasible": 31
+   },
+   "-1": {
+    "candidates": 32,
+    "reach_the_wrist": 0,
+    "feasible": 0
+   }
+  },
+  "rolls_deg": [
+   -40.0,
+   -30.0,
+   -20.0,
+   -10.0,
+   0.0,
+   10.0,
+   20.0,
+   30.0
+  ],
+  "slides_m": [
+   0.035,
+   0.045,
+   0.055,
+   0.065
+  ],
+  "chosen": {
+   "ysign": 1,
+   "roll_deg": -10.0,
+   "slide_m": 0.035
+  },
+  "rule": "most fingers on the handle's slim part, then the largest joint margin, then the closest to roll -10 and slide 0.055"
+ },
+ "problems": []
+}

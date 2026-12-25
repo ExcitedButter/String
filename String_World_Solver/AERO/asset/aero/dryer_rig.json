@@ -1,0 +1,224 @@
+{
+ "generator": "tool/plane/gen_dryer.py",
+ "source": {
+  "title": "Hair Dryer",
+  "author": "CreativeTrio",
+  "author_url": "https://poly.pizza/u/CreativeTrio",
+  "page_url": "https://poly.pizza/m/B5nWfdzHzO",
+  "download_url": "https://static.poly.pizza/e406c510-e426-48d9-9e59-0f70f61445a1.glb",
+  "retrieved": "2026-10-08",
+  "licence": "CC0 1.0 (Public Domain Dedication)",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "file": "dryer_polypizza.glb",
+  "sha256": "f886eadb11ea5de74bc80931f9d8f4cc737b9a90fbf4577c9d10f8b87ff5ac9f",
+  "format": "glTF 2.0 binary (FBX2glTF 0.9.7), one mesh 'hair_dryer', 480 triangles, 980 vertices (UV-split)",
+  "uploaded": "2022-01-17 (poly.pizza)"
+ },
+ "conversion": {
+  "tool": "trimesh 5.1.1 (scene graph applied: metres), vertices welded to 1e-07 m, degenerate and duplicate faces dropped, texture dropped",
+  "vertices_before": 980,
+  "vertices": 264,
+  "triangles": 480,
+  "open_edges": 38,
+  "nonmanifold_edges": 0,
+  "model_size_m": [
+   0.16687885217834264,
+   0.057917069317525785,
+   0.17694653458638707
+  ],
+  "model_frame": "metres; the barrel's axis is parallel to z through (x, y) = (0, 0.029), the nozzle at +z, the handle toward +x (107 degrees from the nozzle direction), the barrel's widest ring at z = -0.0105 (radius 0.029)"
+ },
+ "placement": {
+  "rule": "rig = scale * R (model - (0, 0.029, z_tip)) + (outlet_x, 1, 1): the barrel's axis on the air cylinder's axis, the nozzle's mouth (the barrel's farthest vertices along the nozzle direction, z_tip in the model) on the outlet plane x = outlet_x, so that the jet leaves the mouth and the barrel reaches upstream past the intake; the nozzle toward +x, the handle below",
+  "scale": 1.2939107824955107,
+  "scale_rule": "the fit's scale (the uniform scale equalizing the barrel box's error on its six faces, (L/2 + R) / (l/2 + r): fit_scale) times scale_factor (S8 Task 8a, ruling R25 (b): the dryer mesh at 1.6 times its S5 scale, the jet unchanged)",
+  "rotation": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "z_mid_model_m": 0.042563227089957786,
+  "centre_m": [
+   0.8,
+   1.0,
+   1.0
+  ],
+  "barrel_axial_length_model_m": 0.17694653458638707,
+  "barrel_radius_model_m": 0.029000056259180052,
+  "scale_factor": 1.6,
+  "fit_scale": 0.8086942390596942,
+  "anchor": "mouth",
+  "z_tip_model_m": 0.13103649438315132,
+  "anchor_m": [
+   0.875,
+   1.0,
+   1.0
+  ],
+  "barrel_upstream_end_x_m": 0.646046970973459,
+  "barrel_length_m": 0.22895302902654102,
+  "barrel_radius_m": 0.037469972087898096,
+  "axis_offset_m": [
+   -5.3725246486169276e-05,
+   2.8619897629589275e-07
+  ],
+  "note": "the air's cylinder (gen_throw_motion.DRYER: the jet) is not changed by this mesh: it is a contact collider and the viewer's mesh, no solid of the air; the barrel's face errors against the cylinder are recorded, not bounded"
+ },
+ "air_cylinder": {
+  "center_m": [
+   0.8,
+   1.0,
+   1.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "radius_m": 0.02,
+  "length_m": 0.15,
+  "outlet_x_m": 0.875,
+  "intake_x_m": 0.7250000000000001,
+  "jet_shift_m": 0.2,
+  "note": "the record's cylinder (gen_throw_motion.DRYER: the centre (0.6, 1, 1), the outlet x = 0.675) translated along its axis by jet_shift_m (S8 Task 8a, ruling R29 (a): gen_throw_motion.jet_cylinder); the radius, the length, the axis, the speed and the ramp unchanged; the mesh's mouth on this outlet"
+ },
+ "barrel": {
+  "rule": "the vertices within radial_limit_m of the cylinder's axis (the model's 0.0295 m, scaled)",
+  "radial_limit_m": 0.03817036808361757,
+  "bbox_min_m": [
+   0.646046970973459,
+   0.9624765145132705,
+   0.9625303141110783
+  ],
+  "bbox_max_m": [
+   0.875,
+   1.0374160349937571,
+   1.0374702582868744
+  ],
+  "face_error_m": {
+   "x-": 0.07895302902654111,
+   "x+": 0.0,
+   "y-": 0.01752348548672944,
+   "y+": 0.0174160349937571,
+   "z-": 0.017469685888921727,
+   "z+": 0.01747025828687443
+  },
+  "face_error_note": "the barrel's face minus the cylinder's, positive beyond it; the plan's 0.005 m bound is the fitted dryer's, not this one's (the barrel is meant to be larger than the cylinder)",
+  "nozzle_tip_x_m": 0.875,
+  "nozzle_tip_inside_outlet_m": 0.0
+ },
+ "handle": {
+  "axis_point_m": [
+   0.7055375990191748,
+   0.999946314743501,
+   0.8956135475628012
+  ],
+  "axis_dir": [
+   -0.29410461589547304,
+   -1.3207843974072375e-07,
+   -0.9557732340408778
+  ],
+  "angle_from_nozzle_deg": 107.10385399529055,
+  "t_min_m": -0.06327947225637871,
+  "t_max_m": 0.07840262360287986,
+  "radius_profile": [
+   {
+    "t_m": -0.05922234173448755,
+    "radius_m": 0.009432231937798718,
+    "vertices": 16
+   },
+   {
+    "t_m": -0.045555753459205005,
+    "radius_m": 0.0083183145306642,
+    "vertices": 14
+   },
+   {
+    "t_m": -0.038115663333053454,
+    "radius_m": 0.025257949799848654,
+    "vertices": 18
+   },
+   {
+    "t_m": -0.02811017290400883,
+    "radius_m": 0.024833270323786284,
+    "vertices": 16
+   },
+   {
+    "t_m": -0.01831430808998758,
+    "radius_m": 0.02305303941596413,
+    "vertices": 12
+   },
+   {
+    "t_m": -0.010109995679971957,
+    "radius_m": 0.01323485993011362,
+    "vertices": 6
+   },
+   {
+    "t_m": 0.00042328374366528386,
+    "radius_m": 0.011137220340579226,
+    "vertices": 6
+   },
+   {
+    "t_m": 0.014931863136010708,
+    "radius_m": 0.01054235628926683,
+    "vertices": 8
+   },
+   {
+    "t_m": 0.01791489257992209,
+    "radius_m": 0.01395218964473996,
+    "vertices": 4
+   },
+   {
+    "t_m": 0.03224515560856793,
+    "radius_m": 0.010459795902169418,
+    "vertices": 12
+   },
+   {
+    "t_m": 0.05358534800284873,
+    "radius_m": 0.0074496400286396805,
+    "vertices": 12
+   },
+   {
+    "t_m": 0.07295877276478425,
+    "radius_m": 0.005681119019974994,
+    "vertices": 16
+   },
+   {
+    "t_m": 0.07769484088366982,
+    "radius_m": 0.0029874456265153023,
+    "vertices": 8
+   }
+  ],
+  "rule": "vertices more than 0.035 m (unscaled model x: 0.0453 m scaled) below the barrel's axis; the axis is their principal direction through their centroid; t is the distance along it from the centroid; the radius is the largest distance from the axis of the vertices in each 1 cm slab"
+ },
+ "mesh": {
+  "obj": "dryer_rig.obj",
+  "keyframes": "dryer_rig_kf.npy",
+  "dtype": "float32",
+  "n_keys": 1,
+  "n_vertices": 264,
+  "n_triangles": 480,
+  "bbox_min_m": [
+   0.6460469961166382,
+   0.9624764919281006,
+   0.8215439319610596
+  ],
+  "bbox_max_m": [
+   0.875,
+   1.0374159812927246,
+   1.0374702215194702
+  ],
+  "scene": "a static triangle collider (no motion), thickness 0; the viewer's --extra-mesh aero/dryer_rig.obj:aero/dryer_rig_kf.npy:50 (one key, held)"
+ },
+ "tag": "rig"
+}

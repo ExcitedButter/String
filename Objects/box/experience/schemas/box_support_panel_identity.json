@@ -1,0 +1,121 @@
+{
+  "boundaries": {
+    "observed_scope": "The18.29–19.585s accepted ancestry segment from native_loaded_U_execution13631_run; sparse delayed contact memory is matched only to its explicit force clock.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "This is contact identity evidence, not an independent grasp-success test or proof of adequate upward support."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "sidewall_only",
+        "base_contact_later"
+      ],
+      "quantity": "Per-panel contact identity and normal-load readback, with the saved force clock",
+      "why_it_matters": "Separates wall loading from base contact before releasing a support"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "sidewall_only",
+      "numeric_refs": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 0,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.19648962990711255
+        },
+        {
+          "channel": "hand0_left_wall_normal_N",
+          "end_index": 0,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.19648962990711255
+        },
+        {
+          "channel": "hand0_base_normal_N",
+          "end_index": 0,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.0
+        }
+      ],
+      "observation": "The first logged left-hand load is entirely on the left wall, with zero saved base load.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "base_contact_later",
+      "numeric_refs": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 259,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 259,
+          "statistic": "first",
+          "value": 0.21213735925966817
+        },
+        {
+          "channel": "hand0_base_normal_N",
+          "end_index": 259,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 259,
+          "statistic": "first",
+          "value": 0.21213735925966817
+        },
+        {
+          "channel": "hand0_left_wall_normal_N",
+          "end_index": 259,
+          "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+          "start_index": 259,
+          "statistic": "first",
+          "value": 0.0
+        }
+      ],
+      "observation": "At the last saved contact boundary the left hand instead loads the base and has zero left-wall load.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "sidewall_only",
+        "base_contact_later"
+      ],
+      "statement": "A positive total hand load does not identify base support: the same hand loads a wall at one boundary and the base later in this segment."
+    }
+  ],
+  "id": "box_support_panel_identity",
+  "name": "Hand load must be bound to the supporting panel",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "native_native_loaded_U_execution13631_run"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before a support handoff, check the contacted panel and contact location, rather than using total thumb/hand pressure as proof that the underside is supported.",
+      "purpose": "diagnose",
+      "when_insufficient": "Base contact alone is still insufficient for bearing capacity: its direction, location, opposing contacts and subsequent object motion also matter."
+    }
+  ]
+}

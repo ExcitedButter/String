@@ -1,0 +1,9 @@
+diff --git a/src/io/mesh_io.cpp b/src/io/mesh_io.cpp
+--- a/src/io/mesh_io.cpp
++++ b/src/io/mesh_io.cpp
+@@ -73,1 +73,1 @@
+-        const Eigen::VectorXf f = values.cast<float>();
++        const Eigen::VectorXf f = values.template cast<float>();
+@@ -82,1 +82,1 @@
+-        const Eigen::Matrix3Xf f = values.cast<float>();
++        const Eigen::Matrix3Xf f = values.template cast<float>();

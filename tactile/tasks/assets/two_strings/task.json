@@ -1,0 +1,42 @@
+{
+ "task": "two_strings",
+ "note": "One press on two strings 7 mm apart, then the same press on a single string.",
+ "segments": [
+  [
+   0.1,
+   1.15,
+   "Two Strings Under The Pad"
+  ],
+  [
+   1.45,
+   2.5,
+   "One String Under The Pad"
+  ]
+ ],
+ "contact_z": 0.3,
+ "frames": 1400,
+ "dt": 0.002,
+ "strings": [
+  {
+   "name": "PairA",
+   "y": -0.0035,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "PairB",
+   "y": 0.0035,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  },
+  {
+   "name": "Single",
+   "y": 0.05,
+   "radius": 0.00074,
+   "tension": 204.02632554887455,
+   "f0": 249.78608221344317
+  }
+ ]
+}

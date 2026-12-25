@@ -1,0 +1,460 @@
+{
+  "simulation": {
+    "dt": 0.02,
+    "frames": 60,
+    "gravity": [
+      0.0,
+      -9.81,
+      0.0
+    ],
+    "output_dir": "output/s3/baseline/supp/card_shuffle_probe2",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "materials": {
+    "card": {
+      "model": "cloth_stvk",
+      "mu_mem": 3461.538461538461,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.0003,
+      "k_bend": 3.708791208791208e-05
+    }
+  },
+  "bodies": [
+    {
+      "name": "card_L00",
+      "type": "cloth",
+      "file": "card_shuffle/card15x7.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        45.0
+      ],
+      "translation": [
+        -0.05,
+        0.032,
+        0.0
+      ],
+      "initial_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false,
+      "dirichlet": [
+        {
+          "select": [
+            0,
+            15,
+            30,
+            45,
+            60,
+            75,
+            90
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.005,
+              0.0,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 51
+        },
+        {
+          "select": [
+            14,
+            29,
+            44,
+            59,
+            74,
+            89,
+            104
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.0,
+              -0.005,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 51
+        }
+      ]
+    },
+    {
+      "name": "card_L01",
+      "type": "cloth",
+      "file": "card_shuffle/card15x7.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        45.0
+      ],
+      "translation": [
+        -0.05022,
+        0.03222,
+        0.0
+      ],
+      "initial_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false,
+      "dirichlet": [
+        {
+          "select": [
+            0,
+            15,
+            30,
+            45,
+            60,
+            75,
+            90
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.005,
+              0.0,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 53
+        },
+        {
+          "select": [
+            14,
+            29,
+            44,
+            59,
+            74,
+            89,
+            104
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.0,
+              -0.005,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 53
+        }
+      ]
+    },
+    {
+      "name": "card_R00",
+      "type": "cloth",
+      "file": "card_shuffle/card15x7.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        0.05,
+        0.032,
+        0.0
+      ],
+      "initial_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false,
+      "dirichlet": [
+        {
+          "select": [
+            14,
+            29,
+            44,
+            59,
+            74,
+            89,
+            104
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              -0.005,
+              0.0,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 50
+        },
+        {
+          "select": [
+            0,
+            15,
+            30,
+            45,
+            60,
+            75,
+            90
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.0,
+              -0.005,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 50
+        }
+      ]
+    },
+    {
+      "name": "card_R01",
+      "type": "cloth",
+      "file": "card_shuffle/card15x7.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        0.05022,
+        0.03222,
+        0.0
+      ],
+      "initial_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false,
+      "dirichlet": [
+        {
+          "select": [
+            14,
+            29,
+            44,
+            59,
+            74,
+            89,
+            104
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              -0.005,
+              0.0,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 52
+        },
+        {
+          "select": [
+            0,
+            15,
+            30,
+            45,
+            60,
+            75,
+            90
+          ],
+          "motion": {
+            "type": "translation",
+            "velocity": [
+              0.0,
+              -0.005,
+              0.0
+            ],
+            "start_frame": 0,
+            "end_frame": 49
+          },
+          "release_frame": 52
+        }
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "plate_L",
+      "type": "tri",
+      "file": "card_shuffle/card4.obj",
+      "thickness": 5e-05,
+      "friction": 0.5,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "translation": [
+        -0.09,
+        0.0,
+        0.0
+      ],
+      "motion": {
+        "type": "keyframes",
+        "file": "card_shuffle/plates_L_card_shuffle_probe2.npy",
+        "substeps": 1
+      }
+    },
+    {
+      "name": "plate_R",
+      "type": "tri",
+      "file": "card_shuffle/card4.obj",
+      "thickness": 5e-05,
+      "friction": 0.5,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "translation": [
+        0.09,
+        0.0,
+        0.0
+      ],
+      "motion": {
+        "type": "keyframes",
+        "file": "card_shuffle/plates_R_card_shuffle_probe2.npy",
+        "substeps": 1
+      }
+    }
+  ],
+  "planes": [
+    {
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "friction": 0.5
+    }
+  ],
+  "contact": {
+    "enable": true,
+    "d_hat": 0.0002,
+    "epsilon": 0.001,
+    "K_min": 2,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 0
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 3.162e-05,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12,
+      "batched": true
+    },
+    "early_accept_velocity_tol": 0.0,
+    "increment_velocity_tol": 0.0
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 0.0001,
+    "max_iters": 2000,
+    "check_interval": 8,
+    "graph": true,
+    "fused": true,
+    "fused_max_rows": 65536
+  },
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": true,
+    "debug_check_penetration": false
+  }
+}
