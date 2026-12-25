@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://excitedbutter.github.io/STRING_web/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/title-dark.png"><img src="docs/media/readme/title-light.png" width="865" alt="STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World. Zhi Cao, Zesen Zhao, Zixuan Lu, Yining Hong (equal contribution), Peihao Li, Yin Yang, Zhuoqing Mao, Chenfanfu Jiang, Li Fei-Fei, Jiajun Wu and Huang Huang (equal advising). University of Michigan, University of Utah, Stanford University, University of California Berkeley, University of Southern California, University of California Los Angeles."></picture></a>
+<a href="https://excitedbutter.github.io/STRING_web/"><img src="docs/media/readme/title-card.png" width="865" alt="STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World. Zhi Cao, Zesen Zhao, Zixuan Lu, Yining Hong (equal contribution), Peihao Li, Yin Yang, Zhuoqing Mao, Chenfanfu Jiang, Li Fei-Fei, Jiajun Wu and Huang Huang (equal advising). University of Michigan, University of Utah, Stanford University, University of California Berkeley, University of Southern California, University of California Los Angeles."></a>
 
-<a href="https://arxiv.org/abs/2611.39251"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn1-dark.png"><img src="docs/media/readme/btn1-light.png" height="40" alt="Paper"></picture></a>&nbsp;
-<a href="https://excitedbutter.github.io/STRING_web/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn2-dark.png"><img src="docs/media/readme/btn2-light.png" height="40" alt="Project page"></picture></a>&nbsp;
-<a href="https://excitedbutter.github.io/STRING_web/#film"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn3-dark.png"><img src="docs/media/readme/btn3-light.png" height="40" alt="Video"></picture></a>&nbsp;
-<a href="https://github.com/ExcitedButter/String/releases/tag/objects-20261116"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn4-dark.png"><img src="docs/media/readme/btn4-light.png" height="40" alt="Replay data"></picture></a>&nbsp;
-<a href="#citation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn5-dark.png"><img src="docs/media/readme/btn5-light.png" height="40" alt="BibTeX"></picture></a>
+<a href="https://arxiv.org/abs/2611.39251"><img src="docs/media/readme/button-paper.png" height="40" alt="Paper"></a>&nbsp;
+<a href="https://excitedbutter.github.io/STRING_web/"><img src="docs/media/readme/button-project.png" height="40" alt="Project page"></a>&nbsp;
+<a href="https://excitedbutter.github.io/STRING_web/#film"><img src="docs/media/readme/button-video.png" height="40" alt="Video"></a>&nbsp;
+<a href="https://github.com/ExcitedButter/String/releases/tag/objects-20261116"><img src="docs/media/readme/button-data.png" height="40" alt="Replay data"></a>&nbsp;
+<a href="#citation"><img src="docs/media/readme/button-bibtex.png" height="40" alt="BibTeX"></a>
 
 </div>
 
