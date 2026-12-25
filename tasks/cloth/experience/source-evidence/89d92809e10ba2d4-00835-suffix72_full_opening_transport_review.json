@@ -1,0 +1,69 @@
+{
+  "scope": "Read-only native contact-material transport and actual pad geometry.",
+  "source_contacts": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix70_hem_contacts58p7.json",
+  "checkpoint": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/repaired_suffix72_run/checkpoints/step_00018090",
+  "commit_sha256": "f6621d0aaa07cf3a7e71898b01216070504f8b31927675515c0896f37d17c687",
+  "source_time_s": 58.7,
+  "start_s": 58.7,
+  "end_s": 60.300000000000004,
+  "cloth_state_written": false,
+  "hands": {
+    "left": {
+      "left_handgeom_14": {
+        "active_source_pairs": 3,
+        "maximum_actual_pad_frame_drift_m": 8.144468678665341e-05,
+        "final_maximum_actual_pad_frame_drift_m": 7.958624488754857e-05,
+        "final_mean_translation_m": [
+          -0.006268677161285439,
+          0.002552378039434311,
+          -0.14775091148216443
+        ]
+      },
+      "left_handgeom_24": {
+        "active_source_pairs": 3,
+        "maximum_actual_pad_frame_drift_m": 0.0021798521604695044,
+        "final_maximum_actual_pad_frame_drift_m": 0.0002558992601898048,
+        "final_mean_translation_m": [
+          -0.00624545005819796,
+          0.002460630485748757,
+          -0.14773984885871516
+        ]
+      },
+      "actual_pad_compression_N": [
+        4.825380712891771,
+        4.877596284999627
+      ],
+      "pad_opposition_error_deg": 14.026879195423845,
+      "rigid_pad_clearance_m": 0.00030044773368818965
+    },
+    "right": {
+      "right_handgeom_14": {
+        "active_source_pairs": 3,
+        "maximum_actual_pad_frame_drift_m": 0.0010565530913151005,
+        "final_maximum_actual_pad_frame_drift_m": 0.0010565530913151005,
+        "final_mean_translation_m": [
+          0.20350293150456364,
+          0.10951857260191829,
+          0.20056426577669506
+        ]
+      },
+      "right_handgeom_24": {
+        "active_source_pairs": 5,
+        "maximum_actual_pad_frame_drift_m": 0.001434843302079852,
+        "final_maximum_actual_pad_frame_drift_m": 0.001434843302079852,
+        "final_mean_translation_m": [
+          0.2033789123486936,
+          0.10960209976469029,
+          0.20051500468275485
+        ]
+      },
+      "actual_pad_compression_N": [
+        0.6157657066205477,
+        0.741999310372482
+      ],
+      "pad_opposition_error_deg": 11.271144225486621,
+      "rigid_pad_clearance_m": 5.9727146147953744e-05
+    }
+  },
+  "robot_collision_fraction": 1.0
+}

@@ -1,0 +1,9 @@
+{
+  "scene": "snow",
+  "motion": "assets/snowball/motion.npz",
+  "args": [
+    "--gesture", "hold", "--n-grid", "192", "--per-cell", "3",
+    "--motion", "assets/snowball/motion.npz", "--theta-s-loose", "6e-4",
+    "--sinter-j0", "0.05", "--sinter-dj", "0.10", "--place-dx", "0", "--place-dy", "-0.10"
+  ]
+}

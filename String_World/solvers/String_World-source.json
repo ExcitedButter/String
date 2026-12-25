@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/ExcitedButter/String_World",
+  "commit": "7dd1aac672ec81b0f0a1e8e5fcbd46b194bf9827",
+  "integration": "full source in String_World/",
+  "source_unchanged": true,
+  "note": "Original solver source and licenses were moved verbatim from the recorded parent commit into String_World/. Its original Git history remains the parent of this combined repository. Task-specific historical forks are not inferred to equal this snapshot; exact visual replay uses the recorded object states.",
+  "source_manifest": "String_World-solver-files.json"
+}

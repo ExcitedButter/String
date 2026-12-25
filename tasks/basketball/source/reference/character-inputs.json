@@ -1,0 +1,80 @@
+[
+  {
+    "file": "3dobjs/base.obj",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/3dobjs/base.obj",
+    "size": 1749303,
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  },
+  {
+    "file": "rigs/standard/rig.mixamo.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/rigs/standard/rig.mixamo.json",
+    "size": 47465,
+    "sha256": "a4fac2c92abc0876e811d259c8bf1c26a49040bbbcf2155cfadbcac443c6a044"
+  },
+  {
+    "file": "rigs/standard/weights.mixamo.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/rigs/standard/weights.mixamo.json",
+    "size": 2372203,
+    "sha256": "4561be4d7c0093d70e3dba4fbacbbbb6d66781573779fb12a0509cefa181b8ae"
+  },
+  {
+    "file": "rigs/standard/rig.game_engine.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/rigs/standard/rig.game_engine.json",
+    "size": 40936,
+    "sha256": "b324ddb4b707721c19630bfadb87c3e3b38eed3b6e4590bb3cead43ea918f799"
+  },
+  {
+    "file": "rigs/standard/weights.game_engine.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/rigs/standard/weights.game_engine.json",
+    "size": 3026778,
+    "sha256": "9f4a773e74ce5ba08415b4f30070338e9f75bae5971b5075b10cd6b9caa58473"
+  },
+  {
+    "file": "mesh_metadata/basemesh_vertex_groups.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/mesh_metadata/basemesh_vertex_groups.json",
+    "size": 81984,
+    "sha256": "8cb1417bc55ae5ec8aa99f90734e81ed5fbb556511ff6a2c00e0534b70911444"
+  },
+  {
+    "file": "mesh_metadata/hm08_config.json",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/mesh_metadata/hm08_config.json",
+    "size": 3600,
+    "sha256": "0ebab5f8ba35e56f3be49e3de241746552bce57fe8e079b72b00a362be246a29"
+  },
+  {
+    "file": "targets/macrodetails/african-male-young.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/african-male-young.target.gz",
+    "size": 132860,
+    "sha256": "05ed84d6df36e788cdfa8da0be15376850524b960cf2f17f3e592b9cf7d21c85"
+  },
+  {
+    "file": "targets/macrodetails/asian-male-young.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/asian-male-young.target.gz",
+    "size": 130005,
+    "sha256": "0928ed8b9f08f60afb9884cf9e9f33a939ed3a85d7f136de9ccc88a76981d6d7"
+  },
+  {
+    "file": "targets/macrodetails/caucasian-male-young.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/caucasian-male-young.target.gz",
+    "size": 127922,
+    "sha256": "ffe69537e53148edff2776204ba48cf3bf1f3cbc72966592c8a562ab80b07333"
+  },
+  {
+    "file": "targets/macrodetails/universal-male-young-maxmuscle-averageweight.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/universal-male-young-maxmuscle-averageweight.target.gz",
+    "size": 45597,
+    "sha256": "833caafc302bd9306de494f32ee1bc51d3a2e6641183329b031ac06ef0f4277e"
+  },
+  {
+    "file": "targets/macrodetails/universal-male-young-maxmuscle-maxweight.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/universal-male-young-maxmuscle-maxweight.target.gz",
+    "size": 57195,
+    "sha256": "4c88d7850d64ae8a455bd375755769a2153cce98a7e0b1acce6fa0454083d14d"
+  },
+  {
+    "file": "targets/macrodetails/universal-male-young-maxmuscle-minweight.target.gz",
+    "url": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data/targets/macrodetails/universal-male-young-maxmuscle-minweight.target.gz",
+    "size": 47278,
+    "sha256": "0323cb5c604d13207d1a10ade8ce165df1cbf14d91de48ad959a082297669905"
+  }
+]

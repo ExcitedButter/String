@@ -1,0 +1,20 @@
+{
+  "exception": null,
+  "max_tracking_error_m": 0.0030663748732485323,
+  "maximum_overlap_m": 0.001111305526453994,
+  "scope": "COARSE_PREGRASP_REDUCED_LOAD_ONLY",
+  "simulated_seconds": 3.0699999999996583,
+  "small_tube_uL": 1000.0,
+  "stop_reason": "tube_native_grip_lost",
+  "wall_seconds": 20.24566309340298,
+  "warning_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

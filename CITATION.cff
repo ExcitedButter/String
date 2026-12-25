@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use STRING, please cite the paper listed below."
+title: "STRING"
+type: software
+authors:
+  - name: "STRING contributors"
+repository-code: "https://github.com/ExcitedButter/String"
+url: "https://excitedbutter.github.io/STRING_web/"
+keywords:
+  - robotics
+  - dexterous manipulation
+  - multiphysics simulation
+  - physical schemas
+preferred-citation:
+  type: article
+  title: "STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World"
+  authors:
+    - family-names: Cao
+      given-names: Zhi
+    - family-names: Zhao
+      given-names: Zesen
+    - family-names: Lu
+      given-names: Zixuan
+    - family-names: Hong
+      given-names: Yining
+    - family-names: Li
+      given-names: Peihao
+    - family-names: Yang
+      given-names: Yin
+    - family-names: Mao
+      given-names: Zhuoqing
+    - family-names: Jiang
+      given-names: Chenfanfu
+    - family-names: Fei-Fei
+      given-names: Li
+    - family-names: Wu
+      given-names: Jiajun
+    - family-names: Huang
+      given-names: Huang
+  journal: "arXiv preprint arXiv:2611.39251"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.39251"

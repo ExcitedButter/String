@@ -1,0 +1,121 @@
+{
+  "boundaries": {
+    "observed_scope": "One prescribed-IK FEM shuffle with initialized grasp constraints; two event windows share a boundary and are not independent trials.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "No recorded contact force, actuator tracking, controlled perturbation or real-hardware validation."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "bend_cycle",
+        "later_motion"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Use shape deviation to identify relaxation, then examine centroid/pose history before ending placement observation."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "bend_cycle",
+      "numeric_refs": [
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 230,
+          "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 7.426513626285214e-09
+        },
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 230,
+          "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.003063569776713848
+        },
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 230,
+          "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0001096696505555883
+        }
+      ],
+      "observation": "Median best-fit-plane deviation increases during manipulation then decreases.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "later_motion",
+      "numeric_refs": [
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 363,
+          "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+          "start_index": 230,
+          "statistic": "last",
+          "value": 3.073777406825684e-05
+        },
+        {
+          "channel": "packet_centroid_x_m",
+          "end_index": 363,
+          "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+          "start_index": 230,
+          "statistic": "delta",
+          "value": 0.00701819674577564
+        },
+        {
+          "channel": "packet_centroid_y_m",
+          "end_index": 363,
+          "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+          "start_index": 230,
+          "statistic": "delta",
+          "value": -0.001368194818496704
+        }
+      ],
+      "observation": "Later packet motion continues even when plane deviation is small.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "bend_cycle",
+        "later_motion"
+      ],
+      "statement": "Return toward flat card shapes does not imply that the packet has stopped changing position; shape and placement should be checked separately."
+    }
+  ],
+  "id": "shuffle_shape_pose_separation",
+  "name": "Flatness and placement stability are separate",
+  "physical_context": {
+    "interaction": "Manipulated flexible packet relaxes and is repositioned",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "cards",
+            "run_id": "hand_shuffle_phys"
+          }
+        ],
+        "meaning": "Collection of deforming cards",
+        "role": "packet"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Use shape deviation to identify relaxation, then examine centroid/pose history before ending placement observation.",
+      "purpose": "diagnose",
+      "when_insufficient": "Plane deviation is not strain, force or energy; centroid stability alone cannot certify no card ejection or correct interleaving."
+    }
+  ]
+}

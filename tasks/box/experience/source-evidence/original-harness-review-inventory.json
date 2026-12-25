@@ -1,0 +1,3610 @@
+{
+  "count": 508,
+  "classification_is_index_only": true,
+  "files": [
+    {
+      "run": "paper_guard4084",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 45267
+    },
+    {
+      "run": "joint_reception4418_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_JOINT_PRESSURE_VELOCITY_ENCLOSURE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 2014806
+    },
+    {
+      "run": "normal_authority2730",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_INITIAL_NORMAL_AUTHORITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1911
+    },
+    {
+      "run": "sharpa_friction_audit_v1217",
+      "kind": "readback_or_unclassified",
+      "status": "DRY_FRICTION_OMITTED_FROM_COMPUTED_TORQUE_REFERENCE",
+      "actual_step_fields": {},
+      "bytes": 17666
+    },
+    {
+      "run": "current_wrench2657",
+      "kind": "readback_or_unclassified",
+      "status": "CURRENT_NATIVE_CONTACT_WRENCH_CAPACITY_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 8452
+    },
+    {
+      "run": "sliding_downturn3899_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 53760
+      },
+      "bytes": 5120
+    },
+    {
+      "run": "primary_elastomer1294",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 2907
+    },
+    {
+      "run": "failed_projection_native1792",
+      "kind": "query_or_replay",
+      "status": "FAILED_TARGET_PROJECTION_PRIVATE_NATIVE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1852
+    },
+    {
+      "run": "material_continuation1948",
+      "kind": "query_or_replay",
+      "status": "MATERIAL_FRAME_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 121042
+    },
+    {
+      "run": "first_bearing1374",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 5751
+    },
+    {
+      "run": "support_bridge_handover3186_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_OBSERVED_SUPPORT_BRIDGE_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 462034
+    },
+    {
+      "run": "priority_exchange1884",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_QP_EXCHANGE_PASS",
+      "actual_step_fields": {},
+      "bytes": 13598
+    },
+    {
+      "run": "front_corner_rejection3027_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FOUR_CONTACT_TURN_FIRST_REJECTION_AUDIT_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 7993
+    },
+    {
+      "run": "native_geometry1425",
+      "kind": "query_or_replay",
+      "status": "EXACT_NATIVE_GEOMETRY_ROLE_COUNTERFACTUAL_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 16724
+    },
+    {
+      "run": "underside_recovery_v1172",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 25696
+    },
+    {
+      "run": "moving_cage4316_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_MOVING_CAGE_AND_MAIN_SUPPORT_QUERY_4316",
+      "actual_step_fields": {},
+      "bytes": 640262
+    },
+    {
+      "run": "force_plateau1936_native_query",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_PROACTIVE_FORCE_GOAL_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2299
+    },
+    {
+      "run": "mass30_feasible_response2178",
+      "kind": "readback_or_unclassified",
+      "status": "FEASIBLE_RESPONSE_CANDIDATES_AND_OBJECTIVE_DESCENT_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 1605
+    },
+    {
+      "run": "reference_cage4312",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1754
+    },
+    {
+      "run": "index_exit_contact3177_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_COMPLETE_HANDOVER_PACKET_CONTACT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2637
+    },
+    {
+      "run": "material_position_consistency_v1308",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 9618
+    },
+    {
+      "run": "reanchored_pinch_guide2882",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_FOUR_CONTACT_GUIDE_REANCHORED_TO_NATIVE",
+      "actual_step_fields": {},
+      "bytes": 35111
+    },
+    {
+      "run": "mass30_full_target2066",
+      "kind": "readback_or_unclassified",
+      "status": "COMPLETE_TARGET_DOMAIN_CONFLICT_CAPTURED",
+      "actual_step_fields": {},
+      "bytes": 5567
+    },
+    {
+      "run": "shell_onset1488",
+      "kind": "readback_or_unclassified",
+      "status": "REJECTED_INTERVAL_SHELL_ONSET_REPRODUCED",
+      "actual_step_fields": {},
+      "bytes": 5356
+    },
+    {
+      "run": "mass30_mean_pressure2115",
+      "kind": "readback_or_unclassified",
+      "status": "FULL_COMMAND_AND_MEAN_PRESSURE_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2254
+    },
+    {
+      "run": "sliding_downturn3456_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 33920
+      },
+      "bytes": 4697
+    },
+    {
+      "run": "finite_target1986",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FINITE_TARGET_CONFLICT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3368
+    },
+    {
+      "run": "underside_native_audit_v1206",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 35986
+    },
+    {
+      "run": "normal_servo_work2641",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_ROBOT_SERVO_NORMAL_PROJECTION",
+      "actual_step_fields": {},
+      "bytes": 2651
+    },
+    {
+      "run": "articulation_brake3765",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_ARTICULATION_REQUEST_CLIPPING_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 7052
+    },
+    {
+      "run": "downturn_task_feasibility3342_run",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_WRIST_POINT_PRIORITY_FEASIBILITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 14550
+    },
+    {
+      "run": "grasp_reachability2840",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_GRASP_POSE_REACHABILITY_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 60730
+    },
+    {
+      "run": "force_postprocessing3798",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_OPTIMIZED_VS_SENT_FORCE_PREDICTION",
+      "actual_step_fields": {},
+      "bytes": 8920
+    },
+    {
+      "run": "mass30_panel_motion2161",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_PANEL_MOTION_VS_FUNCTIONAL_PLANNING_CUE",
+      "actual_step_fields": {},
+      "bytes": 4927
+    },
+    {
+      "run": "sliding_downturn3859_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 38400
+      },
+      "bytes": 6005
+    },
+    {
+      "run": "maui_pinch_A4448_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_FINITE_INDEX_AND_A_SLIDING_QUERY4439",
+      "actual_step_fields": {},
+      "bytes": 9864842
+    },
+    {
+      "run": "sliding_downturn3440_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 92800
+      },
+      "bytes": 5814
+    },
+    {
+      "run": "reception4127_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_RECEPTION_CORRIDOR_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 257554
+    },
+    {
+      "run": "priority_optimum1692",
+      "kind": "readback_or_unclassified",
+      "status": "SUCCESSFUL_PRIORITY_QP_OPTIMALITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5127
+    },
+    {
+      "run": "sliding_feedback3430_run",
+      "kind": "readback_or_unclassified",
+      "status": "SLIDING_SUPPORT_FEEDBACK_CPP_PYTHON_VALIDATED",
+      "actual_step_fields": {},
+      "bytes": 12445
+    },
+    {
+      "run": "native_response_arc3391_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_REFERENCE_DOWNTURN_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 38400
+      },
+      "bytes": 5069
+    },
+    {
+      "run": "sliding_downturn3520_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 182400
+      },
+      "bytes": 7953
+    },
+    {
+      "run": "ordered_feedback4414_run",
+      "kind": "readback_or_unclassified",
+      "status": "ORDERED_NUMPY_SURFACE_FEEDBACK_NATIVE_VALIDATION",
+      "actual_step_fields": {},
+      "bytes": 14927
+    },
+    {
+      "run": "acquisition_entry1969",
+      "kind": "query_or_replay",
+      "status": "EARLY_UNDERFACE_ENTRY_GEOMETRY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 51905
+    },
+    {
+      "run": "joint_grasp2905_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 848649
+    },
+    {
+      "run": "recruited_palmar3204_run",
+      "kind": "readback_or_unclassified",
+      "status": "RECRUITED_PALMAR_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 158062
+    },
+    {
+      "run": "moving_cage4329_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_MOVING_CAGE_AND_MAIN_SUPPORT_QUERY_4329",
+      "actual_step_fields": {},
+      "bytes": 737495
+    },
+    {
+      "run": "halfwrap_access3064b",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_FREE_FINGER_INGRESS_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 69068
+    },
+    {
+      "run": "sliding_downturn3910_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 76160
+      },
+      "bytes": 6703
+    },
+    {
+      "run": "free_panel_coupling3768",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_FREE_PANEL_COUPLING_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 40042
+    },
+    {
+      "run": "pad_recruitment1735",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_ACTUAL_BEARING_RECRUITMENT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 540313
+    },
+    {
+      "run": "force_corridor_rejection3051_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FOUR_CONTACT_TURN_FIRST_REJECTION_AUDIT_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 8733
+    },
+    {
+      "run": "self_telemetry3437_run",
+      "kind": "readback_or_unclassified",
+      "status": "HAND_SELF_CONTACT_TELEMETRY_CPP_PYTHON_VALIDATED",
+      "actual_step_fields": {},
+      "bytes": 1462
+    },
+    {
+      "run": "contact_priority1974",
+      "kind": "query_or_replay",
+      "status": "EARLY_UNDERFACE_ENTRY_GEOMETRY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 52315
+    },
+    {
+      "run": "mature_projection1982",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_MATURE_ENTRY_TARGET_CONFLICT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3663
+    },
+    {
+      "run": "underside_force_budget_v1224",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 3916
+    },
+    {
+      "run": "free_fingers3112",
+      "kind": "readback_or_unclassified",
+      "status": "FREE_FINGER_INGRESS_KINEMATIC_PREPARATION_ONLY",
+      "actual_step_fields": {},
+      "bytes": 9227
+    },
+    {
+      "run": "mass30_preflight2046",
+      "kind": "query_or_replay",
+      "status": "FIRST_GEOMETRY_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 1011
+    },
+    {
+      "run": "loaded_geometry3406",
+      "kind": "query_or_replay",
+      "status": "ACTUAL_NATIVE_GEOMETRY_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 1296984
+    },
+    {
+      "run": "ingress_priority1816",
+      "kind": "query_or_replay",
+      "status": "GEOMETRY_AND_LOGGED_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3822
+    },
+    {
+      "run": "mass30_envelope2100",
+      "kind": "readback_or_unclassified",
+      "status": "COMPLETE_SUPPORT_ENVELOPE_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 151604
+    },
+    {
+      "run": "projection_conflict1791",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_FAILED_TARGET_QP_CAPTURED",
+      "actual_step_fields": {},
+      "bytes": 2998
+    },
+    {
+      "run": "retention_reach3132",
+      "kind": "readback_or_unclassified",
+      "status": "JOINT_POSITION_AND_VELOCITY_RETENTION_PROPOSAL_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 2525
+    },
+    {
+      "run": "finger_clearance4076_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_RECEIVING_FINGER_CLEARANCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 276274
+    },
+    {
+      "run": "mass30_projection2061",
+      "kind": "readback_or_unclassified",
+      "status": "FIRST_FINITE_TARGET_CONFLICT_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 5092
+    },
+    {
+      "run": "thumb_under_A3933",
+      "kind": "readback_or_unclassified",
+      "status": "FAILED_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 1102
+    },
+    {
+      "run": "contact_driven_review2707",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NATIVE_DIAGNOSTIC_REVIEW",
+      "actual_step_fields": {},
+      "bytes": 7856
+    },
+    {
+      "run": "receiver4139_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_RECEIVING_FACE_TASK_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 266738
+    },
+    {
+      "run": "mass30_normal_regulation2258_native",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_NATIVE_NORMAL_REGULATION_COUNTERFACTUAL",
+      "actual_step_fields": {},
+      "bytes": 3932
+    },
+    {
+      "run": "native_runtime_query_v1391",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 38527
+    },
+    {
+      "run": "compared_recovery_native1673",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_COMPARED_RECOVERY_SEEDS_QUERY",
+      "actual_step_fields": {},
+      "bytes": 2079
+    },
+    {
+      "run": "reserve_regression3395",
+      "kind": "readback_or_unclassified",
+      "status": "REPRODUCED_REINTRODUCED_PLANNING_CONSTRAINT_REGRESSION",
+      "actual_step_fields": {},
+      "bytes": 2811
+    },
+    {
+      "run": "joint_limit_transition1571",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_JOINT_LIMIT_AND_FAILED_ENVELOPE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3735
+    },
+    {
+      "run": "early_sliding_friction4041",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_EARLY_C_SHEAR_SLIP_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 27971
+    },
+    {
+      "run": "underwall_priority3782",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_COMMAND_UNDERWALL_GUIDE_PRIORITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4466
+    },
+    {
+      "run": "moving_palmar3197b_run",
+      "kind": "readback_or_unclassified",
+      "status": "MOVING_PANEL_PALMAR_NORMAL_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 120648
+    },
+    {
+      "run": "native_horizon1395",
+      "kind": "query_or_replay",
+      "status": "FULL_INTERVAL_NATIVE_REPLAY_PASS",
+      "actual_step_fields": {},
+      "bytes": 3590
+    },
+    {
+      "run": "unopposed_index3960_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_FORCE_ALLOCATION_COUNTERFACTUAL",
+      "actual_step_fields": {},
+      "bytes": 30051
+    },
+    {
+      "run": "paired_transport3780",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_DRIVER_FOLLOWER_TRANSPORT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 10948
+    },
+    {
+      "run": "mass30_index_velocity2113",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_EDGE_AND_VELOCITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 20648
+    },
+    {
+      "run": "self_contact3457_run",
+      "kind": "readback_or_unclassified",
+      "status": "HAND_SELF_CONTACT_TELEMETRY_CPP_PYTHON_VALIDATED",
+      "actual_step_fields": {},
+      "bytes": 1452
+    },
+    {
+      "run": "C_transition4416_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_APPROVED_C_FAST_ENCLOSURE_AND_BODY_BUDGET_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 2030395
+    },
+    {
+      "run": "retention_braking4205_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXISTING_RETENTION_BRAKING_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 24254
+    },
+    {
+      "run": "local_grasp_guide2896_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 1779315
+    },
+    {
+      "run": "continuous_turn4240_run",
+      "kind": "readback_or_unclassified",
+      "status": "CONTINUOUS_TURN_DURING_A_RECEPTION",
+      "actual_step_fields": {},
+      "bytes": 332232
+    },
+    {
+      "run": "sliding_face_parity3066_run",
+      "kind": "readback_or_unclassified",
+      "status": "SLIDING_INDEX_FACE_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 5089
+    },
+    {
+      "run": "normal_priority_query_v1365",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 46869
+    },
+    {
+      "run": "mass30_protected2074",
+      "kind": "readback_or_unclassified",
+      "status": "RECRUITMENT_PROTECTION_SCOPE_REPAIRED_FULL_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 131497
+    },
+    {
+      "run": "reception4094_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FOUR_FINGER_RECEPTION_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 4240817
+    },
+    {
+      "run": "ear_clearance_handover3184_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_RESPONSE_AWARE_EAR_CLEARANCE_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 115850
+    },
+    {
+      "run": "clearance_only_native1716",
+      "kind": "query_or_replay",
+      "status": "CLEARANCE_ONLY_MINIMUM_CHANGE_NATIVE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 4701
+    },
+    {
+      "run": "corner_underside_entry_v1056",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 39030
+    },
+    {
+      "run": "recorded_boundary_recovery2881_run",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_BOUNDARIES_RECOVERED",
+      "actual_step_fields": {},
+      "bytes": 6729
+    },
+    {
+      "run": "dynamic_enclosure4298_run",
+      "kind": "actual_execution",
+      "status": "FAILED_ASSISTANCE_PATH_CONTINUED_FOR_DIAGNOSIS_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 104960
+      },
+      "bytes": 8210
+    },
+    {
+      "run": "failure_motion1845",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_EXECUTED_FAILURE_TRACE_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 171444
+    },
+    {
+      "run": "warm_center3843_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_PREVIOUS_MOTION_LOCAL_REFINEMENT",
+      "actual_step_fields": {},
+      "bytes": 54617
+    },
+    {
+      "run": "loaded_pinch_turn2964_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 8676900
+    },
+    {
+      "run": "discrete_acceleration_v1285",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 69139
+    },
+    {
+      "run": "wrist_cap4234_run",
+      "kind": "readback_or_unclassified",
+      "status": "COORDINATED_WRIST_CAP_RELATIVE_PATH",
+      "actual_step_fields": {},
+      "bytes": 381857
+    },
+    {
+      "run": "pad_orientation4254_run",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_A_ENTRY_PAD_NORMAL_PRIORITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 972752
+    },
+    {
+      "run": "middle_constraints3087",
+      "kind": "readback_or_unclassified",
+      "status": "ACTIVE_MIDDLE_OBSTACLES_AND_LOCAL_FEASIBILITY_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 2788
+    },
+    {
+      "run": "underwall_priority3784",
+      "kind": "readback_or_unclassified",
+      "status": "CORRECTED_ACTUATOR_ORDER_UNDERWALL_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5305
+    },
+    {
+      "run": "failed_projection_native1815",
+      "kind": "query_or_replay",
+      "status": "FAILED_TARGET_PROJECTION_PRIVATE_NATIVE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1849
+    },
+    {
+      "run": "retention_trace4213_run",
+      "kind": "readback_or_unclassified",
+      "status": "UNCHANGED_RETENTION_INTERNAL_TRACE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4690
+    },
+    {
+      "run": "contact_transport3690",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NORMAL_TRANSPORT_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 271063
+    },
+    {
+      "run": "native_lookahead_repeat2805_run",
+      "kind": "readback_or_unclassified",
+      "status": "INDEPENDENT_NATIVE20MS_AUTHORITY_REPEAT_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2671
+    },
+    {
+      "run": "palmar_transport4132_run",
+      "kind": "readback_or_unclassified",
+      "status": "RECEIVING_PALMAR_POINT_TRANSPORT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 7948
+    },
+    {
+      "run": "contact_frame_audit2901",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_NATIVE_STATE_KINEMATIC_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5547
+    },
+    {
+      "run": "body_bearing4109_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 196428
+    },
+    {
+      "run": "directed_motion3108",
+      "kind": "readback_or_unclassified",
+      "status": "DIRECTIONAL_ENDPOINT_CONTACT_MOTION_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 3079
+    },
+    {
+      "run": "native_task_response_v1389",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 40436
+    },
+    {
+      "run": "dynamic_enclosure4306_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_WHOLE_BOX_HAND_ENCLOSURE_20MS_QUERY",
+      "actual_step_fields": {},
+      "bytes": 554472
+    },
+    {
+      "run": "wall_recruitment_v1130",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 45204
+    },
+    {
+      "run": "cage_cache4334_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_SENSITIVITY_REUSE_SAME_STATE_BENCHMARK",
+      "actual_step_fields": {},
+      "bytes": 15888
+    },
+    {
+      "run": "wrench_feedback3482_run",
+      "kind": "readback_or_unclassified",
+      "status": "ROBOT_TANGENTIAL_FEEDBACK_INDEPENDENTLY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4119
+    },
+    {
+      "run": "finger_corridor4242_run",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_STATE_FINGER_CORRIDOR_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 779239
+    },
+    {
+      "run": "opposed_normals2790",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_ACTUAL_NORMAL_OPPOSITION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4734
+    },
+    {
+      "run": "target_projection1530",
+      "kind": "readback_or_unclassified",
+      "status": "FAILED_PROJECTION_CONVEX_QP_AUDIT_ONLY",
+      "actual_step_fields": {},
+      "bytes": 1803
+    },
+    {
+      "run": "support_yaw1781",
+      "kind": "query_or_replay",
+      "status": "FINITE_FREE_DISTAL_GEOMETRY_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 29823
+    },
+    {
+      "run": "mass30_load_motion2156",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_LOAD_MATERIAL_SLIP_AND_NATIVE_SELECTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 27034
+    },
+    {
+      "run": "mass30_robust2057",
+      "kind": "query_or_replay",
+      "status": "ROBUST_COORDINATED_COMMAND_GEOMETRY_PASS",
+      "actual_step_fields": {},
+      "bytes": 157160
+    },
+    {
+      "run": "palmar_alignment3206_run",
+      "kind": "query_or_replay",
+      "status": "PALMAR_ALIGNMENT_PREVIEW_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 164633
+    },
+    {
+      "run": "right_finite_pad_v1221",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1601
+    },
+    {
+      "run": "mpc_domain3820",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_DOMAIN_UPDATE_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 569
+    },
+    {
+      "run": "incidental_ear_parity3102_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_INCIDENTAL_EAR_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 3742
+    },
+    {
+      "run": "mass30_rate2087",
+      "kind": "readback_or_unclassified",
+      "status": "INSTANTANEOUS_REQUEST_CONFLICT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4575
+    },
+    {
+      "run": "secondary_preshape1637",
+      "kind": "query_or_replay",
+      "status": "KINEMATIC_GOAL_QUERY_ONLY_INTERMEDIATE_ITERATES_NOT_PATH",
+      "actual_step_fields": {},
+      "bytes": 11956
+    },
+    {
+      "run": "palmar_feedback_geometry3191",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_PALMAR_SURFACE_AND_FEEDBACK_SCOPE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4458
+    },
+    {
+      "run": "palmar_identity2748_run",
+      "kind": "readback_or_unclassified",
+      "status": "PALMAR_CLASSIFIER_AND_KERNEL_IDENTITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 1704
+    },
+    {
+      "run": "sliding_downturn3434_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 37760
+      },
+      "bytes": 2689
+    },
+    {
+      "run": "native_force_allocation4282_run",
+      "kind": "query_or_replay",
+      "status": "COUPLED_NATIVE_FORCE_ALLOCATION_QUERY",
+      "actual_step_fields": {},
+      "bytes": 58768
+    },
+    {
+      "run": "guide_orientation2855",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_GUIDE_PRESENTATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1586
+    },
+    {
+      "run": "horizon_control1398",
+      "kind": "query_or_replay",
+      "status": "COLLISION_SCALE_CONTROL_DERIVATIVE_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 52679
+    },
+    {
+      "run": "wrist_identity3847_run",
+      "kind": "readback_or_unclassified",
+      "status": "REFERENCE_WRIST_COMPONENT_IDENTITY",
+      "actual_step_fields": {},
+      "bytes": 1802
+    },
+    {
+      "run": "concurrent_slide4047_motion",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NATIVE_CAP_MOTION",
+      "actual_step_fields": {},
+      "bytes": 16856
+    },
+    {
+      "run": "ingress_motion1864",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_INGRESS_MOTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 77774
+    },
+    {
+      "run": "mass30_servo_geometry2102",
+      "kind": "query_or_replay",
+      "status": "RECORDED_SERVO_GEOMETRY_FORECAST_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4991
+    },
+    {
+      "run": "domain_conflict4057_run",
+      "kind": "readback_or_unclassified",
+      "status": "REPRODUCED_FINAL_DOMAIN_REJECTION",
+      "actual_step_fields": {},
+      "bytes": 1633
+    },
+    {
+      "run": "material_velocity1938",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_MATERIAL_FRAME_CAP_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 33753
+    },
+    {
+      "run": "bearing_measure2941_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_BEARING_MEASUREMENT_INVARIANCE_AND_FRAME_AUDIT_PASS",
+      "actual_step_fields": {},
+      "bytes": 3551
+    },
+    {
+      "run": "underwall_motion3605",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_UNDERWALL_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 38860
+    },
+    {
+      "run": "deeper_underwall_v1234",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1652
+    },
+    {
+      "run": "wrist_compensation4219_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_DOMINANT_TURN_AND_WRIST_PATH",
+      "actual_step_fields": {},
+      "bytes": 241947
+    },
+    {
+      "run": "sliding_downturn3964_run",
+      "kind": "actual_execution",
+      "status": "FAILED_ASSISTANCE_PATH_CONTINUED_FOR_DIAGNOSIS_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 26240
+      },
+      "bytes": 11647
+    },
+    {
+      "run": "thumb_reserve_trust2894_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 107377
+    },
+    {
+      "run": "free_routes3118",
+      "kind": "query_or_replay",
+      "status": "STORED_FREE_FINGER_ROUTE_GEOMETRY_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 14365
+    },
+    {
+      "run": "transition_control3696",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_HAND_BODY_MAPPING_AND_EARLY_SHAPE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 10505
+    },
+    {
+      "run": "A_downswing_domain3978_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_DOWNSWING_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 13155
+    },
+    {
+      "run": "next_contact3078b_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_NEXT_CONTACT_REJECTION_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 2220
+    },
+    {
+      "run": "pivot_recovery2754_run",
+      "kind": "readback_or_unclassified",
+      "status": "DURABLE_NATIVE_TRAJECTORY_RECOVERED_AND_INDEPENDENTLY_RECHECKED",
+      "actual_step_fields": {},
+      "bytes": 22719
+    },
+    {
+      "run": "mass30_force_domain2105",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_RESPONSE_DOMAIN_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 3190
+    },
+    {
+      "run": "visual_contact3567",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_CONVEX_VERSUS_REGISTERED_MESH",
+      "actual_step_fields": {},
+      "bytes": 3932
+    },
+    {
+      "run": "thumb_direction_measure3032_run",
+      "kind": "readback_or_unclassified",
+      "status": "RAW_NATIVE_THUMB_DIRECTION_READONLY_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 1631
+    },
+    {
+      "run": "unopposed_thumb3983_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_FORCE_ALLOCATION_COUNTERFACTUAL",
+      "actual_step_fields": {},
+      "bytes": 24526
+    },
+    {
+      "run": "sliding_downturn3810_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 215040
+      },
+      "bytes": 10734
+    },
+    {
+      "run": "sliding_downturn3804_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 250240
+      },
+      "bytes": 10697
+    },
+    {
+      "run": "palmar_orientation3201_run",
+      "kind": "readback_or_unclassified",
+      "status": "PALMAR_SURFACE_ORIENTATION_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 124806
+    },
+    {
+      "run": "face_priority_native1840",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_FACE_PRIORITY_PASS",
+      "actual_step_fields": {},
+      "bytes": 2472
+    },
+    {
+      "run": "primary_elastomer1307",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 2779
+    },
+    {
+      "run": "base_first2914_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2715134
+    },
+    {
+      "run": "underface_approach4082_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FINITE_UNDERSIDE_APPROACH_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 672599
+    },
+    {
+      "run": "native_advance_identity2752_run",
+      "kind": "readback_or_unclassified",
+      "status": "CONTINUOUS_NATIVE_ADVANCEMENT_IDENTITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4258
+    },
+    {
+      "run": "palm_tracking3496",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_PLANNED_VS_ACTUAL_PALM_TRACKING",
+      "actual_step_fields": {},
+      "bytes": 7837
+    },
+    {
+      "run": "mass30_semantic_scope2181",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_RESPONSE_SEMANTIC_MOTION_SCOPE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 7845
+    },
+    {
+      "run": "primary_elastomer1300",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 2822
+    },
+    {
+      "run": "corner_direction4236_run",
+      "kind": "readback_or_unclassified",
+      "status": "REFERENCE_DIRECTION_WITH_ROBOT_GEOMETRIC_RADIUS",
+      "actual_step_fields": {},
+      "bytes": 392151
+    },
+    {
+      "run": "mass30_index_restore2194",
+      "kind": "readback_or_unclassified",
+      "status": "COMPLETE_NEXT_COMMAND_FROM_ACTUAL2189_BOUNDARY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 3916
+    },
+    {
+      "run": "hinge_follow3610",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_ELECTION_OF_CONTROL_TRANSPORT_COMPONENTS",
+      "actual_step_fields": {},
+      "bytes": 9663
+    },
+    {
+      "run": "grasp_wrench_v1251",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 23529
+    },
+    {
+      "run": "directed_headroom1622",
+      "kind": "query_or_replay",
+      "status": "KINEMATIC_GOAL_QUERY_ONLY_INTERMEDIATE_ITERATES_NOT_PATH",
+      "actual_step_fields": {},
+      "bytes": 11264
+    },
+    {
+      "run": "contact_viability_v1287",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 505
+    },
+    {
+      "run": "index_microcontact3259_run",
+      "kind": "query_or_replay",
+      "status": "REJECTED_INDEX_MICROCONTACT_REPLAY_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 4316
+    },
+    {
+      "run": "sliding_downturn3966_run",
+      "kind": "actual_execution",
+      "status": "FAILED_ASSISTANCE_PATH_CONTINUED_FOR_DIAGNOSIS_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 40320
+      },
+      "bytes": 14975
+    },
+    {
+      "run": "tangent_intent1709",
+      "kind": "readback_or_unclassified",
+      "status": "SLIP_INTENT_PRESENT_BEFORE_NATIVE_CORRECTION",
+      "actual_step_fields": {},
+      "bytes": 8872
+    },
+    {
+      "run": "corner_coordination4215_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_CORNER_PRIORITY_AND_CONTINUITY",
+      "actual_step_fields": {},
+      "bytes": 600338
+    },
+    {
+      "run": "early_response4275",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_STATE_NORMAL_RESPONSE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 68306
+    },
+    {
+      "run": "native_approach2680",
+      "kind": "readback_or_unclassified",
+      "status": "ARCHIVED_NATIVE_RESPONSE_PROGRESS_FEASIBILITY",
+      "actual_step_fields": {},
+      "bytes": 8659
+    },
+    {
+      "run": "sliding_reception4027_previous",
+      "kind": "query_or_replay",
+      "status": "SAVED_NATIVE_SLIDE_AND_RECEIVER_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1045494
+    },
+    {
+      "run": "acceleration_cap1468",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_ACTUAL_ACCELERATION_LIMIT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4115
+    },
+    {
+      "run": "mass30_contact_motion2091",
+      "kind": "readback_or_unclassified",
+      "status": "FULL_CONTACT_MOTION_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 148721
+    },
+    {
+      "run": "reference_mechanism2769",
+      "kind": "readback_or_unclassified",
+      "status": "REFERENCE_COARSE_OBJECT_MOTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 7078
+    },
+    {
+      "run": "pressure_direction2744",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_FORCE_ERROR_DIRECTION",
+      "actual_step_fields": {},
+      "bytes": 733
+    },
+    {
+      "run": "sliding_corridor3429",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_SLIDING_CORRIDOR_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1226461
+    },
+    {
+      "run": "right_wall_10deg_v1039",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 39573
+    },
+    {
+      "run": "normal_transport_query_v1319",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 23416
+    },
+    {
+      "run": "opposed_cap2791_run",
+      "kind": "readback_or_unclassified",
+      "status": "OPPOSED_RUBBER_CAP_UPPER_RIM_CONTINUATION_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 369650
+    },
+    {
+      "run": "mass30_direction_boundary2279",
+      "kind": "readback_or_unclassified",
+      "status": "VERIFIED_ACTUAL_NEXT_COMMAND_MEMORY_AND_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 3897
+    },
+    {
+      "run": "hard_surface_depth3566",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_HARD_MESH_COMPRESSION_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 14108
+    },
+    {
+      "run": "mature_entry1980",
+      "kind": "query_or_replay",
+      "status": "EARLY_UNDERFACE_ENTRY_GEOMETRY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 52892
+    },
+    {
+      "run": "servo_transition1567",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NATIVE_SERVO_TRANSITION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 21694
+    },
+    {
+      "run": "opposition3140",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_OPPOSITION_AND_HINGE_MOMENT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 17625
+    },
+    {
+      "run": "housing_forecast3407_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_NATIVE_HOUSING_FUTURE_AUDIT_5MS_MATCHED",
+      "actual_step_fields": {},
+      "bytes": 53125
+    },
+    {
+      "run": "cap_pressure_conflict4066",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_KINEMATIC_NORMAL_REQUEST_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 15089
+    },
+    {
+      "run": "A_entry_velocity3954",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 21682
+    },
+    {
+      "run": "primary_anchor1479",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_PATCH_AND_FIXED_PAPER_ANCHOR_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 6137
+    },
+    {
+      "run": "verified_lookahead2806_run",
+      "kind": "readback_or_unclassified",
+      "status": "OPPOSED_CAP_VERIFIED_NATIVE_LOOKAHEAD_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 240768
+    },
+    {
+      "run": "projected_identity3824_run",
+      "kind": "readback_or_unclassified",
+      "status": "PROJECTED_NATIVE_PREFIX_IDENTITY",
+      "actual_step_fields": {},
+      "bytes": 2180
+    },
+    {
+      "run": "candidate_selection1721",
+      "kind": "readback_or_unclassified",
+      "status": "FUNCTIONAL_ROUTE_AND_NATIVE_SELECTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 251179
+    },
+    {
+      "run": "recruitment_window_review2656",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_ORIGIN_CONTINUOUS_RECRUITMENT_WINDOW_REVIEW",
+      "actual_step_fields": {},
+      "bytes": 59860
+    },
+    {
+      "run": "index_rejection3015_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FOUR_CONTACT_TURN_FIRST_REJECTION_AUDIT_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 8743
+    },
+    {
+      "run": "mass30_support2088",
+      "kind": "readback_or_unclassified",
+      "status": "SUPPORT_PRIORITY_FULL_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 131876
+    },
+    {
+      "run": "native_normal_switch1889",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_FEATURE_SWITCH_SCALE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4863
+    },
+    {
+      "run": "normal_projection1460",
+      "kind": "query_or_replay",
+      "status": "SAME_CENTERED_QP_QUERY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 939
+    },
+    {
+      "run": "shallow_corridor4246_run",
+      "kind": "readback_or_unclassified",
+      "status": "OBSTRUCTED_C_ENTRY_SHALLOW_CORRIDOR",
+      "actual_step_fields": {},
+      "bytes": 785807
+    },
+    {
+      "run": "mean_feasibility1465",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_MEAN_RESPONSE_LINEAR_FEASIBILITY",
+      "actual_step_fields": {},
+      "bytes": 946
+    },
+    {
+      "run": "grasp_redundancy1475",
+      "kind": "query_or_replay",
+      "status": "GEOMETRIC_REDUNDANCY_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 6311
+    },
+    {
+      "run": "controller_conflict_v1292",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 4669
+    },
+    {
+      "run": "palm_reception4167",
+      "kind": "query_or_replay",
+      "status": "SAVED_GEOMETRY_AND_FINAL_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4992
+    },
+    {
+      "run": "early_recruit1551",
+      "kind": "query_or_replay",
+      "status": "EARLY_RECRUITMENT_NATIVE_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 20885
+    },
+    {
+      "run": "pivot_alignment2760",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_PRIMARY_ALIGNMENT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 7358
+    },
+    {
+      "run": "strict_selection2022",
+      "kind": "readback_or_unclassified",
+      "status": "CANDIDATE_GATE_SCOPE_MISMATCH_CONFIRMED_AND_REPAIRED",
+      "actual_step_fields": {},
+      "bytes": 830
+    },
+    {
+      "run": "early_wrap_boundary2734",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_EARLY_NATIVE_STATE_EXTRACTED_NO_DYNAMICS",
+      "actual_step_fields": {},
+      "bytes": 1022
+    },
+    {
+      "run": "A_side_passage3991",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_FINITE_THUMB_LATERAL_CLEARANCE",
+      "actual_step_fields": {},
+      "bytes": 3951
+    },
+    {
+      "run": "restoration_reach3129",
+      "kind": "query_or_replay",
+      "status": "RESTORATION_TRUST_RADIUS_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1023
+    },
+    {
+      "run": "patch_roundoff3763_run",
+      "kind": "readback_or_unclassified",
+      "status": "PATCH_FEEDBACK_ROUNDOFF_DIAGNOSIS_NOT_ADOPTION",
+      "actual_step_fields": {},
+      "bytes": 4930
+    },
+    {
+      "run": "mass30_force_timeline2254_native",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_FORCE_TIMELINE_EQUIVALENCE_PASSED",
+      "actual_step_fields": {},
+      "bytes": 3440
+    },
+    {
+      "run": "migration_pressure4188_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_ACTUAL_MIGRATING_CONTACT_PRESSURE_BEFORE_CORNER_TURN",
+      "actual_step_fields": {},
+      "bytes": 871379
+    },
+    {
+      "run": "rolling_grasp_guide2856",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_ROLLING_INDEX_GUIDE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 29345
+    },
+    {
+      "run": "joint_turn_slide4026_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_COMBINED_TURN_SLIDE_FEASIBILITY",
+      "actual_step_fields": {},
+      "bytes": 42277
+    },
+    {
+      "run": "mass30_patch2096",
+      "kind": "query_or_replay",
+      "status": "RECORDED_NATIVE_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1964
+    },
+    {
+      "run": "contact_feedback_sign_v1311",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_GENERALIZED_CONTACT_REACTION_MATCH",
+      "actual_step_fields": {},
+      "bytes": 2892
+    },
+    {
+      "run": "underside_native_audit_v1223",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 38437
+    },
+    {
+      "run": "pad_only_planning_query_v1338",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 38038
+    },
+    {
+      "run": "native_divergence3982_run",
+      "kind": "readback_or_unclassified",
+      "status": "FAILED_INTERVAL_MICROSTEP_IMPLEMENTATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2524
+    },
+    {
+      "run": "slide_limits4031_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_STATE_BINDING_CONTROL_LIMITS",
+      "actual_step_fields": {},
+      "bytes": 71045
+    },
+    {
+      "run": "shell_geometry1489",
+      "kind": "query_or_replay",
+      "status": "SHELL_GEOMETRY_COLLISION_QUERY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 16746
+    },
+    {
+      "run": "palm_axes1428",
+      "kind": "readback_or_unclassified",
+      "status": "FUNCTIONAL_SECOND_PALM_AXIS_MISSING_FROM_CURRENT_SOFT_TASK",
+      "actual_step_fields": {},
+      "bytes": 11114
+    },
+    {
+      "run": "free_pad_presentation3210",
+      "kind": "readback_or_unclassified",
+      "status": "FREE_PAD_SIDEWALL_VERSUS_ROLLOVER_PRESENTATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 11586
+    },
+    {
+      "run": "normal_projection1459",
+      "kind": "query_or_replay",
+      "status": "SAME_QP_NUMERICAL_REPAIR_QUERY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 1702
+    },
+    {
+      "run": "mass30_qp2056",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_COORDINATED_QP_NUMERICAL_REPAIR_PASS",
+      "actual_step_fields": {},
+      "bytes": 99569
+    },
+    {
+      "run": "mass30_force_qp2172",
+      "kind": "readback_or_unclassified",
+      "status": "ORIGINAL_FORCE_PROGRESS_QP_CERTIFIED",
+      "actual_step_fields": {},
+      "bytes": 4140
+    },
+    {
+      "run": "source_corner_reaudit_v1028",
+      "kind": "readback_or_unclassified",
+      "status": "MAIN_VISUALLY_REVIEWED_RAW_C_GRASP",
+      "actual_step_fields": {},
+      "bytes": 2356
+    },
+    {
+      "run": "scope_authority3651_run",
+      "kind": "readback_or_unclassified",
+      "status": "SLIDING_SCOPE_INDEPENDENT_AUTHORITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2707
+    },
+    {
+      "run": "recruitment_roll_native1732",
+      "kind": "query_or_replay",
+      "status": "POINT_PROTECTED_PAD_ROTATION_NATIVE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 3192
+    },
+    {
+      "run": "mass30_index_continue_comparison2200",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_INITIAL_STATE_CONTINUED_INDEX_STICKING_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 7839
+    },
+    {
+      "run": "rolling_index_guide2860_run",
+      "kind": "readback_or_unclassified",
+      "status": "ROLLING_INDEX_POSTURE_GUIDED_CONTINUATION_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 10023520
+    },
+    {
+      "run": "release_trace2797_run",
+      "kind": "readback_or_unclassified",
+      "status": "RIGHT_INDEX_NATIVE_RELEASE_TRACE_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2290
+    },
+    {
+      "run": "reference_folds4257",
+      "kind": "readback_or_unclassified",
+      "status": "RAW_REFERENCE_PANEL_IDENTITY_AND_ORDER_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3035
+    },
+    {
+      "run": "coordinated_ingress3149",
+      "kind": "readback_or_unclassified",
+      "status": "COORDINATED_INGRESS_STATIC_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 11692
+    },
+    {
+      "run": "contact_normal_tracking3537",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_PLANNED_AND_NATIVE_CONTACT_NORMAL_VELOCITIES",
+      "actual_step_fields": {},
+      "bytes": 18857
+    },
+    {
+      "run": "tangent_handoff3737",
+      "kind": "readback_or_unclassified",
+      "status": "TANGENTIAL_FEEDBACK_ENTRY_DISCONTINUITY",
+      "actual_step_fields": {},
+      "bytes": 2950
+    },
+    {
+      "run": "paper_guard4086_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_INTERMEDIATE_PAPER_RESPONSE_GUARD_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1454846
+    },
+    {
+      "run": "finite_palm_witness4327",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 75140
+    },
+    {
+      "run": "free_pad_orientation3212_run",
+      "kind": "readback_or_unclassified",
+      "status": "FREE_PAD_PRESENTATION_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 111305
+    },
+    {
+      "run": "mass30_forming_radius2212",
+      "kind": "readback_or_unclassified",
+      "status": "FORMING_OBJECTIVE_SAVED_RADIUS_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 6239
+    },
+    {
+      "run": "first_unloading2723",
+      "kind": "readback_or_unclassified",
+      "status": "MAIN_FIRST_UNLOADING_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 1050
+    },
+    {
+      "run": "early_wrap_boundary2749",
+      "kind": "readback_or_unclassified",
+      "status": "EARLY_STABLE_FOUR_POINT_NATIVE_STATE_EXTRACTED",
+      "actual_step_fields": {},
+      "bytes": 1003
+    },
+    {
+      "run": "margin_query_role2715",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_MARGIN_ROLE_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 2808
+    },
+    {
+      "run": "front_corner2916_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 515797
+    },
+    {
+      "run": "unloaded_freedom2675",
+      "kind": "readback_or_unclassified",
+      "status": "UNLOADED_INTERPOLATION_PRIVATE_GEOMETRIC_ABLATION",
+      "actual_step_fields": {},
+      "bytes": 3143
+    },
+    {
+      "run": "passive_thumb4043_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_PASSIVE_THUMB_FRICTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 25724
+    },
+    {
+      "run": "support_orientation3091",
+      "kind": "readback_or_unclassified",
+      "status": "LOCAL_SUPPORT_NORMAL_VELOCITY_PROTECTION_CHECKED",
+      "actual_step_fields": {},
+      "bytes": 1207
+    },
+    {
+      "run": "cage_prefix4355_run",
+      "kind": "query_or_replay",
+      "status": "ACTUAL_UNAFFECTED_PREFIX_BITWISE_REPLAY",
+      "actual_step_fields": {},
+      "bytes": 1825
+    },
+    {
+      "run": "receiver4141_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_RECEIVING_FOLD_PHASE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 288610
+    },
+    {
+      "run": "entry_dependency4284",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_COMMAND_DEPENDENCY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 122042
+    },
+    {
+      "run": "wrist_translation3851",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_WRIST_TRANSLATION_REQUEST_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 44302
+    },
+    {
+      "run": "proactive_force_native1823",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_PROACTIVE_FORCE_GOAL_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2299
+    },
+    {
+      "run": "receiver4169_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FINITE_C_RECEPTION_AND_TURN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 813638
+    },
+    {
+      "run": "target_projection_v1100",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_TARGET_PROJECTION_REVIEW",
+      "actual_step_fields": {},
+      "bytes": 26662
+    },
+    {
+      "run": "actual_cage_audit4359",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 7535
+    },
+    {
+      "run": "wrench_feedback_failure_v1386",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 23743
+    },
+    {
+      "run": "force_response3806_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_PRIVATE_FORCE_RESPONSE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 12388
+    },
+    {
+      "run": "nearby_recruitment_v1102",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 46737
+    },
+    {
+      "run": "A_pad_clearance3970",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1114
+    },
+    {
+      "run": "material_motion_v1313",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 63109
+    },
+    {
+      "run": "sliding_downturn3979_run",
+      "kind": "actual_execution",
+      "status": "FAILED_ASSISTANCE_PATH_CONTINUED_FOR_DIAGNOSIS_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 29440
+      },
+      "bytes": 14150
+    },
+    {
+      "run": "restore_crease_executor3418_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXISTING_2850_CPP_TELEMETRY_RESTORATION_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4849
+    },
+    {
+      "run": "forecast_hold4353_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_FORECAST_HOLD60MS_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 55502
+    },
+    {
+      "run": "continuous_turn4238_run",
+      "kind": "readback_or_unclassified",
+      "status": "CONTINUOUS_TURN_DURING_A_RECEPTION",
+      "actual_step_fields": {},
+      "bytes": 422201
+    },
+    {
+      "run": "rigid_palm1472",
+      "kind": "query_or_replay",
+      "status": "RIGID_FUNCTIONAL_CUE_CONSISTENCY_PASS_GEOMETRY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 6475
+    },
+    {
+      "run": "cage_path4399_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_WHOLE_HAND_CAGE_PATH_PREVIEW",
+      "actual_step_fields": {},
+      "bytes": 2025727
+    },
+    {
+      "run": "loaded_cap_centroid3655",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_LOADED_CAP_CENTROID_TARGET_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3111
+    },
+    {
+      "run": "functional_selection1722",
+      "kind": "readback_or_unclassified",
+      "status": "FUNCTIONAL_PRIORITY_PREDECLARED",
+      "actual_step_fields": {},
+      "bytes": 1304
+    },
+    {
+      "run": "mass30_index_sticking_comparison2192",
+      "kind": "readback_or_unclassified",
+      "status": "THREE_SAME_STATE_ACTUAL_SHORT_GRASP_TRIALS",
+      "actual_step_fields": {},
+      "bytes": 9066
+    },
+    {
+      "run": "index_pad2775",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_INDEX_PAD_PRESENTATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3622
+    },
+    {
+      "run": "recruitment_roll_geometry1729",
+      "kind": "query_or_replay",
+      "status": "GEOMETRY_ONLY_BEARING_ROTATION_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1659
+    },
+    {
+      "run": "normal_origins2741",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_PRIMARY_CLOSING_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 1997
+    },
+    {
+      "run": "pressure_coordination4221_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FINAL_VELOCITY_PRESSURE_COORDINATION",
+      "actual_step_fields": {},
+      "bytes": 371641
+    },
+    {
+      "run": "mass30_dual2070",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_QP_NONNEGATIVE_DUAL_AND_FULL_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 218912
+    },
+    {
+      "run": "turn_separation3905",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_SEPARATION_AND_GATE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 567
+    },
+    {
+      "run": "thumb_A_geometry4061",
+      "kind": "query_or_replay",
+      "status": "SAVED_EXECUTION_GEOMETRY_AND_CONTROL_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 12459
+    },
+    {
+      "run": "support_endpoint1995",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1725
+    },
+    {
+      "run": "mass30_cartesian2067",
+      "kind": "query_or_replay",
+      "status": "FULL_TARGET_CARTESIAN_COMMAND_GEOMETRY_PASS",
+      "actual_step_fields": {},
+      "bytes": 128480
+    },
+    {
+      "run": "orbit_receiver4174_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MOVING_THUMB_ORBIT_AND_SHARED_INWARD_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 828152
+    },
+    {
+      "run": "sliding_downturn3833_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 324480
+      },
+      "bytes": 9362
+    },
+    {
+      "run": "wall_follow3716",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_KINEMATIC_FRAME_MISMATCH_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 20341
+    },
+    {
+      "run": "jointlimit_wrench3909_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_PAPER_JOINT_LIMIT_WRENCH_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 37474
+    },
+    {
+      "run": "A_transport4112_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 381992
+    },
+    {
+      "run": "A_pinch_cones3963",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1191
+    },
+    {
+      "run": "underwall_corner_parity3030_run",
+      "kind": "readback_or_unclassified",
+      "status": "FINITE_UNDERWALL_FRONT_CORNER_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4596
+    },
+    {
+      "run": "contact_response3816_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_NATIVE_CONTACT_SPACE_RESPONSE",
+      "actual_step_fields": {},
+      "bytes": 67224
+    },
+    {
+      "run": "planned_transport_soft_orientation_query_v1379",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 331055
+    },
+    {
+      "run": "normal_conflict2740",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_LINEAR_PLANNING_CONFLICT",
+      "actual_step_fields": {},
+      "bytes": 7640
+    },
+    {
+      "run": "demand_retention4207_run",
+      "kind": "readback_or_unclassified",
+      "status": "DEMAND_AWARE_RETENTION_EQUIVALENCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 21977
+    },
+    {
+      "run": "all_ears_preraised_v1044",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 38521
+    },
+    {
+      "run": "constraint_balance3795_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_NATIVE_CONSTRAINT_REACTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 106881
+    },
+    {
+      "run": "receiver_geometry3915",
+      "kind": "query_or_replay",
+      "status": "UNLADEN_FINGER_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 36585
+    },
+    {
+      "run": "coordinated_progress4381_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_SPATIAL_SLIDING_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 3158250
+    },
+    {
+      "run": "early_material1951",
+      "kind": "query_or_replay",
+      "status": "EXACT_PRELIFT_GEOMETRY_COMMAND_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 26753
+    },
+    {
+      "run": "reanchored_pinch_guide2874",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_FOUR_CONTACT_GUIDE_REANCHORED_TO_NATIVE",
+      "actual_step_fields": {},
+      "bytes": 33602
+    },
+    {
+      "run": "anticipatory_pinch2883_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 666108
+    },
+    {
+      "run": "mass30_slip2093",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_FORCE_AND_RELATIVE_VELOCITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 11251
+    },
+    {
+      "run": "force_qp3949",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 684
+    },
+    {
+      "run": "cage_timing4407_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_REFERENCE_PACED_ENCLOSURE_CONTROL_QUERY",
+      "actual_step_fields": {},
+      "bytes": 2009817
+    },
+    {
+      "run": "mass30_constant_rows2157",
+      "kind": "readback_or_unclassified",
+      "status": "CONSTANT_ROW_REPAIR_FULL_COMMAND_MEMORY_AND_PROPOSAL_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4175
+    },
+    {
+      "run": "free_slide4029r1_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FREE_SLIDE_COORDINATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 152613
+    },
+    {
+      "run": "sliding_downturn3946_run",
+      "kind": "actual_execution",
+      "status": "FAILED_ASSISTANCE_PATH_CONTINUED_FOR_DIAGNOSIS_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 93440
+      },
+      "bytes": 10973
+    },
+    {
+      "run": "turn_separation3903",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_SEPARATION_AND_GATE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 567
+    },
+    {
+      "run": "whole_finger_clearance3219c_run",
+      "kind": "readback_or_unclassified",
+      "status": "WHOLE_FINGER_CLEARANCE_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 258351
+    },
+    {
+      "run": "primary_material_drift_v1151",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_CONTROLLER_MATERIAL_TARGET_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 18588
+    },
+    {
+      "run": "kernel_identity2736_run",
+      "kind": "query_or_replay",
+      "status": "EXISTING_KERNEL_IDENTITY_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2692
+    },
+    {
+      "run": "outgoing_slide4037_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_OUTGOING_C_COMPLIANCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 61349
+    },
+    {
+      "run": "measured_patch1419",
+      "kind": "readback_or_unclassified",
+      "status": "MEASURED_BEARING_PATCH_COUNTERFACTUAL_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 14655
+    },
+    {
+      "run": "right_support1468",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_RIGHT_INDEX_SUPPORT_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 15111
+    },
+    {
+      "run": "joint_geometry_native1662",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_JOINT_GEOMETRY_FORCE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1335
+    },
+    {
+      "run": "tangent_lift_tradeoff1730",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_TANGENT_TRANSPORT_LOSES_BASE_LIFT_INTENT",
+      "actual_step_fields": {},
+      "bytes": 1753
+    },
+    {
+      "run": "bearing_twist1596",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_BEARING_TWIST_AUTHORITY",
+      "actual_step_fields": {},
+      "bytes": 3034
+    },
+    {
+      "run": "finite_response4201_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FINITE_NATIVE_NORMAL_RESPONSE_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1139306
+    },
+    {
+      "run": "python_authority2792_run",
+      "kind": "readback_or_unclassified",
+      "status": "OPPOSED_CAP_WITH_AUTHORITATIVE_NATIVE_FALLBACK_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 3769659
+    },
+    {
+      "run": "rim_identity2767_run",
+      "kind": "readback_or_unclassified",
+      "status": "FRICTION_COMPATIBLE_OUTER_RIM_CLASSIFIER_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 11895
+    },
+    {
+      "run": "transport4124_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 228027
+    },
+    {
+      "run": "A_receivers3952",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_RECEIVER_GEOMETRY_AND_ACTUAL_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 43255
+    },
+    {
+      "run": "face_transport1837",
+      "kind": "readback_or_unclassified",
+      "status": "LOADED_THUMB_EXPOSED_FACE_KINEMATIC_RATE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2378
+    },
+    {
+      "run": "finite_witness_parity3060_run",
+      "kind": "readback_or_unclassified",
+      "status": "FINITE_RIM_WITNESS_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 5164
+    },
+    {
+      "run": "braking4115_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 153858
+    },
+    {
+      "run": "index_dropouts_v1245",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 42847
+    },
+    {
+      "run": "shell_distance1494",
+      "kind": "readback_or_unclassified",
+      "status": "RAW_ZERO_DISTANCE_DISCONTINUITY_CERTIFIED_BY_EXISTING_HELPER",
+      "actual_step_fields": {},
+      "bytes": 3401
+    },
+    {
+      "run": "source_station_v410",
+      "kind": "query_or_replay",
+      "status": "GEOMETRY_ONLY_STATION_CANDIDATE_NOT_ADOPTED",
+      "actual_step_fields": {},
+      "bytes": 3596
+    },
+    {
+      "run": "certified_priority_native1689",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_CERTIFIED_PRIORITY_NATIVE_QUERY",
+      "actual_step_fields": {},
+      "bytes": 4294
+    },
+    {
+      "run": "outside_turn1592",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_FINITE_CLEARANCE_ANGULAR_AUTHORITY",
+      "actual_step_fields": {},
+      "bytes": 1733
+    },
+    {
+      "run": "normal_response4198_run",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_ACTUAL_NORMAL_RESPONSE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 42324
+    },
+    {
+      "run": "surface_approach1600",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_SURFACE_DISTANCE_AND_ORIENTATION_AUTHORITY",
+      "actual_step_fields": {},
+      "bytes": 1285
+    },
+    {
+      "run": "normal_acceleration3808",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_RECORDED_MATERIAL_POINT_ACCELERATION",
+      "actual_step_fields": {},
+      "bytes": 8128
+    },
+    {
+      "run": "transition_mechanism3753",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_EARLY_RELATIVE_PALM_MOTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 808587
+    },
+    {
+      "run": "thumb_limits3647",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_THUMB_LIMIT_AND_LOAD_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 15235
+    },
+    {
+      "run": "resolved_rim_parity3019_run",
+      "kind": "readback_or_unclassified",
+      "status": "RESOLVED_FINITE_RIM_CORNER_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4575
+    },
+    {
+      "run": "falling_transport3587",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_CONTROLLER_FALLING_TRANSPORT_MISMATCH",
+      "actual_step_fields": {},
+      "bytes": 6166
+    },
+    {
+      "run": "balanced_recruitment_geometry1737",
+      "kind": "query_or_replay",
+      "status": "GEOMETRY_ONLY_BALANCED_RECRUITMENT_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1900
+    },
+    {
+      "run": "robot_contact_feedback_v1309",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 11890
+    },
+    {
+      "run": "functional_progress3121",
+      "kind": "readback_or_unclassified",
+      "status": "BUDGET_MONITOR_CHECKED_ON_RECORDED_NATIVE_SEQUENCE",
+      "actual_step_fields": {},
+      "bytes": 8261
+    },
+    {
+      "run": "mass30_contact_moments2187",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_NATIVE_CONTACT_HINGE_MOMENT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5319
+    },
+    {
+      "run": "recruitment_space1578",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_LOCAL_LINEAR_RECRUITMENT_FEASIBILITY",
+      "actual_step_fields": {},
+      "bytes": 4433
+    },
+    {
+      "run": "horizon_route1932",
+      "kind": "query_or_replay",
+      "status": "FINITE_ROUTE_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 36491
+    },
+    {
+      "run": "native_motor_response_v1281",
+      "kind": "query_or_replay",
+      "status": "LOCAL_FROZEN_FORWARD_MOTOR_RESPONSE_QUERY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 26820
+    },
+    {
+      "run": "surface_depth3463_run",
+      "kind": "readback_or_unclassified",
+      "status": "HAND_SELF_CONTACT_TELEMETRY_CPP_PYTHON_VALIDATED",
+      "actual_step_fields": {},
+      "bytes": 1539
+    },
+    {
+      "run": "finite_union_projection_v1140",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_FINITE_UNION_ALL_CONTACT_PROJECTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 8321
+    },
+    {
+      "run": "mass30_lift_frame2119",
+      "kind": "readback_or_unclassified",
+      "status": "FULL_LIFT_FRAME_COMMAND_AND_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 23899
+    },
+    {
+      "run": "wrist_nullspace3844_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_REFERENCE_WRIST_NULLSPACE_RESPONSE",
+      "actual_step_fields": {},
+      "bytes": 11642
+    },
+    {
+      "run": "mass30_force_goal_feasibility2169",
+      "kind": "readback_or_unclassified",
+      "status": "ORIGINAL_FORCE_GOAL_LINEAR_FEASIBILITY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 2201
+    },
+    {
+      "run": "acquisition_audit1772",
+      "kind": "readback_or_unclassified",
+      "status": "ACQUISITION_FAILURE_LOCALIZED",
+      "actual_step_fields": {},
+      "bytes": 3363
+    },
+    {
+      "run": "sliding_directions4379_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_SPATIAL_SLIDING_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 3167290
+    },
+    {
+      "run": "rejection4110_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT4095REJECTED_DOMAIN_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 6104
+    },
+    {
+      "run": "A_support_moment3973",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NATIVE_FORCE_AND_MOTION_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 32454
+    },
+    {
+      "run": "erection_mechanism2813",
+      "kind": "query_or_replay",
+      "status": "STATIC_REFERENCE_AND_COMMAND_GEOMETRY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3400
+    },
+    {
+      "run": "pivot_domain2756",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_VELOCITY_DOMAIN_CONFLICT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1817
+    },
+    {
+      "run": "primary_command2739",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_PLANNER_NORMAL_AUTHORITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1563
+    },
+    {
+      "run": "mass30_early_lift2122",
+      "kind": "readback_or_unclassified",
+      "status": "EARLY_LIFT_FULL_COMMAND_AND_MEMORY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3652
+    },
+    {
+      "run": "continuous_edge4052_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_CONTINUOUS_EDGE_SLIDE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 172551
+    },
+    {
+      "run": "force_balance_query_v1382",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 80595
+    },
+    {
+      "run": "mass30_support_switch2097",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_RECORDED_KINEMATIC_DECOMPOSITION",
+      "actual_step_fields": {},
+      "bytes": 4131
+    },
+    {
+      "run": "qp_failure_v1372_fixed",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 35885
+    },
+    {
+      "run": "carrying4145_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_C_TO_A_CARRYING_SLIDE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 238046
+    },
+    {
+      "run": "front_command3109",
+      "kind": "readback_or_unclassified",
+      "status": "FRONT_RECOVERY_COMMAND_CHAIN_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 5558
+    },
+    {
+      "run": "left_index_pad_lead_v1299",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1327
+    },
+    {
+      "run": "sliding_motion3444",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NATIVE_SLIDING_MOTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1178741
+    },
+    {
+      "run": "feasible_iterate1514",
+      "kind": "query_or_replay",
+      "status": "PRIVATE_FEASIBILITY_ITERATE_SELECTION_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 27996
+    },
+    {
+      "run": "force_reduction4059_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_EXACT_PASSIVE_FORCE_ELIMINATION",
+      "actual_step_fields": {},
+      "bytes": 188751
+    },
+    {
+      "run": "nominal_admission3145",
+      "kind": "readback_or_unclassified",
+      "status": "SOFT_ADMISSION_CHANGE_REVIEWED",
+      "actual_step_fields": {},
+      "bytes": 3191
+    },
+    {
+      "run": "handover_balance3224",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_SUPPORT_AND_GLOBAL_DRIFT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5092
+    },
+    {
+      "run": "crease_edge_audit2850_run",
+      "kind": "readback_or_unclassified",
+      "status": "MOTOR_CONTACT_TELEMETRY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 9440
+    },
+    {
+      "run": "finger_coordination4244_run",
+      "kind": "readback_or_unclassified",
+      "status": "COORDINATED_CORNER_FINGER_C_ENTRY",
+      "actual_step_fields": {},
+      "bytes": 723540
+    },
+    {
+      "run": "rejection4113_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT4108REJECTED_DOMAIN_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 6586
+    },
+    {
+      "run": "mass30_target_normal2062",
+      "kind": "readback_or_unclassified",
+      "status": "FULL_TARGET_NORMAL_COORDINATION_LINEAR_PASS",
+      "actual_step_fields": {},
+      "bytes": 10245
+    },
+    {
+      "run": "native_support_equivalence3195_run",
+      "kind": "readback_or_unclassified",
+      "status": "COMPILED_SUPPORT_TELEMETRY_EQUIVALENCE_AND_SHORT_WINDOW_THROUGHPUT_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 6643
+    },
+    {
+      "run": "force_boundary3802_run",
+      "kind": "readback_or_unclassified",
+      "status": "REPRODUCED_NEGATIVE_FORCE_GOAL_INTERFACE_REJECTION",
+      "actual_step_fields": {},
+      "bytes": 1449
+    },
+    {
+      "run": "contact_anticipation2802_run",
+      "kind": "readback_or_unclassified",
+      "status": "OPPOSED_CAP_CONTACT_ANTICIPATION_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 642528
+    },
+    {
+      "run": "reference_native3911",
+      "kind": "readback_or_unclassified",
+      "status": "RAW_ACTUAL_NATIVE_ERECTION_RELATIVE_TURN_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 3275
+    },
+    {
+      "run": "remaining_pressure3193_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_NATIVE_REMAINING_FINGER_PRESSURE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 320103
+    },
+    {
+      "run": "mass30_continuity2230",
+      "kind": "query_or_replay",
+      "status": "COHERENT_SEMANTIC_CONTINUATION_GEOMETRY_PROPOSAL",
+      "actual_step_fields": {},
+      "bytes": 4694
+    },
+    {
+      "run": "palm_phase1676",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_PALM_BOX_PHASE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2508
+    },
+    {
+      "run": "thumb_clear_handover3169_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_THUMB_CLEARANCE_AND_FREE_FINGER_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 117919
+    },
+    {
+      "run": "self_clearance4021",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_SAVED_NATIVE_POSE_COLLISION_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 12554
+    },
+    {
+      "run": "body_bearing4105_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 183081
+    },
+    {
+      "run": "hinge_consistent2926_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2671014
+    },
+    {
+      "run": "A_entry_timing4230_run",
+      "kind": "readback_or_unclassified",
+      "status": "SHARED_UNDER_A_NORMAL_ENTRY_RESPONSE",
+      "actual_step_fields": {},
+      "bytes": 234127
+    },
+    {
+      "run": "primary_elastomer1333",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 2795
+    },
+    {
+      "run": "initial_support2001b",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 22298
+    },
+    {
+      "run": "approach4163_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_FINITE_APPROACH_COORDINATION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 690345
+    },
+    {
+      "run": "current_boundary2642",
+      "kind": "query_or_replay",
+      "status": "VERIFIED_ACTUAL_ENDPOINT_CHANGED_NEXT_GEOMETRY_AND_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 13227
+    },
+    {
+      "run": "mass30_joint_motion_comparison2167",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_INITIAL_STATE_ACTUAL_JOINT_FORCE_MOTION_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 8497
+    },
+    {
+      "run": "palmar_contact_exit3198_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_COMPLETE_HANDOVER_PACKET_CONTACT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2796
+    },
+    {
+      "run": "mass30_joint_ingress2145",
+      "kind": "readback_or_unclassified",
+      "status": "JOINT_INGRESS_FULL_COMMAND_AND_MEMORY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3755
+    },
+    {
+      "run": "sliding_downturn3846_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 896000
+      },
+      "bytes": 9684
+    },
+    {
+      "run": "contact_anticipation2801_run",
+      "kind": "readback_or_unclassified",
+      "status": "OWN_CONTINUOUS_PREFIX_COMPLETE_BOUNDARY_RECOVERED",
+      "actual_step_fields": {},
+      "bytes": 10265
+    },
+    {
+      "run": "motor_orientation_v1293",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 27138
+    },
+    {
+      "run": "middle_command3086",
+      "kind": "readback_or_unclassified",
+      "status": "MIDDLE_COMMAND_DECOMPOSED_KINEMATIC_ONLY",
+      "actual_step_fields": {},
+      "bytes": 9616
+    },
+    {
+      "run": "index_transport1799",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_KINEMATIC_ANGULAR_TRANSPORT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3340
+    },
+    {
+      "run": "whole_finger_entry3217",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_WHOLE_FINGER_APPROACH_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 19535
+    },
+    {
+      "run": "mass30_replanning_boundary2284",
+      "kind": "readback_or_unclassified",
+      "status": "VERIFIED_ACTUAL_NEXT_COMMAND_MEMORY_AND_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 3910
+    },
+    {
+      "run": "mass30_envelope_domain2143",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_NEXT_COMMAND_ENVELOPE_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3260
+    },
+    {
+      "run": "joint_force_goal_native1668",
+      "kind": "query_or_replay",
+      "status": "SAME_STATE_JOINT_EXISTING_FORCE_GOAL_QUERY",
+      "actual_step_fields": {},
+      "bytes": 1518
+    },
+    {
+      "run": "mass30_index_feature2193",
+      "kind": "readback_or_unclassified",
+      "status": "INDEX_CONTROL_FEATURE_VS_ACTUAL_PATCH_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 33935
+    },
+    {
+      "run": "pivot_geometry2758",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_VERIFIED_BOUNDARY_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 8221
+    },
+    {
+      "run": "secondary_clearance1525",
+      "kind": "query_or_replay",
+      "status": "SECONDARY_OVER_RIM_GEOMETRY_QUERY_ONLY",
+      "actual_step_fields": {},
+      "bytes": 16492
+    },
+    {
+      "run": "projection_conflict1916",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_FAILED_TARGET_QP_CAPTURED",
+      "actual_step_fields": {},
+      "bytes": 4306
+    },
+    {
+      "run": "primary_transport1850",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NORMAL_TRANSPORT_DECOMPOSITION",
+      "actual_step_fields": {},
+      "bytes": 3691
+    },
+    {
+      "run": "moving_cage4335_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_DYNAMIC_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 184960
+      },
+      "bytes": 8599
+    },
+    {
+      "run": "thumb_separation1894",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_REJECTED_NATIVE_COMMAND_REPRODUCED",
+      "actual_step_fields": {},
+      "bytes": 3773
+    },
+    {
+      "run": "index_normal3000_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 3386713
+    },
+    {
+      "run": "concurrent_slide4048_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_CONCURRENT_SLIDE_PRESSURE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 150029
+    },
+    {
+      "run": "contact_scale1899",
+      "kind": "readback_or_unclassified",
+      "status": "REPRESENTATIVE_DERIVATIVE_EQUIVALENCE_PASS",
+      "actual_step_fields": {},
+      "bytes": 1780
+    },
+    {
+      "run": "warm_continuation3831_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_PREVIOUS_PLAN_CONTINUATION_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 4544
+    },
+    {
+      "run": "free_finger_entry3506",
+      "kind": "query_or_replay",
+      "status": "STATIC_UNLOADED_FINGER_ENTRY_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 18146
+    },
+    {
+      "run": "A_corner_coupling4232",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 622672
+    },
+    {
+      "run": "primary_elastomer1303",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 2846
+    },
+    {
+      "run": "moving_arc_domain3372_run",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_MOVING_ARC_COUPLING_AND_FINGER_MOTION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 33718
+    },
+    {
+      "run": "body_bearing4107_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_MAIN_BODY_PRIORITY_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 93037
+    },
+    {
+      "run": "thumb_panel_map3928",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_MODEL_PANEL_IDENTITY_IMAGE",
+      "actual_step_fields": {},
+      "bytes": 1750
+    },
+    {
+      "run": "coordinated_exact4225_run",
+      "kind": "readback_or_unclassified",
+      "status": "COORDINATED_CONTROL_ORDERED_INDEPENDENT_CHECK",
+      "actual_step_fields": {},
+      "bytes": 20151
+    },
+    {
+      "run": "ordered_exact4223_run",
+      "kind": "readback_or_unclassified",
+      "status": "INDEPENDENT_TORQUE_ARITHMETIC_ORDER_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 13547
+    },
+    {
+      "run": "native_material_axis3296_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_MATERIAL_AXIS_BOUNDED_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 18560
+      },
+      "bytes": 3985
+    },
+    {
+      "run": "domain_certificate4091",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 16874
+    },
+    {
+      "run": "receiver4134_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_ACTUAL_RECEIVER_TRANSPORT_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 265127
+    },
+    {
+      "run": "wrench_motor2659_native",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_NATIVE_WRENCH_MOTOR_DIAGNOSTIC_CORRECTED_RESTORE2659",
+      "actual_step_fields": {},
+      "bytes": 13634
+    },
+    {
+      "run": "contact_viability_v1283",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 5398
+    },
+    {
+      "run": "sliding_handoff4007",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_SAVED_CONTACT_SLIDING_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 1725929
+    },
+    {
+      "run": "normal_transport2991",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_STATE_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 87228
+    },
+    {
+      "run": "grasp_turn_audit2890_run",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FOUR_CONTACT_TURN_FIRST_REJECTION_AUDIT_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 8747
+    },
+    {
+      "run": "relative_pad_orientation3216_run",
+      "kind": "readback_or_unclassified",
+      "status": "RELATIVE_FREE_PAD_PRESENTATION_HANDOVER_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 174656
+    },
+    {
+      "run": "priority_precision1855",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_QP_PRECISION_PASS",
+      "actual_step_fields": {},
+      "bytes": 6589
+    },
+    {
+      "run": "entry_gate4011",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_FINITE_GEOMETRY_GATE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 9610
+    },
+    {
+      "run": "material_loss1945_native_query",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_REJECTED_NATIVE_COMMAND_REPRODUCED",
+      "actual_step_fields": {},
+      "bytes": 5198
+    },
+    {
+      "run": "functional_domain2783",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_FUNCTIONAL_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 60041
+    },
+    {
+      "run": "finite_route1926",
+      "kind": "query_or_replay",
+      "status": "FINITE_ROUTE_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 33024
+    },
+    {
+      "run": "material_frame1939",
+      "kind": "query_or_replay",
+      "status": "MATERIAL_FRAME_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 50986
+    },
+    {
+      "run": "raised_walls2026_preflight",
+      "kind": "query_or_replay",
+      "status": "FIRST_GEOMETRY_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 858
+    },
+    {
+      "run": "mass30_index2110",
+      "kind": "query_or_replay",
+      "status": "RECORDED_NATIVE_INDEX_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 14787
+    },
+    {
+      "run": "target_ingress1984",
+      "kind": "readback_or_unclassified",
+      "status": "COORDINATED_TARGET_INGRESS_FULL_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 59344
+    },
+    {
+      "run": "first_carry_envelope1628",
+      "kind": "readback_or_unclassified",
+      "status": "ACQUISITION_COMMANDS_IDENTICAL_FIRST_CARRY_BOUNDED",
+      "actual_step_fields": {},
+      "bytes": 53842
+    },
+    {
+      "run": "native_host_migration4296",
+      "kind": "readback_or_unclassified",
+      "status": "IDENTICAL_FROZEN_NATIVE_HASH_FASTER_EPYC_CPU_ON_PRO6000_NODE",
+      "actual_step_fields": {},
+      "bytes": 818
+    },
+    {
+      "run": "cage_prefix4330_run",
+      "kind": "query_or_replay",
+      "status": "ACTUAL_UNAFFECTED_PREFIX_BITWISE_REPLAY",
+      "actual_step_fields": {},
+      "bytes": 1865
+    },
+    {
+      "run": "first_retreat2681",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FIRST_RETREAT_CONTROLLER_AND_NATIVE_INPUT_REPRODUCED",
+      "actual_step_fields": {},
+      "bytes": 1968
+    },
+    {
+      "run": "finite_route1928",
+      "kind": "query_or_replay",
+      "status": "FINITE_ROUTE_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 37545
+    },
+    {
+      "run": "A_preload_wrench4018_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_A_FLOOR_AND_ACTUAL_FORCE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 160663
+    },
+    {
+      "run": "headroom_progress2689",
+      "kind": "readback_or_unclassified",
+      "status": "HEADROOM_AND_BILATERAL_PROGRESS_LINEAR_PROPOSALS",
+      "actual_step_fields": {},
+      "bytes": 4503
+    },
+    {
+      "run": "functional_wrist_query_v1334",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 38792
+    },
+    {
+      "run": "repair_prefix3807",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 13211
+    },
+    {
+      "run": "moving_cage4318_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_DYNAMIC_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 83200
+      },
+      "bytes": 6486
+    },
+    {
+      "run": "palm_forward1429",
+      "kind": "readback_or_unclassified",
+      "status": "FUNCTIONAL_PALM_FORWARD_COUNTERFACTUAL_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 16343
+    },
+    {
+      "run": "blocking_hull2740",
+      "kind": "query_or_replay",
+      "status": "READ_ONLY_BLOCKING_WITNESS_GEOMETRY",
+      "actual_step_fields": {},
+      "bytes": 2695
+    },
+    {
+      "run": "moving_cage4331_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_DYNAMIC_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 67840
+      },
+      "bytes": 6237
+    },
+    {
+      "run": "mass30_baseline_continue2141",
+      "kind": "readback_or_unclassified",
+      "status": "BASELINE_CONTINUATION_FULL_COMMAND_AND_MEMORY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 3703
+    },
+    {
+      "run": "mass30_tangent2050",
+      "kind": "query_or_replay",
+      "status": "CARTESIAN_PRIORITY_GEOMETRY_DIAGNOSIS",
+      "actual_step_fields": {},
+      "bytes": 14119
+    },
+    {
+      "run": "table_scope3508_run",
+      "kind": "readback_or_unclassified",
+      "status": "ROBOT_TABLE_TELEMETRY_INDEPENDENTLY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 1583
+    },
+    {
+      "run": "cage_control4403_run",
+      "kind": "query_or_replay",
+      "status": "NATIVE_MAIN_RELATIVE_ENCLOSURE_AND_BODY_CONTROL_QUERY",
+      "actual_step_fields": {},
+      "bytes": 2367858
+    },
+    {
+      "run": "mass30_motion_request2117",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_RESTORED_SEMANTIC_REQUEST_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 11215
+    },
+    {
+      "run": "contact_driven_domain2703",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 1054
+    },
+    {
+      "run": "material_guard_probe3337_run",
+      "kind": "readback_or_unclassified",
+      "status": "MATERIAL_PRESENTATION_GUARD_CLOSEDLOOP_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 2033
+    },
+    {
+      "run": "primary_anchor1487",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_PATCH_AND_FIXED_PAPER_ANCHOR_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 6729
+    },
+    {
+      "run": "mass30_coordinated2052",
+      "kind": "query_or_replay",
+      "status": "COORDINATED_FULL_COMMAND_GEOMETRY_PASS",
+      "actual_step_fields": {},
+      "bytes": 110910
+    },
+    {
+      "run": "grip_slip1708",
+      "kind": "readback_or_unclassified",
+      "status": "OBSERVED_NATIVE_GRIP_SLIP_AND_CREASE_MOMENTS",
+      "actual_step_fields": {},
+      "bytes": 30803
+    },
+    {
+      "run": "retained_pinch3858_run",
+      "kind": "readback_or_unclassified",
+      "status": "PRIVATE_RETAINED_PINCH_50DEG_TURN",
+      "actual_step_fields": {},
+      "bytes": 9183
+    },
+    {
+      "run": "whole_hand2750_run",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_RECRUITMENT_WITH_MEASURED_TABLE_SUPPORT_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 3365961
+    },
+    {
+      "run": "supported_transition3154_run",
+      "kind": "readback_or_unclassified",
+      "status": "BOUNDED_THREE_PAD_TABLE_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 27235
+    },
+    {
+      "run": "mass30_continuity_boundary2242",
+      "kind": "readback_or_unclassified",
+      "status": "VERIFIED_ACTUAL_NEXT_COMMAND_MEMORY_AND_DOMAIN",
+      "actual_step_fields": {},
+      "bytes": 3873
+    },
+    {
+      "run": "mass30_slip2087",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_FORCE_AND_RELATIVE_VELOCITY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 45817
+    },
+    {
+      "run": "normal_cap1904",
+      "kind": "readback_or_unclassified",
+      "status": "EXACT_FAILED_NORMAL_REQUEST_CAPTURED",
+      "actual_step_fields": {},
+      "bytes": 983
+    },
+    {
+      "run": "thumb_witness_parity3072b_run",
+      "kind": "readback_or_unclassified",
+      "status": "FINITE_THUMB_WITNESS_NATIVE_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 5139
+    },
+    {
+      "run": "mass30_guarded_pinch_comparison2136",
+      "kind": "readback_or_unclassified",
+      "status": "ACTUAL_FIRMER_PINCH_WITH_THUMB_CLEARANCE_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 6244
+    },
+    {
+      "run": "extended_pinch_guide2867",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_EXTENDED_FOUR_CONTACT_GUIDE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 29485
+    },
+    {
+      "run": "viable_base1560",
+      "kind": "query_or_replay",
+      "status": "NATIVE_VIABLE_BASE_COMMAND_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 10957
+    },
+    {
+      "run": "mass30_lift_velocity2199",
+      "kind": "readback_or_unclassified",
+      "status": "SEMANTIC_LIFT_VELOCITY_AND_SAME_DOMAIN_OBJECTIVE_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 15414
+    },
+    {
+      "run": "sliding_downturn3665_run",
+      "kind": "actual_execution",
+      "status": "CONTINUOUS_NATIVE_SLIDING_TRANSITION_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 71040
+      },
+      "bytes": 6699
+    },
+    {
+      "run": "index_recovery3261_run",
+      "kind": "actual_execution",
+      "status": "BOUNDED_INDEX_RECOVERY_DIAGNOSTIC_ONLY",
+      "actual_step_fields": {
+        "execution_steps": 1280
+      },
+      "bytes": 2384
+    },
+    {
+      "run": "index_transport1482",
+      "kind": "query_or_replay",
+      "status": "INDEX_ACTUAL_NORMAL_TRANSPORT_NATIVE_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 14587
+    },
+    {
+      "run": "certified_recruitment1950",
+      "kind": "query_or_replay",
+      "status": "MATERIAL_FRAME_GEOMETRY_COMPARISON",
+      "actual_step_fields": {},
+      "bytes": 128291
+    },
+    {
+      "run": "index_transport1485",
+      "kind": "query_or_replay",
+      "status": "INDEX_ACTUAL_NORMAL_TRANSPORT_NATIVE_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 20399
+    },
+    {
+      "run": "mass30_whitened2080",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_QP_WHITENED_PROPOSAL_FULL_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 118059
+    },
+    {
+      "run": "certified_shell1497",
+      "kind": "query_or_replay",
+      "status": "CERTIFIED_NATIVE_INDEX_SHELL_RESERVE_QUERY_COMPLETED",
+      "actual_step_fields": {},
+      "bytes": 21321
+    },
+    {
+      "run": "mass30_memory2065",
+      "kind": "readback_or_unclassified",
+      "status": "MEMORY_NEXT_COMMAND_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 504
+    },
+    {
+      "run": "face_scope3494_run",
+      "kind": "readback_or_unclassified",
+      "status": "ROBOT_TANGENTIAL_FEEDBACK_INDEPENDENTLY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 4119
+    },
+    {
+      "run": "C_axis_turn3602",
+      "kind": "readback_or_unclassified",
+      "status": "SAVED_PLANNING_KINEMATIC_MISMATCH",
+      "actual_step_fields": {},
+      "bytes": 1858
+    },
+    {
+      "run": "signed_wrist_domain3358_run",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_NOMINAL_REVERSAL_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 28587
+    },
+    {
+      "run": "mass30_uniform2094",
+      "kind": "readback_or_unclassified",
+      "status": "UNIFORM_FULL_CONTACT_MOTION_COMMAND_PASS",
+      "actual_step_fields": {},
+      "bytes": 148726
+    },
+    {
+      "run": "controller_conflict_v1290",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 5427
+    },
+    {
+      "run": "planning_domain3948_run",
+      "kind": "readback_or_unclassified",
+      "status": "ZERO_INTEGRATION_PLANNING_DOMAIN_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 2533
+    },
+    {
+      "run": "mass30_task_transport2121",
+      "kind": "readback_or_unclassified",
+      "status": "RECORDED_STATE_TASK_VELOCITY_DECOMPOSITION",
+      "actual_step_fields": {},
+      "bytes": 3195
+    },
+    {
+      "run": "projection_contract_query_v1380",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 223224
+    },
+    {
+      "run": "coupled_entry4063_run",
+      "kind": "readback_or_unclassified",
+      "status": "SAME_STATE_COUPLED_ENTRY_COMMAND_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 292077
+    },
+    {
+      "run": "wrap_orientation1584",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_LOCAL_ANGULAR_AUTHORITY",
+      "actual_step_fields": {},
+      "bytes": 4248
+    },
+    {
+      "run": "rolling_index_continue2864_run",
+      "kind": "readback_or_unclassified",
+      "status": "ROLLING_INDEX_POSTURE_GUIDED_CONTINUATION_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 6892807
+    },
+    {
+      "run": "mass30_previous_seed2227",
+      "kind": "readback_or_unclassified",
+      "status": "TERMINAL_PREVIOUS_SEED_PLANNING_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 5243
+    },
+    {
+      "run": "mixed_patch_feedback3757",
+      "kind": "readback_or_unclassified",
+      "status": "READ_ONLY_DIGIT_VS_PATCH_FEEDBACK_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 112394
+    },
+    {
+      "run": "finite_segment2779_run",
+      "kind": "readback_or_unclassified",
+      "status": "FINITE_STRAIGHT_SEGMENT_CLASSIFIER_PARITY_VERIFIED",
+      "actual_step_fields": {},
+      "bytes": 11889
+    },
+    {
+      "run": "cage_orientation4361_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_C_NORMAL_VS_WHOLE_HAND_ORIENTATION_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 6326052
+    },
+    {
+      "run": "mass30_qp2055",
+      "kind": "readback_or_unclassified",
+      "status": "NEXT_COORDINATED_QP_CAPTURED",
+      "actual_step_fields": {},
+      "bytes": 1021
+    },
+    {
+      "run": "joint_enclosure4373_run",
+      "kind": "readback_or_unclassified",
+      "status": "NATIVE_JOINT_MOTION_AND_PRESSURE_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {},
+      "bytes": 3154009
+    },
+    {
+      "run": "joint_hold4375_run",
+      "kind": "actual_execution",
+      "status": "NATIVE_DYNAMIC_ENCLOSURE_DIAGNOSTIC",
+      "actual_step_fields": {
+        "execution_steps": 7680
+      },
+      "bytes": 6328
+    },
+    {
+      "run": "front_ears45_corner_v1052",
+      "kind": "query_or_replay",
+      "status": "WHOLE_HAND_FORMING_GEOMETRY_QUERY",
+      "actual_step_fields": {},
+      "bytes": 39078
+    },
+    {
+      "run": "primary_hierarchy3137",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_PRIMARY_HIERARCHY_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 11972
+    },
+    {
+      "run": "closure_seed2660",
+      "kind": "readback_or_unclassified",
+      "status": "EXISTING_DOMAIN_FEASIBLE_CLOSURE_PROPOSALS",
+      "actual_step_fields": {},
+      "bytes": 2558
+    },
+    {
+      "run": "transport_semantics2785",
+      "kind": "readback_or_unclassified",
+      "status": "STATIC_VELOCITY_COMMAND_SEMANTICS_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 4670
+    },
+    {
+      "run": "unfolding_pinch2885_run",
+      "kind": "query_or_replay",
+      "status": "FOUR_CONTACT_ERECTION_QUERY_COMPLETE",
+      "actual_step_fields": {},
+      "bytes": 2887495
+    },
+    {
+      "run": "mass30_scope_precision2184",
+      "kind": "readback_or_unclassified",
+      "status": "NEW_SEMANTIC_RATE_EQUIVALENCE_PRECISION_AUDIT",
+      "actual_step_fields": {},
+      "bytes": 714
+    },
+    {
+      "run": "index_unloading1919",
+      "kind": "query_or_replay",
+      "status": "NATIVE_INDEX_UNLOADING_GEOMETRY_AUDITED",
+      "actual_step_fields": {},
+      "bytes": 652307
+    },
+    {
+      "run": "release_motor_audit3178",
+      "kind": "readback_or_unclassified",
+      "status": "FIRST_NATIVE_MICROSTEP_RELEASE_SERVO_PROJECTION",
+      "actual_step_fields": {},
+      "bytes": 1795
+    },
+    {
+      "run": "bilateral_loaded_reference_v1302",
+      "kind": "readback_or_unclassified",
+      "status": null,
+      "actual_step_fields": {},
+      "bytes": 4847
+    },
+    {
+      "run": "wrap_roles2694",
+      "kind": "readback_or_unclassified",
+      "status": "REFERENCE_AND_CURRENT_ROLE_AUDIT_ONLY",
+      "actual_step_fields": {},
+      "bytes": 15525
+    }
+  ]
+}

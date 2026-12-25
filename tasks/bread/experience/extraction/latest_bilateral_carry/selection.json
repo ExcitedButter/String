@@ -1,0 +1,50 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_core_rise_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_core_above40mm_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_mean_actual_hand_force_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_core_rise_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_core_above40mm_fraction",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_mean_actual_hand_force_N",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The saved held-state report measures raised bread cores and actual hand contact on both halves.",
+      "participants": [
+        "bread",
+        "hands"
+      ],
+      "start_index": 0,
+      "title": "Both halves at the recorded carry check",
+      "why_record": "Separate achieved bilateral carry from commanded hand lifting.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,1529 @@
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/fem/springs.cu src/src/fem/springs.cu
+--- pristine/src/fem/springs.cu	1970-01-01 00:00:00.000000000 +0000
++++ src/src/fem/springs.cu	2026-11-25 03:43:19.000000000 +0000
+@@ -0,0 +1,371 @@
++// springs.cu - point-to-point springs, see springs.cuh.
++#include "fem/springs.cuh"
++#include "core/cuda_check.h"
++#include "core/log.h"
++
++#include <cuda_runtime.h>
++#include <algorithm>
++#include <cmath>
++#include <vector>
++
++namespace cs {
++
++namespace {
++
++constexpr int kBlock = 256;
++inline unsigned grid_for(int n) { return unsigned(std::max(1, (n + kBlock - 1) / kBlock)); }
++
++struct SpringParams {
++    real k;       // stiffness (N/m)
++    real L0;      // rest length (m)
++    real c_h;     // dashpot c / h (N/m)
++    int mode;     // 0 both, 1 tension only (cable), 2 compression only (strut)
++    real f_max;   // force cap (N); 1e30 = none
++};
++
++// e = l - l*, the part the spring answers to in its mode
++__device__ __forceinline__ bool spring_active(int mode, real e) {
++    return mode == 0 || (mode == 1 && e > real(0)) || (mode == 2 && e < real(0));
++}
++
++// x_a - x_b and its length
++__device__ __forceinline__ real spring_length(const int2 id, const real3 pt, const real3* __restrict__ x, real3& d) {
++    const real3 xa = x[id.x];
++    const real3 xb = (id.y >= 0) ? x[id.y] : pt;
++    d = make_real3(xa.x - xb.x, xa.y - xb.y, xa.z - xb.z);
++    return sqrt(d.x * d.x + d.y * d.y + d.z * d.z);
++}
++
++// l* of the step from the start-of-step length (springs.cuh): the dashpot of a one-sided spring sees only
++// the part of the motion on its active side.
++__global__ void k_begin(int n, const int2* __restrict__ idx, const real3* __restrict__ point,
++                        const SpringParams* __restrict__ prm, const real3* __restrict__ x, real* __restrict__ l_star) {
++    const int s = blockIdx.x * blockDim.x + threadIdx.x;
++    if (s >= n) return;
++    real3 d;
++    real lt = spring_length(idx[s], point[s], x, d);
++    const SpringParams q = prm[s];
++    if (q.mode == 1) lt = max(lt, q.L0);
++    if (q.mode == 2) lt = min(lt, q.L0);
++    const real kn = q.k + q.c_h;
++    l_star[s] = kn > real(0) ? (q.k * q.L0 + q.c_h * lt) / kn : q.L0;
++}
++
++__global__ void k_cache(int n, const int2* __restrict__ idx, const real3* __restrict__ point,
++                        const SpringParams* __restrict__ prm, const real* __restrict__ l_star, const real3* __restrict__ x,
++                        int project, real3* __restrict__ dir, real* __restrict__ gs, real2* __restrict__ coef,
++                        real* __restrict__ len) {
++    const int s = blockIdx.x * blockDim.x + threadIdx.x;
++    if (s >= n) return;
++    real3 d;
++    const real l = spring_length(idx[s], point[s], x, d);
++    const SpringParams q = prm[s];
++    const real e = l - l_star[s];
++    const bool act = spring_active(q.mode, e);
++    real kn = act ? q.k + q.c_h : real(0);
++    real ds = kn * e;
++    if (fabs(ds) > q.f_max) {   // saturated ("max_force"): constant force, no axial stiffness
++        ds = ds > real(0) ? q.f_max : -q.f_max;
++        kn = real(0);
++    }
++    len[s] = l;
++    if (l > real(1e-12)) {
++        const real il = real(1) / l;
++        dir[s] = make_real3(d.x * il, d.y * il, d.z * il);
++        gs[s] = ds;
++        coef[s] = make_real2(kn, (ds > real(0) || !project) ? ds * il : real(0));
++    } else {
++        // coincident ends: the direction is undefined; no force, an isotropic PSD block
++        dir[s] = make_real3(real(0), real(0), real(0));
++        gs[s] = real(0);
++        coef[s] = make_real2(kn, kn);
++    }
++}
++
++__global__ void k_energy(int n, const int2* __restrict__ idx, const real3* __restrict__ point,
++                         const SpringParams* __restrict__ prm, const real* __restrict__ l_star, const real3* __restrict__ x,
++                         double* __restrict__ out) {
++    const int s = blockIdx.x * blockDim.x + threadIdx.x;
++    if (s >= n) return;
++    real3 d;
++    const real l = spring_length(idx[s], point[s], x, d);
++    const SpringParams q = prm[s];
++    const real e = l - l_star[s];
++    const double kn = double(q.k) + double(q.c_h), fm = double(q.f_max), ae = fabs(double(e));
++    if (!spring_active(q.mode, e)) out[s] = 0.0;
++    else if (kn * ae > fm) out[s] = fm * ae - 0.5 * fm * fm / kn;   // linear beyond the cap, C1
++    else out[s] = 0.5 * kn * double(e) * double(e);
++}
++
++// gradient vector per spring: dE/dx_a = s n
++__global__ void k_grad_vec(int n, const real3* __restrict__ dir, const real* __restrict__ gs, real3* __restrict__ sigma) {
++    const int s = blockIdx.x * blockDim.x + threadIdx.x;
++    if (s >= n) return;
++    const real3 d = dir[s];
++    const real g = gs[s];
++    sigma[s] = make_real3(g * d.x, g * d.y, g * d.z);
++}
++
++// pass 1 of the SpMV: sigma_s = K_s (p_a - p_b), prescribed ends and the world point contribute 0
++__global__ void k_sigma(const int* __restrict__ skip, SpringSpmvView V, const real3* __restrict__ p) {
++    if (skip != nullptr && *skip) return;
++    const int s = blockIdx.x * blockDim.x + threadIdx.x;
++    if (s >= V.n) return;
++    spring_sigma(V, s, p);
++}
++
++// pass 2: y_v += h2 sum_{k in row v} sign(k) sigma[spring(k)]
++__global__ void k_gather(const int* __restrict__ skip, SpringSpmvView V, real3* __restrict__ y) {
++    if (skip != nullptr && *skip) return;
++    const int v = blockIdx.x * blockDim.x + threadIdx.x;
++    if (v >= V.n_free) return;
++    spring_vertex_gather(V, v, y);
++}
++
++__global__ void k_diag(int n_free, real h2, const int* __restrict__ ptr, const int* __restrict__ spring,
++                       const real3* __restrict__ dir, const real2* __restrict__ coef, real* __restrict__ diag) {
++    const int v = blockIdx.x * blockDim.x + threadIdx.x;
++    if (v >= n_free) return;
++    const int b = ptr[v], e = ptr[v + 1];
++    if (b == e) return;
++    double m[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
++    for (int k = b; k < e; ++k) {
++        const int s = spring[k];
++        const real3 nn = dir[s];
++        const real2 c = coef[s];
++        const double g[3] = {double(nn.x), double(nn.y), double(nn.z)};
++        const double kt = double(c.y) * double(h2), ka = (double(c.x) - double(c.y)) * double(h2);
++        for (int r = 0; r < 3; ++r)
++            for (int cc = 0; cc < 3; ++cc) m[3 * r + cc] += ka * g[r] * g[cc] + (r == cc ? kt : 0.0);
++    }
++    for (int i = 0; i < 9; ++i) diag[9 * v + i] += real(m[i]);
++}
++
++__global__ void k_reduce_sum(int n, const double* __restrict__ in, double* __restrict__ out) {
++    // single block, fixed order (as bending.cu)
++    __shared__ double sh[kBlock];
++    double acc = 0.0;
++    for (int i = threadIdx.x; i < n; i += kBlock) acc += in[i];
++    sh[threadIdx.x] = acc;
++    __syncthreads();
++    for (int w = kBlock / 2; w > 0; w >>= 1) {
++        if (threadIdx.x < w) sh[threadIdx.x] += sh[threadIdx.x + w];
++        __syncthreads();
++    }
++    if (threadIdx.x == 0) *out = sh[0];
++}
++
++}  // namespace
++
++struct SpringSystem::Impl {
++    int n = 0, n_free = 0;
++    DeviceArray<int2> idx;
++    DeviceArray<real3> point;
++    DeviceArray<SpringParams> prm;
++    DeviceArray<real> l_star;    // per step: the length at which the spring + dashpot force vanishes
++    DeviceArray<real3> dir;      // cache
++    DeviceArray<real> gs;        // cache: dE/dl
++    DeviceArray<real> len;       // cache: l
++    int n_vertices = 0;
++    bool project = true;         // PSD projection of the Hessian block (off only inside fd_check)
++    DeviceArray<real2> coef;     // cache: (axial, tangential)
++    DeviceArray<real3> sigma;
++    DeviceArray<double> scratch;
++    DeviceArray<int> vs_ptr, vs_spring;
++    DeviceArray<signed char> vs_sign;
++
++    Impl(const Scene& scene, double dt) {
++        n_free = scene.n_free;
++        n_vertices = scene.n_vertices;
++        std::vector<int2> h_idx;
++        std::vector<real3> h_pt;
++        std::vector<SpringParams> h_prm;
++        std::vector<real> h_len;
++        int skipped = 0;
++        for (const SceneSpring& s : scene.springs) {
++            const bool a_free = s.a < n_free, b_free = s.b >= 0 && s.b < n_free;
++            if (!a_free && !b_free) ++skipped;   // nothing to pull on; kept so that the output rows are the config's springs
++            h_idx.push_back(make_int2(s.a, s.b));
++            h_pt.push_back(make_real3(real(s.point.x()), real(s.point.y()), real(s.point.z())));
++            h_prm.push_back(SpringParams{real(s.stiffness), real(s.rest_length), real(s.damping / dt), s.mode,
++                                         real(s.max_force > 0 ? s.max_force : 1e30)});
++            h_len.push_back(real(s.rest_length));   // l* without a dashpot; begin_step() sets the step's value
++        }
++        n = int(h_idx.size());
++        if (skipped) log().warn("SpringSystem: {} springs join two prescribed ends and do nothing", skipped);
++        if (!n) return;
++        // free vertex -> springs, in spring order (a fixed gather order)
++        std::vector<int> ptr(size_t(n_free) + 1, 0), spr;
++        std::vector<signed char> sgn;
++        for (int s = 0; s < n; ++s) {
++            if (h_idx[size_t(s)].x < n_free) ++ptr[size_t(h_idx[size_t(s)].x) + 1];
++            if (h_idx[size_t(s)].y >= 0 && h_idx[size_t(s)].y < n_free) ++ptr[size_t(h_idx[size_t(s)].y) + 1];
++        }
++        for (int v = 0; v < n_free; ++v) ptr[size_t(v) + 1] += ptr[size_t(v)];
++        spr.resize(size_t(ptr[size_t(n_free)]));
++        sgn.resize(spr.size());
++        std::vector<int> fill(ptr.begin(), ptr.end() - 1);
++        for (int s = 0; s < n; ++s) {
++            const int a = h_idx[size_t(s)].x, b = h_idx[size_t(s)].y;
++            if (a < n_free) { spr[size_t(fill[size_t(a)])] = s; sgn[size_t(fill[size_t(a)]++)] = 1; }
++            if (b >= 0 && b < n_free) { spr[size_t(fill[size_t(b)])] = s; sgn[size_t(fill[size_t(b)]++)] = -1; }
++        }
++        idx.upload(h_idx);
++        point.upload(h_pt);
++        prm.upload(h_prm);
++        l_star.upload(h_len);
++        vs_ptr.upload(ptr);
++        vs_spring.upload(spr);
++        vs_sign.upload(sgn);
++        dir.resize(size_t(n));
++        gs.resize(size_t(n));
++        len.resize(size_t(n));
++        coef.resize(size_t(n));
++        sigma.resize(size_t(n));
++        scratch.resize(size_t(n));
++        log().info("SpringSystem: {} springs", n);
++    }
++
++    SpringSpmvView view(real h2) const {
++        SpringSpmvView v;
++        v.n = n; v.n_free = n_free; v.h2 = h2;
++        v.idx = idx.data(); v.dir = dir.data(); v.coef = coef.data();
++        v.sigma = const_cast<real3*>(sigma.data());
++        v.vs_ptr = vs_ptr.data(); v.vs_spring = vs_spring.data(); v.vs_sign = vs_sign.data();
++        return v;
++    }
++};
++
++SpringSystem::SpringSystem(const Scene& scene, double dt) : impl_(new Impl(scene, dt)) {}
++SpringSystem::~SpringSystem() { delete impl_; }
++int SpringSystem::n_springs() const { return impl_->n; }
++
++void SpringSystem::begin_step(const real3* x_prev) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_begin<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.point.data(), I.prm.data(), x_prev, I.l_star.data());
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void SpringSystem::cache(const real3* x) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_cache<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.point.data(), I.prm.data(), I.l_star.data(), x, I.project ? 1 : 0,
++                                       I.dir.data(), I.gs.data(), I.coef.data(), I.len.data());
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void SpringSystem::energy_to(const real3* x, double* d_out) {
++    Impl& I = *impl_;
++    if (I.n) {
++        k_energy<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.point.data(), I.prm.data(), I.l_star.data(), x, I.scratch.data());
++        CS_CUDA_KERNEL_CHECK();
++    }
++    k_reduce_sum<<<1, kBlock>>>(I.n, I.scratch.data(), d_out);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void SpringSystem::add_gradient(real h2, real3* G) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_grad_vec<<<grid_for(I.n), kBlock>>>(I.n, I.dir.data(), I.gs.data(), I.sigma.data());
++    CS_CUDA_KERNEL_CHECK();
++    k_gather<<<grid_for(I.n_free), kBlock>>>(nullptr, I.view(h2), G);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++SpringSpmvView SpringSystem::spmv_view(real h2) const { return impl_->view(h2); }
++
++void SpringSystem::spmv_add(real h2, const real3* p, real3* y, cudaStream_t stream, const int* skip) const {
++    const Impl& I = *impl_;
++    if (!I.n) return;
++    const SpringSpmvView V = I.view(h2);
++    k_sigma<<<grid_for(I.n), kBlock, 0, stream>>>(skip, V, p);
++    CS_CUDA_KERNEL_CHECK();
++    k_gather<<<grid_for(I.n_free), kBlock, 0, stream>>>(skip, V, y);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void SpringSystem::add_diagonal_blocks(real h2, real* diag9) const {
++    const Impl& I = *impl_;
++    if (!I.n) return;
++    k_diag<<<grid_for(I.n_free), kBlock>>>(I.n_free, h2, I.vs_ptr.data(), I.vs_spring.data(), I.dir.data(), I.coef.data(), diag9);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void SpringSystem::state(const real3* x, std::vector<double>& flat) {
++    Impl& I = *impl_;
++    flat.assign(size_t(2 * I.n), 0.0);
++    if (!I.n) return;
++    cache(x);
++    std::vector<real> l, s;
++    I.len.download(l);
++    I.gs.download(s);
++    for (int i = 0; i < I.n; ++i) {
++        flat[size_t(2 * i)] = double(l[size_t(i)]);
++        flat[size_t(2 * i + 1)] = double(s[size_t(i)]);
++    }
++}
++
++// Central differences of the device energy against the device gradient, and of the device gradient against
++// the device matvec with the PSD projection switched off (the projected block is not the derivative of
++// anything). Directions are random over the free vertices; h2 = 1.
++void SpringSystem::fd_check(const real3* x_dev, double eps, double& grad_err, double& hess_err) {
++    Impl& I = *impl_;
++    grad_err = hess_err = 0.0;
++    if (!I.n) return;
++    const size_t nv = size_t(I.n_vertices), nf = size_t(I.n_free);
++    std::vector<real3> x(nv), xp(nv), p(nf), g(nf), gp(nf), gm(nf), hp(nf);
++    CS_CUDA_CHECK(cudaMemcpy(x.data(), x_dev, nv * sizeof(real3), cudaMemcpyDeviceToHost));
++    DeviceArray<real3> dx, dg, dp;
++    DeviceArray<double> de(1);
++    const auto energy_at = [&](double t) {
++        xp = x;
++        for (size_t i = 0; i < nf; ++i) { xp[i].x += real(t) * p[i].x; xp[i].y += real(t) * p[i].y; xp[i].z += real(t) * p[i].z; }
++        dx.upload(xp);
++        energy_to(dx.data(), de.data());
++        double e = 0.0;
++        CS_CUDA_CHECK(cudaMemcpy(&e, de.data(), sizeof(double), cudaMemcpyDeviceToHost));
++        return e;
++    };
++    const auto gradient_at = [&](double t, std::vector<real3>& out) {
++        energy_at(t);   // uploads x + t p to dx
++        cache(dx.data());
++        dg.resize(nf);
++        dg.zero();
++        add_gradient(real(1), dg.data());
++        dg.download(out);
++    };
++    const auto dot = [&](const std::vector<real3>& a, const std::vector<real3>& b) {
++        double s = 0.0;
++        for (size_t i = 0; i < nf; ++i) s += double(a[i].x) * double(b[i].x) + double(a[i].y) * double(b[i].y) + double(a[i].z) * double(b[i].z);
++        return s;
++    };
++    unsigned long long state = 88172645463325252ULL;
++    const auto rnd = [&]() { state ^= state << 13; state ^= state >> 7; state ^= state << 17; return double(state % 2000001ULL) / 1e6 - 1.0; };
++    I.project = false;
++    for (int trial = 0; trial < 8; ++trial) {
++        for (size_t i = 0; i < nf; ++i) p[i] = make_real3(real(rnd()), real(rnd()), real(rnd()));
++        gradient_at(0.0, g);
++        dp.upload(p);
++        dg.zero();
++        spmv_add(real(1), dp.data(), dg.data());   // cache is at x
++        dg.download(hp);
++        const double fd = (energy_at(eps) - energy_at(-eps)) / (2.0 * eps), an = dot(g, p);
++        grad_err = std::max(grad_err, std::abs(fd - an) / std::max(std::abs(an), 1e-300));
++        gradient_at(eps, gp);
++        gradient_at(-eps, gm);
++        double num = 0.0, den = 0.0;
++        for (size_t i = 0; i < nf; ++i) {
++            const double d[3] = {(double(gp[i].x) - double(gm[i].x)) / (2.0 * eps) - double(hp[i].x),
++                                 (double(gp[i].y) - double(gm[i].y)) / (2.0 * eps) - double(hp[i].y),
++                                 (double(gp[i].z) - double(gm[i].z)) / (2.0 * eps) - double(hp[i].z)};
++            num += d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
++        }
++        den = dot(hp, hp);
++        hess_err = std::max(hess_err, std::sqrt(num / std::max(den, 1e-300)));
++    }
++    I.project = true;
++}
++
++}  // namespace cs
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/fem/springs.cuh src/src/fem/springs.cuh
+--- pristine/src/fem/springs.cuh	1970-01-01 00:00:00.000000000 +0000
++++ src/src/fem/springs.cuh	2026-11-25 03:43:19.000000000 +0000
+@@ -0,0 +1,66 @@
++#pragma once
++// Point-to-point springs ("springs" block of the scene): between two mesh vertices (free, Dirichlet or
++// collider vertices of any bodies) or between a mesh vertex and a fixed world point.
++//   E_s = k/2 (l - L0)^2 + (c / 2h) (l - l^t)^2,   l = |x_a - x_b|,  l^t = the length at the start of the step
++// The second term is the backward-Euler dissipation potential of an axial dashpot (force -c dl/dt along the
++// spring). Up to a constant this is (k + c/h)/2 (l - l*)^2 with l* = (k L0 + (c/h) l^t) / (k + c/h), the
++// form the kernels use. A one-sided spring ("mode": "tension" a cable, "compression" a strut) keeps only
++// the side e = l - l* > 0 (< 0) of that parabola, with l^t clamped to its active side of L0: its force is
++// max(0, k (l - L0) + c dl/dt) (min for a strut), so a cable never pushes, also not through its dashpot.
++// "max_force": F caps the magnitude of that force: the parabola continues as the line F |l - l*| - F^2 / (2 (k + c/h))
++// beyond |(k + c/h)(l - l*)| = F (C1; the axial stiffness is zero there, the tangential part F/l stays).
++// With s = dE/dl = (k + c/h)(l - l*) and n = (x_a - x_b)/l:
++//   gradient  dE/dx_a = s n = -dE/dx_b
++//   Hessian   d2E/dx_a2 = K = (k + c/h) n n^T + max(s, 0)/l (I - n n^T)     (the block is [[K, -K], [-K, K]])
++// The tangential part s/l is negative for a compressed spring and is clamped to zero, which is the exact
++// PSD projection of the 6x6 block (its eigenvalues are 2 (k + c/h), 2 s/l twice, and 0 three times).
++// Everything the solver sees is scaled by h^2 like the rest of the elastic energy. A spring may join two
++// bodies, so it cannot enter the BSR matrix (whose pattern is per body); like cloth bending (bending.cuh)
++// it is applied matrix-free through a per-spring vector and a per-vertex gather over a static
++// vertex->spring incidence, and only its 3x3 diagonal blocks enter the block-Jacobi preconditioner.
++// Deterministic: fixed gather order, no atomics. No state beyond l^t, which begin_step() recomputes from
++// x^t, so checkpoints and restarts need nothing extra.
++#include "core/typedef.cuh"
++#include "fem/springs_spmv_view.cuh"
++#include "core/device_buffer.cuh"
++#include "scene/scene.h"
++#include <vector>
++
++namespace cs {
++
++class SpringSystem {
++public:
++    // Every spring of scene.springs with at least one free end. dt: the solver step (dashpot term).
++    SpringSystem(const Scene& scene, double dt);
++    ~SpringSystem();
++
++    int n_springs() const;
++    bool empty() const { return n_springs() == 0; }
++
++    // l^t from the positions at the start of the step (all vertices).
++    void begin_step(const real3* x_prev);
++    // Per-spring direction, gradient scalar and Hessian coefficients at x (once per Newton step).
++    void cache(const real3* x);
++    // sum_s E_s(x) (not scaled by h2) written to the device double at d_out, no host sync.
++    void energy_to(const real3* x, double* d_out);
++    // G_v += h2 dE/dx_v over free vertices, from the cache.
++    void add_gradient(real h2, real3* G);
++    // y += h2 H p over free vertices, from the cache.
++    void spmv_add(real h2, const real3* p, real3* y, cudaStream_t stream = 0, const int* skip = nullptr) const;
++    SpringSpmvView spmv_view(real h2) const;
++    // diag_v (9 per free vertex, row-major) += h2 sum_s K_s.
++    void add_diagonal_blocks(real h2, real* diag9) const;
++    // Output: per spring (length, tension dE/dl) at positions x, with the dashpots as left by the last
++    // begin_step(): flat row-major [n_springs, 2]. Overwrites the cache.
++    void state(const real3* x, std::vector<double>& flat);
++    // Debug (CS_FD_CHECK_FRAME): largest relative error of the gradient against central differences of the
++    // energy, and of the unprojected Hessian product against central differences of the gradient, over
++    // random directions of size eps at the positions x (all vertices). Overwrites the cache.
++    void fd_check(const real3* x, double eps, double& grad_err, double& hess_err);
++
++private:
++    struct Impl;
++    Impl* impl_;
++};
++
++}  // namespace cs
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/fem/springs_spmv_view.cuh src/src/fem/springs_spmv_view.cuh
+--- pristine/src/fem/springs_spmv_view.cuh	1970-01-01 00:00:00.000000000 +0000
++++ src/src/fem/springs_spmv_view.cuh	2026-11-25 00:08:47.000000000 +0000
+@@ -0,0 +1,52 @@
++#pragma once
++// POD view of the spring system's SpMV data for the fused CG iteration (as bending_spmv_view.cuh);
++// the device functions are the bodies of k_sigma / k_gather in springs.cu, expression for
++// expression. Keep them in step.
++#ifndef CS_SPRINGS_SPMV_VIEW_CUH
++#define CS_SPRINGS_SPMV_VIEW_CUH
++
++#include "core/typedef.cuh"
++
++namespace cs {
++
++struct SpringSpmvView {
++    int n = 0, n_free = 0;
++    real h2 = real(0);
++    const int2* idx = nullptr;       // (a, b) global vertex ids; b = -1: world point
++    const real3* dir = nullptr;      // unit direction x_a - x_b at the linearization point
++    const real2* coef = nullptr;     // (axial, tangential) stiffness of the PSD-projected Hessian block
++    real3* sigma = nullptr;          // per spring: K (p_a - p_b)
++    const int* vs_ptr = nullptr;     // free vertex -> incident springs (CSR)
++    const int* vs_spring = nullptr;
++    const signed char* vs_sign = nullptr;   // +1: the vertex is end a, -1: end b
++};
++
++__device__ __forceinline__ void spring_sigma(const SpringSpmvView& V, int s, const real3* __restrict__ p) {
++    const int2 id = V.idx[s];
++    real dx = real(0), dy = real(0), dz = real(0);
++    if (id.x < V.n_free) { const real3 q = p[id.x]; dx += q.x; dy += q.y; dz += q.z; }
++    if (id.y >= 0 && id.y < V.n_free) { const real3 q = p[id.y]; dx -= q.x; dy -= q.y; dz -= q.z; }
++    const real3 n = V.dir[s];
++    const real2 c = V.coef[s];
++    const real an = (c.x - c.y) * (n.x * dx + n.y * dy + n.z * dz);
++    V.sigma[s] = make_real3(c.y * dx + an * n.x, c.y * dy + an * n.y, c.y * dz + an * n.z);
++}
++
++__device__ __forceinline__ void spring_vertex_gather(const SpringSpmvView& V, int v, real3* __restrict__ y) {
++    const int b = V.vs_ptr[v], e = V.vs_ptr[v + 1];
++    if (b == e) return;
++    double ax = 0.0, ay = 0.0, az = 0.0;
++    for (int k = b; k < e; ++k) {
++        const real3 f = V.sigma[V.vs_spring[k]];
++        const double sg = double(V.vs_sign[k]) * double(V.h2);
++        ax += sg * double(f.x);
++        ay += sg * double(f.y);
++        az += sg * double(f.z);
++    }
++    const real3 y0 = y[v];
++    y[v] = make_real3(y0.x + real(ax), y0.y + real(ay), y0.z + real(az));
++}
++
++}  // namespace cs
++
++#endif  // CS_SPRINGS_SPMV_VIEW_CUH
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/fem/torsions.cu src/src/fem/torsions.cu
+--- pristine/src/fem/torsions.cu	1970-01-01 00:00:00.000000000 +0000
++++ src/src/fem/torsions.cu	2026-11-25 03:43:19.000000000 +0000
+@@ -0,0 +1,360 @@
++// torsions.cu - torsional springs and joint limits about a hinge axis, see torsions.cuh.
++#include "fem/torsions.cuh"
++#include "core/cuda_check.h"
++#include "core/log.h"
++
++#include <cuda_runtime.h>
++#include <algorithm>
++#include <cmath>
++#include <vector>
++
++namespace cs {
++
++namespace {
++
++constexpr int kBlock = 256;
++constexpr int kWorld = 0x7fffffff;   // index of a world-point end: never below n_free, so the shared SpMV skips it
++inline unsigned grid_for(int n) { return unsigned(std::max(1, (n + kBlock - 1) / kBlock)); }
++
++struct TorsionParams {
++    real k, rest, c_h;            // spring, rest angle, dashpot c / h
++    real lo, hi, k_lim;           // stops (+-1e30 = none) and their stiffness
++    real t_max;                   // cap of the spring + dashpot torque (N m); 1e30 = none (the stops are not capped)
++};
++
++__device__ __forceinline__ real3 cross3(const real3& u, const real3& v) {
++    return make_real3(u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x);
++}
++__device__ __forceinline__ real dot3(const real3& u, const real3& v) { return u.x * v.x + u.y * v.y + u.z * v.z; }
++__device__ __forceinline__ real3 sub3(const real3& u, const real3& v) { return make_real3(u.x - v.x, u.y - v.y, u.z - v.z); }
++
++// The raw angle in (-pi, pi] and, when g != nullptr, its gradient with respect to (p0, p1, a, b).
++__device__ __forceinline__ real torsion_angle_grad(const int4 id, const real3* __restrict__ pt, const real3* __restrict__ x, real3* g) {
++    const real3 p0 = id.x != kWorld ? x[id.x] : pt[0];
++    const real3 p1 = id.y != kWorld ? x[id.y] : pt[1];
++    const real3 a = id.z != kWorld ? x[id.z] : pt[2];
++    const real3 b = id.w != kWorld ? x[id.w] : pt[3];
++    const real3 E = sub3(p1, p0), da = sub3(a, p0), db = sub3(b, p0);
++    const real3 n1 = cross3(E, da), n2 = cross3(E, db);
++    const real e2 = dot3(E, E), le = sqrt(e2);
++    const real q1 = dot3(n1, n1), q2 = dot3(n2, n2);
++    if (!(e2 > real(0)) || !(q1 > real(0)) || !(q2 > real(0))) {   // degenerate: no angle, no force
++        if (g) for (int k = 0; k < 4; ++k) g[k] = make_real3(real(0), real(0), real(0));
++        return real(0);
++    }
++    const real phi = atan2(dot3(cross3(n1, n2), E) / le, dot3(n1, n2));
++    if (g) {
++        const real ca = -le / q1, cb = le / q2;
++        const real3 ga = make_real3(ca * n1.x, ca * n1.y, ca * n1.z), gb = make_real3(cb * n2.x, cb * n2.y, cb * n2.z);
++        const real ta = dot3(da, E) / e2, tb = dot3(db, E) / e2;
++        g[0] = make_real3(-(real(1) - ta) * ga.x - (real(1) - tb) * gb.x, -(real(1) - ta) * ga.y - (real(1) - tb) * gb.y,
++                          -(real(1) - ta) * ga.z - (real(1) - tb) * gb.z);
++        g[1] = make_real3(-ta * ga.x - tb * gb.x, -ta * ga.y - tb * gb.y, -ta * ga.z - tb * gb.z);
++        g[2] = ga;
++        g[3] = gb;
++    }
++    return phi;
++}
++
++// the 2 pi branch of raw nearest to ref
++__device__ __forceinline__ real unwrap(real raw, real ref) {
++    const real two_pi = real(6.283185307179586476925286766559);
++    return raw - two_pi * round((raw - ref) / two_pi);
++}
++
++__global__ void k_begin(int n, const int4* __restrict__ idx, const real3* __restrict__ pt, const TorsionParams* __restrict__ prm,
++                        const real3* __restrict__ x, real* __restrict__ phi_t, real* __restrict__ phi_star) {
++    const int t = blockIdx.x * blockDim.x + threadIdx.x;
++    if (t >= n) return;
++    const real phi = unwrap(torsion_angle_grad(idx[t], pt + 4 * t, x, nullptr), phi_t[t]);
++    phi_t[t] = phi;
++    const TorsionParams q = prm[t];
++    const real kn = q.k + q.c_h;
++    phi_star[t] = kn > real(0) ? (q.k * q.rest + q.c_h * phi) / kn : q.rest;
++}
++
++__global__ void k_cache(int n, const int4* __restrict__ idx, const real3* __restrict__ pt, const TorsionParams* __restrict__ prm,
++                        const real* __restrict__ phi_t, const real* __restrict__ phi_star, const real3* __restrict__ x,
++                        real* __restrict__ phi_out, real3* __restrict__ grad, real* __restrict__ gs, real* __restrict__ gs_lim,
++                        real* __restrict__ coeff) {
++    const int t = blockIdx.x * blockDim.x + threadIdx.x;
++    if (t >= n) return;
++    const real phi = unwrap(torsion_angle_grad(idx[t], pt + 4 * t, x, grad + 4 * t), phi_t[t]);
++    const TorsionParams q = prm[t];
++    const real kn = q.k + q.c_h;
++    const real over = phi > q.hi ? phi - q.hi : (phi < q.lo ? phi - q.lo : real(0));
++    phi_out[t] = phi;
++    real ts = kn * (phi - phi_star[t]), ks = kn;
++    if (fabs(ts) > q.t_max) { ts = ts > real(0) ? q.t_max : -q.t_max; ks = real(0); }
++    gs_lim[t] = q.k_lim * over;
++    gs[t] = ts + q.k_lim * over;
++    coeff[t] = ks + (over != real(0) ? q.k_lim : real(0));
++}
++
++__global__ void k_energy(int n, const int4* __restrict__ idx, const real3* __restrict__ pt, const TorsionParams* __restrict__ prm,
++                         const real* __restrict__ phi_t, const real* __restrict__ phi_star, const real3* __restrict__ x,
++                         double* __restrict__ out) {
++    const int t = blockIdx.x * blockDim.x + threadIdx.x;
++    if (t >= n) return;
++    const real phi = unwrap(torsion_angle_grad(idx[t], pt + 4 * t, x, nullptr), phi_t[t]);
++    const TorsionParams q = prm[t];
++    const double d = double(phi) - double(phi_star[t]);
++    const double over = phi > q.hi ? double(phi) - double(q.hi) : (phi < q.lo ? double(phi) - double(q.lo) : 0.0);
++    const double kn = double(q.k) + double(q.c_h), tm = double(q.t_max);
++    const double es = kn * fabs(d) > tm ? tm * fabs(d) - 0.5 * tm * tm / kn : 0.5 * kn * d * d;
++    out[t] = es + 0.5 * double(q.k_lim) * over * over;
++}
++
++__global__ void k_copy(int n, const real* __restrict__ a, real* __restrict__ b) {
++    const int t = blockIdx.x * blockDim.x + threadIdx.x;
++    if (t < n) b[t] = a[t];
++}
++
++__global__ void k_sigma(const int* __restrict__ skip, BendingSpmvView V, const real3* __restrict__ p) {
++    if (skip != nullptr && *skip) return;
++    const int t = blockIdx.x * blockDim.x + threadIdx.x;
++    if (t >= V.n) return;
++    bending_hinge_sigma(V, t, p);
++}
++
++__global__ void k_gather(const int* __restrict__ skip, BendingSpmvView V, real3* __restrict__ y) {
++    if (skip != nullptr && *skip) return;
++    const int v = blockIdx.x * blockDim.x + threadIdx.x;
++    if (v >= V.n_free) return;
++    bending_vertex_gather(V, v, y);
++}
++
++__global__ void k_diag(BendingSpmvView V, real* __restrict__ diag) {
++    const int v = blockIdx.x * blockDim.x + threadIdx.x;
++    if (v >= V.n_free) return;
++    const int b = V.vh_ptr[v], e = V.vh_ptr[v + 1];
++    if (b == e) return;
++    double m[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
++    for (int k = b; k < e; ++k) {
++        const int h = V.vh_hinge[k];
++        const double c = double(V.coeff[h]) * double(V.h2);
++        const real3 g = V.grad[4 * h + V.vh_slot[k]];
++        const double gg[3] = {double(g.x), double(g.y), double(g.z)};
++        for (int r = 0; r < 3; ++r)
++            for (int cc = 0; cc < 3; ++cc) m[3 * r + cc] += c * gg[r] * gg[cc];
++    }
++    for (int i = 0; i < 9; ++i) diag[9 * v + i] += real(m[i]);
++}
++
++__global__ void k_reduce_sum(int n, const double* __restrict__ in, double* __restrict__ out) {
++    __shared__ double sh[kBlock];
++    double acc = 0.0;
++    for (int i = threadIdx.x; i < n; i += kBlock) acc += in[i];
++    sh[threadIdx.x] = acc;
++    __syncthreads();
++    for (int w = kBlock / 2; w > 0; w >>= 1) {
++        if (threadIdx.x < w) sh[threadIdx.x] += sh[threadIdx.x + w];
++        __syncthreads();
++    }
++    if (threadIdx.x == 0) *out = sh[0];
++}
++
++}  // namespace
++
++struct TorsionSystem::Impl {
++    int n = 0, n_free = 0, n_vertices = 0;
++    DeviceArray<int4> idx;
++    DeviceArray<real3> pt;            // 4 per element
++    DeviceArray<TorsionParams> prm;
++    DeviceArray<real> phi_t, phi_star;
++    DeviceArray<real> phi, gs, gs_lim, coeff, sigma;   // cache
++    DeviceArray<real3> grad;          // cache, 4 per element
++    DeviceArray<double> scratch;
++    DeviceArray<int> vh_ptr, vh_elem;
++    DeviceArray<unsigned char> vh_slot;
++
++    Impl(const Scene& scene, double dt) {
++        n_free = scene.n_free;
++        n_vertices = scene.n_vertices;
++        n = int(scene.torsions.size());
++        if (!n) return;
++        std::vector<int4> h_idx;
++        std::vector<real3> h_pt;
++        std::vector<TorsionParams> h_prm;
++        std::vector<real> h_phi, h_star;
++        const auto lim = [](double v) { return real(std::isfinite(v) ? v : (v > 0 ? 1e30 : -1e30)); };
++        std::vector<int> ptr;
++        ptr.assign(size_t(n_free) + 1, 0);
++        for (const SceneTorsion& t : scene.torsions) {
++            int v[4];
++            for (int k = 0; k < 4; ++k) {
++                v[k] = t.v[k] >= 0 ? t.v[k] : kWorld;
++                h_pt.push_back(make_real3(real(t.pt[k].x()), real(t.pt[k].y()), real(t.pt[k].z())));
++                if (v[k] < n_free) ++ptr[size_t(v[k]) + 1];
++            }
++            h_idx.push_back(make_int4(v[0], v[1], v[2], v[3]));
++            h_prm.push_back(TorsionParams{real(t.stiffness), real(t.rest), real(t.damping / dt), lim(t.min_angle), lim(t.max_angle),
++                                          real(t.limit_stiffness), real(t.max_torque > 0 ? t.max_torque : 1e30)});
++            h_phi.push_back(real(t.angle0));
++            h_star.push_back(real(t.rest));
++        }
++        for (int v = 0; v < n_free; ++v) ptr[size_t(v) + 1] += ptr[size_t(v)];
++        const size_t n_inc = size_t(ptr[size_t(n_free)]);
++        std::vector<int> elem(n_inc);
++        std::vector<unsigned char> slot(elem.size());
++        std::vector<int> fill(ptr.begin(), ptr.end() - 1);
++        for (int t = 0; t < n; ++t) {
++            const int v[4] = {h_idx[size_t(t)].x, h_idx[size_t(t)].y, h_idx[size_t(t)].z, h_idx[size_t(t)].w};
++            for (int k = 0; k < 4; ++k)
++                if (v[k] < n_free) { elem[size_t(fill[size_t(v[k])])] = t; slot[size_t(fill[size_t(v[k])]++)] = static_cast<unsigned char>(k); }
++        }
++        idx.upload(h_idx);
++        pt.upload(h_pt);
++        prm.upload(h_prm);
++        phi_t.upload(h_phi);
++        phi_star.upload(h_star);
++        vh_ptr.upload(ptr);
++        vh_elem.upload(elem);
++        vh_slot.upload(slot);
++        for (DeviceArray<real>* a : {&phi, &gs, &gs_lim, &coeff, &sigma}) a->resize(size_t(n));
++        grad.resize(4 * size_t(n));
++        scratch.resize(size_t(n));
++        log().info("TorsionSystem: {} torsional springs", n);
++    }
++
++    BendingSpmvView view(real h2) const {
++        BendingSpmvView v;
++        v.n = n; v.n_free = n_free; v.h2 = h2;
++        v.idx = idx.data(); v.grad = grad.data(); v.coeff = coeff.data();
++        v.sigma = const_cast<real*>(sigma.data());
++        v.vh_ptr = vh_ptr.data(); v.vh_hinge = vh_elem.data(); v.vh_slot = vh_slot.data();
++        return v;
++    }
++};
++
++TorsionSystem::TorsionSystem(const Scene& scene, double dt) : impl_(new Impl(scene, dt)) {}
++TorsionSystem::~TorsionSystem() { delete impl_; }
++int TorsionSystem::n_torsions() const { return impl_->n; }
++
++void TorsionSystem::begin_step(const real3* x_prev) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_begin<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.pt.data(), I.prm.data(), x_prev, I.phi_t.data(), I.phi_star.data());
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void TorsionSystem::cache(const real3* x) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_cache<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.pt.data(), I.prm.data(), I.phi_t.data(), I.phi_star.data(), x,
++                                       I.phi.data(), I.grad.data(), I.gs.data(), I.gs_lim.data(), I.coeff.data());
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void TorsionSystem::energy_to(const real3* x, double* d_out) {
++    Impl& I = *impl_;
++    if (I.n) {
++        k_energy<<<grid_for(I.n), kBlock>>>(I.n, I.idx.data(), I.pt.data(), I.prm.data(), I.phi_t.data(), I.phi_star.data(), x,
++                                            I.scratch.data());
++        CS_CUDA_KERNEL_CHECK();
++    }
++    k_reduce_sum<<<1, kBlock>>>(I.n, I.scratch.data(), d_out);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void TorsionSystem::add_gradient(real h2, real3* G) {
++    Impl& I = *impl_;
++    if (!I.n) return;
++    k_copy<<<grid_for(I.n), kBlock>>>(I.n, I.gs.data(), I.sigma.data());
++    CS_CUDA_KERNEL_CHECK();
++    k_gather<<<grid_for(I.n_free), kBlock>>>(nullptr, I.view(h2), G);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++BendingSpmvView TorsionSystem::spmv_view(real h2) const { return impl_->view(h2); }
++
++void TorsionSystem::spmv_add(real h2, const real3* p, real3* y, cudaStream_t stream, const int* skip) const {
++    const Impl& I = *impl_;
++    if (!I.n) return;
++    const BendingSpmvView V = I.view(h2);
++    k_sigma<<<grid_for(I.n), kBlock, 0, stream>>>(skip, V, p);
++    CS_CUDA_KERNEL_CHECK();
++    k_gather<<<grid_for(I.n_free), kBlock, 0, stream>>>(skip, V, y);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void TorsionSystem::add_diagonal_blocks(real h2, real* diag9) const {
++    const Impl& I = *impl_;
++    if (!I.n) return;
++    k_diag<<<grid_for(I.n_free), kBlock>>>(I.view(h2), diag9);
++    CS_CUDA_KERNEL_CHECK();
++}
++
++void TorsionSystem::state(const real3* x, std::vector<double>& flat) {
++    Impl& I = *impl_;
++    flat.assign(size_t(3 * I.n), 0.0);
++    if (!I.n) return;
++    cache(x);
++    std::vector<real> a, s, l;
++    I.phi.download(a);
++    I.gs.download(s);
++    I.gs_lim.download(l);
++    for (int i = 0; i < I.n; ++i) {
++        flat[size_t(3 * i)] = double(a[size_t(i)]);
++        flat[size_t(3 * i + 1)] = double(s[size_t(i)]);
++        flat[size_t(3 * i + 2)] = double(l[size_t(i)]);
++    }
++}
++
++void TorsionSystem::fd_check(const real3* x_dev, double eps, double& grad_err, double& hess_err) {
++    Impl& I = *impl_;
++    grad_err = hess_err = 0.0;
++    if (!I.n) return;
++    const size_t nv = size_t(I.n_vertices), nf = size_t(I.n_free);
++    std::vector<real3> x(nv), xp(nv), p(nf), g(nf);
++    std::vector<real> sp, sm, sg;
++    CS_CUDA_CHECK(cudaMemcpy(x.data(), x_dev, nv * sizeof(real3), cudaMemcpyDeviceToHost));
++    DeviceArray<real3> dx, dg, dp;
++    DeviceArray<double> de(1);
++    const auto move_to = [&](double t) {
++        xp = x;
++        for (size_t i = 0; i < nf; ++i) { xp[i].x += real(t) * p[i].x; xp[i].y += real(t) * p[i].y; xp[i].z += real(t) * p[i].z; }
++        dx.upload(xp);
++    };
++    const auto energy_at = [&](double t) {
++        move_to(t);
++        energy_to(dx.data(), de.data());
++        double e = 0.0;
++        CS_CUDA_CHECK(cudaMemcpy(&e, de.data(), sizeof(double), cudaMemcpyDeviceToHost));
++        return e;
++    };
++    unsigned long long state = 88172645463325252ULL;
++    const auto rnd = [&]() { state ^= state << 13; state ^= state >> 7; state ^= state << 17; return double(state % 2000001ULL) / 1e6 - 1.0; };
++    for (int trial = 0; trial < 8; ++trial) {
++        for (size_t i = 0; i < nf; ++i) p[i] = make_real3(real(rnd()), real(rnd()), real(rnd()));
++        move_to(eps);
++        cache(dx.data());
++        I.gs.download(sp);
++        move_to(-eps);
++        cache(dx.data());
++        I.gs.download(sm);
++        move_to(0.0);
++        cache(dx.data());
++        dg.resize(nf);
++        dg.zero();
++        add_gradient(real(1), dg.data());
++        dg.download(g);
++        dp.upload(p);
++        dg.zero();
++        spmv_add(real(1), dp.data(), dg.data());   // leaves (d2E/dphi2) grad phi . p in sigma
++        I.sigma.download(sg);
++        double an = 0.0;
++        for (size_t i = 0; i < nf; ++i) an += double(g[i].x) * double(p[i].x) + double(g[i].y) * double(p[i].y) + double(g[i].z) * double(p[i].z);
++        const double fd = (energy_at(eps) - energy_at(-eps)) / (2.0 * eps);
++        grad_err = std::max(grad_err, std::abs(fd - an) / std::max(std::abs(an), 1e-300));
++        double num = 0.0, den = 0.0;
++        for (int t = 0; t < I.n; ++t) {
++            const double d = (double(sp[size_t(t)]) - double(sm[size_t(t)])) / (2.0 * eps) - double(sg[size_t(t)]);
++            num += d * d;
++            den += double(sg[size_t(t)]) * double(sg[size_t(t)]);
++        }
++        hess_err = std::max(hess_err, std::sqrt(num / std::max(den, 1e-300)));
++    }
++}
++
++}  // namespace cs
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/fem/torsions.cuh src/src/fem/torsions.cuh
+--- pristine/src/fem/torsions.cuh	1970-01-01 00:00:00.000000000 +0000
++++ src/src/fem/torsions.cuh	2026-11-25 00:36:36.000000000 +0000
+@@ -0,0 +1,57 @@
++#pragma once
++// Torsional springs and joint limits about a hinge axis ("torsions" block of the scene). An element has
++// four ends, each a mesh vertex of any body or collider or a fixed world point: the axis p0 -> p1, a
++// reference point a and a moving point b. With E = p1 - p0, n1 = E x (a - p0), n2 = E x (b - p0), the
++// angle phi is the rotation about E that takes the half-plane of a onto the half-plane of b,
++//   phi = atan2((n1 x n2) . E/|E|, n1 . n2),
++// unwrapped along the motion (the 2 pi branch nearest to the start-of-step angle), so a joint may turn
++// past +-180 degrees. The energy is
++//   E_t = k/2 (phi - phi0)^2 + (c / 2h)(phi - phi^t)^2 + k_lim/2 (max(phi - phi_max, 0)^2 + min(phi - phi_min, 0)^2)
++// a spring to the rest angle, the backward-Euler potential of an angular dashpot (torque -c dphi/dt), and
++// two one-sided penalty stops. The torque on b about the axis is -dE/dphi =: -s. The gradient is
++//   grad_b phi = |E| n2 / |n2|^2,  grad_a phi = -|E| n1 / |n1|^2,
++//   grad_p0 phi = -(1 - t_a) grad_a - (1 - t_b) grad_b,  grad_p1 phi = -t_a grad_a - t_b grad_b,   t_x = (x - p0) . E / |E|^2
++// and the Hessian is the Gauss-Newton one, (d2E/dphi2) grad phi grad phi^T, PSD and rank one like a cloth
++// hinge (bending.cuh), whose matrix-free machinery (BendingSpmvView) it shares. Scaled by h^2 like the
++// rest of the elastic energy. State: the unwrapped phi^t only; a restart re-reads it from the positions,
++// so a joint more than half a turn away from its initial branch does not survive a restart.
++#include "core/typedef.cuh"
++#include "fem/bending_spmv_view.cuh"
++#include "core/device_buffer.cuh"
++#include "scene/scene.h"
++#include <vector>
++
++namespace cs {
++
++class TorsionSystem {
++public:
++    TorsionSystem(const Scene& scene, double dt);
++    ~TorsionSystem();
++
++    int n_torsions() const;
++    bool empty() const { return n_torsions() == 0; }
++
++    // phi^t (unwrapped) from the positions at the start of the step, and the step's dashpot offset.
++    void begin_step(const real3* x_prev);
++    // Per-element angle, grad phi, dE/dphi and d2E/dphi2 at x (once per Newton step).
++    void cache(const real3* x);
++    // sum_t E_t(x) (not scaled by h2) written to the device double at d_out, no host sync.
++    void energy_to(const real3* x, double* d_out);
++    void add_gradient(real h2, real3* G);
++    void spmv_add(real h2, const real3* p, real3* y, cudaStream_t stream = 0, const int* skip = nullptr) const;
++    BendingSpmvView spmv_view(real h2) const;
++    void add_diagonal_blocks(real h2, real* diag9) const;
++    // Output: per element (phi in rad, dE/dphi in N m, the stops' part of it) at positions x: flat
++    // row-major [n, 3]. Overwrites the cache.
++    void state(const real3* x, std::vector<double>& flat);
++    // Debug (CS_FD_CHECK_FRAME): relative error of the gradient against central differences of the energy,
++    // and of the matvec's per-element scalar (d2E/dphi2) grad phi . p against central differences of dE/dphi
++    // (the Gauss-Newton Hessian is not the derivative of the gradient, so that is what can be checked).
++    void fd_check(const real3* x, double eps, double& grad_err, double& hess_err);
++
++private:
++    struct Impl;
++    Impl* impl_;
++};
++
++}  // namespace cs
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/linsys/pcg_fused.cu src/src/linsys/pcg_fused.cu
+--- pristine/src/linsys/pcg_fused.cu	2026-11-23 01:12:11.000000000 +0000
++++ src/src/linsys/pcg_fused.cu	2026-11-25 00:37:06.000000000 +0000
+@@ -127,6 +127,12 @@
+         if (V.has_bending) {
+             for (int h = tid; h < V.bending.n; h += nt) bending_hinge_sigma(V.bending, h, p);
+         }
++        if (V.has_springs) {
++            for (int s = tid; s < V.springs.n; s += nt) spring_sigma(V.springs, s, p);
++        }
++        if (V.has_torsions) {
++            for (int h = tid; h < V.torsions.n; h += nt) bending_hinge_sigma(V.torsions, h, p);
++        }
+         grid.sync();
+         // ---- phase 2: the vertex-side gathers into Ap in the kernel path's order; p . Ap
+         acc_a = 0.0;
+@@ -136,6 +142,8 @@
+                 if (V.contact.n_fr) friction_vertex_gather(V.contact, v, Ap);
+             }
+             if (V.has_bending && V.bending.n) bending_vertex_gather(V.bending, v, Ap);
++            if (V.has_springs) spring_vertex_gather(V.springs, v, Ap);
++            if (V.has_torsions) bending_vertex_gather(V.torsions, v, Ap);
+             acc_a += dot3d(p[v], Ap[v]);
+         }
+         // p . Ap goes to its own partial array: a block that has folded the phase-2 partials
+@@ -241,6 +249,8 @@
+     long long work = static_cast<long long>(kLanes) * n;
+     if (V.has_contact) work = std::max(work, static_cast<long long>(std::max(V.contact.n_pairs, V.contact.n_fr)));
+     if (V.has_bending) work = std::max(work, static_cast<long long>(V.bending.n));
++    if (V.has_springs) work = std::max(work, static_cast<long long>(V.springs.n));
++    if (V.has_torsions) work = std::max(work, static_cast<long long>(V.torsions.n));
+     int blocks = static_cast<int>((work + kBlock - 1) / kBlock);
+     blocks = std::max(blocks, 1);
+     int per_sm = 0;
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/linsys/pcg_fused.cuh src/src/linsys/pcg_fused.cuh
+--- pristine/src/linsys/pcg_fused.cuh	2026-11-23 01:12:11.000000000 +0000
++++ src/src/linsys/pcg_fused.cuh	2026-11-25 00:37:06.000000000 +0000
+@@ -10,6 +10,7 @@
+ #include "core/typedef.cuh"
+ #include "contact/contact_spmv_view.cuh"
+ #include "fem/bending_spmv_view.cuh"
++#include "fem/springs_spmv_view.cuh"
+ 
+ namespace cs {
+ 
+@@ -22,6 +23,10 @@
+     ContactSpmvView contact;
+     bool has_bending = false;
+     BendingSpmvView bending;
++    bool has_springs = false;
++    SpringSpmvView springs;
++    bool has_torsions = false;
++    BendingSpmvView torsions;   // torsional springs share the hinge form (fem/torsions.cuh)
+ };
+ 
+ }  // namespace cs
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/scene/scene.cpp src/src/scene/scene.cpp
+--- pristine/src/scene/scene.cpp	2026-11-23 01:12:11.000000000 +0000
++++ src/src/scene/scene.cpp	2026-11-25 03:43:19.000000000 +0000
+@@ -12,6 +12,7 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <limits>
+ #include <map>
+ #include <sstream>
+ #include <stdexcept>
+@@ -574,6 +575,76 @@
+         s.body_needs_inversion_guard[size_t(b)] = guard ? 1 : 0;
+     }
+ 
++    // ---- springs: resolve the ends to global vertex ids, default rest length = distance at t = 0 ----
++    const auto resolve_spring_end = [&](const std::string& path, const SpringEndDesc& e, const char* which) -> int {
++            if (e.is_point) return -1;
++            for (const BodyInfo& bi : s.bodies) {
++                if (bi.name != e.body) continue;
++                const int nv = int(bi.local_to_global.size());
++                if (!e.has_nearest) {
++                    if (e.vertex >= nv)
++                        throw std::runtime_error(path + "." + which + ".vertex: " + std::to_string(e.vertex) + " is out of range ('" +
++                                                 e.body + "' has " + std::to_string(nv) + " vertices)");
++                    return bi.local_to_global[size_t(e.vertex)];
++                }
++                int best = -1;
++                double best_d = 1e300;
++                for (int g : bi.local_to_global) {
++                    const double d2 = (s.x0.col(g) - e.nearest).squaredNorm();
++                    if (d2 < best_d) { best_d = d2; best = g; }
++                }
++                if (best < 0) throw std::runtime_error(path + "." + which + ": '" + e.body + "' has no vertices");
++                return best;
++            }
++            throw std::runtime_error(path + "." + which + ".body: unknown body or collider '" + e.body + "'");
++    };
++    for (size_t i = 0; i < desc.springs.size(); ++i) {
++        const SpringDesc& sd = desc.springs[i];
++        const std::string path = "springs[" + std::to_string(i) + "]";
++        const auto resolve_end = [&](const SpringEndDesc& e, const char* which) { return resolve_spring_end(path, e, which); };
++        SceneSpring sp;
++        sp.a = resolve_end(sd.a, "a");
++        sp.b = resolve_end(sd.b, "b");
++        if (sp.a < 0) { std::swap(sp.a, sp.b); sp.point = sd.a.point; }   // the world point is always end b
++        else if (sp.b < 0) sp.point = sd.b.point;
++        if (sp.a == sp.b) throw std::runtime_error(path + ": both ends are the same vertex");
++        const Vec3 xb = sp.b >= 0 ? Vec3(s.x0.col(sp.b)) : sp.point;
++        sp.stiffness = sd.stiffness;
++        sp.damping = sd.damping;
++        sp.mode = sd.mode == "tension" ? 1 : sd.mode == "compression" ? 2 : 0;
++        sp.max_force = sd.max_force;
++        sp.rest_length = sd.rest_length >= 0 ? sd.rest_length : (s.x0.col(sp.a) - xb).norm();
++        s.springs.push_back(sp);
++    }
++    for (size_t i = 0; i < desc.torsions.size(); ++i) {
++        const TorsionDesc& td = desc.torsions[i];
++        const std::string path = "torsions[" + std::to_string(i) + "]";
++        const SpringEndDesc* ends[4] = {&td.axis0, &td.axis1, &td.a, &td.b};
++        const char* names4[4] = {"axis[0]", "axis[1]", "a", "b"};
++        SceneTorsion t;
++        Vec3 P[4];
++        for (int k = 0; k < 4; ++k) {
++            t.v[k] = resolve_spring_end(path, *ends[k], names4[k]);
++            t.pt[k] = ends[k]->point;
++            P[k] = t.v[k] >= 0 ? Vec3(s.x0.col(t.v[k])) : t.pt[k];
++        }
++        const Vec3 E = P[1] - P[0];
++        if (E.norm() == 0 || E.cross(P[2] - P[0]).norm() == 0 || E.cross(P[3] - P[0]).norm() == 0)
++            throw std::runtime_error(path + ": the axis ends coincide, or a reference point lies on the axis");
++        const double deg = kPi / 180.0, inf = std::numeric_limits<double>::infinity();
++        t.angle0 = torsion_angle(P[0], P[1], P[2], P[3]);
++        t.stiffness = td.stiffness;
++        t.damping = td.damping;
++        t.rest = td.rest_angle ? *td.rest_angle * deg : t.angle0;
++        t.min_angle = td.min_angle ? *td.min_angle * deg : -inf;
++        t.max_angle = td.max_angle ? *td.max_angle * deg : inf;
++        t.limit_stiffness = td.limit_stiffness;
++        t.max_torque = td.max_torque;
++        log().info("{}: vertices ({}, {}, {}, {}), angle at t = 0: {:.4f} deg, rest {:.4f} deg", path, t.v[0], t.v[1], t.v[2], t.v[3],
++                   t.angle0 / deg, t.rest / deg);
++        s.torsions.push_back(t);
++    }
++
+     // ---- bounding box ----
+     if (N > 0) {
+         const Vec3 lo = s.x0.rowwise().minCoeff();
+@@ -583,6 +654,12 @@
+     return s;
+ }
+ 
++double torsion_angle(const Vec3& p0, const Vec3& p1, const Vec3& a, const Vec3& b)
++{
++    const Vec3 E = p1 - p0, n1 = E.cross(a - p0), n2 = E.cross(b - p0);
++    return std::atan2(n1.cross(n2).dot(E.normalized()), n1.dot(n2));
++}
++
+ std::string scene_summary(const Scene& scene)
+ {
+     std::ostringstream os;
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/scene/scene_desc.cpp src/src/scene/scene_desc.cpp
+--- pristine/src/scene/scene_desc.cpp	2026-11-23 01:12:11.000000000 +0000
++++ src/src/scene/scene_desc.cpp	2026-11-25 03:43:19.000000000 +0000
+@@ -799,6 +799,79 @@
+ 
+ }  // namespace
+ 
++SpringEndDesc parse_spring_end(const json& v, const std::string& path, const std::set<std::string>& names)
++{
++    Reader r(v, path);
++    SpringEndDesc e;
++    if (const json* p = r.get("point")) {
++        e.is_point = true;
++        e.point = as_vec3(*p, r.key_path("point"));
++    }
++    e.body = r.string("body", "");
++    e.vertex = r.integer("vertex", -1);
++    if (const json* p = r.get("nearest")) {
++        e.has_nearest = true;
++        e.nearest = as_vec3(*p, r.key_path("nearest"));
++    }
++    r.finish();
++    if (e.is_point) {
++        check(e.body.empty() && e.vertex < 0 && !e.has_nearest, path, "a world point takes no 'body', 'vertex' or 'nearest'");
++    } else {
++        check(!e.body.empty(), path, "expected {\"body\": name, \"vertex\": i | \"nearest\": [x, y, z]} or {\"point\": [x, y, z]}");
++        check(names.count(e.body) > 0, r.key_path("body"), "unknown body or collider '" + e.body + "'");
++        check((e.vertex >= 0) != e.has_nearest, path, "give exactly one of 'vertex' (>= 0) and 'nearest'");
++    }
++    return e;
++}
++
++SpringDesc parse_spring(const json& v, const std::string& path, const std::set<std::string>& names)
++{
++    Reader r(v, path);
++    SpringDesc s;
++    s.a = parse_spring_end(r.require("a"), r.key_path("a"), names);
++    s.b = parse_spring_end(r.require("b"), r.key_path("b"), names);
++    s.stiffness = as_number(r.require("stiffness"), r.key_path("stiffness"));
++    s.rest_length = r.number("rest_length", s.rest_length);
++    s.damping = r.number("damping", s.damping);
++    s.mode = r.string("mode", s.mode);
++    s.max_force = r.number("max_force", s.max_force);
++    r.finish();
++    check(s.max_force >= 0, r.key_path("max_force"), "must be >= 0 (0 = no cap)");
++    check(!(s.a.is_point && s.b.is_point), path, "at least one end must be a mesh vertex");
++    check(s.stiffness >= 0, r.key_path("stiffness"), "must be >= 0");
++    check(s.damping >= 0, r.key_path("damping"), "must be >= 0");
++    check_enum(s.mode, {"both", "tension", "compression"}, r.key_path("mode"));
++    return s;
++}
++
++TorsionDesc parse_torsion(const json& v, const std::string& path, const std::set<std::string>& names)
++{
++    Reader r(v, path);
++    TorsionDesc t;
++    const json& ax = r.require("axis");
++    check(ax.is_array() && ax.size() == 2, r.key_path("axis"), "expected two ends [END, END]");
++    t.axis0 = parse_spring_end(ax[0], indexed(r.key_path("axis"), 0), names);
++    t.axis1 = parse_spring_end(ax[1], indexed(r.key_path("axis"), 1), names);
++    t.a = parse_spring_end(r.require("a"), r.key_path("a"), names);
++    t.b = parse_spring_end(r.require("b"), r.key_path("b"), names);
++    t.stiffness = r.number("stiffness", t.stiffness);
++    if (const json* x = r.get("rest_angle")) t.rest_angle = as_number(*x, r.key_path("rest_angle"));
++    t.damping = r.number("damping", t.damping);
++    if (const json* x = r.get("min_angle")) t.min_angle = as_number(*x, r.key_path("min_angle"));
++    if (const json* x = r.get("max_angle")) t.max_angle = as_number(*x, r.key_path("max_angle"));
++    t.limit_stiffness = r.number("limit_stiffness", t.limit_stiffness);
++    t.max_torque = r.number("max_torque", t.max_torque);
++    r.finish();
++    check(t.max_torque >= 0, r.key_path("max_torque"), "must be >= 0 (0 = no cap)");
++    check(!(t.axis0.is_point && t.axis1.is_point && t.a.is_point && t.b.is_point), path, "at least one end must be a mesh vertex");
++    check(t.stiffness >= 0, r.key_path("stiffness"), "must be >= 0");
++    check(t.damping >= 0, r.key_path("damping"), "must be >= 0");
++    check(t.limit_stiffness >= 0, r.key_path("limit_stiffness"), "must be >= 0");
++    check(!(t.min_angle || t.max_angle) || t.limit_stiffness > 0, r.key_path("limit_stiffness"), "must be > 0 with min_angle / max_angle");
++    check(!(t.min_angle && t.max_angle) || *t.min_angle <= *t.max_angle, r.key_path("min_angle"), "must be <= max_angle");
++    return t;
++}
++
+ StringsDesc parse_strings(Reader r, const std::string& base_dir)
+ {
+     StringsDesc d;
+@@ -914,6 +987,14 @@
+         for (const ColliderDesc& cd : d.colliders) found = found || cd.name == c;
+         check(found, "strings.colliders", "no collider named '" + c + "'");
+     }
++    if (const json* sp = root.get("springs")) {
++        check_array(*sp, "springs");
++        for (size_t i = 0; i < sp->size(); ++i) d.springs.push_back(parse_spring((*sp)[i], indexed("springs", i), names));
++    }
++    if (const json* tp = root.get("torsions")) {
++        check_array(*tp, "torsions");
++        for (size_t i = 0; i < tp->size(); ++i) d.torsions.push_back(parse_torsion((*tp)[i], indexed("torsions", i), names));
++    }
+     d.logging = parse_logging(root.child("logging"));
+     root.finish();
+     return d;
+@@ -1123,6 +1204,38 @@
+     } else {
+         j["strings"] = nullptr;
+     }
++    const auto end_json = [](const SpringEndDesc& e) {
++        json ej;
++        if (e.is_point) { ej["point"] = to_json(e.point); return ej; }
++        ej["body"] = e.body;
++        if (e.has_nearest) ej["nearest"] = to_json(e.nearest);
++        else ej["vertex"] = e.vertex;
++        return ej;
++    };
++    if (!d.torsions.empty()) {
++        json arr = json::array();
++        for (const TorsionDesc& t : d.torsions) {
++            json tj = {{"axis", json::array({end_json(t.axis0), end_json(t.axis1)})}, {"a", end_json(t.a)}, {"b", end_json(t.b)},
++                       {"stiffness", t.stiffness}, {"damping", t.damping}, {"limit_stiffness", t.limit_stiffness},
++                       {"max_torque", t.max_torque}};
++            if (t.rest_angle) tj["rest_angle"] = *t.rest_angle; else tj["rest_angle"] = nullptr;
++            if (t.min_angle) tj["min_angle"] = *t.min_angle; else tj["min_angle"] = nullptr;
++            if (t.max_angle) tj["max_angle"] = *t.max_angle; else tj["max_angle"] = nullptr;
++            arr.push_back(std::move(tj));
++        }
++        j["torsions"] = std::move(arr);
++    }
++    if (!d.springs.empty()) {   // absent without springs: the resolved config of a spring-free scene is unchanged
++        json arr = json::array();
++        for (const SpringDesc& s : d.springs) {
++            json sj = {{"a", end_json(s.a)}, {"b", end_json(s.b)}, {"stiffness", s.stiffness}, {"damping", s.damping}, {"mode", s.mode},
++                       {"max_force", s.max_force}};
++            if (s.rest_length >= 0) sj["rest_length"] = s.rest_length;
++            else sj["rest_length"] = nullptr;
++            arr.push_back(std::move(sj));
++        }
++        j["springs"] = std::move(arr);
++    }
+     j["logging"] = {{"level", d.logging.level},
+                     {"stats_csv", d.logging.stats_csv},
+                     {"timing", d.logging.timing},
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/scene/scene_desc.h src/src/scene/scene_desc.h
+--- pristine/src/scene/scene_desc.h	2026-11-23 01:12:11.000000000 +0000
++++ src/src/scene/scene_desc.h	2026-11-25 03:43:19.000000000 +0000
+@@ -266,6 +266,40 @@
+     StringsAudioDesc audio;
+ };
+ 
++// Point-to-point springs (src/fem/springs.cuh): E = k/2 (|x_a - x_b| - L0)^2 between two mesh vertices, or
++// between a mesh vertex and a fixed world point. An end names a body or a collider and one of its vertices
++// (by mesh index, or the vertex nearest to a world position in the placed rest configuration), or a world point.
++struct SpringEndDesc {
++    bool is_point = false;              // {"point": [x, y, z]}: a fixed world point
++    Vec3 point = Vec3::Zero();
++    std::string body;                   // {"body": name, ...}: a body or a collider
++    int vertex = -1;                    //   "vertex": index in the mesh file's vertex order
++    bool has_nearest = false;           //   "nearest": [x, y, z], the vertex closest to this position at t = 0
++    Vec3 nearest = Vec3::Zero();
++};
++
++struct SpringDesc {
++    SpringEndDesc a, b;
++    double stiffness = 0.0;             // k (N/m)
++    double rest_length = -1.0;          // L0 (m); negative = the distance of the two ends at t = 0
++    double damping = 0.0;               // axial dashpot c (N s/m): force -c d|x_a - x_b|/dt along the spring
++    std::string mode = "both";          // "both" | "tension" (a cable: no force when shorter than L0) | "compression" (a strut)
++    double max_force = 0.0;             // > 0: the force magnitude saturates at this value (N); 0 = no cap
++};
++
++// Torsional spring / joint limit about a hinge axis (src/fem/torsions.cuh). The axis runs through two ends,
++// the angle phi is that of end b about the axis relative to end a (right-handed about axis[0] -> axis[1]),
++// 0 when a and b lie in the same half-plane of the axis. Angles in degrees.
++struct TorsionDesc {
++    SpringEndDesc axis0, axis1, a, b;
++    double stiffness = 0.0;             // k_theta (N m / rad)
++    std::optional<double> rest_angle;   // none = the angle at t = 0
++    double damping = 0.0;               // c_theta (N m s / rad)
++    std::optional<double> min_angle, max_angle;   // one-sided stops; none = no stop on that side
++    double limit_stiffness = 0.0;       // k of the stops (N m / rad)
++    double max_torque = 0.0;            // > 0: the spring + dashpot torque saturates at this value (N m); the stops are not capped
++};
++
+ struct LoggingDesc {
+     std::string level = "info";
+     std::string stats_csv = "stats.csv";
+@@ -285,6 +319,8 @@
+     std::vector<SphereDesc> spheres;
+     ContactTableDesc contact_table;
+     StringsDesc strings;
++    std::vector<SpringDesc> springs;
++    std::vector<TorsionDesc> torsions;
+     LoggingDesc logging;
+     std::string base_dir;               // directory relative asset paths are resolved against
+ };
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/scene/scene.h src/src/scene/scene.h
+--- pristine/src/scene/scene.h	2026-11-23 01:12:11.000000000 +0000
++++ src/src/scene/scene.h	2026-11-25 03:43:19.000000000 +0000
+@@ -59,6 +59,28 @@
+     double pair_friction(int a, int b) const { return friction[a * n + b]; }
+ };
+ 
++// A resolved spring (SpringDesc): global vertex ids; b = -1 means the fixed world point `point`.
++struct SceneSpring {
++    int a = -1, b = -1;
++    Vec3 point = Vec3::Zero();
++    double stiffness = 0.0, rest_length = 0.0, damping = 0.0;
++    int mode = 0;                 // 0 both, 1 tension only, 2 compression only
++    double max_force = 0.0;       // force cap (N); 0 = none
++};
++
++// A resolved torsional spring (TorsionDesc): v = (axis0, axis1, a, b) global vertex ids, -1 = the world
++// point pt[k]. Angles in radians; min/max are -/+ infinity without a stop.
++struct SceneTorsion {
++    int v[4] = {-1, -1, -1, -1};
++    Vec3 pt[4] = {Vec3::Zero(), Vec3::Zero(), Vec3::Zero(), Vec3::Zero()};
++    double stiffness = 0.0, rest = 0.0, damping = 0.0;
++    double min_angle = 0.0, max_angle = 0.0, limit_stiffness = 0.0;
++    double max_torque = 0.0;      // cap of the spring + dashpot torque (N m); 0 = none
++    double angle0 = 0.0;          // the angle at t = 0, in (-pi, pi]
++};
++// The torsion angle of four points (axis p0 -> p1, reference a, moving b), in (-pi, pi].
++double torsion_angle(const Vec3& p0, const Vec3& p1, const Vec3& a, const Vec3& b);
++
+ struct Scene {
+     SceneDesc desc;
+ 
+@@ -102,6 +124,8 @@
+     std::vector<BodyInfo> bodies;
+     std::vector<PrescribedRegion> prescribed;   // Dirichlet regions + moving colliders
+     ContactTable contact_table;
++    std::vector<SceneTorsion> torsions;         // "torsions" block, resolved
++    std::vector<SceneSpring> springs;           // "springs" block, resolved; ends may be free, Dirichlet or collider vertices
+ 
+     // Which vertices are free DOFs of a NH body (need the inversion guard), per body.
+     std::vector<unsigned char> body_needs_inversion_guard;
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/solver/run.cu src/src/solver/run.cu
+--- pristine/src/solver/run.cu	2026-11-23 01:12:11.000000000 +0000
++++ src/src/solver/run.cu	2026-11-25 00:37:06.000000000 +0000
+@@ -96,6 +96,13 @@
+         if (desc.simulation.save_plastic) save_plastic(out_dir / ("plastic_" + std::to_string(f) + ".npy"), /*f64=*/false);
+         if (!desc.simulation.save_bgeo && !desc.simulation.save_npy) return;
+         if (desc.strings.save) save_strings(out_dir / ("strings_" + std::to_string(f) + ".npy"), /*with_velocities=*/false);
++        {   // springs_<step>.npy [n, 2] (length, tension), torsions_<step>.npy [n, 3] (angle, torque, stop torque): float64
++            std::vector<double> st;
++            if (stepper->springs_state(st))
++                cnpy::npy_save((out_dir / ("springs_" + std::to_string(f) + ".npy")).string(), st.data(), {st.size() / 2, size_t(2)});
++            if (stepper->torsions_state(st))
++                cnpy::npy_save((out_dir / ("torsions_" + std::to_string(f) + ".npy")).string(), st.data(), {st.size() / 3, size_t(3)});
++        }
+         stepper->positions(X);
+         if (desc.simulation.save_npy) {
+             const Eigen::Matrix<float, 3, Eigen::Dynamic> Xf = X.cast<float>();
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/solver/stepper.cu src/src/solver/stepper.cu
+--- pristine/src/solver/stepper.cu	2026-11-23 01:12:11.000000000 +0000
++++ src/src/solver/stepper.cu	2026-11-25 00:37:06.000000000 +0000
+@@ -14,6 +14,9 @@
+ #include "linsys/reduce.cuh"
+ #include "contact/contact_system.cuh"
+ #include "fem/bending.cuh"
++#include "fem/springs.cuh"
++#include "fem/torsions.cuh"
++#include <cstdlib>
+ #include "strings/string_system.cuh"
+ #include <algorithm>
+ #include <chrono>
+@@ -155,13 +158,17 @@
+     const BsrMatrix* A = nullptr;
+     ContactSystem* contact = nullptr;   // may be null (elastic-only path)
+     BendingSystem* bending = nullptr;   // may be null (no cloth with k_bend > 0)
++    SpringSystem* springs = nullptr;    // may be null (no "springs" block)
++    TorsionSystem* torsions = nullptr;  // may be null (no "torsions" block)
+     real h2 = real(0);
+-    ContactAugmentedOperator(const BsrMatrix& m, ContactSystem* c, BendingSystem* b, real h2_)
+-        : A(&m), contact(c), bending(b), h2(h2_) {}
++    ContactAugmentedOperator(const BsrMatrix& m, ContactSystem* c, BendingSystem* b, SpringSystem* s, TorsionSystem* t, real h2_)
++        : A(&m), contact(c), bending(b), springs(s), torsions(t), h2(h2_) {}
+     void apply(const real3* x, real3* y, cudaStream_t stream, const int* skip) const override {
+         bsr_spmv(*A, x, y, stream, skip);
+         if (contact) contact->spmv_add(x, y, stream, skip);
+         if (bending) bending->spmv_add(h2, x, y, stream, skip);
++        if (springs) springs->spmv_add(h2, x, y, stream, skip);
++        if (torsions) torsions->spmv_add(h2, x, y, stream, skip);
+     }
+     int rows() const override { return A->n_rows(); }
+     bool fused_views(FusedViews& v) const override {
+@@ -172,6 +179,8 @@
+         v.blocks = A->blocks.data();
+         if (contact) { v.has_contact = true; v.contact = contact->spmv_view(); }
+         if (bending) { v.has_bending = true; v.bending = bending->spmv_view(h2); }
++        if (springs) { v.has_springs = true; v.springs = springs->spmv_view(h2); }
++        if (torsions) { v.has_torsions = true; v.torsions = torsions->spmv_view(h2); }
+         return true;
+     }
+ };
+@@ -199,7 +208,12 @@
+     std::vector<real> sphere_rt, sphere_ra;
+     std::unique_ptr<BendingSystem> bending;   // cloth bending (MS §3.7), null when there is none
+     std::unique_ptr<StringSystem> strings;    // vibrating strings (doc/strings.md), null without a "strings" block
++    std::unique_ptr<SpringSystem> springs;    // point-to-point springs (fem/springs.cuh), null when there are none
++    std::unique_ptr<TorsionSystem> torsions;  // torsional springs / joint limits (fem/torsions.cuh), null when there are none
++    int fd_check_frame = -1;                  // CS_FD_CHECK_FRAME: finite-difference check of both at the start of that step
+     DeviceArray<real> extra_diag;             // contact + bending diagonal blocks for the preconditioner
++    DeviceArray<real> spring_diag;            // contact + spring diagonal blocks: the inter-body part (preconditioner, coarse level)
++    const real* inter_body_diag = nullptr;    // set by assemble_matrix: contact's blocks, or spring_diag with springs
+ 
+     DeviceArray<real3> G, p, dx;
+     DeviceArray<real> scratch_r;
+@@ -263,6 +277,13 @@
+             if (!b->empty()) bending = std::move(b);
+         }
+         if (scene.desc.strings.enable) strings.reset(new StringSystem(scene, scene.desc.strings, double(h)));
++        if (!scene.springs.empty() && scene.n_free > 0) {
++            std::unique_ptr<SpringSystem> sp(new SpringSystem(scene, double(h)));
++            if (!sp->empty()) springs = std::move(sp);
++        }
++        if (!scene.torsions.empty() && scene.n_free > 0) torsions.reset(new TorsionSystem(scene, double(h)));
++        if (springs || torsions) spring_diag.resize(9 * size_t(scene.n_free));
++        if (const char* fd = std::getenv("CS_FD_CHECK_FRAME")) fd_check_frame = std::atoi(fd);
+         extra_diag.resize(9 * size_t(std::max(scene.n_free, 1)));
+         log().info("Stepper: {} vertices ({} free), {} tets, {} BSR blocks, contact {}", scene.n_vertices,
+                    scene.n_free, scene.n_tets, pattern.n_blocks, want_contact ? "on" : "off");
+@@ -284,7 +305,7 @@
+     // device-output reductions and read back with one copy per evaluation (the M1 path did one
+     // synchronising readback per component). The host combines them in the order and with the
+     // scaling the M1 code used, so every energy is bitwise the same as before.
+-    static constexpr int kParts = 5;
++    static constexpr int kParts = 7;   // + springs, torsions (unscaled)
+     static constexpr int kSlots = 3;
+     DeviceArray<double> e_parts;
+     std::vector<double> h_parts;
+@@ -299,6 +320,8 @@
+         reduce_sum_to(scratch_r.data(), n, scratch_d, base + 0);
+         fem_elastic_energy_to(sb, x, scratch_r, base + 1);
+         if (bending) bending->energy_to(x, base + 2);
++        if (springs) springs->energy_to(x, base + 5);
++        if (torsions) torsions->energy_to(x, base + 6);
+     }
+     void launch_contact(const real3* x, int slot) {
+         double* base = e_parts.data() + kParts * slot;
+@@ -312,6 +335,8 @@
+         double e = h[0];
+         e += double(h2) * h[1];
+         if (bending) e += double(h2) * h[2];
++        if (springs) e += double(h2) * h[5];
++        if (torsions) e += double(h2) * h[6];
+         return e;
+     }
+     double combine_contact(int slot) const {
+@@ -347,6 +372,8 @@
+         CS_CUDA_KERNEL_CHECK();
+         fem_add_gradient(sb, cache, h2, G.data());
+         if (bending) bending->add_gradient(h2, G.data());
++        if (springs) springs->add_gradient(h2, G.data());
++        if (torsions) torsions->add_gradient(h2, G.data());
+         if (contact) contact->add_gradient(x_hat, sb.x_anchor.data(), G.data());
+     }
+ 
+@@ -357,6 +384,15 @@
+         // Contact and bending blocks stay matrix-free; only their diagonals enter the
+         // preconditioner (§6.5, MS §3.7).
+         const real* extra = contact ? contact->diagonal_blocks() : nullptr;
++        if (springs || torsions) {   // they may join bodies: with contact they are the operator's inter-body part
++            const size_t bytes = 9 * size_t(sb.n_free) * sizeof(real);
++            if (extra) CS_CUDA_CHECK(cudaMemcpy(spring_diag.data(), extra, bytes, cudaMemcpyDeviceToDevice));
++            else CS_CUDA_CHECK(cudaMemset(spring_diag.data(), 0, bytes));
++            if (springs) springs->add_diagonal_blocks(h2, spring_diag.data());
++            if (torsions) torsions->add_diagonal_blocks(h2, spring_diag.data());
++            extra = spring_diag.data();
++        }
++        inter_body_diag = extra;
+         if (bending) {
+             const size_t bytes = 9 * size_t(sb.n_free) * sizeof(real);
+             if (extra) CS_CUDA_CHECK(cudaMemcpy(extra_diag.data(), extra, bytes, cudaMemcpyDeviceToDevice));
+@@ -381,6 +417,8 @@
+             ScopedTimer t("elem_cache");
+             fem_element_cache(sb, sb.x_hat.data(), cache, /*need_hessian=*/true);
+             if (bending) bending->cache(sb.x_hat.data());
++            if (springs) springs->cache(sb.x_hat.data());
++            if (torsions) torsions->cache(sb.x_hat.data());
+         }
+         {
+             ScopedTimer t("gradient");
+@@ -410,11 +448,12 @@
+             ScopedTimer t("pcg");
+             if (coarse.active()) {
+                 // body-diagonal part exactly (BSR + bending never span bodies), contact by its diagonal blocks
+-                ContactAugmentedOperator op_nc(A, nullptr, bending.get(), h2);
+-                coarse.build(op_nc, contact ? contact->diagonal_blocks() : nullptr, sb.x_hat.data(), held_ptr);
++                // and springs (which may join bodies) by theirs
++                ContactAugmentedOperator op_nc(A, nullptr, bending.get(), nullptr, nullptr, h2);
++                coarse.build(op_nc, inter_body_diag, sb.x_hat.data(), held_ptr);
+                 opt.coarse = &coarse;
+             }
+-            ContactAugmentedOperator op(A, contact.get(), bending.get(), h2);
++            ContactAugmentedOperator op(A, contact.get(), bending.get(), springs.get(), torsions.get(), h2);
+             ps = pcg.solve(op, A.diag_inv.data(), G.data(), p.data(), opt);
+         }
+         pcg_iters += ps.iterations;
+@@ -652,6 +691,20 @@
+                                            held_ptr, sb.x_tilde.data(), sb.x_hat.data(), sb.x_anchor.data());
+         CS_CUDA_KERNEL_CHECK();
+         e_pos_valid = false;   // x_hat re-initialised for the step
++        if (springs) springs->begin_step(sb.x_prev.data());   // the dashpots' start-of-step lengths
++        if (torsions) torsions->begin_step(sb.x_prev.data());
++        if (frame == fd_check_frame) {
++            double ge = 0.0, he = 0.0;
++            const double eps = 1e-6 * std::max(scene.bbox_diagonal, 1e-9);
++            if (springs) {
++                springs->fd_check(sb.x_prev.data(), eps, ge, he);
++                log().info("fd check, frame {}: springs  gradient rel. error {:.3e}, Hessian (unprojected) rel. error {:.3e}", frame, ge, he);
++            }
++            if (torsions) {
++                torsions->fd_check(sb.x_prev.data(), eps, ge, he);
++                log().info("fd check, frame {}: torsions gradient rel. error {:.3e}, Gauss-Newton scalar rel. error {:.3e}", frame, ge, he);
++            }
++        }
+         if (nf == 0) {
+             // Nothing to solve (a scene of colliders and strings alone, doc/strings.md): the driven vertices land
+             // on their targets, which k_predict put into x_hat, and the step closes below.
+@@ -904,6 +957,16 @@
+ 
+ ContactSystem* Stepper::contact_system() { return impl_->contact.get(); }
+ StringSystem* Stepper::strings() { return impl_->strings.get(); }
++bool Stepper::springs_state(std::vector<double>& flat) {
++    if (!impl_->springs) return false;
++    impl_->springs->state(impl_->sb.x_prev.data(), flat);
++    return true;
++}
++bool Stepper::torsions_state(std::vector<double>& flat) {
++    if (!impl_->torsions) return false;
++    impl_->torsions->state(impl_->sb.x_prev.data(), flat);
++    return true;
++}
+ const Scene& Stepper::scene() const { return impl_->scene; }
+ 
+ void Stepper::positions(Eigen::Matrix3Xd& X) const {
+diff -ruN -x build -x output -x asset -x ext -x tool -x .claude pristine/src/solver/stepper.h src/src/solver/stepper.h
+--- pristine/src/solver/stepper.h	2026-11-23 01:12:11.000000000 +0000
++++ src/src/solver/stepper.h	2026-11-25 00:37:06.000000000 +0000
+@@ -64,6 +64,10 @@
+     // The vibrating strings (doc/strings.md); null without a "strings" block in the config.
+     StringSystem* strings();
+     const Scene& scene() const;
++    // Springs and torsional springs at the committed state (false when the scene has none): flat row-major
++    // [n, 2] (length m, tension N) and [n, 3] (angle rad, torque dE/dphi N m, the stops' part of it).
++    bool springs_state(std::vector<double>& flat);
++    bool torsions_state(std::vector<double>& flat);
+ 
+     // Exported state (the anchor x^{t+1}), all vertices.
+     void positions(Eigen::Matrix3Xd& X) const;

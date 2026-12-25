@@ -1,0 +1,8 @@
+# Imported evidence, licenses and patch context are retained byte-for-byte.
+# Check source whitespace normally; do not rewrite these historical artifacts.
+tasks/**/out*/** -whitespace
+# The surgery restart verifies the original fixture script including its final newline.
+tasks/surgery/bench.py text eol=lf whitespace=-blank-at-eof
+String_World/solvers/FEM/extensions/bimanual/patches/*.diff -whitespace
+String_World/sensors/tactile/**/assets/sharpa/LICENSE -whitespace
+String_World/sensors/tactile/**/assets/sharpa/NOTICE -whitespace

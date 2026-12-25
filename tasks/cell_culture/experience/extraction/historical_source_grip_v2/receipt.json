@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc"
+  ],
+  "events": [
+    {
+      "bytes": 147033,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/pipette/historical_source_grip_v2/events/event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc.json",
+      "role": "pure_physical_event",
+      "sha256": "ba30e8c5385237b748449ac2e7541ff1d7259d75631d02b1a5ce0112a890a6fd"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "pipette",
+  "observation_sha256": "26c503e1bc4963734adb52fac99dac4102bba6fc22d84f0f1f12bffa18b7ccbd",
+  "proposal_sha256": "502670a37ef634e657e58db83ff06f8c99d16f902698c7f5acd06189dd4e6e44",
+  "registration": null,
+  "run_id": "historical_source_grip_v2",
+  "selection": {
+    "bytes": 2815,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/pipette/historical_source_grip_v2/selection.json",
+    "role": "proposal",
+    "sha256": "1ec5b34b734f6b0ed43178a0476aae37799463b33b89f2ee03a9e3f18eb1e567"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 16,
+        "sample_indices_inclusive": [
+          0,
+          307
+        ]
+      }
+    ],
+    "proposal_sha256": "502670a37ef634e657e58db83ff06f8c99d16f902698c7f5acd06189dd4e6e44",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

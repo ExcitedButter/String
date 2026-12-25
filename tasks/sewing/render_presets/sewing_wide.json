@@ -1,0 +1,85 @@
+{
+ "camera": {
+  "pos": [
+   -40,
+   -45,
+   62
+  ],
+  "target": [
+   0,
+   38,
+   18
+  ],
+  "fov": 42
+ },
+ "n_passes": 3,
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "materials": [
+  [
+   "^/panel_a$",
+   {
+    "name": "Natural linen",
+    "rgba": [
+     0.6,
+     0.53,
+     0.4
+    ],
+    "rough": 0.9,
+    "sheen": 0.6
+   }
+  ],
+  [
+   "^/panel_b$",
+   {
+    "name": "Blue cotton",
+    "rgba": [
+     0.14,
+     0.25,
+     0.45
+    ],
+    "rough": 0.9,
+    "sheen": 0.6
+   }
+  ],
+  [
+   "^/needle$",
+   {
+    "name": "Polished steel needle",
+    "rgba": [
+     0.78,
+     0.78,
+     0.8
+    ],
+    "rough": 0.18,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/thread$",
+   {
+    "name": "Red cotton thread",
+    "rgba": [
+     0.55,
+     0.04,
+     0.05
+    ],
+    "rough": 0.85,
+    "sheen": 0.6
+   }
+  ]
+ ],
+ "smooth": [
+  [
+   "^/panel_",
+   80
+  ],
+  [
+   "^/thread$",
+   80
+  ]
+ ]
+}

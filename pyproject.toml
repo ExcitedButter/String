@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic4d-harness-general"
+version = "0.1.0"
+description = "Goal-driven research ledger and mechanics evidence tools"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+mujoco = ["mujoco==3.3.7"]
+humanoid = ["mujoco==3.7.0", "numpy>=1.24", "scipy>=1.10"]
+validation = ["PyYAML>=6", "tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+h4d = "harness.entrypoint:main"
+string-world = "String_World.harness.__main__:main"
+
+[tool.setuptools]
+py-modules = ["h4d"]
+include-package-data = false
+packages = [
+  "harness", "harness.humanoid", "harness.humanoid.actions", "harness.humanoid.authoring",
+  "harness.humanoid.feedback", "harness.manipulation", "harness.robot_arm", "harness.subagents",
+  "String_World", "String_World.harness", "String_World.harness.adapters",
+  "String_World.harness.measurements", "String_World.harness.self_evolution",
+  "String_World.solvers.mujoco", "String_World.sensors.audio", "String_World.solvers.FEM.asset.harp",
+  "String_World.sensors.tactile", "String_World.sensors.tactile.backends.mujoco",
+  "Rendering.harness.experience", "Rendering.harness.replay", "Rendering.harness.self_evolution"
+]
+
+[tool.setuptools.package-dir]
+"" = "String_Agent"
+"String_World" = "String_World"
+"Rendering" = "Rendering"
+
+[tool.setuptools.data-files]
+"share/string-world/harness/config" = ["String_Agent/harness/config/*.json"]
+"share/string-world" = ["String_Agent/AGENTS.md"]
+"share/string-world/harness/docs" = ["String_Agent/harness/docs/*.md"]
+"share/string-world/.codex/agents" = ["String_Agent/.codex/agents/*.toml"]
+"share/string-world/.agents/skills/agent-tool-interface-adaptation" = ["String_Agent/.agents/skills/agent-tool-interface-adaptation/SKILL.md"]
+"share/string-world/.agents/skills/agentic4d-harness" = ["String_Agent/.agents/skills/agentic4d-harness/SKILL.md"]
+"share/string-world/.agents/skills/diagnose-failure" = ["String_Agent/.agents/skills/diagnose-failure/SKILL.md"]
+"share/string-world/.agents/skills/hand-model-selection" = ["String_Agent/.agents/skills/hand-model-selection/SKILL.md"]
+"share/string-world/.agents/skills/hand-model-selection/references" = ["String_Agent/.agents/skills/hand-model-selection/references/models.md", "String_Agent/.agents/skills/hand-model-selection/references/protocol.md", "String_Agent/.agents/skills/hand-model-selection/references/sources.json"]
+"share/string-world/.agents/skills/induce-physical-schema" = ["String_Agent/.agents/skills/induce-physical-schema/SKILL.md"]
+"share/string-world/.agents/skills/induce-physical-schema/agents" = ["String_Agent/.agents/skills/induce-physical-schema/agents/openai.yaml"]
+"share/string-world/.agents/skills/induce-physical-schema/references" = ["String_Agent/.agents/skills/induce-physical-schema/references/output-contract.md", "String_Agent/.agents/skills/induce-physical-schema/references/output.schema.json"]
+"share/string-world/.agents/skills/interaction-evidence" = ["String_Agent/.agents/skills/interaction-evidence/SKILL.md"]
+"share/string-world/.agents/skills/interaction-transfer" = ["String_Agent/.agents/skills/interaction-transfer/SKILL.md"]
+"share/string-world/.agents/skills/mano-interaction" = ["String_Agent/.agents/skills/mano-interaction/SKILL.md"]
+"share/string-world/.agents/skills/multiview-reconstruction" = ["String_Agent/.agents/skills/multiview-reconstruction/SKILL.md"]
+"share/string-world/.agents/skills/object-physical-identification" = ["String_Agent/.agents/skills/object-physical-identification/SKILL.md"]
+"share/string-world/.agents/skills/propose-physical-events" = ["String_Agent/.agents/skills/propose-physical-events/SKILL.md"]
+"share/string-world/.agents/skills/propose-physical-events/references" = ["String_Agent/.agents/skills/propose-physical-events/references/contract.md", "String_Agent/.agents/skills/propose-physical-events/references/proposal.schema.json"]
+"share/string-world/.agents/skills/use-physical-schema" = ["String_Agent/.agents/skills/use-physical-schema/SKILL.md"]
+"share/string-world/.agents/skills/use-physical-schema/agents" = ["String_Agent/.agents/skills/use-physical-schema/agents/openai.yaml"]
+"share/string-world/.agents/skills/use-physical-schema/references" = ["String_Agent/.agents/skills/use-physical-schema/references/output-contract.md", "String_Agent/.agents/skills/use-physical-schema/references/output.schema.json"]
+"share/string-world/.agents/skills/verify-stage" = ["String_Agent/.agents/skills/verify-stage/SKILL.md"]
+
+[tool.setuptools.package-data]
+harness = ["schemas/*.json"]
+"harness.humanoid" = ["*.mjs"]
+"harness.humanoid.feedback" = ["*.mjs"]
+"String_World.solvers.mujoco" = ["wasm.json", "session.mjs"]
+"String_World.harness.adapters" = ["*.xml", "*.sh", "al_contact_build/*"]
+"String_World.solvers.FEM.asset.harp" = ["harp_layout.json"]
+"String_World.sensors.tactile" = ["assets/sharpa/*", "backends/mujoco/assets/*.obj", "backends/mujoco/wave.json"]

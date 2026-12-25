@@ -1,0 +1,136 @@
+{
+  "boundaries": {
+    "observed_scope": "Unassisted-release alternative146.17–151.17s and delivered adhesive suffix149.17–153.67s, both original Harness. The unassisted alternative is not inserted into the delivered video.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "No general friction-only closing rule or reliable autonomous full-task closure is established by these records."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "unassisted_reopening",
+        "after_hand_unload"
+      ],
+      "quantity": "Actual hand-contact history and retained object/crease geometry through release",
+      "why_it_matters": "Distinguishes a supported pose from a configuration that persists after unloading"
+    },
+    {
+      "evidence_ids": [
+        "assisted_limit"
+      ],
+      "quantity": "Model constraints, assistance and branch lineage",
+      "why_it_matters": "Prevents adhesive retention being attributed to passive friction"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "unassisted_reopening",
+      "numeric_refs": [
+        {
+          "channel": "tuck_deg",
+          "end_index": 1000,
+          "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 85.86882885462303
+        },
+        {
+          "channel": "tuck_deg",
+          "end_index": 1000,
+          "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 63.88850037068656
+        }
+      ],
+      "observation": "The alternate release starts near86degrees and the tuck reopens to about64degrees.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "after_hand_unload",
+      "numeric_refs": [
+        {
+          "channel": "logged_hand_contacts",
+          "end_index": 1000,
+          "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+          "start_index": 30,
+          "statistic": "max",
+          "value": 0.0
+        },
+        {
+          "channel": "tuck_deg",
+          "end_index": 1000,
+          "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+          "start_index": 30,
+          "statistic": "delta",
+          "value": -5.7242545157676545
+        }
+      ],
+      "observation": "All saved broad hand-contact rows are zero over the final4.855s of the branch, while the tuck continues to reopen.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "adhesive_release",
+        "late_geometry_migrations"
+      ],
+      "id": "assisted_limit",
+      "numeric_refs": [
+        {
+          "channel": "maximum_lid_gap_mm",
+          "end_index": 900,
+          "event_id": "event_26de640a44c778a921be9907c6be4c054d6d7a90fd1a0e19dbb6da02b257a309",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.10339333137604542
+        }
+      ],
+      "observation": "The delivered internal-glue branch maintains a small maximum lid gap; its review explicitly excludes friction-only success.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "unassisted_reopening",
+        "after_hand_unload",
+        "assisted_limit"
+      ],
+      "statement": "The saved release alternative reopens after hand unloading despite starting in a near-closed shape. The small-gap delivered suffix uses declared internal adhesion and therefore does not establish friction-only locking."
+    }
+  ],
+  "id": "box_closed_shape_not_release_retention",
+  "name": "Closed geometry must survive an actual release test",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "release_same_model_release_actual25485_run"
+          },
+          {
+            "participant": "box",
+            "run_id": "adhesive_release_geometry"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Require a specified hands-off observation interval and retained crease/ear geometry before accepting a self-retaining closure; keep glue-assisted and unassisted outcomes under separate model conditions.",
+      "purpose": "diagnose",
+      "when_insufficient": "These are different branches and controls, not a matched experiment measuring the causal effect of glue. Earlier ideal side locks and opening revisions also limit autonomy claims."
+    }
+  ]
+}

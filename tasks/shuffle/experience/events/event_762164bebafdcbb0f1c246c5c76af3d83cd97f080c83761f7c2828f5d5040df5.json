@@ -1,0 +1,1806 @@
+{
+  "action": {
+    "scope": [
+      "Native faces and all collisions remain unchanged; oriented subset is only a diagnostic query.",
+      "Distance is to actual selected triangles; no force inference or summed gap acceptance.",
+      "Existing coarse-run force decomposition is not newly validated fine dynamics.",
+      "Original geometry, physics, gates and unadopted algorithm status preserved."
+    ]
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_762164bebafdcbb0f1c246c5c76af3d83cd97f080c83761f7c2828f5d5040df5",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Geometry-only observation; no grip or force inference from distance alone."
+  ],
+  "object_id": "shuffle",
+  "participants": [
+    "cards",
+    "hands"
+  ],
+  "physics": {
+    "channels": {
+      "hand0_opposing_x_main_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.259318368944934
+        ]
+      },
+      "hand0_opposing_x_main_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.107796534587186
+        ]
+      },
+      "hand0_opposing_x_main_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.9749614571929137
+        ]
+      },
+      "hand0_opposing_x_main_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.827228280901863
+        ]
+      },
+      "hand0_opposing_x_main_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.679501339817799
+        ]
+      },
+      "hand0_opposing_x_main_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.5317682965529893
+        ]
+      },
+      "hand0_opposing_x_main_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.384042072798203
+        ]
+      },
+      "hand0_opposing_x_main_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.2363141174513324
+        ]
+      },
+      "hand0_opposing_x_main_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.088581693235326
+        ]
+      },
+      "hand0_opposing_x_main_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.9408556162463289
+        ]
+      },
+      "hand0_opposing_x_main_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.793122434056906
+        ]
+      },
+      "hand0_opposing_x_main_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.3899870245397237
+        ]
+      },
+      "hand0_opposing_x_main_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.6453948553567677
+        ]
+      },
+      "hand0_opposing_x_main_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.497661644614007
+        ]
+      },
+      "hand0_opposing_x_main_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.3499362463047808
+        ]
+      },
+      "hand0_opposing_x_main_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.202204009211741
+        ]
+      },
+      "hand0_opposing_x_main_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.0544745913058702
+        ]
+      },
+      "hand0_opposing_x_main_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.9067422295839027
+        ]
+      },
+      "hand0_opposing_x_main_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.759016870638282
+        ]
+      },
+      "hand0_opposing_x_main_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.5413104664183317
+        ]
+      },
+      "hand0_opposing_x_main_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.6687416242341513
+        ]
+      },
+      "hand0_opposing_x_main_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.5809751924132835
+        ]
+      },
+      "hand0_opposing_x_main_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.5166893570584628
+        ]
+      },
+      "hand0_opposing_x_main_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.477170368135232
+        ]
+      },
+      "hand0_opposing_x_main_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.4632986787680458
+        ]
+      },
+      "hand0_opposing_x_main_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.368360354805639
+        ]
+      },
+      "hand0_opposing_x_main_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          3.238078153959248
+        ]
+      },
+      "hand0_whole_main_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2822406290949099
+        ]
+      },
+      "hand0_whole_main_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3124678864622666
+        ]
+      },
+      "hand0_whole_main_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3174854768120778
+        ]
+      },
+      "hand0_whole_main_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.32250349350067425
+        ]
+      },
+      "hand0_whole_main_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3275288619910429
+        ]
+      },
+      "hand0_whole_main_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.33254656347098216
+        ]
+      },
+      "hand0_whole_main_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3375712663039535
+        ]
+      },
+      "hand0_whole_main_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.34259031055833344
+        ]
+      },
+      "hand0_whole_main_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.34760591742076985
+        ]
+      },
+      "hand0_whole_main_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3526316962444568
+        ]
+      },
+      "hand0_whole_main_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3576580269352869
+        ]
+      },
+      "hand0_whole_main_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2672783768673047
+        ]
+      },
+      "hand0_whole_main_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.362667972195416
+        ]
+      },
+      "hand0_whole_main_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.371092501543506
+        ]
+      },
+      "hand0_whole_main_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4770000091741532
+        ]
+      },
+      "hand0_whole_main_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5944334312395056
+        ]
+      },
+      "hand0_whole_main_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.7118718184078462
+        ]
+      },
+      "hand0_whole_main_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.8199433045637762
+        ]
+      },
+      "hand0_whole_main_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.759016870638282
+        ]
+      },
+      "hand0_whole_main_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.272304188803375
+        ]
+      },
+      "hand0_whole_main_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2773202000849353
+        ]
+      },
+      "hand0_whole_main_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2823465307757656
+        ]
+      },
+      "hand0_whole_main_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2873658060390849
+        ]
+      },
+      "hand0_whole_main_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.29238118189258205
+        ]
+      },
+      "hand0_whole_main_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.29740751258341247
+        ]
+      },
+      "hand0_whole_main_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.30243323953116547
+        ]
+      },
+      "hand0_whole_main_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.307442163700229
+        ]
+      },
+      "hand1_opposing_x_main_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6821474106091917
+        ]
+      },
+      "hand1_opposing_x_main_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4472269870303614
+        ]
+      },
+      "hand1_opposing_x_main_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4237252099391318
+        ]
+      },
+      "hand1_opposing_x_main_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.40022931259498584
+        ]
+      },
+      "hand1_opposing_x_main_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3767405913091589
+        ]
+      },
+      "hand1_opposing_x_main_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3532518700233185
+        ]
+      },
+      "hand1_opposing_x_main_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3344176774842375
+        ]
+      },
+      "hand1_opposing_x_main_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3275181994588069
+        ]
+      },
+      "hand1_opposing_x_main_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.32061872143338643
+        ]
+      },
+      "hand1_opposing_x_main_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3137192434079559
+        ]
+      },
+      "hand1_opposing_x_main_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.30679938156878195
+        ]
+      },
+      "hand1_opposing_x_main_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6586586893233891
+        ]
+      },
+      "hand1_opposing_x_main_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2998999035433991
+        ]
+      },
+      "hand1_opposing_x_main_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.29300042551798294
+        ]
+      },
+      "hand1_opposing_x_main_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2861009474925383
+        ]
+      },
+      "hand1_opposing_x_main_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.27918865150786215
+        ]
+      },
+      "hand1_opposing_x_main_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2722889962869718
+        ]
+      },
+      "hand1_opposing_x_main_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.26538195240706663
+        ]
+      },
+      "hand1_opposing_x_main_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.25848247438162236
+        ]
+      },
+      "hand1_opposing_x_main_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6351569122321594
+        ]
+      },
+      "hand1_opposing_x_main_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6116681909463323
+        ]
+      },
+      "hand1_opposing_x_main_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5881794696605431
+        ]
+      },
+      "hand1_opposing_x_main_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.564683649264813
+        ]
+      },
+      "hand1_opposing_x_main_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5411818721736207
+        ]
+      },
+      "hand1_opposing_x_main_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5176931508877937
+        ]
+      },
+      "hand1_opposing_x_main_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4942044296019912
+        ]
+      },
+      "hand1_opposing_x_main_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4707157083161751
+        ]
+      },
+      "hand1_whole_main_card0_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2566466050837314
+        ]
+      },
+      "hand1_whole_main_card10_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4472269870303614
+        ]
+      },
+      "hand1_whole_main_card11_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4237252099391318
+        ]
+      },
+      "hand1_whole_main_card12_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.40022931259498584
+        ]
+      },
+      "hand1_whole_main_card13_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3767405913091589
+        ]
+      },
+      "hand1_whole_main_card14_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3532518700233185
+        ]
+      },
+      "hand1_whole_main_card15_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3344176774842375
+        ]
+      },
+      "hand1_whole_main_card16_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3275181994588069
+        ]
+      },
+      "hand1_whole_main_card17_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.32061872143338643
+        ]
+      },
+      "hand1_whole_main_card18_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.3137192434079559
+        ]
+      },
+      "hand1_whole_main_card19_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.30679938156878195
+        ]
+      },
+      "hand1_whole_main_card1_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5380387064611619
+        ]
+      },
+      "hand1_whole_main_card20_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2998999035433991
+        ]
+      },
+      "hand1_whole_main_card21_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.29300042551798294
+        ]
+      },
+      "hand1_whole_main_card22_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2861009474925383
+        ]
+      },
+      "hand1_whole_main_card23_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.27918865150786215
+        ]
+      },
+      "hand1_whole_main_card24_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.2722889962869718
+        ]
+      },
+      "hand1_whole_main_card25_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.26538195240706663
+        ]
+      },
+      "hand1_whole_main_card26_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.25848247438162236
+        ]
+      },
+      "hand1_whole_main_card2_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6351569122321594
+        ]
+      },
+      "hand1_whole_main_card3_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.6116681909463323
+        ]
+      },
+      "hand1_whole_main_card4_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5881794696605431
+        ]
+      },
+      "hand1_whole_main_card5_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.564683649264813
+        ]
+      },
+      "hand1_whole_main_card6_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5411818721736207
+        ]
+      },
+      "hand1_whole_main_card7_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.5176931508877937
+        ]
+      },
+      "hand1_whole_main_card8_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4942044296019912
+        ]
+      },
+      "hand1_whole_main_card9_distance_mm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual mesh subset nearest distance at declared geometry; whole_main includes lateral faces",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.4707157083161751
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      0.0
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cards": {
+        "description": "All54 card layers",
+        "native_name": "cards"
+      },
+      "hands": {
+        "description": "Prescribed meshes",
+        "native_name": "hands"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "db3815ebae057a8f28edba47f32d5c7239d02c3cd4569ba1da06f2f8dfa0371b",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "1877289db237076a80b4669a816a607ea89061d397c7cc99a3f3db4d7d17cb16"
+    },
+    "sources": [
+      {
+        "bytes": 139644,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/shuffle/00172-result.json",
+        "role": "saved original Harness evidence",
+        "sha256": "85bfe1dac2aa015dc75669e2b5fc53b7d350fdb1ea7c446f0bd7038b1ea61ffd"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_opposing_geometry147",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

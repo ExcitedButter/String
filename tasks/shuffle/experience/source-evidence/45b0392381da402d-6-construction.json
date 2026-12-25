@@ -1,0 +1,809 @@
+{
+  "status": "GEOMETRIC_TANGENT_PROPOSAL_NOT_ADOPTED",
+  "optimizer_success": true,
+  "optimizer_message": "Optimization terminated successfully",
+  "iterations": 21,
+  "jacobian_max_two_epsilon_difference": 2.220446049250313e-09,
+  "active_dofs": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "maximum_joint_delta_deg": 2.0,
+  "max_actual_thumb_material_displacement_mm": 5.2815630912594136e-05,
+  "initial_orientation_min": 0.01267668432605451,
+  "actual_orientation_min": -0.0034511212570659255,
+  "hand_min_z_mm": 8.316447819149571,
+  "source_bounds_pass": true,
+  "squared_gap_objective_before": 4.543997893618607,
+  "squared_gap_objective_after": 0.8311042379808153,
+  "distances": [
+    {
+      "part": "main",
+      "card": 27,
+      "distance_mm": 0.02188393805716038,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7021,
+        7054,
+        7022
+      ],
+      "card_vertex_ids": [
+        2835
+      ]
+    },
+    {
+      "part": "main",
+      "card": 28,
+      "distance_mm": 0.09238513481047077,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7021,
+        7054,
+        7022
+      ],
+      "card_vertex_ids": [
+        2940
+      ]
+    },
+    {
+      "part": "main",
+      "card": 29,
+      "distance_mm": 0.1463862320219482,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7021,
+        7054,
+        7022
+      ],
+      "card_vertex_ids": [
+        3045
+      ]
+    },
+    {
+      "part": "main",
+      "card": 30,
+      "distance_mm": 0.19495647465074617,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7019,
+        7021,
+        7022
+      ],
+      "card_vertex_ids": [
+        3150
+      ]
+    },
+    {
+      "part": "main",
+      "card": 31,
+      "distance_mm": 0.2363947566966583,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7019,
+        7021,
+        7022
+      ],
+      "card_vertex_ids": [
+        3255
+      ]
+    },
+    {
+      "part": "main",
+      "card": 32,
+      "distance_mm": 0.2777349202250102,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7019,
+        7021,
+        7022
+      ],
+      "card_vertex_ids": [
+        3360
+      ]
+    },
+    {
+      "part": "main",
+      "card": 33,
+      "distance_mm": 0.31918598402639137,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7019,
+        7021,
+        7022
+      ],
+      "card_vertex_ids": [
+        3465
+      ]
+    },
+    {
+      "part": "main",
+      "card": 34,
+      "distance_mm": 0.2932313433474154,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7020,
+        7021,
+        7019
+      ],
+      "card_vertex_ids": [
+        3570
+      ]
+    },
+    {
+      "part": "main",
+      "card": 35,
+      "distance_mm": 0.24688520143717962,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7020,
+        7021,
+        7019
+      ],
+      "card_vertex_ids": [
+        3675
+      ]
+    },
+    {
+      "part": "main",
+      "card": 36,
+      "distance_mm": 0.200433662005628,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7020,
+        7021,
+        7019
+      ],
+      "card_vertex_ids": [
+        3780
+      ]
+    },
+    {
+      "part": "main",
+      "card": 37,
+      "distance_mm": 0.17597731066839936,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        3885,
+        3886
+      ]
+    },
+    {
+      "part": "main",
+      "card": 38,
+      "distance_mm": 0.15503702057239488,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        3990,
+        3991
+      ]
+    },
+    {
+      "part": "main",
+      "card": 39,
+      "distance_mm": 0.13419295118653896,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        4095,
+        4096
+      ]
+    },
+    {
+      "part": "main",
+      "card": 40,
+      "distance_mm": 0.11324584851887881,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        4200,
+        4201
+      ]
+    },
+    {
+      "part": "main",
+      "card": 41,
+      "distance_mm": 0.0924208561842538,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        4305,
+        4306
+      ]
+    },
+    {
+      "part": "main",
+      "card": 42,
+      "distance_mm": 0.07147179799005611,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        4410,
+        4411
+      ]
+    },
+    {
+      "part": "main",
+      "card": 43,
+      "distance_mm": 0.05062813278168266,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7021
+      ],
+      "card_vertex_ids": [
+        4515,
+        4516
+      ]
+    },
+    {
+      "part": "main",
+      "card": 44,
+      "distance_mm": 0.03543751885247458,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        4620,
+        4621
+      ]
+    },
+    {
+      "part": "main",
+      "card": 45,
+      "distance_mm": 0.033491028779184286,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        4725,
+        4726
+      ]
+    },
+    {
+      "part": "main",
+      "card": 46,
+      "distance_mm": 0.03143354005866676,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        4830,
+        4831
+      ]
+    },
+    {
+      "part": "main",
+      "card": 47,
+      "distance_mm": 0.029476843829899593,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        4935,
+        4936
+      ]
+    },
+    {
+      "part": "main",
+      "card": 48,
+      "distance_mm": 0.027415495769886757,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5040,
+        5041
+      ]
+    },
+    {
+      "part": "main",
+      "card": 49,
+      "distance_mm": 0.025467001769140688,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5145,
+        5146
+      ]
+    },
+    {
+      "part": "main",
+      "card": 50,
+      "distance_mm": 0.023408776693130153,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5250,
+        5251
+      ]
+    },
+    {
+      "part": "main",
+      "card": 51,
+      "distance_mm": 0.021452603038258963,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5355,
+        5356
+      ]
+    },
+    {
+      "part": "main",
+      "card": 52,
+      "distance_mm": 0.019397897771165396,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5460,
+        5461
+      ]
+    },
+    {
+      "part": "main",
+      "card": 53,
+      "distance_mm": 0.017450874726452372,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7020,
+        7064
+      ],
+      "card_vertex_ids": [
+        5565,
+        5566
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 27,
+      "distance_mm": 0.17569598213339185,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7234,
+        7248,
+        7246
+      ],
+      "card_vertex_ids": [
+        2933
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 28,
+      "distance_mm": 0.12219153341392909,
+      "case": "card_vertex",
+      "hand_vertex_ids": [
+        7234,
+        7248,
+        7246
+      ],
+      "card_vertex_ids": [
+        3038
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 29,
+      "distance_mm": 0.12187240452396003,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3143,
+        3144
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 30,
+      "distance_mm": 0.11821626602372232,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3248,
+        3249
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 31,
+      "distance_mm": 0.11444915303167938,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3353,
+        3354
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 32,
+      "distance_mm": 0.11078730763406759,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3458,
+        3459
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 33,
+      "distance_mm": 0.10702036554634389,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3563,
+        3564
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 34,
+      "distance_mm": 0.10335748301930471,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3668,
+        3669
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 35,
+      "distance_mm": 0.09959036055044462,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3773,
+        3774
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 36,
+      "distance_mm": 0.09593244867870121,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3878,
+        3879
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 37,
+      "distance_mm": 0.09216021885384863,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        3983,
+        3984
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 38,
+      "distance_mm": 0.08850556308971241,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4088,
+        4089
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 39,
+      "distance_mm": 0.08473837307360875,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4193,
+        4194
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 40,
+      "distance_mm": 0.081073800315542,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4298,
+        4299
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 41,
+      "distance_mm": 0.07730824854400303,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4403,
+        4404
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 42,
+      "distance_mm": 0.07364648237466558,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4508,
+        4509
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 43,
+      "distance_mm": 0.06987812401439769,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4613,
+        4614
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 44,
+      "distance_mm": 0.06621547008359682,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4718,
+        4719
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 45,
+      "distance_mm": 0.062456053309258956,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4823,
+        4824
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 46,
+      "distance_mm": 0.05879138144448109,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        4928,
+        4929
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 47,
+      "distance_mm": 0.05502578991012287,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        5033,
+        5034
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 48,
+      "distance_mm": 0.051361334129023536,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7232,
+        7234
+      ],
+      "card_vertex_ids": [
+        5138,
+        5139
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 49,
+      "distance_mm": 0.0702800798442819,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7229,
+        7232
+      ],
+      "card_vertex_ids": [
+        5243,
+        5244
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 50,
+      "distance_mm": 0.09242919292990123,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7229,
+        7232
+      ],
+      "card_vertex_ids": [
+        5348,
+        5349
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 51,
+      "distance_mm": 0.1152738948705324,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7229,
+        7232
+      ],
+      "card_vertex_ids": [
+        5453,
+        5454
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 52,
+      "distance_mm": 0.1374225930899863,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7229,
+        7232
+      ],
+      "card_vertex_ids": [
+        5558,
+        5559
+      ]
+    },
+    {
+      "part": "thumb",
+      "card": 53,
+      "distance_mm": 0.1602592984025864,
+      "case": "edge_edge",
+      "hand_vertex_ids": [
+        7229,
+        7232
+      ],
+      "card_vertex_ids": [
+        5663,
+        5664
+      ]
+    }
+  ],
+  "original_input_guard_pass": false,
+  "next": "Native fullquery still required; no trajectory, initialstate adoption, or physics.",
+  "sources": [
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/grasp_handoff_geometry_v231/geometry.json",
+      "sha256": "ec8f7970044aec1ddfffe3a47ab3b240cd3c24913a77ede4b360e63a6c2774b3"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/grasp_handoff_geometry_v231/analyze.py",
+      "sha256": "9c49d2eba5487367b4cf5797d7677d8f699bce635c08dec5c68dcc2877d9b562"
+    },
+    {
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/true_normal_inner_v230/native_run/solver/x_10.npy",
+      "sha256": "0905b12dc9533da53e64e277090a10f43f4d512a26baf424531a6b88432e2a25"
+    }
+  ]
+}

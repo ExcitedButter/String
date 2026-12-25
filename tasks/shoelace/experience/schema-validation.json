@@ -1,0 +1,145 @@
+{
+  "events": 16,
+  "input_sha256": "3696c31b1716615fa3ebfb17b1cc21fca692c5168b658c4f6f502be70e4e5329",
+  "numeric_checks": [
+    {
+      "computed": 0.0,
+      "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+      "schema_id": "shoelace_anchor_free_strand_separation"
+    },
+    {
+      "computed": -0.044369321200065315,
+      "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+      "schema_id": "shoelace_anchor_free_strand_separation"
+    },
+    {
+      "computed": -0.02630123345773097,
+      "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+      "schema_id": "shoelace_anchor_free_strand_separation"
+    },
+    {
+      "computed": 0.0026874889475033367,
+      "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+      "schema_id": "shoelace_anchor_free_strand_separation"
+    },
+    {
+      "computed": 5.442652998188428e-06,
+      "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+      "schema_id": "shoelace_anchor_free_strand_separation"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+      "schema_id": "shoelace_bilateral_patch_tracking"
+    },
+    {
+      "computed": -25.89913852154821,
+      "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+      "schema_id": "shoelace_actual_material_transport"
+    },
+    {
+      "computed": -45.08590107153715,
+      "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+      "schema_id": "shoelace_actual_material_transport"
+    },
+    {
+      "computed": 0.37989328515865284,
+      "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+      "schema_id": "shoelace_actual_material_transport"
+    },
+    {
+      "computed": -1.2967830452206703,
+      "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+      "schema_id": "shoelace_actual_material_transport"
+    },
+    {
+      "computed": 2.100608578028223,
+      "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+      "schema_id": "shoelace_contact_force_with_sliding"
+    },
+    {
+      "computed": 2.0085236709483154,
+      "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+      "schema_id": "shoelace_contact_force_with_sliding"
+    },
+    {
+      "computed": 13.625893044292441,
+      "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+      "schema_id": "shoelace_contact_force_with_sliding"
+    },
+    {
+      "computed": 0.17102517547865986,
+      "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+      "schema_id": "shoelace_contact_force_with_sliding"
+    },
+    {
+      "computed": 3.8433065925250856,
+      "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+      "schema_id": "shoelace_contact_force_with_sliding"
+    },
+    {
+      "computed": 54.01974554232269,
+      "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    },
+    {
+      "computed": 66.25256176371506,
+      "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    },
+    {
+      "computed": 0.23678593667698555,
+      "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    },
+    {
+      "computed": 4.269391908569265,
+      "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    },
+    {
+      "computed": 1.0707490599650074,
+      "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    },
+    {
+      "computed": 0.1417697834781448,
+      "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+      "schema_id": "shoelace_release_clearance_and_settling"
+    }
+  ],
+  "physics_steps": 0,
+  "schemas": 5,
+  "semantic_adoption": false,
+  "status": "saved_candidate_experience"
+}

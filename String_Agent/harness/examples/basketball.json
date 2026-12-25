@@ -1,0 +1,10 @@
+{
+  "provenance": {"source": "Synthetic five-pad timing example on a 500 Hz solver clock"},
+  "arguments": {
+    "dt_s": 0.002,
+    "max_gap_s": 0.01,
+    "samples": [[10,"right",14],[10,"right",15],[11,"right",16],[14,"right",7],
+                [150,"floor",160],[151,"floor",300],[152,"floor",95],
+                [315,"left",18],[316,"left",20]]
+  }
+}

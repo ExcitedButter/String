@@ -1,0 +1,17 @@
+{
+  "status": "LEFT_SLEEVE_FOLD_FUNCTIONAL_FAILURE_SLIP_DURING_TRANSPORT",
+  "run": "research/robot_v1/selected_B_continuation427_run",
+  "time_s": 36.06666666666667,
+  "left_cuff_x_median_m": -0.19314008951187134,
+  "left_cuff_x_range_m": [
+    -0.22950737178325653,
+    -0.17249524593353271
+  ],
+  "left_root_x_median_m": -0.13204210996627808,
+  "actual_finding": "Cuff first moved inward/up during34.6667, then returned outside by36.0667 while robot reached target. Short lift was insufficient proof of sustained grip. No body-fold continuation adopted.",
+  "normal_release_still_running": true,
+  "development_B428_body_retention_result_preserved": true,
+  "selected_initial_validation_complete": false,
+  "next": "Restore successful complete preclosure31.5667, keep root brace and actual cuff target, adjust pad coverage around the exposed cuff instead of merely increasing force or changing material.",
+  "frame": "research/revision23/sleeve_edge383/initial427_left_fold_view/view_36.067.png"
+}

@@ -1,0 +1,109 @@
+{
+  "boundaries": {
+    "observed_scope": "Original supplied-scene v43 and impedance40 mounting diagnostics13–17.5s, before latest BOMEX model/trajectory.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Tip seal and retention strength were not measured in these logs."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "tip_seating",
+        "alternate_mount"
+      ],
+      "quantity": "Tip/nozzle-relative pose and actual body-holding contacts",
+      "why_it_matters": "Separates mounting from merely holding the tool"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "tip_seating",
+      "numeric_refs": [
+        {
+          "channel": "tip_in_tool_z_m",
+          "end_index": 7,
+          "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -0.08300624192926354
+        },
+        {
+          "channel": "tip_in_tool_z_m",
+          "end_index": 7,
+          "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -0.006504442037643898
+        },
+        {
+          "channel": "middle_normal_N",
+          "end_index": 7,
+          "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 8.592575909313773
+        }
+      ],
+      "observation": "The tip-to-tool axial position changes through the mounting interval while middle-finger load remains present.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "alternate_mount",
+      "numeric_refs": [
+        {
+          "channel": "tip_in_tool_z_m",
+          "end_index": 7,
+          "event_id": "event_7f2e919569c69a875d7b98240b694a7bf64044faf81fc53ab15842811c1daa0b",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 0.0739252297825103
+        }
+      ],
+      "observation": "The alternate drive trial also records tip-relative displacement; it is not an independent hardware repetition.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "tip_seating",
+        "alternate_mount"
+      ],
+      "statement": "During mounting, the removable tip moves substantially relative to a still-gripped tool; the hand-tool contact and tip-tool insertion therefore describe different interactions."
+    }
+  ],
+  "id": "pipette_mounting_and_tool_hold",
+  "name": "Tool grip and tip seating require separate observations",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "historical_mount_supplied_scene_cycle_v43"
+          },
+          {
+            "participant": "pipette",
+            "run_id": "historical_mount_supplied_scene_cycle_v43_imp40"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Check tip position relative to the nozzle through seating and withdrawal independently of the hand keeping its hold on the pipette body.",
+      "purpose": "diagnose",
+      "when_insufficient": "These sparse mounting snapshots do not prove a sealed fit, pull-out strength or eventual liquid accuracy."
+    }
+  ]
+}

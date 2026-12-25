@@ -1,0 +1,2676 @@
+{
+ "generator": "tool/plane/plume_edge.py",
+ "ruling": "S8 Task 8d, R32 (b)",
+ "run": "D:/Github/aero_solver/output/s8/cross/h100",
+ "threshold_m_s": 1.0,
+ "frame_dt_s": 0.005,
+ "probe": {
+  "dx_m": 0.05,
+  "dr_m": 0.005,
+  "r_max_m": 0.4,
+  "n_azimuth": 8,
+  "edge_rule": "per ray the first probe radius outward from the axis below the threshold (the contiguous core; air at the threshold apart from it is counted in probes_at_threshold_apart, not an edge); per station the largest ray; per station over the frames the largest (the envelope)"
+ },
+ "scan": {
+  "outlet_x_m": 0.675,
+  "x_m": [
+   0.675,
+   0.725,
+   0.775,
+   0.825,
+   0.875,
+   0.925,
+   0.975,
+   1.025,
+   1.075,
+   1.125,
+   1.175,
+   1.225,
+   1.275,
+   1.325,
+   1.375,
+   1.425,
+   1.475,
+   1.525,
+   1.575,
+   1.625,
+   1.675,
+   1.725,
+   1.775,
+   1.825,
+   1.875,
+   1.925,
+   1.975
+  ],
+  "envelope_edge_m": [
+   null,
+   0.035,
+   0.04,
+   0.05,
+   0.055,
+   0.065,
+   0.075,
+   0.08,
+   0.085,
+   0.08,
+   0.09,
+   0.09,
+   0.09,
+   0.09,
+   0.095,
+   0.095,
+   0.1,
+   0.095,
+   0.095,
+   0.115,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135
+  ],
+  "envelope_held": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "note": "the crossing scan's run: the jet at the record's place (the outlet x = 0.675); held: no frame had the centreline at the threshold there, the last edge upstream is carried"
+ },
+ "frames": [
+  {
+   "frame": 100,
+   "t_s": 0.5,
+   "h0_m": 0.125,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "finest_cell_m": 0.00390625,
+   "rows": [
+    {
+     "x_m": 0.675,
+     "centre_speed_m_s": null,
+     "edge_per_ray_m": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "edge_m": null,
+     "rays_with_edge": 0,
+     "probes_at_threshold_apart": 8,
+     "nan_probes": 36
+    },
+    {
+     "x_m": 0.725,
+     "centre_speed_m_s": 12.313488006591797,
+     "edge_per_ray_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+     ],
+     "edge_m": 0.03,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.775,
+     "centre_speed_m_s": 12.988740921020508,
+     "edge_per_ray_m": [
+      0.035,
+      0.035,
+      0.035,
+      0.03,
+      0.04,
+      0.025,
+      0.035,
+      0.025
+     ],
+     "edge_m": 0.04,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.825,
+     "centre_speed_m_s": 13.40524959564209,
+     "edge_per_ray_m": [
+      0.04,
+      0.035,
+      0.04,
+      0.035,
+      0.045,
+      0.035,
+      0.04,
+      0.03
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 4,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.875,
+     "centre_speed_m_s": 13.882287979125977,
+     "edge_per_ray_m": [
+      0.055,
+      0.035,
+      0.045,
+      0.04,
+      0.055,
+      0.035,
+      0.055,
+      0.045
+     ],
+     "edge_m": 0.055,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.925,
+     "centre_speed_m_s": 13.02894401550293,
+     "edge_per_ray_m": [
+      0.055,
+      0.06,
+      0.055,
+      0.045,
+      0.055,
+      0.045,
+      0.06,
+      0.045
+     ],
+     "edge_m": 0.06,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.975,
+     "centre_speed_m_s": 13.074366569519043,
+     "edge_per_ray_m": [
+      0.055,
+      0.065,
+      0.075,
+      0.045,
+      0.055,
+      0.05,
+      0.055,
+      0.045
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.025,
+     "centre_speed_m_s": 10.891639709472656,
+     "edge_per_ray_m": [
+      0.055,
+      0.06,
+      0.075,
+      0.045,
+      0.065,
+      0.06,
+      0.065,
+      0.05
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.075,
+     "centre_speed_m_s": 8.458098411560059,
+     "edge_per_ray_m": [
+      0.055,
+      0.05,
+      0.06,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.065
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 1,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.125,
+     "centre_speed_m_s": 8.691693305969238,
+     "edge_per_ray_m": [
+      0.055,
+      0.065,
+      0.055,
+      0.06,
+      0.045,
+      0.075,
+      0.08,
+      0.075
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 3,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.175,
+     "centre_speed_m_s": 8.163969039916992,
+     "edge_per_ray_m": [
+      0.065,
+      0.06,
+      0.045,
+      0.06,
+      0.04,
+      0.085,
+      0.075,
+      0.07
+     ],
+     "edge_m": 0.085,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.225,
+     "centre_speed_m_s": 8.508683204650879,
+     "edge_per_ray_m": [
+      0.065,
+      0.065,
+      0.055,
+      0.06,
+      0.065,
+      0.08,
+      0.06,
+      0.07
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.275,
+     "centre_speed_m_s": 6.163489818572998,
+     "edge_per_ray_m": [
+      0.075,
+      0.07,
+      0.065,
+      0.06,
+      0.055,
+      0.08,
+      0.065,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.325,
+     "centre_speed_m_s": 5.765400409698486,
+     "edge_per_ray_m": [
+      0.075,
+      0.08,
+      0.065,
+      0.06,
+      0.055,
+      0.08,
+      0.075,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.375,
+     "centre_speed_m_s": 5.193863868713379,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.08,
+      0.045,
+      0.05,
+      0.07,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.425,
+     "centre_speed_m_s": 4.26940393447876,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.08,
+      0.07,
+      0.05,
+      0.07,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.475,
+     "centre_speed_m_s": 4.655039310455322,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.08,
+      0.07,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.525,
+     "centre_speed_m_s": 5.190279006958008,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.575,
+     "centre_speed_m_s": 5.350356578826904,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.625,
+     "centre_speed_m_s": 4.639279842376709,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.675,
+     "centre_speed_m_s": 4.259761810302734,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.725,
+     "centre_speed_m_s": 3.8147287368774414,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.775,
+     "centre_speed_m_s": 3.7215590476989746,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.825,
+     "centre_speed_m_s": 3.568399667739868,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.875,
+     "centre_speed_m_s": 3.1133389472961426,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.925,
+     "centre_speed_m_s": 2.578803300857544,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.975,
+     "centre_speed_m_s": 1.0074125528335571,
+     "edge_per_ray_m": [
+      0.035,
+      0.045,
+      0.035,
+      0.045,
+      0.035,
+      0.045,
+      0.035,
+      0.045
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    }
+   ]
+  },
+  {
+   "frame": 120,
+   "t_s": 0.6,
+   "h0_m": 0.125,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "finest_cell_m": 0.00390625,
+   "rows": [
+    {
+     "x_m": 0.675,
+     "centre_speed_m_s": null,
+     "edge_per_ray_m": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "edge_m": null,
+     "rays_with_edge": 0,
+     "probes_at_threshold_apart": 7,
+     "nan_probes": 36
+    },
+    {
+     "x_m": 0.725,
+     "centre_speed_m_s": 12.248625755310059,
+     "edge_per_ray_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+     ],
+     "edge_m": 0.03,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.775,
+     "centre_speed_m_s": 13.359292030334473,
+     "edge_per_ray_m": [
+      0.04,
+      0.03,
+      0.04,
+      0.03,
+      0.04,
+      0.025,
+      0.035,
+      0.03
+     ],
+     "edge_m": 0.04,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.825,
+     "centre_speed_m_s": 13.267032623291016,
+     "edge_per_ray_m": [
+      0.04,
+      0.03,
+      0.04,
+      0.035,
+      0.045,
+      0.035,
+      0.04,
+      0.035
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.875,
+     "centre_speed_m_s": 12.043832778930664,
+     "edge_per_ray_m": [
+      0.045,
+      0.04,
+      0.045,
+      0.04,
+      0.045,
+      0.035,
+      0.045,
+      0.035
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.925,
+     "centre_speed_m_s": 12.776719093322754,
+     "edge_per_ray_m": [
+      0.06,
+      0.04,
+      0.05,
+      0.04,
+      0.05,
+      0.04,
+      0.055,
+      0.045
+     ],
+     "edge_m": 0.06,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.975,
+     "centre_speed_m_s": 12.245109558105469,
+     "edge_per_ray_m": [
+      0.06,
+      0.05,
+      0.055,
+      0.05,
+      0.055,
+      0.045,
+      0.065,
+      0.06
+     ],
+     "edge_m": 0.065,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.025,
+     "centre_speed_m_s": 11.183051109313965,
+     "edge_per_ray_m": [
+      0.05,
+      0.06,
+      0.055,
+      0.06,
+      0.075,
+      0.075,
+      0.05,
+      0.065
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.075,
+     "centre_speed_m_s": 9.117379188537598,
+     "edge_per_ray_m": [
+      0.05,
+      0.06,
+      0.065,
+      0.065,
+      0.08,
+      0.085,
+      0.05,
+      0.07
+     ],
+     "edge_m": 0.085,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.125,
+     "centre_speed_m_s": 8.491966247558594,
+     "edge_per_ray_m": [
+      0.055,
+      0.065,
+      0.065,
+      0.065,
+      0.075,
+      0.08,
+      0.055,
+      0.075
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 4,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.175,
+     "centre_speed_m_s": 9.188533782958984,
+     "edge_per_ray_m": [
+      0.065,
+      0.065,
+      0.075,
+      0.06,
+      0.065,
+      0.07,
+      0.075,
+      0.075
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 5,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.225,
+     "centre_speed_m_s": 7.588442802429199,
+     "edge_per_ray_m": [
+      0.055,
+      0.065,
+      0.075,
+      0.07,
+      0.065,
+      0.075,
+      0.09,
+      0.08
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.275,
+     "centre_speed_m_s": 6.682011604309082,
+     "edge_per_ray_m": [
+      0.055,
+      0.07,
+      0.065,
+      0.07,
+      0.065,
+      0.07,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.325,
+     "centre_speed_m_s": 7.049557209014893,
+     "edge_per_ray_m": [
+      0.055,
+      0.07,
+      0.055,
+      0.07,
+      0.065,
+      0.08,
+      0.075,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.375,
+     "centre_speed_m_s": 6.967947959899902,
+     "edge_per_ray_m": [
+      0.065,
+      0.07,
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.425,
+     "centre_speed_m_s": 6.421138286590576,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.475,
+     "centre_speed_m_s": 5.340935707092285,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.525,
+     "centre_speed_m_s": 4.865533351898193,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.575,
+     "centre_speed_m_s": 4.779717922210693,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.625,
+     "centre_speed_m_s": 4.341230392456055,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.675,
+     "centre_speed_m_s": 4.190647125244141,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.725,
+     "centre_speed_m_s": 4.117349147796631,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.775,
+     "centre_speed_m_s": 4.102551460266113,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.825,
+     "centre_speed_m_s": 3.993201971054077,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.875,
+     "centre_speed_m_s": 3.8198719024658203,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.925,
+     "centre_speed_m_s": 3.6870272159576416,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.975,
+     "centre_speed_m_s": 2.8851630687713623,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    }
+   ]
+  },
+  {
+   "frame": 136,
+   "t_s": 0.68,
+   "h0_m": 0.125,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "finest_cell_m": 0.00390625,
+   "rows": [
+    {
+     "x_m": 0.675,
+     "centre_speed_m_s": null,
+     "edge_per_ray_m": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "edge_m": null,
+     "rays_with_edge": 0,
+     "probes_at_threshold_apart": 6,
+     "nan_probes": 36
+    },
+    {
+     "x_m": 0.725,
+     "centre_speed_m_s": 12.291609764099121,
+     "edge_per_ray_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+     ],
+     "edge_m": 0.03,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.775,
+     "centre_speed_m_s": 13.602534294128418,
+     "edge_per_ray_m": [
+      0.04,
+      0.025,
+      0.04,
+      0.025,
+      0.035,
+      0.03,
+      0.04,
+      0.03
+     ],
+     "edge_m": 0.04,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.825,
+     "centre_speed_m_s": 12.857282638549805,
+     "edge_per_ray_m": [
+      0.045,
+      0.025,
+      0.04,
+      0.035,
+      0.04,
+      0.03,
+      0.04,
+      0.035
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.875,
+     "centre_speed_m_s": 13.855857849121094,
+     "edge_per_ray_m": [
+      0.05,
+      0.045,
+      0.05,
+      0.045,
+      0.05,
+      0.03,
+      0.04,
+      0.04
+     ],
+     "edge_m": 0.05,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.925,
+     "centre_speed_m_s": 12.572359085083008,
+     "edge_per_ray_m": [
+      0.055,
+      0.05,
+      0.055,
+      0.05,
+      0.055,
+      0.05,
+      0.06,
+      0.065
+     ],
+     "edge_m": 0.065,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.975,
+     "centre_speed_m_s": 12.259530067443848,
+     "edge_per_ray_m": [
+      0.05,
+      0.05,
+      0.055,
+      0.06,
+      0.05,
+      0.05,
+      0.075,
+      0.065
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.025,
+     "centre_speed_m_s": 12.63033390045166,
+     "edge_per_ray_m": [
+      0.05,
+      0.04,
+      0.06,
+      0.065,
+      0.05,
+      0.07,
+      0.055,
+      0.07
+     ],
+     "edge_m": 0.07,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.075,
+     "centre_speed_m_s": 4.973387241363525,
+     "edge_per_ray_m": [
+      0.055,
+      0.045,
+      0.055,
+      0.07,
+      0.06,
+      0.07,
+      0.055,
+      0.07
+     ],
+     "edge_m": 0.07,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.125,
+     "centre_speed_m_s": 4.811898708343506,
+     "edge_per_ray_m": [
+      0.06,
+      0.06,
+      0.06,
+      0.07,
+      0.08,
+      0.07,
+      0.055,
+      0.075
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 4,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.175,
+     "centre_speed_m_s": 7.2455220222473145,
+     "edge_per_ray_m": [
+      0.06,
+      0.075,
+      0.065,
+      0.065,
+      0.09,
+      0.08,
+      0.05,
+      0.08
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.225,
+     "centre_speed_m_s": 7.371546745300293,
+     "edge_per_ray_m": [
+      0.065,
+      0.075,
+      0.065,
+      0.065,
+      0.08,
+      0.075,
+      0.05,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.275,
+     "centre_speed_m_s": 8.417425155639648,
+     "edge_per_ray_m": [
+      0.075,
+      0.07,
+      0.065,
+      0.07,
+      0.075,
+      0.075,
+      0.075,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.325,
+     "centre_speed_m_s": 6.593868255615234,
+     "edge_per_ray_m": [
+      0.08,
+      0.08,
+      0.075,
+      0.08,
+      0.075,
+      0.08,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.375,
+     "centre_speed_m_s": 5.853560924530029,
+     "edge_per_ray_m": [
+      0.065,
+      0.07,
+      0.065,
+      0.07,
+      0.08,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.425,
+     "centre_speed_m_s": 4.579578876495361,
+     "edge_per_ray_m": [
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.08,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.475,
+     "centre_speed_m_s": 4.231955051422119,
+     "edge_per_ray_m": [
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.08,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.525,
+     "centre_speed_m_s": 3.786041736602783,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.575,
+     "centre_speed_m_s": 4.384494781494141,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.625,
+     "centre_speed_m_s": 4.613591194152832,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.675,
+     "centre_speed_m_s": 4.638470649719238,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.725,
+     "centre_speed_m_s": 4.602719306945801,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.775,
+     "centre_speed_m_s": 4.571012496948242,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.825,
+     "centre_speed_m_s": 4.508531093597412,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.065,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.875,
+     "centre_speed_m_s": 4.374492168426514,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.095,
+      0.135,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.925,
+     "centre_speed_m_s": 4.221816062927246,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.095,
+      0.135,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.975,
+     "centre_speed_m_s": 3.4163568019866943,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    }
+   ]
+  },
+  {
+   "frame": 160,
+   "t_s": 0.8,
+   "h0_m": 0.125,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "finest_cell_m": 0.00390625,
+   "rows": [
+    {
+     "x_m": 0.675,
+     "centre_speed_m_s": null,
+     "edge_per_ray_m": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "edge_m": null,
+     "rays_with_edge": 0,
+     "probes_at_threshold_apart": 7,
+     "nan_probes": 36
+    },
+    {
+     "x_m": 0.725,
+     "centre_speed_m_s": 12.004863739013672,
+     "edge_per_ray_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+     ],
+     "edge_m": 0.03,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.775,
+     "centre_speed_m_s": 13.228113174438477,
+     "edge_per_ray_m": [
+      0.035,
+      0.03,
+      0.04,
+      0.025,
+      0.04,
+      0.025,
+      0.04,
+      0.025
+     ],
+     "edge_m": 0.04,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.825,
+     "centre_speed_m_s": 13.655061721801758,
+     "edge_per_ray_m": [
+      0.05,
+      0.04,
+      0.04,
+      0.035,
+      0.04,
+      0.04,
+      0.04,
+      0.035
+     ],
+     "edge_m": 0.05,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.875,
+     "centre_speed_m_s": 13.482484817504883,
+     "edge_per_ray_m": [
+      0.055,
+      0.035,
+      0.04,
+      0.04,
+      0.055,
+      0.04,
+      0.045,
+      0.035
+     ],
+     "edge_m": 0.055,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.925,
+     "centre_speed_m_s": 12.290552139282227,
+     "edge_per_ray_m": [
+      0.045,
+      0.04,
+      0.05,
+      0.045,
+      0.065,
+      0.045,
+      0.055,
+      0.045
+     ],
+     "edge_m": 0.065,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.975,
+     "centre_speed_m_s": 12.416810989379883,
+     "edge_per_ray_m": [
+      0.055,
+      0.05,
+      0.065,
+      0.045,
+      0.065,
+      0.05,
+      0.055,
+      0.065
+     ],
+     "edge_m": 0.065,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 6,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.025,
+     "centre_speed_m_s": 12.039340019226074,
+     "edge_per_ray_m": [
+      0.06,
+      0.05,
+      0.055,
+      0.065,
+      0.055,
+      0.08,
+      0.055,
+      0.07
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 2,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.075,
+     "centre_speed_m_s": 12.018572807312012,
+     "edge_per_ray_m": [
+      0.06,
+      0.075,
+      0.065,
+      0.065,
+      0.05,
+      0.075,
+      0.055,
+      0.075
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.125,
+     "centre_speed_m_s": 9.849884986877441,
+     "edge_per_ray_m": [
+      0.065,
+      0.08,
+      0.065,
+      0.05,
+      0.055,
+      0.07,
+      0.055,
+      0.07
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.175,
+     "centre_speed_m_s": 7.392214298248291,
+     "edge_per_ray_m": [
+      0.075,
+      0.075,
+      0.09,
+      0.07,
+      0.065,
+      0.07,
+      0.045,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.225,
+     "centre_speed_m_s": 7.413060665130615,
+     "edge_per_ray_m": [
+      0.065,
+      0.075,
+      0.09,
+      0.08,
+      0.075,
+      0.065,
+      0.045,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.275,
+     "centre_speed_m_s": 6.783092021942139,
+     "edge_per_ray_m": [
+      0.055,
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.06,
+      0.065,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.325,
+     "centre_speed_m_s": 6.368485450744629,
+     "edge_per_ray_m": [
+      0.065,
+      0.08,
+      0.065,
+      0.08,
+      0.09,
+      0.07,
+      0.08,
+      0.08
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.375,
+     "centre_speed_m_s": 5.17507791519165,
+     "edge_per_ray_m": [
+      0.065,
+      0.07,
+      0.065,
+      0.09,
+      0.095,
+      0.07,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.425,
+     "centre_speed_m_s": 4.857602119445801,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.475,
+     "centre_speed_m_s": 3.78739070892334,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.08,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.525,
+     "centre_speed_m_s": 3.1146321296691895,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.575,
+     "centre_speed_m_s": 3.5629377365112305,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.625,
+     "centre_speed_m_s": 3.8524234294891357,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.675,
+     "centre_speed_m_s": 3.913663625717163,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.725,
+     "centre_speed_m_s": 3.8565027713775635,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.775,
+     "centre_speed_m_s": 3.800957679748535,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.825,
+     "centre_speed_m_s": 3.726261854171753,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.875,
+     "centre_speed_m_s": 3.7172014713287354,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.065,
+      0.09,
+      0.065,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.925,
+     "centre_speed_m_s": 3.7020883560180664,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.065,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.975,
+     "centre_speed_m_s": 3.30692720413208,
+     "edge_per_ray_m": [
+      0.095,
+      0.135,
+      0.095,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    }
+   ]
+  },
+  {
+   "frame": 196,
+   "t_s": 0.98,
+   "h0_m": 0.125,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "finest_cell_m": 0.00390625,
+   "rows": [
+    {
+     "x_m": 0.675,
+     "centre_speed_m_s": null,
+     "edge_per_ray_m": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "edge_m": null,
+     "rays_with_edge": 0,
+     "probes_at_threshold_apart": 7,
+     "nan_probes": 36
+    },
+    {
+     "x_m": 0.725,
+     "centre_speed_m_s": 12.374387741088867,
+     "edge_per_ray_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.035
+     ],
+     "edge_m": 0.035,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.775,
+     "centre_speed_m_s": 13.003744125366211,
+     "edge_per_ray_m": [
+      0.035,
+      0.025,
+      0.04,
+      0.025,
+      0.035,
+      0.03,
+      0.035,
+      0.03
+     ],
+     "edge_m": 0.04,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.825,
+     "centre_speed_m_s": 13.10228443145752,
+     "edge_per_ray_m": [
+      0.04,
+      0.035,
+      0.04,
+      0.03,
+      0.045,
+      0.03,
+      0.045,
+      0.035
+     ],
+     "edge_m": 0.045,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.875,
+     "centre_speed_m_s": 13.517189979553223,
+     "edge_per_ray_m": [
+      0.05,
+      0.05,
+      0.05,
+      0.045,
+      0.055,
+      0.045,
+      0.055,
+      0.04
+     ],
+     "edge_m": 0.055,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.925,
+     "centre_speed_m_s": 12.941282272338867,
+     "edge_per_ray_m": [
+      0.05,
+      0.05,
+      0.055,
+      0.045,
+      0.06,
+      0.05,
+      0.055,
+      0.045
+     ],
+     "edge_m": 0.06,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 0.975,
+     "centre_speed_m_s": 12.635807991027832,
+     "edge_per_ray_m": [
+      0.06,
+      0.045,
+      0.07,
+      0.05,
+      0.07,
+      0.06,
+      0.065,
+      0.045
+     ],
+     "edge_m": 0.07,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.025,
+     "centre_speed_m_s": 11.364020347595215,
+     "edge_per_ray_m": [
+      0.06,
+      0.06,
+      0.065,
+      0.075,
+      0.06,
+      0.05,
+      0.055,
+      0.06
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.075,
+     "centre_speed_m_s": 6.863352298736572,
+     "edge_per_ray_m": [
+      0.075,
+      0.07,
+      0.055,
+      0.07,
+      0.065,
+      0.065,
+      0.055,
+      0.06
+     ],
+     "edge_m": 0.075,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.125,
+     "centre_speed_m_s": 5.3954548835754395,
+     "edge_per_ray_m": [
+      0.08,
+      0.08,
+      0.05,
+      0.07,
+      0.075,
+      0.065,
+      0.04,
+      0.06
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.175,
+     "centre_speed_m_s": 7.319413185119629,
+     "edge_per_ray_m": [
+      0.08,
+      0.085,
+      0.04,
+      0.065,
+      0.08,
+      0.075,
+      0.045,
+      0.05
+     ],
+     "edge_m": 0.085,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.225,
+     "centre_speed_m_s": 7.780857086181641,
+     "edge_per_ray_m": [
+      0.075,
+      0.085,
+      0.05,
+      0.08,
+      0.09,
+      0.075,
+      0.04,
+      0.08
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.275,
+     "centre_speed_m_s": 6.557211399078369,
+     "edge_per_ray_m": [
+      0.065,
+      0.08,
+      0.065,
+      0.08,
+      0.08,
+      0.08,
+      0.04,
+      0.08
+     ],
+     "edge_m": 0.08,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.325,
+     "centre_speed_m_s": 6.67701530456543,
+     "edge_per_ray_m": [
+      0.075,
+      0.08,
+      0.075,
+      0.08,
+      0.09,
+      0.08,
+      0.05,
+      0.08
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.375,
+     "centre_speed_m_s": 4.782351493835449,
+     "edge_per_ray_m": [
+      0.08,
+      0.09,
+      0.08,
+      0.09,
+      0.09,
+      0.07,
+      0.05,
+      0.09
+     ],
+     "edge_m": 0.09,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.425,
+     "centre_speed_m_s": 4.468690872192383,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.08,
+      0.09,
+      0.09,
+      0.07,
+      0.05,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.475,
+     "centre_speed_m_s": 4.924829006195068,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.08,
+      0.1,
+      0.08,
+      0.07,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.1,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.525,
+     "centre_speed_m_s": 4.990627765655518,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.08,
+      0.07,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.575,
+     "centre_speed_m_s": 5.217206954956055,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.08,
+      0.09,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.095,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.625,
+     "centre_speed_m_s": 5.0008649826049805,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.115,
+      0.095,
+      0.115,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.115,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.675,
+     "centre_speed_m_s": 4.754466533660889,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.115,
+      0.095,
+      0.115,
+      0.065,
+      0.09
+     ],
+     "edge_m": 0.115,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.725,
+     "centre_speed_m_s": 4.108883857727051,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.115,
+      0.095,
+      0.115,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.115,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.775,
+     "centre_speed_m_s": 3.842851161956787,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.09
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.825,
+     "centre_speed_m_s": 3.551229238510132,
+     "edge_per_ray_m": [
+      0.065,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.875,
+     "centre_speed_m_s": 3.410156488418579,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.925,
+     "centre_speed_m_s": 3.322366714477539,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.065,
+      0.135,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    },
+    {
+     "x_m": 1.975,
+     "centre_speed_m_s": 2.8466179370880127,
+     "edge_per_ray_m": [
+      0.095,
+      0.09,
+      0.065,
+      0.09,
+      0.095,
+      0.09,
+      0.095,
+      0.135
+     ],
+     "edge_m": 0.135,
+     "rays_with_edge": 8,
+     "probes_at_threshold_apart": 0,
+     "nan_probes": 0
+    }
+   ]
+  }
+ ],
+ "rig": {
+  "shift_m": 0.2,
+  "outlet_x_m": 0.875,
+  "x_m": [
+   0.875,
+   0.925,
+   0.975,
+   1.025,
+   1.075,
+   1.125,
+   1.175,
+   1.225,
+   1.275,
+   1.325,
+   1.375,
+   1.425,
+   1.475,
+   1.525,
+   1.575,
+   1.625,
+   1.675,
+   1.725,
+   1.775,
+   1.825,
+   1.875,
+   1.925,
+   1.975,
+   2.025,
+   2.075,
+   2.125,
+   2.175
+  ],
+  "edge_radius_m": [
+   null,
+   0.035,
+   0.04,
+   0.05,
+   0.055,
+   0.065,
+   0.075,
+   0.08,
+   0.085,
+   0.08,
+   0.09,
+   0.09,
+   0.09,
+   0.09,
+   0.095,
+   0.095,
+   0.1,
+   0.095,
+   0.095,
+   0.115,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135,
+   0.135
+  ],
+  "keep_out_margin_m": 0.05,
+  "note": "the rig's plume is the same jet moved shift_m along its axis (R29 (a)): the curve at x + shift_m; the dryer's arm's keep-out is edge_radius_m + keep_out_margin_m at the link's x (pose_dryer_arm.PlumeEdge), held constant beyond the last station, no rule upstream of the outlet"
+ }
+}

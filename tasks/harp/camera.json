@@ -1,0 +1,17 @@
+{
+  "preset": "room",
+  "source": "harp/render_harp.py (KEYS_ROOM)",
+  "frame_count": 345,
+  "fps": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "sensor_width_mm": 36,
+  "keys": [
+    {"t": 0.0, "eye": [-3.0, 2.42, 0.42], "target": [0.0, 0.47, 0.17], "lens": 32, "fstop": 5.6, "focus_at": [0.0, 0.45, 0.2]},
+    {"t": 3.0, "eye": [-2.62, 2.14, 0.44], "target": [0.0, 0.46, 0.18], "lens": 35, "fstop": 5.6, "focus_at": [0.0, 0.45, 0.2]},
+    {"t": 5.4, "eye": [-0.9, 0.93, 0.4], "target": [0.0, 0.33, 0.27], "lens": 60, "fstop": 6.3, "focus_at": [-0.07, 0.33, 0.27]},
+    {"t": 12.0, "eye": [-0.86, 0.97, 0.385], "target": [0.0, 0.33, 0.27], "lens": 62, "fstop": 6.3, "focus_at": [-0.07, 0.33, 0.27]}
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Induce a physical schema"
+  short_description: "Derive reusable lessons and limits from Event records"
+  default_prompt: "Use $induce-physical-schema to derive reusable physical experience from the supplied Event logs, preserving evidence and uncertainty."

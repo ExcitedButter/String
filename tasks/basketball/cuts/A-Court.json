@@ -1,0 +1,63 @@
+{
+  "fps": 50,
+  "frames": 2307,
+  "chapters": [
+    {
+      "name": "胯下接急停跳投",
+      "file": "G1-Between-Pullup.mp4",
+      "start": 0,
+      "frames": 234,
+      "sha256": "956a399d99b36b7a3947d40102a278bc57a5065f73856ff26c43ca517b13a317"
+    },
+    {
+      "name": "变向接顺步上篮",
+      "file": "G1-Crossover-Layup.mp4",
+      "start": 234,
+      "frames": 291,
+      "sha256": "15889de66c1b16e89240bbef2b1e54cc7c78eb9bcf6934805ae5bebe0218b793"
+    },
+    {
+      "name": "体前接胯下",
+      "file": "02-G1-Change.mp4",
+      "start": 525,
+      "frames": 164,
+      "sha256": "49ce23d3c2f2d8a2c4903edf7dbca98c79033de0ddd9fcfcdd1c5f3176e824fa"
+    },
+    {
+      "name": "跑动换手接跳投",
+      "file": "04-G1-Chain.mp4",
+      "start": 689,
+      "frames": 476,
+      "sha256": "a9f58231df5315a2fadf46ebefb0a5904f8f50af3acd1903a12652236f10ac36"
+    },
+    {
+      "name": "跑动运球",
+      "file": "G1-Dribble.mp4",
+      "start": 1165,
+      "frames": 259,
+      "sha256": "9e1133ae89644f39aa8727145bc1b7ffeae2830cbad39e97826f709eb3f54f4d"
+    },
+    {
+      "name": "体前变向",
+      "file": "G1-Crossover.mp4",
+      "start": 1424,
+      "frames": 264,
+      "sha256": "c2cdcf77adb9377e2924efeec77027e148fc61bda9b567d354b9e4e6d366ce5f"
+    },
+    {
+      "name": "胯下运球",
+      "file": "G1-Between.mp4",
+      "start": 1688,
+      "frames": 259,
+      "sha256": "5fce8ee1b1ab815da4abfd6b7f87344534943d0c8bb9fc2440c0692a2f50d7e3"
+    },
+    {
+      "name": "急停跳投",
+      "file": "G1-Shot.mp4",
+      "start": 1947,
+      "frames": 360,
+      "sha256": "d1586ab1ea008cb5a03745cd19cdbad1650953efdf20714eee7e189275b45f41"
+    }
+  ],
+  "sha256": "efcc89d3e1a6461520c846b9706b5b43b62d5f08793defb40eddddb3a0a975c5"
+}

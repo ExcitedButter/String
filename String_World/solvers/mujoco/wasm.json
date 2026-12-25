@@ -1,0 +1,10 @@
+{
+  "version": "3.7.0",
+  "tarball": "https://registry.npmjs.org/@mujoco/mujoco/-/mujoco-3.7.0.tgz",
+  "integrity": "sha512-pXay5KfZGUYeUQYPqdtS96eJYr8w31fkuXpcq1nKcql0b2Hr9tywEvDekJbnCNufv//GVAuCFblnYcJQUfGyHw==",
+  "files": {
+    "package.json": "81dbe9faf9a9ea569f34ee8f8bf9402efd7c2eff5f1dd9f2fc0f2ebbfe3b7bd7",
+    "mujoco.js": "2f173521a2d415a416126892a16a8b557b62bb9390386a3ad0ae7f09da25336e",
+    "mujoco.wasm": "328208582acb65aad91c1ca2edfdc81d5b991a2db1bc9f2cbfeacfe9bc2d9a8a"
+  }
+}

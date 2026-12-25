@@ -1,0 +1,380 @@
+[
+  {
+    "case": "rope",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.68412685394287,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"rope\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/rope-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "rope",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.84552597999573,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"rope\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/rope-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "cloth",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 36.11962962150574,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"cloth\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/cloth-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "cloth",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.15048313140869,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"cloth\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/cloth-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "shuffle",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 90.35904240608215,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"shuffle\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/shuffle-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "shuffle",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 89.3761076927185,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"shuffle\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/shuffle-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "bread",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 96.96865940093994,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"bread\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/bread-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "bread",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 97.96193981170654,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"bread\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/bread-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "pipette",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.6591272354126,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"pipette\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/pipette-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "pipette",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.11549210548401,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"pipette\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/pipette-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "shoelace",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.542492151260376,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"shoelace\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/shoelace-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "shoelace",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 37.54358434677124,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"shoelace\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/shoelace-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "box",
+    "camera": "original",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 20.303595542907715,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"box\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"original\",\n  \"output\": \"/output/box-original-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  },
+  {
+    "case": "box",
+    "camera": "custom",
+    "passed": true,
+    "returncode": 0,
+    "decode_returncode": 0,
+    "metadata": {
+      "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+      "codec": "h264",
+      "pix_fmt": "yuv420p(progressive)",
+      "fps": 30.0,
+      "source_size": [
+        320,
+        180
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "rotate": 0,
+      "duration": 30.0
+    },
+    "renderer_sha256": "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0",
+    "elapsed_s": 46.98129057884216,
+    "original_sources_hidden": true,
+    "stdout": "Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n{\n  \"case\": \"box\",\n  \"frames\": 900,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/box-custom-full.mp4\",\n  \"renderer_sha256\": \"eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0\"\n}\n"
+  }
+]

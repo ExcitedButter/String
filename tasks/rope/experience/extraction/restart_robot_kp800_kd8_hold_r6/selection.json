@@ -1,0 +1,43 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 19,
+      "evidence": [
+        {
+          "channel": "right_robot__normal_N",
+          "end_index": 19,
+          "start_index": 0
+        },
+        {
+          "channel": "right_robot__force_z_N",
+          "end_index": 19,
+          "start_index": 0
+        },
+        {
+          "channel": "nodeLast_z_m",
+          "end_index": 19,
+          "start_index": 0
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 19,
+          "start_index": 0
+        }
+      ],
+      "observation": "The complete half-second hold records changing native rope contact loads and material endpoint motion under the declared servo gains.",
+      "participants": [
+        "left_robot",
+        "right_robot",
+        "rope",
+        "table",
+        "system"
+      ],
+      "start_index": 0,
+      "title": "Recorded rope response during a fixed-target servo hold",
+      "why_record": "Compare the actual material and support response from the same checkpoint instead of assuming a larger damping value improves retention.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

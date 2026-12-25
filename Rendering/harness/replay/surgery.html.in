@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surgery · String World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#15292b;font:15px/1.45 system-ui,sans-serif}
+main{width:min(1380px,96%);margin:18px auto 24px}header,nav,.row,.playback,.numbers{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:2px 0 14px}.brand,small,output,.kicker,strong,th,td{font-variant-numeric:tabular-nums}
+.brand,.kicker{font:600 11px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#277163}.brand{display:flex;align-items:center;gap:9px}
+.brand b{font:700 13px/1.5 ui-monospace,monospace;background:#164a45;color:white;padding:4px 8px;border-radius:5px}
+h1{font-size:clamp(22px,2vw,28px);letter-spacing:-.6px;margin:7px 0 0;font-weight:620;line-height:1.18}
+h2{font-size:19px;font-weight:570;line-height:1.22;margin:7px 0 13px}
+a{color:#116559;text-underline-offset:3px}button,select,input{font:inherit;color:inherit;accent-color:#086958;cursor:pointer}
+button,select{background:white;border:1px solid #c7d5d0;border-radius:8px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:520}
+button:hover,button:focus-visible,select:focus-visible{border-color:#106457}button[aria-pressed=true],#play{background:#154c46;color:white;border-color:#154c46}
+button:disabled{opacity:.45}#play{min-width:82px}select{width:100%;text-overflow:ellipsis}
+.display{display:grid;grid-template-columns:minmax(0,1fr) minmax(266px,25%);border:1px solid #cad7d1;border-radius:14px;background:white;overflow:hidden}
+.stage{position:relative;min-width:0;min-height:min(50vw,620px);background:#e0e8e7}
+#view{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+.chip{position:absolute;left:14px;top:14px;font:12px ui-monospace,monospace;color:#163331;background:rgba(255,255,255,.85);padding:7px 10px;border-radius:5px;pointer-events:none}
+aside{min-width:0;padding:19px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#status{margin:0;font-size:13px;color:#526c69}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #e2e9e4}
+th{font-weight:520;color:#576d69}td:first-child,th:first-child{text-align:left;padding-left:0}
+td{font-family:ui-monospace,monospace}.numbers{display:grid;grid-template-columns:1fr 1fr}.numbers strong{display:block;font-size:20px;font-weight:590}
+.numbers small{display:block;color:#57706d}#trace{display:block;width:100%;height:75px;cursor:crosshair}
+.playback{padding:14px 0}.playback select{width:auto}.playback output{min-width:112px;text-align:right;font:14px ui-monospace,monospace}
+#scrub{flex:1;min-width:112px;margin:0;height:34px}small,.legend{color:#56716b;font-size:12px}.legend{margin:0 0 4px}
+footer{border-top:1px solid #dae2dd;padding-top:12px;color:#4e6763;font-size:13px}
+@media(max-width:800px){
+ main{margin-top:10px;display:flex;flex-direction:column}.display{display:contents}.stage{order:1;height:clamp(260px,84vw,470px)}
+ nav,.playback{gap:5px}button,select{padding:8px 10px}aside{padding:13px;gap:11px}
+ #scrub{order:-1;min-width:100%}.playback output{margin-left:auto;min-width:85px;font-size:12px}
+ #play{min-width:64px}header{gap:12px}.kicker{font-size:10px}h2{margin-top:3px;margin-bottom:8px}
+ .stage{overflow:hidden;border-radius:12px}.playback{order:2;padding:8px 0 14px}
+ aside{order:3;background:white;border-radius:12px;border:1px solid #cad7d1}
+ footer{order:4;margin-top:12px}
+}
+</style>
+<main>
+<header>
+  <div><div class="brand"><b>Surgery</b> String World &nbsp; / &nbsp; Recorded motion</div>
+  <h1>Three grippers and a flexible strand</h1></div>
+  <nav aria-label="Camera"><button id="detail" aria-pressed="true">Close-up</button><button id="stage" aria-pressed="false">Workcell</button><button id="orbit" aria-pressed="false">Orbit</button><button id="reset">Reset view</button></nav>
+</header>
+<div class="display">
+  <section class="stage"><canvas id="view" tabindex="0" aria-label="Recorded three-dimensional motion"></canvas>
+    <div class="chip" id="frame">Reading motion…</div>
+  </section>
+  <aside>
+    <div><div class="kicker">Chapter</div><h2 id="where">Dry fixture</h2>
+    <select id="chapters" aria-label="Jump to an event"></select></div>
+    <div><div class="kicker">Grip force &nbsp; / &nbsp; mN</div>
+    <table><thead><tr><th>Body</th><th>Left</th><th>Right</th><th>Aux</th></tr></thead><tbody id="forces"></tbody></table></div>
+    <div class="numbers"><div><small>Gap · mm</small><strong id="gap">—</strong></div>
+    <div><small>Peak tension · mN</small><strong id="peak">—</strong></div></div>
+    <div><p class="legend">Peak tension by frame · click to seek</p><canvas id="trace"></canvas></div>
+    <p id="status" role="status">Unpacking the verified capture locally…</p>
+  </aside>
+</div>
+<div class="playback">
+  <button id="previous" aria-label="Previous frame">−1</button><button id="play" disabled>Play</button><button id="next" aria-label="Next frame">+1</button>
+  <select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2.5">2.5×</option><option value="8">8×</option></select>
+  <input id="scrub" aria-label="Frame" type="range" min="0" max="15283" step="1" value="12839">
+  <output id="clock">00:00.00</output>
+</div>
+<footer class="row"><span>24 fps · Simulated dry contact · Drag to orbit, scroll to zoom, use arrow keys to step.</span>
+<a href="https://excitedbutter.github.io/STRING_web/real-world.html?lang=en&amp;group=science#reel-b12" target="_blank" rel="noopener">Compare with the film ↗</a></footer>
+</main>
+<script>
+/* MESH_VIEW */
+</script>
+<script>
+"use strict";
+const meta = /* SCENE */;
+const encoded = /* DATA */;
+const el = id => document.getElementById(id);
+const write = (id,text) => el(id).textContent=text;
+async function load() {
+  const bytes=Uint8Array.from(atob(encoded),v=>v.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const raw = await new Response(stream).arrayBuffer();
+  if (raw.byteLength!==meta.bytes) throw Error("Truncated recording");
+  if (window.crypto?.subtle) {
+    const digest=await crypto.subtle.digest("SHA-256",raw);
+    const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
+    if (hex!==meta.traceHash) throw Error("The recording has changed");
+  }
+  const read=([start,n,type])=>new ({i2:Int16Array,i4:Int32Array,u2:Uint16Array,f4:Float32Array}[type])(raw,start,n);
+  const a=Object.fromEntries(Object.entries(meta.arrays).map(([k,v])=>[k,read(v)]));
+  for (let i=meta.stride;i<a.xyz.length;i++) a.xyz[i]+=a.xyz[i-meta.stride];
+  const view=new MeshView(el("view")), hands=Array.from({length:3},()=>({}));
+  for (const [arm,part,material,scale,p,t] of meta.shapes) {
+    const obj=view.mesh(Float32Array.from(read(p),v=>v/scale),read(t),material.slice(1,4),material[4],material[5]);
+    if (arm>=0) (hands[arm][part] ??=[]).push(obj);
+  }
+  const xyz=new Float32Array(meta.stride);
+  const strand=view.tube(meta.nr,.158,[.001,.135,.112],.13);
+  const arc=view.tube(meta.nd,a.wire,[.69,.419,.163],.82);
+  const web=xyz.subarray(meta.nr*3,(meta.nr+meta.ns)*3);
+  const insert=view.mesh(web,a.tri,[.55,.31,.246],.01,.72,true);
+  function pose(frame) {
+    for (let i=0;i<meta.stride;i++) xyz[i]=a.xyz[frame*meta.stride+i]/meta.qscale;
+    insert.update(web);
+    strand.path(xyz.subarray(0,meta.nr*3));
+    arc.path(xyz.subarray((meta.nr+meta.ns)*3));
+    const xf=a.xf;
+    hands.forEach((parts,j)=>{
+      const base=(3*frame+j)*meta.width;
+      function set(name,t,r,angle=0,offset=0) {
+        const origin=Array.from(xf.subarray(base+t,base+t+3));
+        const rotation=Array.from(xf.subarray(base+r,base+r+9));
+        const c=Math.cos(angle),s=Math.sin(angle);
+        for (let k=0;k<3;k++) {
+          origin[k]+=xf[base+4+3*k]*offset;
+          const u=rotation[3*k],v=rotation[3*k+1];
+          rotation[3*k]=c*u+s*v;
+          rotation[3*k+1]=c*v-s*u;
+        }
+        for (const obj of parts[name]) Object.assign(obj,{origin,rotation});
+      }
+      set("carrier",13,3); set("cannula",16,55);
+      set("upper",19,28); set("lower",22,37); set("drive",25,46);
+      const distance=xf[base+12]/2+a.props[8*j+1];
+      const angle=Math.atan2(distance-.346,j===2?15.5:12.45);
+      for (let i=0;i<2;i++) {
+        const sign=1-2*i;
+        set("finger"+i,13,3,-sign*angle);
+        set("pad"+i,0,3,0,sign*distance);
+      }
+    });
+  }
+  controls(view,a,pose);
+}
+load().catch(error=>{write("status",error.message);write("frame","Preview unavailable");console.error(error)});
+function controls(view,a,pose) {
+  const end=meta.frames-1, scrub=el("scrub"), canvas=el("view");
+  const modes=["detail","stage","orbit"], trace=el("trace");
+  let frame=12839, mode="detail", zoom=1, yaw=.42, elevation=.67;
+  let playing=false, start=0, first=frame, last=-1, tick=0;
+  const strengths=[];
+  for (const body of ["Strand","Insert","Arc"]) {
+    const row=el("forces").insertRow();
+    row.insertCell().textContent=body;
+    for (let j=0;j<3;j++) strengths.push(row.insertCell());
+  }
+  meta.chapters.forEach(([f,zh,en])=>el("chapters").add(new Option("F"+f+" · "+en,f)));
+  const maxForce=Array.from({length:meta.frames},(_,i)=>a.telemetry[12*i+11]);
+  const peak=Math.max(...maxForce);
+  function plot() {
+    const w=trace.width=Math.round(trace.clientWidth*2),h=trace.height=150;
+    const ctx=trace.getContext("2d");
+    ctx.fillStyle="#ecf2ef";ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="#277763";ctx.lineWidth=2;
+    ctx.beginPath();
+    for (let x=0;x<w;x++) {
+      let high=0;
+      for (let k=Math.floor(x*meta.frames/w);k<(x+1)*meta.frames/w;k++)
+        high=Math.max(high,maxForce[k]);
+      ctx.lineTo(x,h-5-(h-12)*high/peak);
+    }
+    ctx.stroke();
+    ctx.fillStyle="#c05532";ctx.fillRect(frame*(w-4)/end,0,4,h);
+  }
+  function camera() {
+    if (mode==="orbit") {
+      const r=105*Math.cos(elevation);
+      return {eye:[r*Math.sin(yaw),-r*Math.cos(yaw),10+105*Math.sin(elevation)],
+              target:[0,0,10],width:68/zoom};
+    }
+    const v=a[mode],i=frame*18;
+    return {eye:v.subarray(i,i+3),up:[v[i+4],v[i+7],v[i+10]],target:v.subarray(i+15,i+18),
+            width:v[i+13]/zoom,near:mode==="stage"?10:.5};
+  }
+  function draw() {
+    // The two film cameras have square gates. Preserve them in a wide canvas.
+    const c=camera();
+    c.width*=Math.max(1,canvas.clientWidth/canvas.clientHeight);
+    view.draw(c);
+  }
+  function show(f) {
+    frame=Math.max(0,Math.min(end,Math.round(f)));
+    if (last===frame) return;
+    last=frame;
+    pose(frame); draw(); plot();
+    scrub.value=String(frame);
+    const seconds=frame/meta.fps;
+    write("frame","F"+String(frame).padStart(5,"0")+" / "+end);
+    write("clock",String(Math.floor(seconds/60)).padStart(2,"0")+":"+(seconds%60).toFixed(2).padStart(5,"0"));
+    const j=meta.chapters.findLastIndex(c=>c[0]<=frame);
+    el("chapters").selectedIndex=j;
+    write("where",meta.chapters[j][2]);
+    el("where").title=meta.chapters[j][1];
+    const off=frame*12;
+    strengths.forEach((cell,i)=>{
+      const value=a.telemetry[off+i];
+      cell.textContent=value.toFixed(2);
+      cell.style.color=value<.005?"#81928c":"#075d51";
+    });
+    write("gap",a.telemetry[off+10].toFixed(3));
+    write("peak",maxForce[frame].toFixed(3));
+  }
+  function pause() {playing=false;cancelAnimationFrame(tick);write("play","Play")}
+  function seek(f) {pause();show(f)}
+  function advance(t) {
+    if (!playing) return;
+    show(first+Math.floor((t-start)*meta.fps*Number(el("speed").value)/1000));
+    if (frame>=end) pause(); else tick=requestAnimationFrame(advance);
+  }
+  function toggle() {
+    if (playing) return pause();
+    if (frame===end) show(0);
+    playing=true; write("play","Pause"); first=frame;start=performance.now();
+    tick=requestAnimationFrame(advance);
+  }
+  function select(value) {
+    mode=value;zoom=1;yaw=.42;elevation=.67;
+    modes.forEach(key=>el(key).setAttribute("aria-pressed",String(key===value)));
+    draw();
+  }
+  modes.forEach(key=>el(key).onclick=()=>select(key));
+  el("reset").onclick=()=>select("detail");
+  el("play").onclick=toggle;
+  el("previous").onclick=()=>seek(frame-1);
+  el("next").onclick=()=>seek(frame+1);
+  el("speed").onchange=()=>{start=performance.now();first=frame};
+  el("chapters").onchange=e=>seek(+e.target.value);
+  scrub.oninput=()=>seek(+scrub.value);
+  trace.onclick=e=>seek(e.offsetX/trace.clientWidth*end);
+  document.addEventListener("keydown",e=>{
+    if (e.target.matches("select,input")) return;
+    if (e.key==="ArrowLeft"||e.key==="ArrowRight") {
+      e.preventDefault();seek(frame+(e.key==="ArrowRight"?1:-1));
+    } else if (e.code==="Space"&&!e.target.matches("button")) {e.preventDefault();toggle()}
+  });
+  let drag=null;
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];
+  };
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.onpointermove=e=>{
+    if (!drag||!canvas.hasPointerCapture(e.pointerId)) return;
+    if (mode!=="orbit") select("orbit");
+    yaw-=(e.clientX-drag[0])*.009;
+    elevation=Math.max(-1.52,Math.min(1.52,elevation+(e.clientY-drag[1])*.009));
+    drag=[e.clientX,e.clientY];draw();
+  };
+  canvas.addEventListener("wheel",e=>{
+    e.preventDefault();zoom=Math.max(.3,Math.min(6,zoom*Math.exp(-e.deltaY*.001)));draw();
+  },{passive:false});
+  new ResizeObserver(()=>{draw();plot()}).observe(canvas);
+  el("play").disabled=false;
+  write("status","15,284 frames · 988 nodes · 243 parts");
+  const hash=/^#f=(\d+)$/.exec(location.hash);
+  show(hash?Number(hash[1]):frame);
+}
+</script>
+</html>

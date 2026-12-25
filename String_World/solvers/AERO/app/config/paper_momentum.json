@@ -1,0 +1,146 @@
+{
+ "simulation": {
+  "dt": 0.02,
+  "frames": 60,
+  "gravity": [
+   0,
+   0,
+   0
+  ],
+  "output_dir": "output/paper_momentum",
+  "save_bgeo": true,
+  "save_every": 1
+ },
+ "materials": {
+  "pig": {
+   "model": "SNH",
+   "E": 1000000.0,
+   "nu": 0.3,
+   "density": 1000.0,
+   "snh_lambda_reparam": true
+  }
+ },
+ "bodies": [
+  {
+   "name": "pig_a",
+   "type": "tet",
+   "file": "paper_assets/pig.mesh",
+   "material": "pig",
+   "move_to_origin": true,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -0.15
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    2.5
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": false
+  },
+  {
+   "name": "pig_b",
+   "type": "tet",
+   "file": "paper_assets/pig.mesh",
+   "material": "pig",
+   "move_to_origin": true,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0.15
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": false
+  }
+ ],
+ "colliders": [],
+ "planes": [],
+ "contact": {
+  "enable": true,
+  "d_hat": 0.001,
+  "epsilon": 0.001,
+  "K_min": 6,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 0
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "auto",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  },
+  "drop_parallel_edge_pairs": false
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12,
+   "batched": true
+  },
+  "early_accept_velocity_tol": 0.0,
+  "increment_velocity_tol": 0.0
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 0.0001,
+  "max_iters": 2000,
+  "check_interval": 8,
+  "graph": true,
+  "fused": true,
+  "fused_max_rows": 65536
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true,
+  "debug_check_penetration": false
+ }
+}

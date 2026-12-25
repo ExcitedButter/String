@@ -1,0 +1,40 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "gap_objective_before",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "gap_objective_after",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "orientation_margin",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "violating_features",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The proposed geometry reduces the gap objective but retains13 native clearance violations and a negative orientation margin.",
+      "participants": [
+        "cards",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Reduced static gap objective with invalid clearance and orientation",
+      "why_record": "Prevent a local optimizer improvement from being mislabeled a usable grasp or physical success.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

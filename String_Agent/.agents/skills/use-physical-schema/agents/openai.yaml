@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apply a physical schema"
+  short_description: "Assess a schema and choose the next observation or action"
+  default_prompt: "Use $use-physical-schema to assess relevant experience against the current task and propose the next observation or action."

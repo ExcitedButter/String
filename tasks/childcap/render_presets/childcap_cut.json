@@ -1,0 +1,64 @@
+{
+ "camera": {
+  "pass": 2,
+  "pos_add": [
+   0,
+   0,
+   -160
+  ]
+ },
+ "n_passes": 3,
+ "smooth": [
+  [
+   "^/bottle$",
+   50.0
+  ]
+ ],
+ "materials": [
+  [
+   "^/(bottle|neck)$",
+   {
+    "name": "Amber PET bottle",
+    "rgba": [
+     0.42,
+     0.17,
+     0.035
+    ],
+    "rough": 0.22,
+    "coat": 0.3
+   }
+  ],
+  [
+   "^/outer$",
+   {
+    "name": "White child-proof cap",
+    "rgba": [
+     0.86,
+     0.86,
+     0.84
+    ],
+    "rough": 0.42
+   }
+  ],
+  [
+   "^/inner$",
+   {
+    "name": "Light grey inner cap",
+    "rgba": [
+     0.62,
+     0.63,
+     0.64
+    ],
+    "rough": 0.5
+   }
+  ]
+ ],
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "cutaway": {
+  "dz": -160
+ }
+}

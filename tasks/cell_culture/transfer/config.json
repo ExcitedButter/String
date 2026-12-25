@@ -1,0 +1,157 @@
+{
+  "task_id": "cell_culture",
+  "variant": "transfer",
+  "schema_version": 1,
+  "status": "scene_candidate_not_calibrated",
+  "scope": "hood interior only; exclude adjacent bench and outside instruments",
+  "coordinate_frame": "x right, y toward hood back wall, z up; tabletop z=0",
+  "length_unit": "m",
+  "scale": {
+    "status": "assumed_not_measured",
+    "anchor": "Heathrow HS29022D catalog width 0.174 m",
+    "nominal_rack_width_m": 0.174,
+    "note": "Bag identifies HS29022D; see instrument_identity.json. This is a catalog prior, not measured calibration."
+  },
+  "capture": {
+    "type": "two_independent_moving_RGB_recordings",
+    "synchronized": false,
+    "depth_available": false,
+    "intrinsics_available": false,
+    "distortion_model": "zero_distortion_initialization_not_verified",
+    "view_use": "Only stationary objects within clip 2 share geometry across views. Clip 1 is a separate layout variant."
+  },
+  "objects": {
+    "rack": {"catalog": "HS29022D", "xy": [-0.035, 0.43], "size": [0.174, 0.052, 0.095], "rgba": [0.58, 0.004, 0.19, 1]},
+    "flask_left": {"xy": [-0.065, 0.29], "size": [0.058, 0.035, 0.105], "rgba": [0.82, 0.88, 0.83, 0.22]},
+    "flask_right": {"xy": [0.047, 0.33], "size": [0.058, 0.035, 0.105], "rgba": [0.82, 0.88, 0.83, 0.22]},
+    "tipbox_red": {"catalog": "30389225", "xy": [0.205, 0.39], "size": [0.13, 0.09, 0.061], "rgba": [0.92, 0.025, 0.04, 1]},
+    "tipbox_blue": {"catalog": "30389212", "xy": [0.195, 0.51], "size": [0.13, 0.09, 0.103], "rgba": [0.12, 0.54, 0.85, 1]},
+    "controller": {"catalog": "9521", "yaw_rad": -0.82, "xy": [-0.25, 0.39], "size": [0.151, 0.043, 0.155], "rgba": [0.03, 0.46, 0.56, 0.8]},
+    "wall_pipette_left": {"catalog": "Rainin Pipet-Lite XLS SL, individual range unassigned", "xy": [-0.12, 0.64], "size": [0.024, 0.03, 0.23], "base_z": 0.23, "rgba": [0.09, 0.12, 0.22, 1]},
+    "wall_pipette_right": {"catalog": "Rainin Pipet-Lite XLS SL, individual range unassigned", "xy": [0.085, 0.64], "size": [0.024, 0.03, 0.23], "base_z": 0.23, "rgba": [0.09, 0.12, 0.22, 1]},
+    "table_pipette": {"catalog": "Rainin Pipet-Lite XLS SL, individual range unassigned", "xy": [0.29, 0.14], "size": [0.035, 0.25, 0.035], "rgba": [0.09, 0.12, 0.3, 1]},
+    "marker": {"xy": [-0.28, 0.18], "size": [0.013, 0.145, 0.013], "rgba": [0.07, 0.075, 0.08, 1]},
+    "serological_wrapper": {"catalog": "170357N", "base_z": 0.0165, "xy": [-0.255, 0.32], "size": [0.032, 0.375, 0.002], "rgba": [0.93, 0.91, 0.84, 1], "role": "Long printed sleeve on the left rail. Package dimensions estimated."},
+    "counting_slide": {"xy": [0.0, 0.17], "size": [0.075, 0.025, 0.0017], "rgba": [0.7, 0.84, 0.87, 0.4], "identity": "counting slide/chamber candidate, exact product unknown", "visible_in_initial_scene": false}
+  },
+  "hood_observations": {
+    "basis": "Manual pixels on glass lower edge, worktop front lip and inner side rails. Endpoints on a line do not identify a particular 3D corner. The rack sets a conditional scale and coordinate origin in the horizontal plane. The front plane is fitted.",
+    "views": {
+      "clip2_1s": {"edge":[[228,314],[343,354]],"front":[[211,415],[346,522]],"rails_left":[[212,411],[296,376]],"handle":[[260,249],[302,255]],"top_left_hinge":[[234,199]],"top_right_hinge":[[390,190]],"middle_left_hinge":[[219,311]],"middle_right_hinge":[[356,359]]},
+      "clip2_2s": {"edge":[[166,364],[469,494]],"front":[[139,522],[282,638]],"rails_left":[[141,518],[254,417]],"handle":[[239,248],[347,266]],"top_left_hinge":[[163,146]],"middle_left_hinge":[[149,356]]},
+      "clip2_5s": {"edge": [[5,381],[476,337]], "rails_left": [[30,631],[93,395]], "rails_right": [[480,497],[410,404]], "handle": [[149,24],[396,18]]},
+      "clip2_6s": {"edge": [[5,412],[477,331]], "front": [[376,632],[474,594]], "rails_right": [[470,524],[361,399]], "handle": [[159,67],[364,81]]},
+      "clip1_0s": {"edge": [[8,312],[470,309]], "front": [[9,629],[420,630]], "rails_left": [[6,624],[133,386]], "rails_right": [[478,478],[399,383]]}
+    }
+  },
+  "views": [
+    {
+      "id":"clip2_1s","video":"2","time_s":1.0,"layout":"clip2","fit":true,
+      "points":{
+        "controller.top":[302,346],"controller.base":[306,400],"wall_pipette_left.top":[363,267],
+        "wall_pipette_left.bottom":[355,350],"marker.start":[257,404],"marker.end":[296,403],
+        "flask_left.cap":[326,394],"flask_left.base":[322,425],"flask_right.cap":[354,406],
+        "flask_right.base":[351,439],"rack.top_left":[328,384],"rack.top_right":[373,393]
+      },
+      "review_points":{"flask_left.shoulder":[325,405],"rack.bottom_right":[366,422]}
+    },
+    {
+      "id":"clip2_2s","video":"2","time_s":2.0,"layout":"clip2","fit":true,
+      "points":{
+        "controller.top":[257,370],"controller.base":[282,464],
+        "wall_pipette_left.bottom":[343,383],"wall_pipette_right.top":[455,279],"wall_pipette_right.bottom":[441,412],
+        "marker.start":[209,483],"marker.end":[280,475],
+        "flask_left.cap":[324,465],"flask_left.base":[320,512],
+        "flask_right.cap":[378,488],"flask_right.base":[373,539],
+        "rack.top_left":[317,445],"rack.top_right":[412,468]
+      },
+      "review_points":{"rack.bottom_right":[406,508],"flask_right.shoulder":[376,503]},
+      "review_hood":{"middle_right_hinge":[480,501]}
+    },
+    {
+      "id": "clip2_5s", "video": "2", "time_s": 5.0, "layout": "clip2", "fit": true,
+      "points": {
+        "serological_wrapper.near": [38, 560], "rack.top_left": [193, 385],
+        "rack.top_right": [294, 359], "rack.bottom_left": [205, 448],
+        "rack.bottom_right": [300, 421], "flask_left.cap": [229, 416],
+        "flask_left.base": [236, 473], "flask_right.cap": [292, 405],
+        "flask_right.base": [292, 462], "controller.base": [141, 445],
+        "wall_pipette_left.top": [151, 163], "wall_pipette_left.bottom": [172, 305],
+        "wall_pipette_right.top": [271, 156], "wall_pipette_right.bottom": [290, 295],
+        "table_pipette.tip": [448, 444], "table_pipette.button": [418, 586],
+        "marker.start": [80, 529], "marker.end": [164, 462],
+        "tipbox_red.belt_left": [345, 428], "tipbox_red.belt_right": [426, 420],
+        "tipbox_red.foot_left": [348, 444], "tipbox_red.foot_right": [421, 435],
+        "tipbox_blue.belt_left": [311, 370], "tipbox_blue.belt_right": [378, 366],
+        "tipbox_blue.foot_left": [313, 397], "controller.rear": [155, 368],
+        "controller.heel": [143, 424]
+      },
+      "review_points": {"rack.top_mid": [245, 372], "flask_left.shoulder": [232, 433], "flask_right.shoulder": [293, 422]}
+    },
+    {
+      "id": "clip2_6s", "video": "2", "time_s": 6.0, "layout": "clip2", "fit": true,
+      "points": {
+        "rack.top_left": [141, 419], "rack.top_right": [236, 385],
+        "rack.bottom_left": [155, 480], "rack.bottom_right": [247, 445],
+        "flask_left.cap": [185, 447], "flask_left.base": [190, 506],
+        "flask_right.cap": [249, 430], "flask_right.base": [252, 487],
+        "controller.base": [85, 484], "wall_pipette_left.top": [98, 198],
+        "wall_pipette_left.bottom": [124, 340], "wall_pipette_right.top": [215, 194],
+        "wall_pipette_right.bottom": [240, 333], "table_pipette.tip": [391, 461],
+        "table_pipette.button": [384, 590], "marker.start": [40, 576],
+        "marker.end": [109, 503], "tipbox_red.belt_left": [295, 449],
+        "tipbox_red.belt_right": [367, 433], "tipbox_red.foot_left": [298, 464],
+        "tipbox_red.foot_right": [362, 448], "tipbox_blue.belt_left": [257, 395],
+        "tipbox_blue.belt_right": [318, 385], "tipbox_blue.foot_left": [260, 421],
+        "controller.rear": [106, 403], "controller.heel": [81, 466]
+      },
+      "review_points": {"rack.top_mid": [190, 401], "flask_left.shoulder": [186, 464], "flask_right.shoulder": [249, 447]}
+    },
+    {
+      "id": "clip1_0s", "video": "1", "time_s": 0.0, "layout": "clip1", "fit": true,
+      "points": {
+        "serological_wrapper.near": [49, 512], "rack.top_left": [214, 374],
+        "rack.top_right": [315, 354], "rack.bottom_left": [219, 438],
+        "rack.bottom_right": [320, 419], "flask_left.cap": [268, 398],
+        "flask_left.base": [270, 455], "flask_right.cap": [309, 392],
+        "flask_right.base": [308, 445], "controller.base": [158, 423],
+        "wall_pipette_left.top": [199, 164], "wall_pipette_left.bottom": [202, 307],
+        "wall_pipette_right.top": [313, 162], "wall_pipette_right.bottom": [320, 306],
+        "table_pipette.tip": [473, 488], "table_pipette.button": [420, 597],
+        "marker.start": [91, 486], "marker.end": [171, 432],
+        "tipbox_red.belt_left": [365, 433], "tipbox_red.belt_right": [453, 432],
+        "tipbox_red.foot_left": [369, 451], "tipbox_red.foot_right": [448, 451],
+        "tipbox_blue.belt_left": [330, 372], "tipbox_blue.belt_right": [402, 371],
+        "tipbox_blue.foot_left": [333, 400], "controller.nose": [105, 354],
+        "controller.rear": [181, 347], "controller.heel": [158, 403]
+      },
+      "review_points": {"rack.top_mid": [265, 365], "flask_left.shoulder": [268, 415], "flask_right.shoulder": [309, 409]}
+    }
+  ],
+  "events": {
+    "1": [
+      {"window_s": [0, 16], "action": "scene survey and preparation", "role": "context"},
+      {"window_s": [16, 76], "action": "unwrap, arrange and mark transparent flasks", "role": "context"},
+      {"window_s": [76, 129], "action": "leave hood and prepare equipment/tube at adjacent bench", "role": "context"},
+      {"window_s": [129, 155], "action": "open and arrange vessels and tip box", "role": "preparation"},
+      {"window_s": [155, 169], "action": "retrieve pipette and approach tip rack", "role": "candidate_task"},
+      {"window_s": [169, 180.5], "action": "insert pipette tip into held flask and transfer between vessels", "role": "candidate_task", "uncertainty": "flow direction and volume cannot be read reliably"}
+    ],
+    "2": [
+      {"window_s": [0, 28], "action": "scene survey and preparation at adjacent bench", "role": "context"},
+      {"window_s": [28, 56], "action": "unpack counting slide/chamber candidate", "role": "preparation"},
+      {"window_s": [56, 64], "action": "uncap reagent/source flasks", "role": "preparation"},
+      {"window_s": [64, 79], "action": "retrieve pipette, approach flask and dispense near slide", "role": "candidate_task"},
+      {"window_s": [79, 104], "action": "return/retrieve pipette and repeat flask-to-slide handling", "role": "candidate_task"},
+      {"window_s": [104, 123], "action": "manual pipette approaches a small tube held in the left hand at 110 s, then the right slide port at 115 s; two capped rectangular flasks remain on bench", "role": "candidate_task", "uncertainty": "flow and amount are unobserved; see event_views.json for native-image landmarks"},
+      {"window_s": [123, 149], "action": "pipette between small tube and slide chambers", "role": "candidate_task", "uncertainty": "individual dose, plunger stops and number of transfers need dense review"},
+      {"window_s": [149, 170.9], "action": "handle tube and carry slide toward adjacent instrument", "role": "context"}
+    ]
+  },
+  "limits": [
+    "Manual RGB landmarks and shape priors; not dense photogrammetry or calibrated metric reconstruction.",
+    "Transparent walls, interior surfaces, rack hole dimensions and unseen backs are inferred.",
+    "Counting slide identity, liquid volumes and per-position pipette ranges are unresolved.",
+    "No MANO trajectory, robot controller, contact simulation or fluid identification is supplied by this scene candidate."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "provenance": {"source": "Synthetic material samples translating through a stationary grasp"},
+  "arguments": {
+    "samples_m": [[[-0.01,0,0],[0,0,0],[0.01,0,0]],[[0,0,0],[0.01,0,0],[0.02,0,0]]],
+    "anchor_m": [[0,0,0],[0,0,0]],
+    "material_index": 1
+  }
+}

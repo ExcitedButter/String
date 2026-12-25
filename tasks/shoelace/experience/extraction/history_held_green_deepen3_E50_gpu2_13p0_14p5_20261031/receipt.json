@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92"
+  ],
+  "events": [
+    {
+      "bytes": 24406,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/history_held_green_deepen3_E50_gpu2_13p0_14p5_20261031/events/event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92.json",
+      "role": "pure_physical_event",
+      "sha256": "4c9204a281c97039163e379e09f3989720392fc38ca027fb5f24c6b6c3d6308a"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shoelace",
+  "observation_sha256": "80ba633a8f9b3d4be9a4b86ac23bed1fa480976f2bc7536e151d8a2e0f146775",
+  "proposal_sha256": "3a02d6ab65fbdf471b19656e76bf0c4cc7c0198abbc435b5c5e57248a7f87101",
+  "registration": null,
+  "run_id": "history_held_green_deepen3_E50_gpu2_13p0_14p5_20261031",
+  "selection": {
+    "bytes": 1610,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/history_held_green_deepen3_E50_gpu2_13p0_14p5_20261031/selection.json",
+    "role": "proposal",
+    "sha256": "b1e6ab96ecc2d7160251a61285dc1e6390ea5379c5bab17b8fa4d7b0ddba2e79"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 6,
+        "sample_indices_inclusive": [
+          0,
+          74
+        ]
+      }
+    ],
+    "proposal_sha256": "3a02d6ab65fbdf471b19656e76bf0c4cc7c0198abbc435b5c5e57248a7f87101",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

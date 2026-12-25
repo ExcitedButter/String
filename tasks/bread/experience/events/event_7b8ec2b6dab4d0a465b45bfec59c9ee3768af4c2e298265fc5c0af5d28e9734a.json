@@ -1,0 +1,129 @@
+{
+  "action": {
+    "complete_native_run": false,
+    "scope": "Actual saved prefix only"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "The run was deliberately stopped after an irreversible damage criterion failure, not after a complete successful lift."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread"
+  ],
+  "physics": {
+    "channels": {
+      "fraction_damage_increase_gt01": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded original damage/lift diagnostic: fraction_damage_increase_gt01",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0066652952067475825
+        ]
+      },
+      "left_fixed_core_rise_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded original damage/lift diagnostic: left_fixed_core_rise_m",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.01011897623538971
+        ]
+      },
+      "mean_damage_increase": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded original damage/lift diagnostic: mean_damage_increase",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.004399224650114775
+        ]
+      },
+      "threshold_unchanged": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded original damage/lift diagnostic: threshold_unchanged",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.005
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      121.7
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "Original deformable bread",
+        "native_name": "bread"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "033de697680c94a073ba02d7e8261fe9ab4475580ccaf64892d7cf2ee5343406",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "b87303c0961b4980230df1bc809b062d0eb66174f534483d7eaa745abe679b57"
+    },
+    "sources": [
+      {
+        "bytes": 670,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/00623-partial_damage_failure_assessment.json",
+        "role": "saved original Harness evidence",
+        "sha256": "283d0bc5ad66e6ad33dd7f137006e41a674adb727b459b921958a0abd1a5b6ab"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_partial_damage606",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "boundaries": {
+    "observed_scope": "One tip ejection window in latest bomex250_guided_release_v6; constraints include zero-normal constraints per native definition.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "No friction/retention parameter sweep or hardware repeatability test."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "delayed_detachment"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Observe the attachment/contact response through retraction and confirm the released tip pose, rather than treating command onset as detachment."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "delayed_detachment",
+      "numeric_refs": [
+        {
+          "channel": "native__eject_m",
+          "end_index": 4100,
+          "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+          "start_index": 4100,
+          "statistic": "first",
+          "value": 0.002220520234195909
+        },
+        {
+          "channel": "native__socket_contacts",
+          "end_index": 4100,
+          "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+          "start_index": 4100,
+          "statistic": "first",
+          "value": 32.0
+        },
+        {
+          "channel": "native__eject_m",
+          "end_index": 4200,
+          "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+          "start_index": 4200,
+          "statistic": "first",
+          "value": 0.012465533057183757
+        },
+        {
+          "channel": "native__socket_contacts",
+          "end_index": 4200,
+          "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+          "start_index": 4200,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "native__socket_contacts",
+          "end_index": 4650,
+          "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+          "start_index": 3850,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "Socket contacts persist after eject travel starts, then become zero and remain zero after retraction.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "delayed_detachment"
+      ],
+      "statement": "Release actuation begins before the observed socket constraints disappear; actuator movement alone should not end the detachment check."
+    }
+  ],
+  "id": "pipette_ejection_response",
+  "name": "Eject motion and actual detachment are separate",
+  "physical_context": {
+    "interaction": "Passive tip retention released by an actuator",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "tip",
+            "run_id": "bomex250_guided_release_v6"
+          }
+        ],
+        "meaning": "Retained disposable attachment",
+        "role": "tip"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "bomex250_guided_release_v6"
+          }
+        ],
+        "meaning": "Actuated release mechanism",
+        "role": "tool"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Observe the attachment/contact response through retraction and confirm the released tip pose, rather than treating command onset as detachment.",
+      "purpose": "diagnose",
+      "when_insufficient": "Zero socket constraints in this simulation do not prove real hardware release reliability or absence of other contacts."
+    }
+  ]
+}

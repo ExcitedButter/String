@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "scope": "Method hypotheses, not object-specific answers",
+  "cases": [
+    {
+      "id": "contact_migration",
+      "tags": [
+        "grasp",
+        "slip",
+        "geometry"
+      ],
+      "symptom": "The object escapes the grasp even as the resultant load increases.",
+      "hypotheses": [
+        "Contact moves onto the fingertip dome",
+        "The normal or support direction changes",
+        "Friction is insufficient"
+      ],
+      "queries": [
+        "pad_coordinates",
+        "mesh_section",
+        "contact_distribution"
+      ],
+      "discriminating_check": "Hold the drives fixed. Compare contact position, normal and motion of the same material patch.",
+      "applicability": "Known pad thickness and object geometry.",
+      "counterexample": "Uncertain geometry or material correspondence makes slip hard to identify.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "opposed_loads",
+      "tags": [
+        "force",
+        "grasp",
+        "material"
+      ],
+      "symptom": "Large opposing contact forces fail to retain the target material.",
+      "hypotheses": [
+        "Forces act on another patch",
+        "The load bypasses the intended region",
+        "Rolling or the local geometry ejects the object"
+      ],
+      "queries": [
+        "contact_distribution",
+        "material_tracking"
+      ],
+      "discriminating_check": "Check the contact sequence by material identity over the intended hold. A resultant force alone cannot certify retention.",
+      "applicability": "Synchronized loads and material correspondence.",
+      "counterexample": "A high normal force can also sustain a stable hold.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "section_geometry",
+      "tags": [
+        "section",
+        "penetration",
+        "geometry"
+      ],
+      "symptom": "A projected crossing looks like penetration and the 3D order is unclear.",
+      "hypotheses": [
+        "The section or thickness is missing",
+        "The layers were reversed",
+        "Vertex order creates a fictitious ribbon section"
+      ],
+      "queries": [
+        "mesh_section",
+        "multiview_reprojection"
+      ],
+      "discriminating_check": "Intersect the mesh with a plane. Check occlusion across views and local topology along the path.",
+      "applicability": "Reliable surface mesh or a curve with an explicit cross section.",
+      "counterexample": "Coplanar and degenerate intersections can be ambiguous. One section cannot certify continuous clearance.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "material_correspondence",
+      "tags": [
+        "tracking",
+        "slip",
+        "strain"
+      ],
+      "symptom": "The visual track is smooth while strain or slip is implausible.",
+      "hypotheses": [
+        "The nearest spatial point switches material identity",
+        "Arc length is normalized anew each frame",
+        "The object really stretches"
+      ],
+      "queries": [
+        "material_mapping",
+        "deformation_state"
+      ],
+      "discriminating_check": "Compare a geometric trace against a material marker or a known reference map.",
+      "applicability": "A reference configuration and material correspondence are required for strain.",
+      "counterexample": "A visual trajectory can describe shape accurately while leaving material strain unknown.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "cache_time",
+      "tags": [
+        "force",
+        "observer",
+        "timing"
+      ],
+      "symptom": "Contact position disagrees with the reported load or acceleration.",
+      "hypotheses": [
+        "The simulator caches describe different times",
+        "A forward pass was recomputed on an old pose",
+        "A short impact occurred"
+      ],
+      "queries": [
+        "native_mujoco_observer"
+      ],
+      "discriminating_check": "Capture the cache at the declared integrator stage. Compare states with and without the observer.",
+      "applicability": "Check backend and integrator support first.",
+      "counterexample": "A fresh forward pass estimates a new state. It cannot recover a missing historical force.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "representation_limits",
+      "tags": [
+        "pressure",
+        "thickness",
+        "stress"
+      ],
+      "symptom": "The model lacks a pressure, compression or stress state needed for the explanation.",
+      "hypotheses": [
+        "Only point contacts are represented",
+        "The cross section has no compression degree of freedom",
+        "Constitutive telemetry is missing"
+      ],
+      "queries": [
+        "capabilities",
+        "represented_thickness",
+        "constitutive_internal_telemetry"
+      ],
+      "discriminating_check": "Check representation and units first. If necessary, instrument actual solver state or validate another representation.",
+      "applicability": "Use the coverage declared for the active implementation.",
+      "counterexample": "Dividing a resultant load by an arbitrary area cannot recover a continuous pressure field.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "fit_confounds",
+      "tags": [
+        "fit",
+        "calibration",
+        "boundary"
+      ],
+      "symptom": "Material parameters drift to extremes as the observation residual decreases.",
+      "hypotheses": [
+        "Calibration or scale is wrong",
+        "The initial or reference state is wrong",
+        "Boundary motion is inaccurate",
+        "The material law lacks a mechanism"
+      ],
+      "queries": [
+        "reprojection",
+        "boundary_review",
+        "parameter_response"
+      ],
+      "discriminating_check": "Fix reliable geometry and boundaries in turn. Use a simple event that distinguishes the proposed mechanisms.",
+      "applicability": "Use the same observations, clock and validity masks.",
+      "counterexample": "Extreme values can be legitimate. Check priors and excitation before rejecting a fit.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "prefix_regression",
+      "tags": [
+        "prefix",
+        "continuity",
+        "control"
+      ],
+      "symptom": "An edit to the later action changes a previously accepted interval.",
+      "hypotheses": [
+        "Interpolation or timing changed",
+        "The model or initial state changed",
+        "The export spliced incompatible sequences"
+      ],
+      "queries": [
+        "compare_prefix"
+      ],
+      "discriminating_check": "Compare time, joints, drives, material states and model identities in the final export.",
+      "applicability": "Compare shared clocks and fields only.",
+      "counterexample": "Matching joints do not establish matching object states. Record missing channels explicitly.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "adequate_fit",
+      "tags": [
+        "fit",
+        "stopping",
+        "uncertainty"
+      ],
+      "symptom": "The optimizer keeps running after key behavior reaches its error budget.",
+      "hypotheses": [
+        "The observation resolution has been reached",
+        "Unidentifiable parameters continue to drift",
+        "Aggregate loss hides a local error"
+      ],
+      "queries": [
+        "fit_metrics",
+        "event_residuals",
+        "numerical_sensitivity"
+      ],
+      "discriminating_check": "Apply the predeclared per-event criteria. Freeze a passing model or isolate the specific remaining discrepancy.",
+      "applicability": "Stability, geometry and boundary requirements must still pass.",
+      "counterexample": "A low mean loss can hide an incorrect topology, release or occluded interval.",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "lace_order",
+      "category": "soft_body",
+      "tags": [
+        "shoelace",
+        "tying",
+        "crossing",
+        "loop"
+      ],
+      "guide": "harness/manipulation/README.md#shoelace",
+      "example": "harness/examples/shoelace.json",
+      "symptom": "A tail appears to pass through the loop or follows the wrong fingertip.",
+      "hypotheses": [
+        "Projection hides the depth order",
+        "The tracked section changed during the pull"
+      ],
+      "queries": [
+        "lace_crossings",
+        "grasp_drift",
+        "mesh_section"
+      ],
+      "discriminating_check": "Inspect the two ordered tails before, during and after the crossing. Track one material section through the pull and release.",
+      "applicability": "Consistent centreline indices and a known viewing frame.",
+      "counterexample": "A projected crossing cannot prove a knot or sustained contact.",
+      "source": "Reusable method only. Load task evidence explicitly."
+    },
+    {
+      "id": "released_lace",
+      "category": "soft_body",
+      "tags": [
+        "shoelace",
+        "knot",
+        "pull",
+        "release"
+      ],
+      "guide": "harness/manipulation/README.md#shoelace",
+      "example": "harness/examples/lace_release.json",
+      "symptom": "A knot looks stable under a simultaneous pull but slips during release or one-sided loading.",
+      "hypotheses": [
+        "The ends exchanged sides during threading and the load now points inward",
+        "A temporary grip remains active",
+        "Loop material migrates even while the knot centre stays near its initial location",
+        "The crossing moved beyond a clipped tail or a narrow span"
+      ],
+      "queries": [
+        "lace_release",
+        "lace_threading",
+        "lace_tail_lengths",
+        "lace_crossings"
+      ],
+      "discriminating_check": "Replay the same released state with no load, each end alone, both ends together and staggered pulls. Compare grip counts, direction and material drift through the free interval. Inspect the entire opposite strand against multiple loop spans. For wound ends, compare remaining lengths at several approach distances.",
+      "applicability": "Ordered material tracks, support normal and measured external forces in one consistent frame.",
+      "counterexample": "A nonzero loop gap can persist after an end slips out. Inspect whether each material path still passes through the intended opening.",
+      "source": "Reusable method only. Load task evidence explicitly."
+    },
+    {
+      "id": "garment_fit",
+      "category": "soft_body",
+      "tags": [
+        "cloth",
+        "t-shirt",
+        "dressing",
+        "underarm",
+        "sleeve"
+      ],
+      "guide": "harness/manipulation/README.md#dressing",
+      "example": "harness/examples/garment.json",
+      "symptom": "A short sleeve bunches at the underarm when the hem is pulled.",
+      "hypotheses": [
+        "The sleeve seam is too constrained",
+        "Adjacent layers move independently",
+        "A grip was treated as a point instead of a patch"
+      ],
+      "queries": [
+        "relax_garment",
+        "grasp_drift",
+        "mesh_section"
+      ],
+      "discriminating_check": "Protect hem, cuffs, collar and finger patches. Taper the edit across mesh rings. Compare clearance, edge lengths and temporal changes in both armholes.",
+      "applicability": "A sewn mesh, stable vertex identities and explicit edit weights.",
+      "counterexample": "A smoother silhouette can still hide self-intersections or a lost grip.",
+      "source": "Reusable method only. Load task evidence explicitly."
+    },
+    {
+      "id": "fold_retention",
+      "category": "soft_body",
+      "tags": [
+        "cloth",
+        "folding",
+        "hem",
+        "corner"
+      ],
+      "guide": "harness/manipulation/README.md#folding",
+      "example": "harness/examples/grasp.json",
+      "symptom": "A folded corner looks correct in the top view but slips free on release.",
+      "hypotheses": [
+        "The pad picked up a different layer",
+        "The support moved during release"
+      ],
+      "queries": [
+        "grasp_drift",
+        "mesh_section",
+        "compare_prefix"
+      ],
+      "discriminating_check": "Track a marked hem patch from pickup to release. Check both the layer order and the settled outline.",
+      "applicability": "Fixed material indices, finger anchors and a visible release interval.",
+      "counterexample": "A nearby patch can conceal the loss of the original material point.",
+      "source": "Reusable method only. Load task evidence explicitly."
+    },
+    {
+      "id": "ball_handoff",
+      "category": "humanoid",
+      "tags": [
+        "basketball",
+        "dribble",
+        "handoff",
+        "shot"
+      ],
+      "guide": "harness/humanoid/README.md#basketball",
+      "example": "harness/examples/basketball.json",
+      "symptom": "The ball changes hands late or appears to bounce twice.",
+      "hypotheses": [
+        "Multiple pads were counted as separate impacts",
+        "The display clock repeats a source interval",
+        "The support foot unloads before release"
+      ],
+      "queries": [
+        "contact_timing",
+        "compare_prefix"
+      ],
+      "discriminating_check": "Pool pads by hand on solver ticks. Compare peak times and normal impulses with floor contacts, foot support and the receiving hand.",
+      "applicability": "Named contact groups and a fixed solver step.",
+      "counterexample": "Coincident ball and wrist heights do not establish contact or control.",
+      "source": "Reusable method only. Load task evidence explicitly."
+    },
+    {
+      "id": "utra550_mount",
+      "category": "robot_arm",
+      "tags": [
+        "UTRA550",
+        "UTRA 6-550",
+        "UMBRATEK",
+        "flange",
+        "gripper",
+        "wet lab"
+      ],
+      "guide": "harness/robot_arm/README.md#mounting",
+      "example": "harness/examples/utra550_motion.json",
+      "symptom": "The wrist follows the correct path while the tips drift, flip or miss a thin object.",
+      "hypotheses": [
+        "The tool transform came from a different assembly",
+        "A mimic axis was applied twice",
+        "One frame wrapped a physical joint through a stop"
+      ],
+      "queries": [
+        "utra550_motion",
+        "utra550_reach",
+        "pad_coordinates",
+        "compare_prefix"
+      ],
+      "discriminating_check": "Recompute every link from the base and compare the gripper datum before checking the two pad surfaces through opening and closing.",
+      "applicability": "A fixed UTRA 6-550 base, named tool frame, actual joint windings and matched timestamps.",
+      "counterexample": "Matching the wrist cannot establish retention after a lift.",
+      "source": "Geometry and review method only. No archived trajectory is loaded."
+    },
+    {
+      "id": "source_frame_alignment",
+      "category": "robot_arm",
+      "tags": [
+        "UTRA550",
+        "video",
+        "timing",
+        "camera",
+        "reprojection",
+        "wet lab"
+      ],
+      "guide": "harness/robot_arm/README.md#timing",
+      "example": "harness/examples/reference_alignment.json",
+      "symptom": "A replay reaches the endpoint but loses a pause, reversal or contact cue.",
+      "hypotheses": [
+        "A title or cut shifted the clock",
+        "Only final states were compared",
+        "The camera calibration changed"
+      ],
+      "queries": [
+        "reference_alignment",
+        "project_landmarks",
+        "compare_prefix"
+      ],
+      "discriminating_check": "Compare named landmarks and ordered event occurrences on the identical source clock. Report missing views and pairs independently.",
+      "applicability": "Co-registered image samples with a declared shared time base.",
+      "counterexample": "A matching silhouette does not constrain depth behind an occluder.",
+      "source": "Reusable comparison method with synthetic observations."
+    }
+  ]
+}

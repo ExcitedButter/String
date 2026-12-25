@@ -1,0 +1,88 @@
+[
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/objectives/contact_and_force_300hz.npz",
+    "sha256": "99a9abcf034b4a67008b4700e0f616c15c51b1172b9da9f314fa02f0d3195c14",
+    "bytes": 3662436,
+    "bundled": null,
+    "reason": "Large raw numeric asset retained externally; complete selected scalar observations are in Event logs."
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/objectives/schema.json",
+    "sha256": "8fc2afd82cf5942e655e975f8d9f378e6cfee2c2d52ba559f1dcdf8b015f9e40",
+    "bytes": 1531,
+    "bundled": "source-evidence/8fc2afd82cf5942e-schema.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/provenance/source-discontinuity.json",
+    "sha256": "fd467ce55befaad5bf1e5fea2e8e72e2c01d5c74c96c092a8b093928f5619fe5",
+    "bytes": 667,
+    "bundled": "source-evidence/fd467ce55befaad5-source-discontinuity.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/objectives/recorded_objectives.json",
+    "sha256": "daba96979a61ce03750385e03b93ea0ccbef5bd3d7def4909f5d953465ed921d",
+    "bytes": 474165,
+    "bundled": "source-evidence/daba96979a61ce03-recorded_objectives.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix82_full_spread_review.json",
+    "sha256": "d4c955015c9f8264835ee07f342f3682984de8bc861aa8396093e782e59dc3e4",
+    "bytes": 2502,
+    "bundled": "source-evidence/d4c955015c9f8264-00861-suffix82_full_spread_review.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix68_right_lift_review.json",
+    "sha256": "2515cc5e0f98c6fdda4525e939c86d646a6388a6237d8b228b42822b26e2f003",
+    "bytes": 1505,
+    "bundled": "source-evidence/2515cc5e0f98c6fd-00828-suffix68_right_lift_review.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/provenance/original/source_files/6d999dd7ad141411_transport35_38p5.json",
+    "sha256": "1f30cf8c18afe19510abc8d55c7c644bdca78f6db1284b130f2e9526f12f8e22",
+    "bytes": 107500,
+    "bundled": "source-evidence/1f30cf8c18afe195-6d999dd7ad141411_transport35_38p5.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/provenance/original/source_files/95f7eb1beac9c032_contacts35.json",
+    "sha256": "57f7b5b0a3e266f46a01eae2f279adc40b3289251c14d84dc78c211347da04b9",
+    "bytes": 27236,
+    "bundled": "source-evidence/57f7b5b0a3e266f4-95f7eb1beac9c032_contacts35.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/provenance/original/source_files/43d7b5f246711660_functional_review.json",
+    "sha256": "9be11c572da8bdfcec0c337364b381f1b4ca40ff86be1d1b4c1b7be931a1eca7",
+    "bytes": 2052,
+    "bundled": "source-evidence/9be11c572da8bdfc-43d7b5f246711660_functional_review.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/bunched33/failure_review.json",
+    "sha256": "fe10b43e27a05bce5cc2c0bb20d7239b3446b2165242f9aa0efbdd07c786e236",
+    "bytes": 989,
+    "bundled": "source-evidence/fe10b43e27a05bce-00326-failure_review.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Tshirt-FEM-Replay-Export/object/vertices_world_m.npy",
+    "sha256": "42b4be8691d14a6b04cad1aa72e5e095456b0166204ee2931543167e1c578a5a",
+    "bytes": 693288368,
+    "bundled": null,
+    "reason": "Large raw numeric asset retained externally; complete selected scalar observations are in Event logs."
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/revision23/sleeve_edge383/B427_left_fold_failure_review.json",
+    "sha256": "9f2bff223068415c09d4f4a0e92247f2d916744b9f68ebfac354673691f9e7c1",
+    "bytes": 1001,
+    "bundled": "source-evidence/9f2bff223068415c-02215-B427_left_fold_failure_review.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix72_full_opening_transport_review.json",
+    "sha256": "89d92809e10ba2d43ef77a8df184853931f2617e5064588e8755c3ce68f3fc0a",
+    "bytes": 2474,
+    "bundled": "source-evidence/89d92809e10ba2d4-00835-suffix72_full_opening_transport_review.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/bunched08/failure_review.json",
+    "sha256": "841efe7b93b774c624f49acb2a3ec38058157fc6cb032a4884a68c2cb4ca6910",
+    "bytes": 1002,
+    "bundled": "source-evidence/841efe7b93b774c6-00229-failure_review.json"
+  }
+]

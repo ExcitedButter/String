@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-11-14T10:05:50.098789+00:00",
+  "scope": "Grid change under identical MLS material and time steps; original1.5s gate and added5s diagnostic kept separate",
+  "runs": {
+    "source_static_mls_fine_v2": {
+      "original_1_5s": {
+        "checks_pass": true,
+        "metrics": {
+          "COM_error_m": -0.0005989655831556348,
+          "level_error_m": -0.0008549792665170503,
+          "material_volume_relative_error": 0.0009792923505960172
+        },
+        "scope": "Static-duration gate only",
+        "time_s": 1.5000000000003968
+      },
+      "added_5s": {
+        "status": "FAIL",
+        "checks": {
+          "COM_within_1mm": false,
+          "finite": true,
+          "level_within_2mm": true,
+          "material_volume_within_2pct": true,
+          "native_warning_free": true,
+          "reference_balance": true
+        },
+        "simulated_seconds": 5.000000000001121
+      },
+      "metrics": {
+        "COM_error_m": -0.0013591510188642533,
+        "level_error_m": -0.0015719071539286311,
+        "material_volume_relative_error": 0.0009536151914831814
+      }
+    },
+    "source_static_mls_1mm_v2": {
+      "original_1_5s": {
+        "checks_pass": true,
+        "metrics": {
+          "COM_error_m": -0.0005788949938333732,
+          "level_error_m": -0.0009019773695894406,
+          "material_volume_relative_error": 0.0009940884287900076
+        },
+        "scope": "Static-duration gate only",
+        "time_s": 1.5000000000003968
+      },
+      "added_5s": {
+        "status": "FAIL",
+        "checks": {
+          "COM_within_1mm": false,
+          "finite": true,
+          "level_within_2mm": true,
+          "material_volume_within_2pct": true,
+          "native_warning_free": true,
+          "reference_balance": true
+        },
+        "simulated_seconds": 5.000000000001121
+      },
+      "metrics": {
+        "COM_error_m": -0.0014529483521610945,
+        "level_error_m": -0.0017184722358231513,
+        "material_volume_relative_error": 0.0009624332368273203
+      }
+    }
+  },
+  "decision": "Both short gates pass and both added5s COM diagnostics fail. No monotonic static improvement under this grid change. Continue declared behavioral validation; do not reclassify these failures."
+}

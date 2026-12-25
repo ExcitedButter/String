@@ -1,0 +1,282 @@
+{
+  "source_branches": {
+    "main": "b5047f1862e04cdcfeec6c96f6b6cf7e28ba14c3",
+    "audio_signal_out": "c158b19f0e5d4f4cbc3b73f7cb7871bca87316cc",
+    "tactile_mujoco_out": "c32d2054bdbca7a008482400b858a822393a8cf8",
+    "bimanual-tasks": "39ac244e860677dca85c7619afb031e6ccea104b"
+  },
+  "moves": [
+    {
+      "from": "audio_signal",
+      "to": "Objects/audio_signal"
+    },
+    {
+      "from": "Bimanual_Tasks",
+      "to": "Objects/bimanual"
+    },
+    {
+      "from": "tactile",
+      "to": "String_World_Solver/Tactile/fem"
+    },
+    {
+      "from": "tactile_mujoco",
+      "to": "String_World_Solver/Tactile/mujoco"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/README.md",
+      "to": "Objects/tactile/fem/README.md"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/configs",
+      "to": "Objects/tactile/fem/configs"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/out",
+      "to": "Objects/tactile/fem/out"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/tasks",
+      "to": "Objects/tactile/fem/tasks"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/make_clips.py",
+      "to": "Objects/tactile/fem/make_clips.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/README.md",
+      "to": "Objects/tactile/mujoco/README.md"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/scenes.py",
+      "to": "Objects/tactile/mujoco/scenes.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/viz.py",
+      "to": "Objects/tactile/mujoco/viz.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/report.py",
+      "to": "Objects/tactile/mujoco/report.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/out",
+      "to": "Objects/tactile/mujoco/out"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/env.sh",
+      "to": "Objects/tactile/mujoco/env.sh"
+    },
+    {
+      "from": "Objects/audio_signal/physaudio/physaudio.py",
+      "to": "String_World_Solver/Audio/physaudio.py"
+    },
+    {
+      "from": "Objects/audio_signal/physaudio/validate.py",
+      "to": "String_World_Solver/Audio/validate.py"
+    },
+    {
+      "from": "Objects/bimanual/solver_patches",
+      "to": "String_World_Solver/FEM/extensions/bimanual/patches"
+    },
+    {
+      "from": "Objects/bimanual/common/compliant_hand.py",
+      "to": "String_World_Solver/FEM/extensions/bimanual/compliant_hand.py"
+    },
+    {
+      "from": "Objects/bimanual/common/COMPLIANT_HAND.md",
+      "to": "String_World_Solver/FEM/extensions/bimanual/COMPLIANT_HAND.md"
+    },
+    {
+      "from": "Objects/bimanual/lab_render",
+      "to": "Rendering/bimanual"
+    },
+    {
+      "from": "Rendering/bimanual/tasks",
+      "to": "Objects/bimanual/render_presets"
+    },
+    {
+      "from": "String_World_Solver",
+      "to": "String_World"
+    },
+    {
+      "from": "String_World_Harness",
+      "to": "String_Agent"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/pipette_second_stop",
+      "to": "tasks/cell_culture/tactile/out/pipette_second_stop"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/pipette_first_stop",
+      "to": "tasks/cell_culture/tactile/out/pipette_first_stop"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/push_t_off_centre",
+      "to": "tasks/push_t/tactile/out/push_t_off_centre"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/push_t_centred",
+      "to": "tasks/push_t/tactile/out/push_t_centred"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/button_click",
+      "to": "tasks/button_press/tactile/out/button_click"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/cap_tighten",
+      "to": "tasks/screw_cap/tactile/out/cap_tighten"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/cap_unscrew",
+      "to": "tasks/screw_cap/tactile/out/cap_unscrew"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/pinch_slip",
+      "to": "tasks/pinch_slip/tactile/out/pinch_slip"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/rope_twirl",
+      "to": "tasks/rope/tactile/out/rope_twirl"
+    },
+    {
+      "from": "Objects/tactile/mujoco/out/lace_pull",
+      "to": "tasks/shoelace/tactile/out/lace_pull"
+    },
+    {
+      "from": "Objects/audio_signal/basketball",
+      "to": "tasks/basketball/audio"
+    },
+    {
+      "from": "Objects/audio_signal/tabledrop",
+      "to": "tasks/tabledrop"
+    },
+    {
+      "from": "Objects/audio_signal/physaudio",
+      "to": "Rendering/audio/physaudio"
+    },
+    {
+      "from": "Objects/audio_signal/shakebox",
+      "to": "tasks/shakebox"
+    },
+    {
+      "from": "Objects/audio_signal/selfdrop",
+      "to": "tasks/selfdrop"
+    },
+    {
+      "from": "Objects/audio_signal/clutter",
+      "to": "tasks/clutter"
+    },
+    {
+      "from": "Objects/audio_signal/console",
+      "to": "tasks/harp/console"
+    },
+    {
+      "from": "Objects/tactile/fem/tasks",
+      "to": "tasks/harp/tactile/probes"
+    },
+    {
+      "from": "Objects/tactile/mujoco",
+      "to": "Rendering/tactile"
+    },
+    {
+      "from": "Objects/audio_signal",
+      "to": "tasks/harp"
+    },
+    {
+      "from": "Objects/tactile/fem",
+      "to": "tasks/harp/tactile"
+    },
+    {
+      "from": "Objects/bimanual",
+      "to": "tasks"
+    },
+    {
+      "from": "String_World/Tactile/fem/assets/sharpa",
+      "to": "String_World/sensors/tactile/assets/sharpa"
+    },
+    {
+      "from": "String_World/Tactile/mujoco/assets/sharpa",
+      "to": "String_World/sensors/tactile/assets/sharpa"
+    },
+    {
+      "from": "String_World/Tactile/fem",
+      "to": "String_World/sensors/tactile/backends/fem"
+    },
+    {
+      "from": "String_World/Tactile/mujoco",
+      "to": "String_World/sensors/tactile/backends/mujoco"
+    },
+    {
+      "from": "String_World/FEM",
+      "to": "String_World/solvers/FEM"
+    },
+    {
+      "from": "String_World/MPM",
+      "to": "String_World/solvers/MPM"
+    },
+    {
+      "from": "String_World/AERO",
+      "to": "String_World/solvers/AERO"
+    },
+    {
+      "from": "String_World/Audio",
+      "to": "String_World/sensors/audio"
+    },
+    {
+      "from": "Rendering/audio",
+      "to": "Rendering/harness/audio"
+    },
+    {
+      "from": "Rendering/bimanual",
+      "to": "Rendering/harness/bimanual"
+    },
+    {
+      "from": "Rendering/tactile",
+      "to": "Rendering/harness/tactile"
+    },
+    {
+      "from": "Rendering/harness/tactile/out/verify.log",
+      "to": "String_World/sensors/tactile/backends/mujoco/tests/reference/verify.log"
+    },
+    {
+      "from": "Rendering/harness/tactile/out/verify.json",
+      "to": "String_World/sensors/tactile/backends/mujoco/tests/reference/verify.json"
+    },
+    {
+      "from": "Rendering/harness/tactile/out/results_table.md",
+      "to": "Rendering/harness/tactile/results_table.md"
+    }
+  ],
+  "note": "Apply moves in order. Bimanual videos and posters follow the filename prefix into each task. The cradle prefix belongs to cats_cradle.",
+  "shared_inputs": {
+    "selfdrop": [
+      "ball.mesh",
+      "ball_mass.npy",
+      "gripper.obj",
+      "gripper_kf.npy",
+      "table.obj"
+    ],
+    "tabledrop": [
+      "ball.mesh",
+      "ball_mass.npy",
+      "gripper.obj",
+      "gripper_kf.npy",
+      "table.obj"
+    ],
+    "shakebox": [
+      "box.obj",
+      "box_kf.npy",
+      "pose.npz",
+      "part.mesh"
+    ]
+  },
+  "run_archive": {
+    "revision": "6b974a8f9950e2943c38c2e4e6e8dc89d7964b47",
+    "note": "This revision retains the original batch logs, console sessions, temporary audio renders and 64 tabledrop inputs unused by any of its configs. Each shared input above replaces byte-identical, case-prefixed copies within the same task. Final releases and numerical reports remain with each task."
+  },
+  "cache_archive": {
+    "revision": "3d68f79d70bbf6616270cb2c4c6e217ed17e370b",
+    "path": "Rendering/audio/physaudio/cache",
+    "note": "Five discarded derived arrays are preserved in this tree. New acoustic caches are created under SW_OUT."
+  }
+}

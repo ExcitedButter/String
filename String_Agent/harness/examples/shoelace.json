@@ -1,0 +1,9 @@
+{
+  "provenance": {"source": "Two synthetic lace tails with two depth orderings"},
+  "arguments": {
+    "first_m": [[-0.02,0,0],[0.02,0,0]],
+    "second_m": [[-0.01,-0.01,0.004],[-0.01,0.01,0.004],[0.01,0.01,-0.004],[0.01,-0.01,-0.004]],
+    "world_from_view": [[1,0,0],[0,1,0],[0,0,1]],
+    "depth_tolerance_m": 0.0005
+  }
+}

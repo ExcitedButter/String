@@ -1,0 +1,30 @@
+{
+  "objective": "Check the observed geometry of a toy over the first second. Replace this example with the requested goal.",
+  "object_id": "example_object",
+  "mode": "reconstruction_4d",
+  "deliverable_claims": [
+    {
+      "object_id": "example_object",
+      "mode": "reconstruction_4d",
+      "aspect": "multiview_geometry",
+      "time_window_s": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraints": {
+    "raw_data": "read_only",
+    "attachments": "not_authorized_for_native_manipulation"
+  },
+  "pipeline": {
+    "profile": "reconstruction",
+    "target": {
+      "dataset": "synthetic_clip",
+      "window_s": [
+        0,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot arm lab · String World</title><style>/* STYLE */</style><!-- IMPORTS --></head>
+<body>
+<header><div class="wordmark"><span class="mark" aria-hidden="true">∿</span> String World</div><span class="headtag">Robotics</span>
+  <button class="quiet" id="help">Help</button></header>
+<main><div class="title"><div><h1>Robot arm lab</h1><p id="modelKind">Loading physics engine…</p></div>
+  <label class="modelpicker">Model <select id="model"></select></label></div>
+<div class="workbench">
+<section class="left">
+  <div class="viewport"><canvas id="view" aria-label="Interactive 3D robot arm"></canvas>
+    <div class="viewlabel"><i></i><span id="mode">Loading</span></div>
+    <button class="viewreset" id="camera" title="Restore camera position">Reset view</button>
+    <div class="tcp">TCP <span id="xyz">—</span> <small>mm</small></div>
+  </div>
+  <div class="timeline">
+    <div class="timelinehead"><h2>Timeline</h2><select id="branch" aria-label="Trajectory branch"></select></div>
+    <input id="cursor" class="scrub" type="range" min="0" max="0" value="0" aria-label="Timeline frame">
+    <div class="timelinefoot"><button class="primary" id="play">Play</button><button id="one">Step</button>
+      <button id="reset">Rewind</button><output id="time">0.000 s</output></div>
+  </div>
+  <div class="filetools"><button id="save">Save trace</button><button id="movie">Export video</button><button id="load">Load trace</button>
+    <button id="ref">Compare video</button><input type="file" accept=".json" id="runfile" hidden>
+    <input type="file" accept="video/*" hidden id="videofile"></div>
+  <div id="reference" hidden><video muted playsinline></video>
+    <label>Video offset (s) <input id="offset" value="0" type="number" step=".01"></label>
+    <button id="closevideo">Close video</button></div>
+</section>
+<aside><div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="jtab">Joints</button>
+<button role="tab" aria-selected="false" id="dtab">Design</button></div>
+<div id="controls"><div class="row caption"><span>Joint / target</span><span>Actual</span></div><div id="joints"></div>
+<div class="readouts"><div><small>Time step</small><b id="dt">—</b></div><div><small>Contacts</small><b id="contacts">—</b></div></div></div>
+<div id="design" hidden><div id="params"></div><button class="primary" id="apply">Rebuild</button> <button id="xmlout">Save MJCF</button><p id="designnote"></p></div>
+<p id="message" role="status" aria-live="polite"></p></aside>
+</div></main>
+<dialog id="guide"><h2>Take control at any frame</h2>
+<p>Drag to orbit and scroll to zoom. Play the example or step through it. Change a joint target and press Play to see how the arm responds under torque and contact constraints.</p>
+<p>Scrub back and change a joint to branch from that frame. The previous trace stays available. Choose the custom arm and open Design to change link lengths or payload, then rebuild the dynamics.</p>
+<p>Save trace exports the current branch and model settings. Compare video seeks the original footage using simulation time and the offset you set. Calibrate cameras and align hardware measurements separately.</p>
+<details><summary>Model sources and licenses</summary><p>Franka Emika Panda and UFACTORY Lite 6 come from Google DeepMind’s MuJoCo Menagerie. The custom arm uses assumed material and actuator properties. MuJoCo 3.7.0 runs the physics and Three.js draws the scene.</p><pre><!-- LICENSES --></pre></details>
+<button id="dismiss">Close</button></dialog>
+<!-- PAYLOAD -->
+<script id="catalog" type="application/json">/* CATALOG */</script>
+<script type="module">/* APP */</script></body></html>

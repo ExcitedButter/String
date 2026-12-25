@@ -1,0 +1,486 @@
+{
+ "generator": "tool/plane/gen_throw_motion.py",
+ "ik_path": "yam_kin.ArmKin (tool/robot/yam_kin.py) over the Newton bench of tool/robot/robot_scene.py, on the CPU (newton 1.6.1, warp-lang 1.18.0)",
+ "base": {
+  "position_m": [
+   1.25,
+   1.12,
+   0.55
+  ],
+  "yaw_deg": 90.0,
+  "base_T": [
+   [
+    6.123233236208186e-17,
+    -0.9999998807907176,
+    0.0,
+    1.25
+   ],
+   [
+    0.9999998807907176,
+    6.123232939436859e-17,
+    0.0,
+    1.12
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.55
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "pedestal_height_m": 0.48750000000000004,
+  "block_h_m": 0.15
+ },
+ "phases": [
+  {
+   "name": "reach",
+   "start_s": 0.0,
+   "end_s": 0.5,
+   "first_frame": 0,
+   "last_frame": 24
+  },
+  {
+   "name": "hold",
+   "start_s": 0.5,
+   "end_s": 0.7,
+   "first_frame": 25,
+   "last_frame": 34
+  },
+  {
+   "name": "thrust",
+   "start_s": 0.7,
+   "end_s": 1.05,
+   "first_frame": 35,
+   "last_frame": 52
+  },
+  {
+   "name": "release",
+   "start_s": 1.05,
+   "end_s": 1.05,
+   "first_frame": -1,
+   "last_frame": -1
+  },
+  {
+   "name": "follow-through",
+   "start_s": 1.05,
+   "end_s": 1.1,
+   "first_frame": 53,
+   "last_frame": 54
+  },
+  {
+   "name": "retract",
+   "start_s": 1.1,
+   "end_s": 1.5,
+   "first_frame": 55,
+   "last_frame": 75
+  }
+ ],
+ "t_release": 1.05,
+ "fps": 50.0,
+ "frames": 76,
+ "hold_p": [
+  0.85,
+  1.5,
+  1.15
+ ],
+ "home_p": [
+  0.85,
+  1.5,
+  1.0499999999999998
+ ],
+ "thrust": {
+  "dx_m": 0.5,
+  "duration_s": 0.3500000000000001,
+  "end_speed_m_s": 2.8,
+  "pitch_deg": 5.0,
+  "peak_acceleration_m_s2": 11.99815543425955,
+  "profile": "x: the quintic from rest to (dx, end speed, zero acceleration) over the thrust; pitch: rest-to-rest minimum jerk (the plane leaves without spin); z: the quintic from rest to (thrust_dz, end speed x sin(end elevation), zero acceleration) (the plane leaves along its nose)",
+  "dz_m": 0.1,
+  "peak_acceleration_3d_m_s2": 12.10291374415064,
+  "peak_acceleration_3d_at_s": 0.15767500000000004,
+  "release_p_m": [
+   1.3499999999999999,
+   1.5,
+   1.2499999999999996
+  ],
+  "release_v_m_s": [
+   2.7893451546568886,
+   0.0,
+   0.24403607969344243
+  ],
+  "release_omega_rad_s": [
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "release_pitch_deg": 5.0,
+  "release_velocity_elevation_deg": 4.9999999999999885,
+  "release_velocity_off_chord_deg": 0.0
+ },
+ "retract": {
+  "follow_time_s": 0.05,
+  "displacement_m": [
+   -0.2,
+   0.0,
+   -0.2
+  ],
+  "drop_time_s": 0.15,
+  "x_time_s": 0.39999999999999997,
+  "open_m": 0.03,
+  "open_time_s": 0.05,
+  "profile": "for 0.05 s after t_r on the released plane's path (the release velocity under gravity) while the thumb and index open (minimum jerk over 0.05 s); then from that state x by the quintic to rest -0.2 m further in 0.4 s (going on 18.7 cm first), z by the quintic to rest -0.2 m further in 0.15 s (ruling R14, Task 4 fix round 1)"
+ },
+ "pinch": {
+  "pinch_z_m": 0.004,
+  "clear_mid_surface_m": 0.0018,
+  "clear_face_m": 0.00175,
+  "xi_m": 5e-05,
+  "d_hat_m": 0.0001,
+  "window_face_m": [
+   0.0012,
+   0.0032
+  ],
+  "keel_half_opening_deg": 8.626926558678639,
+  "pinch_in_plane_m": [
+   0.14888255716033488,
+   0.0,
+   0.004
+  ],
+  "thumb_side": "-y (the robot's side)",
+  "index_side": "+y"
+ },
+ "grip": {
+  "contact_err_mm": 0.001167375828439018,
+  "axes_deg": {
+   "axis1:thumb_DP": 20.811932280860216,
+   "axis3:index_DP": 15.607435639910891,
+   "axis4:hand_wrist": 7.033901633058387,
+   "axis5:hand_wrist": 2.80347764233807
+  },
+  "one_sided_violation_mm": 11.064555961948912,
+  "hand_q": {
+   "thumb_CMC_FE": 1.8998999404907224,
+   "thumb_CMC_AA": 0.32909999370574944,
+   "thumb_MCP_FE": -0.26745866256734047,
+   "thumb_MCP_AA": -0.002312847350299035,
+   "thumb_IP": 0.020000000000000004,
+   "index_MCP_FE": 0.600092311190498,
+   "index_MCP_AA": 0.32909999370574944,
+   "index_PIP": 0.8105587353660925,
+   "index_DIP": 0.020000000000000004,
+   "middle_MCP_FE": 1.3,
+   "middle_MCP_AA": 0.0,
+   "middle_PIP": 1.5,
+   "middle_DIP": 1.0,
+   "ring_MCP_FE": 1.3,
+   "ring_MCP_AA": 0.0,
+   "ring_PIP": 1.5,
+   "ring_DIP": 1.0,
+   "pinky_CMC": 0.2,
+   "pinky_MCP_FE": 1.3,
+   "pinky_MCP_AA": 0.0,
+   "pinky_PIP": 1.5,
+   "pinky_DIP": 1.0
+  },
+  "hand_q_open": {
+   "thumb_CMC_FE": 1.8998999404907224,
+   "thumb_CMC_AA": 0.32909999370574944,
+   "thumb_MCP_FE": -0.5035999822616576,
+   "thumb_MCP_AA": -0.033132554791144596,
+   "thumb_IP": 0.1039089610471914,
+   "index_MCP_FE": 0.5183023086687948,
+   "index_MCP_AA": 0.32909999370574944,
+   "index_PIP": 0.6505161715008239,
+   "index_DIP": 0.03921949865251145,
+   "middle_MCP_FE": 1.3,
+   "middle_MCP_AA": 0.0,
+   "middle_PIP": 1.5,
+   "middle_DIP": 1.0,
+   "ring_MCP_FE": 1.3,
+   "ring_MCP_AA": 0.0,
+   "ring_PIP": 1.5,
+   "ring_DIP": 1.0,
+   "pinky_CMC": 0.2,
+   "pinky_MCP_FE": 1.3,
+   "pinky_MCP_AA": 0.0,
+   "pinky_PIP": 1.5,
+   "pinky_DIP": 1.0
+  }
+ },
+ "reach": {
+  "feasible": true,
+  "wrist_err_mm_max": 5.892913628645736e-05,
+  "wrist_err_deg_max": 4.284809622525066e-07,
+  "contact_err_mm_max": 0.001244349326060715
+ },
+ "per_phase": {
+  "reach": {
+   "frames": [
+    0,
+    24
+   ],
+   "time_s": [
+    0.0,
+    0.5
+   ],
+   "wrist_err_mm_max": 5.892913628645736e-05,
+   "wrist_err_deg_max": 8.556585265713673e-09,
+   "joint_margin_deg_min": 1.1459155902616467,
+   "joint_margin_joint": "thumb_IP",
+   "arm_joint_margin_deg_min": 27.179111022777782,
+   "arm_to_jet_axis_min_m": 0.183396995357902,
+   "hand_to_jet_axis_min_m": 0.3678636998467176,
+   "contact_err_mm_max": 0.001244349326060715,
+   "thumb_strip_face_mm": [
+    1.7511172418612329,
+    1.751117297339211
+   ],
+   "index_strip_face_mm": [
+    1.7501211077489465,
+    1.750121149078293
+   ],
+   "hand_plane_face_mm_min": 1.7501211077489465
+  },
+  "hold": {
+   "frames": [
+    25,
+    34
+   ],
+   "time_s": [
+    0.5,
+    0.7
+   ],
+   "wrist_err_mm_max": 0.0,
+   "wrist_err_deg_max": 0.0,
+   "joint_margin_deg_min": 1.1459155902616467,
+   "joint_margin_joint": "thumb_IP",
+   "arm_joint_margin_deg_min": 29.924320950143706,
+   "arm_to_jet_axis_min_m": 0.18714777331613938,
+   "hand_to_jet_axis_min_m": 0.370361525600425,
+   "contact_err_mm_max": 0.0012105242646393887,
+   "thumb_strip_face_mm": [
+    1.751086673846112,
+    1.751086673846112
+   ],
+   "index_strip_face_mm": [
+    1.7501517310679382,
+    1.7501517310679382
+   ],
+   "hand_plane_face_mm_min": 1.7501517310679382
+  },
+  "thrust": {
+   "frames": [
+    35,
+    52
+   ],
+   "time_s": [
+    0.7,
+    1.05
+   ],
+   "wrist_err_mm_max": 5.890210422709718e-05,
+   "wrist_err_deg_max": 4.284809622525066e-07,
+   "joint_margin_deg_min": 1.1459155902616467,
+   "joint_margin_joint": "thumb_IP",
+   "arm_joint_margin_deg_min": 29.924320950143706,
+   "arm_to_jet_axis_min_m": 0.055572668152625536,
+   "hand_to_jet_axis_min_m": 0.370361525600425,
+   "contact_err_mm_max": 0.00124434491801845,
+   "thumb_strip_face_mm": [
+    1.751086673846112,
+    1.7511176338370653
+   ],
+   "index_strip_face_mm": [
+    1.7501208955738252,
+    1.7501517310679382
+   ],
+   "hand_plane_face_mm_min": 1.7501208955738252
+  },
+  "follow-through": {
+   "frames": [
+    53,
+    54
+   ],
+   "time_s": [
+    1.05,
+    1.1
+   ],
+   "wrist_err_mm_max": 3.739615444680983e-05,
+   "wrist_err_deg_max": 4.2633900247311033e-07,
+   "joint_margin_deg_min": 1.1459155902616476,
+   "joint_margin_joint": "thumb_CMC_FE",
+   "arm_joint_margin_deg_min": 43.19479857427809,
+   "arm_to_jet_axis_min_m": 0.07279368796509646,
+   "hand_to_jet_axis_min_m": 0.39389427570993085,
+   "thumb_strip_frozen_mm": [
+    2.4217832305235456,
+    43.00486108362606
+   ],
+   "index_strip_frozen_mm": [
+    2.658873827715872,
+    46.2839892792389
+   ]
+  },
+  "retract": {
+   "frames": [
+    55,
+    75
+   ],
+   "time_s": [
+    1.1,
+    1.5
+   ],
+   "wrist_err_mm_max": 5.835961328287541e-05,
+   "wrist_err_deg_max": 4.2095053568675616e-07,
+   "joint_margin_deg_min": 1.1459155902616507,
+   "joint_margin_joint": "thumb_CMC_AA",
+   "arm_joint_margin_deg_min": 28.10005123342978,
+   "arm_to_jet_axis_min_m": 0.05686462394146044,
+   "hand_to_jet_axis_min_m": 0.3683749495203054,
+   "thumb_strip_frozen_mm": [
+    97.85399269801886,
+    334.91055778388903
+   ],
+   "index_strip_frozen_mm": [
+    101.14159448549573,
+    341.12252873197144
+   ]
+  }
+ },
+ "fingertip_strip_face_mm_until_release": {
+  "thumb": [
+   1.751086673846112,
+   1.7511176338370653
+  ],
+  "index": [
+   1.7501208955738252,
+   1.7501517310679382
+  ]
+ },
+ "hand_plane_face_mm_min_until_release": 1.7501208955738252,
+ "hand_plane_closest_link": "index_elastomer",
+ "arm_plane_face_mm_min_until_release": 87.95594292281125,
+ "after_release": {
+  "fingertip_strip_frozen_mm_min_from_tr_plus_0p2": 180.49964591504002,
+  "free_fall_plane_hand_face_mm_min": 2.23710583372458,
+  "free_fall_min_at_s": 1.055,
+  "free_fall_min_link": "thumb_elastomer",
+  "note": "frozen: the strip held at its release pose; free fall: the whole plane leaving with the release velocity under gravity without air (the shell-only validation), the hand sampled at 200 Hz"
+ },
+ "end_speed_m_s": {
+  "analytic": 2.800000000000001,
+  "finite_difference_last_two_attached_frames": 2.7760802421081983
+ },
+ "joint_limits": {
+  "margin_deg_min": 1.1459155902616467,
+  "joint": "thumb_IP",
+  "arm_margin_deg_min": 27.179111022777782,
+  "solver_margin_deg": 1.1459155902616465
+ },
+ "arm_to_jet_axis": {
+  "min_m": 0.055572668152625536,
+  "frame": 50,
+  "link": "link3",
+  "required_m": 0.05,
+  "links": [
+   "base",
+   "link1",
+   "link2",
+   "link3",
+   "link4",
+   "link5"
+  ],
+  "hand_min_m": 0.3678636998467176,
+  "note": "min_m: the arm's mesh faces downstream of the outlet (x >= 0.675 m, faces clipped there), exact; hand_min_m: the hand's mesh vertices"
+ },
+ "joint_speed_max_rad_s": 11.369482492445451,
+ "arm_joint_speed_max_rad_s": 11.369482492445451,
+ "joint_acc_max_rad_s2": 334.56502174290915,
+ "robot_min_z_m": 0.5563001555202869,
+ "floor_z_m": 0.0625,
+ "robot_dryer_min_m": 0.32220080390834466,
+ "throw": {
+  "name": "glide3",
+  "spec": {
+   "name": "glide3",
+   "phases": [
+    [
+     "reach",
+     0.0,
+     0.5
+    ],
+    [
+     "hold",
+     0.5,
+     0.7
+    ],
+    [
+     "thrust",
+     0.7,
+     1.05
+    ],
+    [
+     "release",
+     1.05,
+     1.05
+    ],
+    [
+     "follow-through",
+     1.05,
+     1.1
+    ],
+    [
+     "retract",
+     1.1,
+     1.5
+    ]
+   ],
+   "t_release": 1.05,
+   "follow_time": 0.05,
+   "t_end": 1.5,
+   "hold_p": [
+    0.85,
+    1.5,
+    1.15
+   ],
+   "home_offset": [
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "thrust_dx": 0.5,
+   "thrust_dz": 0.1,
+   "end_speed": 2.8,
+   "pitch_deg": 5.0,
+   "open_m": 0.03,
+   "open_time": 0.05,
+   "retract": [
+    -0.2,
+    0.0,
+    -0.2
+   ],
+   "drop_time": 0.15,
+   "base": [
+    1.25,
+    1.12,
+    0.55
+   ],
+   "yaw_deg": 90.0,
+   "jet_keep_out": 0.05,
+   "peak_acc_max": 25.0,
+   "grip": "throw_motion.npz",
+   "motion_file": "throw_motion_glide3.npz",
+   "report_file": "throw_motion_glide3_report.json",
+   "free_fall_interp": "vertex",
+   "end_elevation_deg": 5.0,
+   "block_h": 0.15
+  },
+  "note": "S5 Task 4c: the numbers this motion was generated with (gen_throw_motion.GLIDE3) and why (the comment above it)"
+ },
+ "problems": []
+}

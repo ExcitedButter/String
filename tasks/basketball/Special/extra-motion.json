@@ -1,0 +1,48 @@
+{
+  "movie": "A-Special.mp4",
+  "sha256": "583fd4989848ca8b4c14ae7d536a523b1b972d6277c821485e4a3b11b6606168",
+  "frames": 608,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "left_wrist_z_m",
+      "左腕高度",
+      "m",
+      3
+    ],
+    [
+      "right_wrist_z_m",
+      "右腕高度",
+      "m",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Eight.html / attack + sideline",
+  "chapters": [
+    [
+      0,
+      "进攻"
+    ],
+    [
+      360,
+      "防守"
+    ]
+  ],
+  "scope": "一对一特别篇单独放映，不计入正式任务。每段的高度曲线对应本段主角，切换攻防时重新起算。",
+  "table": "ABD-extra-motion.csv",
+  "traceID": "extra",
+  "expectedSize": 27574523,
+  "expectedMod": 1797596514305
+}

@@ -1,0 +1,911 @@
+[
+  {
+    "id": "m000",
+    "name": "Shared straight black lab curtains",
+    "rgba": [
+      0.003000000026077032,
+      0.0035000001080334187,
+      0.0035000001080334187,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m001",
+    "name": "Shared dark area outside worktop",
+    "rgba": [
+      0.00800000037997961,
+      0.008999999612569809,
+      0.008999999612569809,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m002",
+    "name": "Shared neutral real-lab tabletop",
+    "rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      1.0
+    ],
+    "roughness": 0.9599999785423279,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m003",
+    "name": "Red coated paper cards",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.47999998927116394,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m003.png"
+  },
+  {
+    "id": "m004",
+    "name": "Exposed ivory paper edges",
+    "rgba": [
+      0.6399999856948853,
+      0.6600000262260437,
+      0.6100000143051147,
+      1.0
+    ],
+    "roughness": 0.8600000143051147,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m005",
+    "name": "Printed 2 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m005.png"
+  },
+  {
+    "id": "m006",
+    "name": "Printed 3 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m006.png"
+  },
+  {
+    "id": "m007",
+    "name": "Printed 4 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m007.png"
+  },
+  {
+    "id": "m008",
+    "name": "Printed 5 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m008.png"
+  },
+  {
+    "id": "m009",
+    "name": "Printed 6 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m009.png"
+  },
+  {
+    "id": "m010",
+    "name": "Printed 7 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m010.png"
+  },
+  {
+    "id": "m011",
+    "name": "Printed 8 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m011.png"
+  },
+  {
+    "id": "m012",
+    "name": "Printed 9 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m012.png"
+  },
+  {
+    "id": "m013",
+    "name": "Printed 10 clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m013.png"
+  },
+  {
+    "id": "m014",
+    "name": "Printed J clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m014.png"
+  },
+  {
+    "id": "m015",
+    "name": "Printed Q clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m015.png"
+  },
+  {
+    "id": "m016",
+    "name": "Printed K clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m016.png"
+  },
+  {
+    "id": "m017",
+    "name": "Printed A diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m017.png"
+  },
+  {
+    "id": "m018",
+    "name": "Printed A clubs",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m018.png"
+  },
+  {
+    "id": "m019",
+    "name": "Printed 2 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m019.png"
+  },
+  {
+    "id": "m020",
+    "name": "Printed 3 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m020.png"
+  },
+  {
+    "id": "m021",
+    "name": "Printed 4 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m021.png"
+  },
+  {
+    "id": "m022",
+    "name": "Printed 5 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m022.png"
+  },
+  {
+    "id": "m023",
+    "name": "Printed 6 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m023.png"
+  },
+  {
+    "id": "m024",
+    "name": "Printed 7 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m024.png"
+  },
+  {
+    "id": "m025",
+    "name": "Printed 8 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m025.png"
+  },
+  {
+    "id": "m026",
+    "name": "Printed 9 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m026.png"
+  },
+  {
+    "id": "m027",
+    "name": "Printed 10 diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m027.png"
+  },
+  {
+    "id": "m028",
+    "name": "Printed J diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m028.png"
+  },
+  {
+    "id": "m029",
+    "name": "Printed Q diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m029.png"
+  },
+  {
+    "id": "m030",
+    "name": "Printed K diamonds",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m030.png"
+  },
+  {
+    "id": "m031",
+    "name": "Printed SMALL JOKER joker-black",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m031.png"
+  },
+  {
+    "id": "m032",
+    "name": "Printed A hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m032.png"
+  },
+  {
+    "id": "m033",
+    "name": "Printed 2 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m033.png"
+  },
+  {
+    "id": "m034",
+    "name": "Printed 3 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m034.png"
+  },
+  {
+    "id": "m035",
+    "name": "Printed 4 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m035.png"
+  },
+  {
+    "id": "m036",
+    "name": "Printed 5 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m036.png"
+  },
+  {
+    "id": "m037",
+    "name": "Printed 6 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m037.png"
+  },
+  {
+    "id": "m038",
+    "name": "Printed 7 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m038.png"
+  },
+  {
+    "id": "m039",
+    "name": "Printed 8 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m039.png"
+  },
+  {
+    "id": "m040",
+    "name": "Printed 9 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m040.png"
+  },
+  {
+    "id": "m041",
+    "name": "Printed 10 hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m041.png"
+  },
+  {
+    "id": "m042",
+    "name": "Printed J hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m042.png"
+  },
+  {
+    "id": "m043",
+    "name": "Printed Q hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m043.png"
+  },
+  {
+    "id": "m044",
+    "name": "Printed K hearts",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m044.png"
+  },
+  {
+    "id": "m045",
+    "name": "Printed A spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m045.png"
+  },
+  {
+    "id": "m046",
+    "name": "Printed 2 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m046.png"
+  },
+  {
+    "id": "m047",
+    "name": "Printed 3 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m047.png"
+  },
+  {
+    "id": "m048",
+    "name": "Printed 4 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m048.png"
+  },
+  {
+    "id": "m049",
+    "name": "Printed 5 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m049.png"
+  },
+  {
+    "id": "m050",
+    "name": "Printed 6 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m050.png"
+  },
+  {
+    "id": "m051",
+    "name": "Printed 7 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m051.png"
+  },
+  {
+    "id": "m052",
+    "name": "Printed 8 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m052.png"
+  },
+  {
+    "id": "m053",
+    "name": "Printed 9 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m053.png"
+  },
+  {
+    "id": "m054",
+    "name": "Printed 10 spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m054.png"
+  },
+  {
+    "id": "m055",
+    "name": "Printed J spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m055.png"
+  },
+  {
+    "id": "m056",
+    "name": "Printed Q spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m056.png"
+  },
+  {
+    "id": "m057",
+    "name": "Printed K spades",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m057.png"
+  },
+  {
+    "id": "m058",
+    "name": "Printed BIG JOKER joker-red",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m058.png"
+  },
+  {
+    "id": "m059",
+    "name": "Reference brushed silver finger shells",
+    "rgba": [
+      0.4300000071525574,
+      0.46000000834465027,
+      0.47999998927116394,
+      1.0
+    ],
+    "roughness": 0.3100000023841858,
+    "metallic": 0.41999998688697815,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m060",
+    "name": "Matte black robot coating",
+    "rgba": [
+      0.03799999877810478,
+      0.0430000014603138,
+      0.04800000041723251,
+      1.0
+    ],
+    "roughness": 0.3799999952316284,
+    "metallic": 0.550000011920929,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  }
+]

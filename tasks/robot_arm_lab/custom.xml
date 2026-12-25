@@ -1,0 +1,56 @@
+<mujoco model="String World six-axis design">
+  <compiler angle="radian" autolimits="true" usethread="false"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <default>
+    <joint damping="1.1" armature="0.045" range="-2.75 2.75"/>
+    <geom density="1100" rgba=".71 .75 .70 1" friction=".65 .02 .001"/>
+    <position kp="220" kv="24" ctrllimited="true" ctrlrange="-2.75 2.75" forcerange="-40 40"/>
+  </default>
+  <asset>
+    <material name="case" rgba=".20 .37 .38 1"/>
+    <material name="joint" rgba=".29 .33 .34 1"/>
+    <material name="tool" rgba=".84 .39 .17 1"/>
+  </asset>
+  <worldbody>
+    <geom type="plane" size="2 2 .05" rgba=".71 .73 .71 1"/>
+    <body name="base">
+      <geom type="cylinder" size=".09 .025" pos="0 0 .025" material="joint"/>
+      <body name="waist" pos="0 0 .065">
+        <joint name="azimuth" axis="0 0 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 .099" size=".06" material="case"/>
+        <body name="upper_arm" pos="0 0 .110">
+          <joint name="shoulder" axis="0 1 0" range="-1.85 1.45"/>
+          <geom type="cylinder" size=".065 .055" quat=".70710678 .70710678 0 0" material="joint"/>
+          <geom type="capsule" fromto="0 0 0 {upper} 0 0" size=".041"/>
+          <body name="forearm" pos="{upper} 0 0">
+            <joint name="elbow" axis="0 1 0" range="-2.25 2.25"/>
+            <geom type="cylinder" size=".053 .048" quat=".70710678 .70710678 0 0" material="case"/>
+            <geom type="capsule" fromto="0 0 0 {fore} 0 0" size=".032"/>
+            <body name="roll" pos="{fore} 0 0">
+              <joint name="wrist_roll" axis="1 0 0"/>
+              <geom type="capsule" fromto="0 0 0 .065 0 0" size=".035" material="joint"/>
+              <body name="pitch" pos=".065 0 0">
+                <joint name="wrist_pitch" axis="0 1 0" range="-1.9 1.9"/>
+                <geom type="capsule" fromto="0 0 0 .042 0 0" size=".029" material="case"/>
+                <body name="flange" pos=".042 0 0">
+                  <joint name="tool_roll" axis="1 0 0"/>
+                  <geom type="cylinder" pos=".012 0 0" size=".032 .012" quat=".70710678 0 .70710678 0" material="joint"/>
+                  <geom name="payload" type="sphere" pos=".048 0 0" size=".023" mass="{payload}" material="tool"/>
+                  <site name="attachment_site" pos=".071 0 0" size=".005"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact><exclude body1="base" body2="waist"/></contact>
+  <actuator>
+    <position joint="azimuth"/><position joint="shoulder" ctrlrange="-1.85 1.45"/>
+    <position joint="elbow" ctrlrange="-2.25 2.25"/><position joint="wrist_roll" kp="80" kv="7" forcerange="-10 10"/>
+    <position joint="wrist_pitch" ctrlrange="-1.9 1.9" kp="80" kv="7" forcerange="-10 10"/>
+    <position joint="tool_roll" kp="55" kv="5" forcerange="-7 7"/>
+  </actuator>
+  <keyframe><key name="home" qpos=".12 -1.08 1.16 .1 -.55 .12" ctrl=".12 -1.08 1.16 .1 -.55 .12"/></keyframe>
+</mujoco>

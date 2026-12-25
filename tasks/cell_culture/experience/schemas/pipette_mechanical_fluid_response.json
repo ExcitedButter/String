@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Latest bomex250_guided_release_v6 continuation with spatial MPM source/beaker and reduced fine lumen/small destination, sampled at100Hz.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "Sub-step dynamics omitted; full independent coupled validation remains pending."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "aspiration_dispense"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Check destination volume and residual/cumulative fluid accounting alongside stroke completion before declaring a transfer complete."
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "aspiration_dispense",
+      "numeric_refs": [
+        {
+          "channel": "native__plunger_m",
+          "end_index": 2400,
+          "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+          "start_index": 2400,
+          "statistic": "first",
+          "value": 0.010509175995614618
+        },
+        {
+          "channel": "liquid__aspirated_m3",
+          "end_index": 2400,
+          "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+          "start_index": 2400,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "liquid__aspirated_m3",
+          "end_index": 3500,
+          "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+          "start_index": 2000,
+          "statistic": "last",
+          "value": 1.0558847332943077e-06
+        },
+        {
+          "channel": "liquid__dispensed_m3",
+          "end_index": 3500,
+          "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+          "start_index": 2000,
+          "statistic": "last",
+          "value": 1.0321549308873573e-06
+        },
+        {
+          "channel": "liquid__tip_m3",
+          "end_index": 3500,
+          "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+          "start_index": 2000,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "The actual plunger and reduced-fluid channels record aspiration followed by dispensing; cumulative aspirated and dispensed volumes differ.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "aspiration_dispense"
+      ],
+      "statement": "Mechanical travel is not a delivered-volume certificate: the saved cycle has distinct cumulative aspiration and dispensation despite completing its plunger motions."
+    }
+  ],
+  "id": "pipette_mechanical_fluid_response",
+  "name": "Mechanism stroke and delivered fluid require separate checks",
+  "physical_context": {
+    "interaction": "Piston actuation with coupled reduced pneumatic/lumen fluid",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "bomex250_guided_release_v6"
+          },
+          {
+            "participant": "tip",
+            "run_id": "bomex250_guided_release_v6"
+          }
+        ],
+        "meaning": "Moving plunger and attached tip",
+        "role": "mechanism"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "water",
+            "run_id": "bomex250_guided_release_v6"
+          }
+        ],
+        "meaning": "Reduced fluid states and spatial source",
+        "role": "fluid"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Check destination volume and residual/cumulative fluid accounting alongside stroke completion before declaring a transfer complete.",
+      "purpose": "diagnose",
+      "when_insufficient": "Reduced lumen volumes are model states, not a calibrated liquid measurement; this is not an isolated causal comparison."
+    }
+  ]
+}

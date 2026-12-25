@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent review of additional cached observations; no new physics. Selection adds distinct source-attribution and support-direction evidence, not a target Event/Schema count.",
+  "events": [
+    {
+      "end_index": 68,
+      "evidence": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 68,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_world_Fz_N",
+          "end_index": 68,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_normal_sum_N",
+          "end_index": 68,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_world_Fz_N",
+          "end_index": 68,
+          "start_index": 0
+        }
+      ],
+      "observation": "The sum of contact-normal magnitudes remains positive while the signed vertical resultant differs and contacts redistribute between the hands.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Loaded contact and signed direction during receiving motion",
+      "why_record": "Avoid using normal-load magnitude alone as an upward support measurement.",
+      "why_window": "Retains the before/after response of this interaction in one window; no branch boundary is crossed."
+    }
+  ],
+  "omitted": []
+}

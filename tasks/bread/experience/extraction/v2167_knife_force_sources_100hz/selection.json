@@ -1,0 +1,43 @@
+{
+  "coverage_note": "Primary-agent review of additional cached observations; no new physics. Selection adds distinct source-attribution and support-direction evidence, not a target Event/Schema count.",
+  "events": [
+    {
+      "end_index": 9400,
+      "evidence": [
+        {
+          "channel": "rigid_knife_sum_normal_N",
+          "end_index": 9400,
+          "start_index": 1300
+        },
+        {
+          "channel": "material_knife_force_norm_N",
+          "end_index": 9400,
+          "start_index": 1300
+        }
+      ],
+      "observation": "Rigid knife contacts are loaded before material-to-knife force begins; material reaction subsequently develops during the recorded cutting interval.",
+      "participants": [
+        "knife",
+        "bread",
+        "robot",
+        "table"
+      ],
+      "start_index": 1300,
+      "title": "Knife loading before and during material cutting",
+      "why_record": "Disambiguate tool loading against robot/table from measured blade-material resistance before interpreting a force threshold.",
+      "why_window": "Retains the before/after response of this interaction in one window; no branch boundary is crossed."
+    }
+  ],
+  "omitted": [
+    {
+      "end_index": 1299,
+      "reason": "Not selected in this review; retained in full observation. No claim of absent activity.",
+      "start_index": 0
+    },
+    {
+      "end_index": 11949,
+      "reason": "Not selected in this review; retained in full observation. No claim of absent activity.",
+      "start_index": 9401
+    }
+  ]
+}

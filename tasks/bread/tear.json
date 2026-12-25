@@ -1,0 +1,9 @@
+{
+  "scene": "tear",
+  "motion": "calib/tear_keyframes.npz",
+  "args": [
+    "--traj-file", "calib/tear_keyframes.npz", "--loaf-y", "0.300",
+    "--loaf-r", "0.048", "--loaf-hl", "0.13", "--settle-s", "1.5",
+    "--n-grid", "128", "--psi-cr", "700", "--damage-eta", "0.02"
+  ]
+}

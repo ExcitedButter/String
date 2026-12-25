@@ -1,0 +1,7 @@
+{
+  "kind": "local_acceptance",
+  "user_quote": "The first half second looks good. Continue with the rest.",
+  "interpretation": "Only the geometry in the first half second is accepted. Continue the main objective and inspect the rest.",
+  "scope": {"object_id": "example_object", "mode": "reconstruction_4d", "aspect": "multiview_geometry", "time_window_s": [0, 0.5]},
+  "supersedes": []
+}

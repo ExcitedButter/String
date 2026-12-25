@@ -1,0 +1,22 @@
+{
+  "scope": "Independent actual-volume AABB clearance across saved released frames.\n\nPositive bounds certify separation of the saved meshes, not continuous-time\nseparation or a knot. Zero is inconclusive; it is not a penetration finding.\n",
+  "verified_saved_frame_free_interval_s": [
+    17.69999999999865,
+    22.000000000003904
+  ],
+  "final_clearance_lower_bound_mm": [
+    34.31766014697954,
+    67.65583316900546
+  ],
+  "interval_min_clearance_lower_bound_mm": [
+    27.196010392830896,
+    1.3564621693868752
+  ],
+  "positive_bound_threshold_m": 1e-06,
+  "sampled_states": 217,
+  "sample_dt_s": 0.020000000000024443,
+  "physics_not_modified": true,
+  "continuous_sweep_certified": false,
+  "knot_certified": false,
+  "wall_s": 3.023075490258634
+}

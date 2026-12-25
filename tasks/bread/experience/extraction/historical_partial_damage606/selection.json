@@ -1,0 +1,39 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_fixed_core_rise_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "mean_damage_increase",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "fraction_damage_increase_gt01",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "threshold_unchanged",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The saved partial-lift diagnosis records little core rise and a damaged-material fraction above its unchanged criterion.",
+      "participants": [
+        "bread"
+      ],
+      "start_index": 0,
+      "title": "Damage criterion is exceeded before a complete lift",
+      "why_record": "Preserve the failed grasp-damage tradeoff instead of treating a stronger grip as an automatic repair.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,22 @@
+{
+ "scene": "push_t_centred",
+ "title": "Push-T, Centred Push",
+ "notes": "",
+ "duration_s": 3.981999999999783,
+ "frames": 200,
+ "fingertips": {
+  "index": {
+   "peak_normal_N": 4.909478922677751,
+   "peak_tangential_N": 2.9456789861291246,
+   "peak_depth_mm": 0.8297029448166474,
+   "peak_level": 110,
+   "frames_in_contact": 135,
+   "corr_depth_force": 0.9451277090709996,
+   "corr_depth_mj_penetration": 0.999922118012504,
+   "max_abs_depth_minus_mj_penetration_mm": 0.008247247293577065,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}

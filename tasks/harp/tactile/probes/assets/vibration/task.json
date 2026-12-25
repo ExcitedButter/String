@@ -1,0 +1,45 @@
+{
+ "task": "vibration",
+ "note": "Two identical bass strings. One is plucked and left ringing, then both are touched lightly, then the ringing one is damped.",
+ "segments": [
+  [
+   0.1,
+   0.45199999999999996,
+   "Pluck The Left String"
+  ],
+  [
+   0.9019999999999999,
+   1.302,
+   "Touch The Silent String"
+  ],
+  [
+   1.8519999999999999,
+   2.252,
+   "Touch The Ringing String"
+  ],
+  [
+   2.252,
+   2.852,
+   "Press To Damp It"
+  ]
+ ],
+ "contact_z": 0.5,
+ "frames": 1726,
+ "dt": 0.002,
+ "strings": [
+  {
+   "name": "Ringing",
+   "y": -0.03,
+   "radius": 0.00102,
+   "tension": 120.0,
+   "f0": 43.06577853548421
+  },
+  {
+   "name": "Silent",
+   "y": 0.03,
+   "radius": 0.00102,
+   "tension": 120.0,
+   "f0": 43.06577853548421
+  }
+ ]
+}

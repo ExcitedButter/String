@@ -1,0 +1,39 @@
+{
+    "driver": {
+        "cfl": 0.5,
+        "first_frame": 0,
+        "fps": 200,
+        "last_frame": 5,
+        "min_step_frame_fraction": 0.0,
+        "output_base_dir": "output/s2/teaser_sheet",
+        "queue_size": 10,
+        "snapshot_stride": 0
+    },
+    "scene": {
+        "coarse_level": 1,
+        "fine_level": 6,
+        "flowmap_stride": 5,
+        "refine_threshold": 0.1,
+        "gravity": 0.0,
+        "particle_life": 0.05,
+        "test": "box",
+        "sdf_isovalue": 0.025,
+        "reserve_particles_m": 10,
+        "dump_stride": 5,
+        "box": {
+            "domain_tiles": [4, 2, 2],
+            "boundary": {"x-": "open", "x+": "open", "y-": "open", "y+": "open", "z-": "neumann", "z+": "open"},
+            "inflow_velocity": [0.0, 0.0, 0.0],
+            "rho": 1.2,
+            "band_cells": 2,
+            "particles_per_cell": 8,
+            "seed": ["band", "nozzle"],
+            "probe_stride": 20,
+            "ledger": true,
+            "solids": [{"shape": "cylinder", "center": [1.0, 1.0, 1.0], "axis": [1, 0, 0], "radius": 0.02, "length": 0.15,
+                        "outlet": {"speed": 12.0, "ramp": 0.0}, "intake": true}],
+            "sheets": [{"mesh": "asset/air/a4_folded_60.obj", "sigma_s": 0.08, "motion": {"type": "static"}}]
+        }
+    },
+    "simulator": "euler"
+}

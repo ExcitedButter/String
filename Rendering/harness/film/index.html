@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>STRING · Six film studies</title>
+<style>
+:root{--ink:#17232b;--text:#334852;--muted:#586972;--accent:#006c64;--rule:#cfdbdb;--paper:#f6f8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.65 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1420px;width:94%;margin:auto;padding-bottom:30px}
+header,.bar,.controls,.label,nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0 15px;border-bottom:1px solid var(--rule);font-size:14px}
+.word{font-weight:790;letter-spacing:.1em;font-size:16px}.word span{font-weight:480;letter-spacing:0;color:var(--muted);padding-left:11px}
+a,.pick{color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:550}
+.links{gap:18px}h1{margin:20px 0 4px;font-size:clamp(25px,3vw,38px);font-weight:680;letter-spacing:-.035em}
+p{margin:0;color:var(--text)}.lead{color:var(--muted);max-width:62em}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:1px solid var(--rule);margin:20px 0 14px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;touch-action:manipulation}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:53px;font-size:16px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{background:#e3f1ed;border-color:var(--accent);color:#035d55;font-weight:660}
+nav button:hover,button:focus-visible,.controls button:hover{background:#e6efee}
+:focus-visible{outline:3px solid #478bcb;outline-offset:2px}
+.num,output,.frame,.meta{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.01em}
+.num,.meta{color:var(--muted)}
+.bar{margin:16px 0}.bar a{font-size:14px}
+h2{font-size:21px;margin:0;letter-spacing:-.01em}h3{margin:0;font-size:16px;font-weight:650}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{min-width:0}.label{padding:0 0 9px}.label strong{color:var(--accent);font-weight:650;font-size:14px}
+video{display:block;background:#172125;width:100%;aspect-ratio:16/9;border-radius:10px;object-fit:contain;cursor:pointer}
+.controls{margin:8px 0 10px;gap:6px;flex-wrap:nowrap}
+.controls button{padding:4px 9px;line-height:1.5;font-size:14px;border:1px solid var(--rule);border-radius:6px;min-height:35px;background:white;white-space:nowrap}
+input[type=range]{flex:1;min-width:38px;height:32px;margin:0 4px;cursor:pointer;accent-color:var(--accent)}
+.frame{display:inline-block;min-width:38px;text-align:right}
+.caption{font-size:15px;min-height:3.3em}
+.note{font-size:13px;color:var(--muted)}.data{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:25px;border-top:1px solid var(--rule);margin-top:18px;padding:19px 0}
+.data h3{font-size:14px;margin-bottom:6px;color:#07665d}.data p{font-size:14px}
+footer{border-top:1px solid var(--rule);padding-top:15px;font-size:13px;color:var(--muted)}
+#message{padding:6px 0;color:#a13b23;font-size:14px}#message:empty{display:none}
+@media(max-width:880px){nav{grid-template-columns:repeat(3,1fr)}.data{grid-template-columns:1fr;gap:14px}.compare{gap:13px}.controls{gap:4px}.controls button{padding:4px 6px}.bar{gap:4px}.bar h2{width:100%}}
+@media(max-width:710px){main{width:92%}header{gap:4px;padding:12px 0}nav{margin:14px 0 12px}nav button{min-height:43px;gap:5px;font-size:14px;padding:4px 1px}h1{margin:13px 0 5px}h2{font-size:18px}.compare{grid-template-columns:1fr;gap:21px}.caption{min-height:0;font-size:14px}.label{padding-bottom:7px}.lead{font-size:14px}.controls button{min-height:40px;padding:5px 9px}.data{gap:14px}.bar{margin:8px 0 12px}.word span{padding-left:6px}.links{font-size:13px}.meta{font-size:12px}}
+.controls .play,.controls .play:hover{border-color:#13665d;background:#0a645b;color:white;font-weight:560}
+@media(max-width:410px){.controls{gap:3px}.controls button{font-size:13px;padding:4px 6px}input[type=range]{margin:0 1px}.frame{font-size:12px;min-width:30px}}
+@media(max-width:379px),(min-width:711px) and (max-width:805px){
+  .controls{display:grid;grid-template-columns:auto auto auto 1fr auto}
+  .controls input[type=range]{grid-column:1/-1;grid-row:2;width:100%;margin:0}
+  .controls .frame{text-align:center}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="word">STRING<span>Rendering / Film study</span></div>
+  <div class="links"><a href="https://github.com/ExcitedButter/String/tree/main/Rendering/harness/film" target="_blank" rel="noopener">Rendering guide</a><a href="https://excitedbutter.github.io/STRING_web/" target="_blank" rel="noopener">Project film ↗</a></div>
+</header>
+<h1>From materials to physical fields</h1>
+<p class="lead">Compare two moments from one clip. Watch the motion, then read the forces and displacement in the colors, sections and plots. Play, scrub or step through either view independently.</p>
+<nav id="titles" aria-label="Choose a clip"></nav>
+<div class="bar"><h2 id="title"></h2><span id="format" class="meta"></span><a id="original" target="_blank" rel="noopener">Open original clip ↗</a></div>
+<div class="compare">
+  <section class="panel" id="material"></section>
+  <section class="panel" id="field"></section>
+</div>
+<p id="message" role="status"></p>
+<div class="data">
+  <section><h3>How it’s drawn</h3><p id="source"></p></section>
+  <section><h3>What to measure</h3><p id="measure"></p></section>
+  <section><h3>Limits</h3><p id="limit"></p></section>
+</div>
+<footer>
+  <span>Frames start at 0. All six clips are 1280 × 720 at 30 fps. Focus a slider and use the arrow keys to step by frame.</span>
+  <div class="links"><label class="pick" for="local" tabindex="0">Load a matching MP4</label><input type="file" hidden accept="video/mp4" id="local">
+  <button id="online" hidden>Use online clip</button></div>
+</footer>
+</main>
+<template id="player">
+  <div class="label"><h3></h3><strong></strong></div>
+  <video playsinline preload="metadata" muted></video>
+  <div class="controls">
+    <button class="play">Play</button>
+    <button class="prev" aria-label="Previous frame">−1</button><button class="next" aria-label="Next frame">+1</button>
+    <input type="range" min="0" step="1"><output class="frame"></output>
+    <button class="home">Reset</button>
+  </div>
+  <p class="caption"></p>
+</template>
+<script id="shots" type="application/json">
+[
+ {"id":"air","label":"Plane","title":"Airflow around a thin shell","version":"e315a033267f","frames":393,"a":146,"b":315,"hud":236,
+  "left":"Watch the gap between the upper edge of the red jet and the paper wing. A side view puts both the outlet and the plane in profile.",
+  "right":"At F234 the color switches to relative tracer concentration. Follow the surface normal, load direction and flight path as vertical force changes.",
+  "source":"Rebuild the tracer grid each frame. The volume shader reads extinction density and concentration separately. A fill light picks out the outlet and wing edge.",
+  "measure":"Compare vertical load with weight on the right. The lower-left view tracks the moving boundary. Red and blue encode relative concentration. A separate curve gives the load.",
+  "limit":"Motion slows by 12× from F234. Use the velocity field for air speed and the solver logs for fluid–structure coupling residuals."},
+ {"id":"liquid","label":"Water","title":"Transmission and particle speed","version":"0534b4a09c19","frames":335,"a":124,"b":268,"hud":212,
+  "left":"Bright and dark reflections trace the glass rim. Focus follows the point where the continuous stream lands in the cup.",
+  "right":"Keep the glass and lens fixed. Watch the speed-colored particles slow and curl as the jet enters the pool.",
+  "source":"The continuous surface carries refraction and highlights. The second view places spheres at saved positions and colors them by the magnitude of velocity.",
+  "measure":"Signed distance at lower left tracks particles near the wall. The vorticity plot on the right samples a 5 mm slice through the axis.",
+  "limit":"Display radius affects appearance. Check particle centers against the glass geometry for wall crossings. This speed scale applies only to the pour."},
+ {"id":"cards","label":"Cards","title":"Contact and bending in thin shells","version":"a6a37efa2563","frames":360,"a":134,"b":288,"hud":192,
+  "left":"Green felt outlines the white edges. A low angle keeps the fingertips, bending cards and gaps visible where the two stacks meet.",
+  "right":"Switch all 54 printed cards to nodal contact force. The section shows the full deck. The plot at lower right tracks minimum spacing.",
+  "source":"Normalize log contact force at the simulation nodes before interpolating onto the subdivided mesh. Both faces of each card use the same scalar.",
+  "measure":"The scale spans 0.02–3 N. Read minimum gap, prescribed thickness and the exclusion zone together. Check membrane strain and bending separately.",
+  "limit":"Dark blue includes forces below the lower bound. A claim of zero penetration needs independent gap and intersection checks."},
+ {"id":"bread","label":"Bread","title":"Grain and damage along the cut","version":"61df0d4a40c0","frames":361,"a":134,"b":289,"hud":252,
+  "left":"Side light separates crust from crumb. Follow the blade while keeping the cut surface and falling crumbs in frame.",
+  "right":"Show broken bonds near the cut while retaining the surrounding material. Compare the blade section with the resultant force curve.",
+  "source":"Fine grains follow the recorded material points. Neighborhood weights sample the history of broken bonds. Fade the overlay away from the cutting plane.",
+  "measure":"Color saturates at 40% broken bonds. Blade force in N and depth in mm come from separate channels.",
+  "limit":"Read damage and force independently. Some crumbs overlap the blade, so the field image cannot establish zero penetration."},
+ {"id":"snow","label":"Snow","title":"Compaction and loose grains","version":"d46a0fbfd854","frames":341,"a":127,"b":273,"hud":212,
+  "left":"The dark table outlines individual white grains. Keep both hands, the full snowball and scattered particles in view.",
+  "right":"Color shows relative packing density. The right section follows contact at the palm. The lower-left plot tracks momentum of the snow moving with the hand.",
+  "source":"Build the surface and loose grains from saved states. Anchor fine details in material rest coordinates to prevent texture drift.",
+  "measure":"Density ratio measures compaction. Check normal gap change and tangential slip independently. Use a consistent particle selection rule for momentum.",
+  "limit":"The display filters surface grains. Verify apparent intersections with the recorded particles and solver contacts."},
+ {"id":"harp","label":"Harp","title":"String displacement and audio timing","version":"1690bae11542","frames":552,"a":205,"b":442,"hud":344,
+  "left":"The bright strings stand out against wood and a dark background. Frame the plucking point so the moment the finger leaves the string is visible.",
+  "right":"Color tracks distance from the resting string. Compare fixed ends, displacement, measured pitch and theoretical frequency.",
+  "source":"Sweep narrow tubes along the sampled copper and light-colored strings. Map the 50 Hz shape cache to 30 fps using physical time.",
+  "measure":"Estimate pitch from the high-rate signal. Check fixed ends at lower left and read pitch error in cents on the right. This web clip is silent.",
+  "limit":"A 30 fps image sequence cannot recover sound at hundreds of hertz. Preserve the original audio and node sample clocks."}
+]
+</script>
+<script>
+"use strict";
+const shots=JSON.parse(document.querySelector("#shots").textContent);
+const $=id=>document.getElementById(id), fps=30;
+const set=(id,text)=>$(id).textContent=text;
+const players=[$("material"),$("field")];
+let selected, localUrl="", generation=0;
+function framePlayer(node, s, i, url, token) {
+  const prefix=i?"Physical field":"Material and motion", example=i?s.b:s.a;
+  node.replaceChildren($("player").content.cloneNode(true));
+  const find=q=>node.querySelector(q);
+  const video=find("video"), slider=find("input"), out=find("output");
+  const play=find(".play");
+  const label=s.label+" · "+prefix;
+  video.setAttribute("aria-label", label);
+  find("h3").textContent=prefix;
+  find("strong").textContent=i?"Readout from F"+s.hud:"Example F"+example;
+  find(".caption").textContent=i?s.right:s.left;
+  slider.setAttribute("aria-label",label+" frame");
+  slider.max=s.frames-1;
+  let target=example;
+  function show(f) {
+    target=Math.min(s.frames-1,Math.max(0,f));
+    slider.value=target;out.textContent="F"+target;
+  }
+  function seek(f) {
+    video.pause(); show(f);
+    if (video.readyState>=1) video.currentTime=(target+.2)/fps;
+  }
+  show(example);
+  slider.oninput=()=>seek(+slider.value);
+  play.onclick=video.onclick=()=>{
+    if(video.paused)video.play().catch(error=>{
+      if(error.name!=="AbortError" && token===generation)set("message","Playback failed. Try a local copy of this MP4.");
+    });
+    else video.pause();
+  };
+  find(".prev").onclick=()=>seek(target-1);
+  find(".next").onclick=()=>seek(target+1);
+  find(".home").onclick=()=>seek(example);
+  video.onloadedmetadata=()=>{
+    if(token!==generation)return;
+    if(Math.abs(video.duration-s.frames/fps)>.04 || video.videoWidth!==1280 || video.videoHeight!==720)
+      set("message","This file has a different size or duration. Choose a matching copy to align the example frames.");
+    seek(target);
+  };
+  video.onerror=()=>{
+    if(token===generation)set("message","Could not load the clip. Open the original or select a matching local MP4 below.");
+  };
+  video.ontimeupdate=video.onseeked=()=>{
+    if(!video.seeking && video.readyState>=2) show(Math.floor(video.currentTime*fps+.001));
+  };
+  video.onplay=()=>{
+    play.textContent="Pause";
+    players.forEach(p=>{if (p!==node)p.querySelector("video")?.pause()});
+  };
+  video.onpause=()=>{play.textContent="Play"};
+  video.src=url;
+}
+function select(s,file=null) {
+  generation++;
+  document.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()});
+  if(localUrl) URL.revokeObjectURL(localUrl);
+  selected=s;localUrl=file?URL.createObjectURL(file):"";
+  const online="https://excitedbutter.github.io/STRING_web/media/w2/"+s.id+".mp4?v="+s.version;
+  $("original").href=online;$("online").hidden=!file;
+  set("message","");set("title",s.title);
+  set("format",(file?"Local · ":"")+s.frames+" frames · "+(s.frames/fps).toFixed(2)+" s");
+  for(const key of ["source","measure","limit"])set(key,s[key]);
+  Array.from($("titles").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(shots[j]===s)));
+  players.forEach((p,i)=>framePlayer(p,s,i,localUrl||online,generation));
+}
+for(const [i,s] of shots.entries()){
+  const b=document.createElement("button"),n=document.createElement("span");
+  n.className="num";n.textContent="0"+(i+1);b.append(n,s.label);
+  b.onclick=()=>{if(location.hash==="#"+s.id)select(s);else location.hash=s.id};
+  $("titles").append(b);
+}
+$("local").onchange=e=>{
+  const file=e.target.files[0];if(file)select(selected,file);e.target.value="";
+};
+document.querySelector(".pick").onkeydown=e=>{
+  if(["Enter"," "].includes(e.key)){e.preventDefault();$("local").click()}
+};
+$("online").onclick=()=>select(selected);
+function followHash(){select(shots.find(s=>s.id===location.hash.slice(1))||shots[0])}
+window.addEventListener("hashchange",followHash);
+followHash();
+</script>
+</body>
+</html>

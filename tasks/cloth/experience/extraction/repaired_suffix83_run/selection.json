@@ -1,0 +1,52 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 19319,
+      "evidence": [
+        {
+          "channel": "right_hand_target_N",
+          "end_index": 19319,
+          "start_index": 14819
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 19319,
+          "start_index": 14819
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 19319,
+          "start_index": 14819
+        },
+        {
+          "channel": "right_hand_pad0_point_valid",
+          "end_index": 19319,
+          "start_index": 14819
+        }
+      ],
+      "observation": "The right target rises with no pad compression, is revised, and later develops contact-point and compression readbacks before the final unloading.",
+      "participants": [
+        "cloth",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 14819,
+      "title": "Right pad demand and later response",
+      "why_record": "Retain the later counterexample to assuming command magnitude certifies actual acquisition.",
+      "why_window": "Keep baseline, response and subsequent state together: The right target rises with no pad compression, is revised, and later develops contact-point and compression readbacks before the final unloading."
+    }
+  ],
+  "omitted": [
+    {
+      "end_index": 14818,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 0
+    },
+    {
+      "end_index": 20459,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 19320
+    }
+  ]
+}

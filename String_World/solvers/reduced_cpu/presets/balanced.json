@@ -1,0 +1,41 @@
+{
+  "hz": 60,
+  "gas": {
+    "hz": 60,
+    "grid": 12,
+    "pressure_iterations": 12,
+    "inlet_m_s": 2.8
+  },
+  "liquid": {
+    "hz": 1920,
+    "scale": 2,
+    "sound_speed_m_s": 18.0,
+    "velocity_diffusion_s_inv": 24.0
+  },
+  "rigid": {
+    "hz": 480,
+    "radius_m": 0.085,
+    "mass_kg": 0.42,
+    "restitution": 0.52
+  },
+  "soft": {
+    "hz": 480,
+    "geometry": "cloth",
+    "nodes": 13,
+    "iterations": 10,
+    "stretch_compliance_m_N": 2e-05,
+    "bend_compliance_m_N": 0.04,
+    "damping_s_inv": 0.9
+  },
+  "solid": {
+    "hz": 480,
+    "nodes": 6,
+    "iterations": 8
+  },
+  "audio": {
+    "sample_rate_hz": 48000,
+    "modes": 8,
+    "fundamental_hz": 185.0,
+    "decay_s": 0.12
+  }
+}

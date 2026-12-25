@@ -1,0 +1,12 @@
+{
+  "provenance": {"kind": "synthetic", "source": "Moving centre of a synthetic box in a fixed camera"},
+  "arguments": {
+    "time_s": [0.0, 0.04, 0.087],
+    "image_size": [640, 360],
+    "landmarks": ["centre", "corner"],
+    "camera_from_world": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0.4], [0, 0, 0, 1]],
+    "intrinsics_px": [[500, 0, 320], [0, 500, 180], [0, 0, 1]],
+    "world_m": [[[0, 0, 0], [0.01, 0.01, 0]], [[0.01, 0, 0], [0.02, 0.01, 0]], [[0.02, 0, 0], null]],
+    "visible": [[true, true], [true, false], [true, true]]
+  }
+}

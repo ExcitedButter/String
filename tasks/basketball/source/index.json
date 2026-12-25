@@ -1,0 +1,658 @@
+{
+  "takes": [
+    {
+      "id": "pull",
+      "no": "01",
+      "title": "胯下接急停跳投",
+      "en": "Between · Pull-up",
+      "lead": "左手压球穿过两腿，右手接回。脚下连续制动，直接起跳投篮。",
+      "hero": 1.418,
+      "group": "组合",
+      "file": "G1-Between-Pullup.mp4",
+      "time": 4.68,
+      "events": [
+        [
+          0.0,
+          "左手运球"
+        ],
+        [
+          1.112,
+          "左手压球"
+        ],
+        [
+          1.398,
+          "胯下落球"
+        ],
+        [
+          1.574,
+          "右手接回"
+        ],
+        [
+          1.881,
+          "左脚制动"
+        ],
+        [
+          2.091,
+          "右脚并步"
+        ],
+        [
+          2.184,
+          "双手收球"
+        ],
+        [
+          2.702,
+          "出手"
+        ],
+        [
+          3.509,
+          "空心入筐"
+        ]
+      ],
+      "source": "pull",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "pull",
+          "frames": 234,
+          "speed": 1.0,
+          "start_s": 0.0,
+          "end_s": 4.68,
+          "control_start": 1160
+        }
+      ]
+    },
+    {
+      "id": "scoop",
+      "no": "02",
+      "title": "变向接顺步上篮",
+      "en": "Crossover · Layup",
+      "lead": "走动中由左换右，收球后左脚、右脚依次落地。右脚蹬地，提左膝，右手托球擦板。",
+      "hero": 3.818,
+      "group": "组合",
+      "file": "G1-Crossover-Layup.mp4",
+      "time": 5.82,
+      "events": [
+        [
+          0.0,
+          "左手行进运球"
+        ],
+        [
+          1.838,
+          "左手变向"
+        ],
+        [
+          2.135,
+          "体前落球"
+        ],
+        [
+          2.386,
+          "右手接球"
+        ],
+        [
+          2.658,
+          "右侧推进"
+        ],
+        [
+          3.012,
+          "收球"
+        ],
+        [
+          3.104,
+          "左脚落地"
+        ],
+        [
+          3.314,
+          "左手离球"
+        ],
+        [
+          3.414,
+          "右脚落地"
+        ],
+        [
+          3.682,
+          "右脚蹬地"
+        ],
+        [
+          3.836,
+          "右手托球出手"
+        ],
+        [
+          4.098,
+          "左脚缓冲"
+        ],
+        [
+          4.544,
+          "擦板"
+        ],
+        [
+          4.774,
+          "入筐"
+        ]
+      ],
+      "source": "runner",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "runner",
+          "frames": 291,
+          "speed": 1.0,
+          "start_s": 0.0,
+          "end_s": 5.82
+        }
+      ]
+    },
+    {
+      "id": "dribble",
+      "no": "03",
+      "title": "跑动运球",
+      "en": "Running dribble",
+      "lead": "跟着右手的四次落球，看脚步、髋部起伏和压球节奏。",
+      "hero": 0.588,
+      "group": "分解",
+      "file": "G1-Dribble.mp4",
+      "time": 2.12,
+      "events": [
+        [
+          0.0,
+          "右手推进"
+        ],
+        [
+          0.274,
+          "第一拍"
+        ],
+        [
+          0.532,
+          "右手迎球"
+        ],
+        [
+          0.814,
+          "第二拍"
+        ],
+        [
+          1.07,
+          "手掌接触"
+        ],
+        [
+          1.362,
+          "第三拍"
+        ],
+        [
+          1.898,
+          "第四拍"
+        ]
+      ],
+      "replay": {
+        "speed": 0.4,
+        "start": 0.522,
+        "length": 3.06
+      },
+      "source": "attack",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "dribble",
+          "frames": 106,
+          "speed": 1.0,
+          "start_s": 0.0,
+          "end_s": 2.12
+        },
+        {
+          "key": "driveDetail",
+          "frames": 153,
+          "speed": 0.4,
+          "start_s": 0.522,
+          "end_s": 1.746
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "no": "04",
+      "title": "体前变向",
+      "en": "Crossover",
+      "lead": "右手把球压向左侧，重心横移，左手迎球。",
+      "hero": 1.246,
+      "group": "分解",
+      "file": "G1-Crossover.mp4",
+      "time": 1.58,
+      "events": [
+        [
+          0.0,
+          "右手控球"
+        ],
+        [
+          0.738,
+          "变向前一拍"
+        ],
+        [
+          0.982,
+          "右手压球"
+        ],
+        [
+          1.088,
+          "左脚外跨"
+        ],
+        [
+          1.246,
+          "体前落球"
+        ],
+        [
+          1.472,
+          "左手接球"
+        ]
+      ],
+      "replay": {
+        "speed": 0.2,
+        "start": 0.808,
+        "length": 3.7
+      },
+      "source": "attack",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "cross",
+          "frames": 79,
+          "speed": 1.0,
+          "start_s": 1.16,
+          "end_s": 2.74
+        },
+        {
+          "key": "crossDetail",
+          "frames": 185,
+          "speed": 0.2,
+          "start_s": 1.968,
+          "end_s": 2.708
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "no": "05",
+      "title": "胯下运球",
+      "en": "Between the legs",
+      "lead": "两脚前后错开。球从左侧斜穿胯下，右手接回继续推进。",
+      "hero": 0.438,
+      "group": "分解",
+      "file": "G1-Between.mp4",
+      "time": 1.68,
+      "events": [
+        [
+          0.0,
+          "换向"
+        ],
+        [
+          0.152,
+          "左手接球"
+        ],
+        [
+          0.316,
+          "右脚落地"
+        ],
+        [
+          0.438,
+          "球过胯下"
+        ],
+        [
+          0.614,
+          "右手接回"
+        ],
+        [
+          0.878,
+          "压球推进"
+        ],
+        [
+          1.432,
+          "下一拍"
+        ]
+      ],
+      "replay": {
+        "speed": 0.2,
+        "start": 0.116,
+        "length": 3.5
+      },
+      "source": "attack",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "split",
+          "frames": 84,
+          "speed": 1.0,
+          "start_s": 2.48,
+          "end_s": 4.16
+        },
+        {
+          "key": "splitDetail",
+          "frames": 175,
+          "speed": 0.2,
+          "start_s": 2.596,
+          "end_s": 3.296
+        }
+      ]
+    },
+    {
+      "id": "shot",
+      "no": "06",
+      "title": "急停跳投",
+      "en": "Jump shot",
+      "lead": "最后一拍接双脚制动。蹬地、抬肘、压腕，观察出手后的随球动作。",
+      "hero": 1.244,
+      "group": "分解",
+      "file": "G1-Shot.mp4",
+      "time": 3.2,
+      "events": [
+        [
+          0.0,
+          "最后一步推进"
+        ],
+        [
+          0.402,
+          "左脚落地"
+        ],
+        [
+          0.428,
+          "最后一拍"
+        ],
+        [
+          0.612,
+          "右脚并步"
+        ],
+        [
+          0.704,
+          "双手收球"
+        ],
+        [
+          1.222,
+          "跳投出手"
+        ],
+        [
+          2.028,
+          "空心入筐"
+        ]
+      ],
+      "replay": {
+        "speed": 0.2,
+        "start": 0.636,
+        "length": 4.0
+      },
+      "source": "attack",
+      "opponent": false,
+      "clips": [
+        {
+          "key": "shot",
+          "frames": 160,
+          "speed": 1.0,
+          "start_s": 4.0,
+          "end_s": 7.2,
+          "control_start": 420
+        },
+        {
+          "key": "shotDetail",
+          "frames": 200,
+          "speed": 0.2,
+          "start_s": 4.636,
+          "end_s": 5.436,
+          "control_start": 102
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "no": "07",
+      "title": "G1 进攻",
+      "en": "Attack",
+      "lead": "37 号贴身横移。G1 体前变向，胯下换回右手，拉开距离急停跳投。",
+      "hero": 2.92,
+      "group": "攻防",
+      "file": "G1-Tight-Offense.mp4",
+      "time": 7.2,
+      "events": [
+        [
+          0.0,
+          "运球推进"
+        ],
+        [
+          2.142,
+          "体前变向"
+        ],
+        [
+          2.632,
+          "左手接球"
+        ],
+        [
+          2.918,
+          "胯下换回右手"
+        ],
+        [
+          3.892,
+          "突破防守"
+        ],
+        [
+          4.704,
+          "急停收球"
+        ],
+        [
+          5.092,
+          "追防起跳"
+        ],
+        [
+          5.222,
+          "跳投出手"
+        ],
+        [
+          6.029,
+          "空心入筐"
+        ]
+      ],
+      "source": "attack",
+      "opponent": true,
+      "clips": [
+        {
+          "key": "attack",
+          "frames": 360,
+          "speed": 1.0,
+          "start_s": 0.0,
+          "end_s": 7.2,
+          "control_start": 2420
+        }
+      ]
+    },
+    {
+      "id": "sideline",
+      "no": "08",
+      "title": "G1 防守",
+      "en": "Defense",
+      "lead": "G1 侧身跟防，转髋追赶，在 37 号上篮时起跳干扰。球擦板入筐。",
+      "hero": 3.122,
+      "group": "攻防",
+      "file": "G1-Tight-Defense.mp4",
+      "time": 4.96,
+      "events": [
+        [
+          0.0,
+          "低姿贴防"
+        ],
+        [
+          1.667,
+          "压迫持球侧"
+        ],
+        [
+          1.969,
+          "最后一次运球"
+        ],
+        [
+          2.214,
+          "收球突破"
+        ],
+        [
+          2.396,
+          "右脚跨步"
+        ],
+        [
+          2.67,
+          "左脚落地"
+        ],
+        [
+          2.866,
+          "左脚蹬地"
+        ],
+        [
+          2.904,
+          "G1 起跳干扰"
+        ],
+        [
+          3.114,
+          "右手放篮"
+        ],
+        [
+          3.791,
+          "擦板"
+        ],
+        [
+          4.023,
+          "入筐"
+        ]
+      ],
+      "source": "sideline",
+      "opponent": true,
+      "clips": [
+        {
+          "key": "sideline",
+          "frames": 248,
+          "speed": 1.0,
+          "start_s": 0.0,
+          "end_s": 4.96
+        }
+      ]
+    }
+  ],
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "left_thumb_CMC_FE",
+    "left_thumb_CMC_AA",
+    "left_thumb_MCP_FE",
+    "left_thumb_MCP_AA",
+    "left_thumb_IP",
+    "left_index_MCP_FE",
+    "left_index_MCP_AA",
+    "left_index_PIP",
+    "left_index_DIP",
+    "left_middle_MCP_FE",
+    "left_middle_MCP_AA",
+    "left_middle_PIP",
+    "left_middle_DIP",
+    "left_ring_MCP_FE",
+    "left_ring_MCP_AA",
+    "left_ring_PIP",
+    "left_ring_DIP",
+    "left_pinky_MCP_FE",
+    "left_pinky_MCP_AA",
+    "left_pinky_PIP",
+    "left_pinky_DIP",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint",
+    "right_thumb_CMC_FE",
+    "right_thumb_CMC_AA",
+    "right_thumb_MCP_FE",
+    "right_thumb_MCP_AA",
+    "right_thumb_IP",
+    "right_index_MCP_FE",
+    "right_index_MCP_AA",
+    "right_index_PIP",
+    "right_index_DIP",
+    "right_middle_MCP_FE",
+    "right_middle_MCP_AA",
+    "right_middle_PIP",
+    "right_middle_DIP",
+    "right_ring_MCP_FE",
+    "right_ring_MCP_AA",
+    "right_ring_PIP",
+    "right_ring_DIP",
+    "right_pinky_MCP_FE",
+    "right_pinky_MCP_AA",
+    "right_pinky_PIP",
+    "right_pinky_DIP"
+  ],
+  "render_fps": 50,
+  "pose_hz": 500,
+  "coordinate_basis": "metres, Z up, quaternions wxyz",
+  "human_links": [
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftLeg",
+    "LeftShoulder",
+    "LeftToeBase",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightHand",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightLeg",
+    "RightShoulder",
+    "RightToeBase",
+    "RightUpLeg",
+    "Spine",
+    "Spine1",
+    "Spine2"
+  ]
+}

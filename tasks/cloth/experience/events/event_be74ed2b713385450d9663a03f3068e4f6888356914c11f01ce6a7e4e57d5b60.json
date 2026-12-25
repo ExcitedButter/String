@@ -1,0 +1,125 @@
+{
+  "action": {
+    "recorded_episode_s": [
+      23.2,
+      24.633333333333336
+    ],
+    "restore_from_s": 23.2
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Terminal diagnosis only; earlier housing load transfer is qualitative in the original review and is not invented as a numeric trace."
+  ],
+  "object_id": "cloth",
+  "participants": [
+    "cloth",
+    "left"
+  ],
+  "physics": {
+    "channels": {
+      "cloth_to_jaw_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Nearest cloth to jaw at24.58s",
+          "participants": [
+            "cloth",
+            "left"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.061132550657017476
+        ]
+      },
+      "main_pad0_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual main pad compression",
+          "participants": [
+            "cloth",
+            "left"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "main_pad1_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual main pad compression",
+          "participants": [
+            "cloth",
+            "left"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      24.58
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cloth": {
+        "description": "FEM garment",
+        "native_name": "cloth"
+      },
+      "left": {
+        "description": "Left hand",
+        "native_name": "left"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "6e64d794c4c7ab8baadef478b1802702da440125d4a26bcfc011782490f56435",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "2230b658a41ba5582aae7d75c47e8134eeeed2594b25671b3b0c5dce11092f40"
+    },
+    "sources": [
+      {
+        "bytes": 1002,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/cloth/00229-failure_review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "841efe7b93b774c624f49acb2a3ec38058157fc6cb032a4884a68c2cb4ca6910"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_bunched08_loss",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "movie": "G1-Crossover-Layup.mp4",
+  "sha256": "15889de66c1b16e89240bbef2b1e54cc7c78eb9bcf6934805ae5bebe0218b793",
+  "frames": 291,
+  "fps": 50.0,
+  "columns": [
+    [
+      "ball_z_m",
+      "球心高度",
+      "m",
+      3
+    ],
+    [
+      "left_wrist_z_m",
+      "左腕高度",
+      "m",
+      3
+    ],
+    [
+      "right_wrist_z_m",
+      "右腕高度",
+      "m",
+      3
+    ],
+    [
+      "pelvis_z_m",
+      "骨盆高度",
+      "m",
+      3
+    ]
+  ],
+  "origin": "G1-Eight.html / scoop.traces",
+  "chapters": [
+    [
+      0,
+      "左手行进运球"
+    ],
+    [
+      107,
+      "体前落球"
+    ],
+    [
+      119,
+      "右手接球"
+    ],
+    [
+      151,
+      "收球"
+    ],
+    [
+      184,
+      "右脚蹬地"
+    ],
+    [
+      192,
+      "右手托球出手"
+    ],
+    [
+      227,
+      "擦板"
+    ],
+    [
+      239,
+      "入筐"
+    ]
+  ],
+  "scope": "曲线取自 G1 全身动作的逐帧坐标，表示各点距地高度。",
+  "table": "ABD-A2-motion.csv",
+  "traceID": "A2",
+  "expectedSize": 15382529,
+  "expectedMod": 1797484558266
+}

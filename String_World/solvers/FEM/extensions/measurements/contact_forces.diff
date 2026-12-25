@@ -1,0 +1,101 @@
+--- a/src/solver/run.h
++++ b/src/solver/run.h
+@@ -10,4 +10,5 @@
+
+ struct RunOptions {
++    int sample_first = 0, sample_stride = 0;   // optional contact observation at absolute steps
+     std::optional<int> frames;            // override simulation.frames
+     std::optional<std::string> output_dir; // override simulation.output_dir
+--- a/app/cs_run/main.cpp
++++ b/app/cs_run/main.cpp
+@@ -17,4 +17,9 @@
+         if (std::strcmp(argv[i], "--frames") == 0 && i + 1 < argc) opt.frames = std::atoi(argv[++i]);
+         else if (std::strcmp(argv[i], "--output") == 0 && i + 1 < argc) opt.output_dir = argv[++i];
++        else if (std::strcmp(argv[i], "--contact-samples") == 0 && i + 2 < argc) {
++            opt.sample_first = std::atoi(argv[++i]);
++            opt.sample_stride = std::atoi(argv[++i]);
++            if (opt.sample_first < 1 || opt.sample_stride < 1) return 2;
++        }
+         else if (std::strcmp(argv[i], "--tets") == 0) opt.export_tets = true;
+         else if (std::strcmp(argv[i], "--quiet") == 0) opt.quiet = true;
+--- a/src/solver/stepper.h
++++ b/src/solver/stepper.h
+@@ -68,4 +68,6 @@
+     // Exported state (the anchor x^{t+1}), all vertices.
+     void positions(Eigen::Matrix3Xd& X) const;
++    void sample_next_contact(bool enabled);
++    const Eigen::Matrix3Xd& sampled_contact() const;
+     void velocities(Eigen::Matrix3Xd& V) const;
+
+--- a/src/solver/stepper.cu
++++ b/src/solver/stepper.cu
+@@ -203,4 +203,7 @@
+
+     DeviceArray<real3> G, p, dx;
++    bool sample_contact = false;
++    DeviceArray<real3> sample_gradient;
++    Eigen::Matrix3Xd sample_newtons;
+     DeviceArray<real> scratch_r;
+     DeviceArray<double> scratch_d;
+@@ -869,4 +872,30 @@
+         }
+
++        // Recover the reaction from discrete momentum balance at the accepted
++        // position. Exclude held DOFs, whose motion is prescribed. Observe
++        // before k_finish and the plastic update change the reference state.
++        if (sample_contact) {
++            sample_newtons.setZero(3, n);
++            if (contact && nf) {
++                sample_gradient.resize(nf);
++                k_inertia_gradient<<<grid_for(nf), kBlock>>>(nf, sb.mass.data(), sb.x_anchor.data(), sb.x_tilde.data(), sample_gradient.data());
++                CS_CUDA_KERNEL_CHECK();
++                fem_element_cache(sb, sb.x_anchor.data(), cache, /*need_hessian=*/true);
++                if (bending) bending->cache(sb.x_anchor.data());
++                fem_add_gradient(sb, cache, h2, sample_gradient.data());
++                if (bending) bending->add_gradient(h2, sample_gradient.data());
++                if (held_ptr != nullptr) {
++                    k_mask_held<<<grid_for(nf), kBlock>>>(nf, held_ptr, sample_gradient.data());
++                    CS_CUDA_KERNEL_CHECK();
++                }
++                std::vector<real3> grad;
++                sample_gradient.download(grad);
++                const double scale = 1.0 / double(h2);
++                for (int i = 0; i < nf; ++i) {
++                    const auto& g = grad[size_t(i)];
++                    sample_newtons.col(i) = scale * Eigen::Vector3d(g.x, g.y, g.z);
++                }
++            }
++        }
+         // 7. close the step (MS §14)
+         k_finish<<<grid_for(n), kBlock>>>(n, real(1) / h, sb.x_anchor.data(), sb.x_prev.data(), sb.v.data());
+@@ -900,4 +929,6 @@
+
+ void Stepper::step() { impl_->step(); }
++void Stepper::sample_next_contact(bool enabled) { impl_->sample_contact = enabled; }
++const Eigen::Matrix3Xd& Stepper::sampled_contact() const { return impl_->sample_newtons; }
+ int Stepper::frame() const { return impl_->frame; }
+ const StepStats& Stepper::last_stats() const { return impl_->stats; }
+--- a/src/solver/run.cu
++++ b/src/solver/run.cu
+@@ -286,5 +286,21 @@
+     const int frame = m.frame;
+     try {
++        const int delta = frame + 1 - m.options.sample_first;
++        const bool measure = m.options.sample_stride > 0 && delta >= 0 && delta % m.options.sample_stride == 0;
++        m.stepper->sample_next_contact(measure);
+         m.stepper->step();
++        if (measure) {
++            const auto prefix = m.out_dir / "observations";
++            fs::create_directories(prefix);
++            const auto name = std::to_string(frame + 1) + ".npy";
++            auto write = [&](const std::string& key, const Eigen::Matrix3Xd& matrix) {
++                const Eigen::Matrix<float, 3, Eigen::Dynamic> values = matrix.cast<float>();
++                cnpy::npy_save((prefix / (key + "_" + name)).string(), values.data(), {size_t(values.cols()), size_t(3)});
++            };
++            Eigen::Matrix3Xd x;
++            m.stepper->positions(x);
++            write("x", x);
++            write("fr", m.stepper->sampled_contact());
++        }
+     } catch (const std::exception& e) {
+         // Log before anything is destroyed: after a sticky CUDA error the unwinding itself

@@ -1,0 +1,21 @@
+{
+  "fps": 50,
+  "frames": 608,
+  "chapters": [
+    {
+      "name": "进攻",
+      "file": "G1-Tight-Offense.mp4",
+      "start": 0,
+      "frames": 360,
+      "sha256": "44be0253b6c1043c9b7d31c57758a20de00d49fc903c3c5d907e63893b2a0313"
+    },
+    {
+      "name": "防守",
+      "file": "G1-Tight-Defense.mp4",
+      "start": 360,
+      "frames": 248,
+      "sha256": "234155a409b5a02517d2d30fbe99eeea1742affef2d705c4e6f2ebf586eb2c0e"
+    }
+  ],
+  "sha256": "583fd4989848ca8b4c14ae7d536a523b1b972d6277c821485e4a3b11b6606168"
+}

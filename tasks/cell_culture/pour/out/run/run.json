@@ -1,0 +1,91 @@
+{
+ "origin": [
+  -0.08750000000000001,
+  0.09,
+  -0.00875
+ ],
+ "dims": [
+  244,
+  134,
+  213
+ ],
+ "dx": 0.00125,
+ "dt": 2.0833333333333333e-05,
+ "spacing": 0.000625,
+ "n_particles": 160344,
+ "volume_ml": 39.146484375,
+ "tube": {
+  "floor": 0.004,
+  "r": 0.0123,
+  "H": 0.1,
+  "t": 0.002
+ },
+ "beaker": {
+  "floor": 0.0035,
+  "r": 0.03285,
+  "H": 0.0915,
+  "t": 0.00148
+ },
+ "tip": {
+  "z0": -0.0408,
+  "r0": 0.00085,
+  "r1": 0.00495,
+  "h": 0.024
+ },
+ "wall": {
+  "tube": 0.0025,
+  "beaker": 0.0025
+ },
+ "water": {
+  "material": "water",
+  "bulk_modulus": 400000.0,
+  "fluid_gamma": 7.0,
+  "fluid_viscosity": 0.001,
+  "fluid_tension": 0,
+  "fluid_bulk_alpha": 0.0,
+  "flip": 0.8,
+  "density": 1000.0,
+  "g": [
+   0.0,
+   0.0,
+   -9.81
+  ]
+ },
+ "flip_from": 62.0,
+ "t_start": 61.0,
+ "t_end": 83.0,
+ "saved": "all",
+ "hold_floor": false,
+ "surface_tension": {
+  "gamma": 0.072,
+  "flat_energy_factor": 0.4479836899052994,
+  "gamma_eff": 0.16072013696574597,
+  "contact_angle_deg": [
+   90.0,
+   50.0
+  ],
+  "work_of_adhesion": [
+   0.072,
+   0.11828070789743082
+  ],
+  "adhesion_k_m": 0.0008749999999999999,
+  "adhesion_plateau_m": [
+   0.001875,
+   0.001875
+  ],
+  "adhesion_ramp_m": 0.001875
+ },
+ "summary": {
+  "steps": 1056000,
+  "wall_s": 2317.2872034788597,
+  "ms_per_step": 2.194400760870132,
+  "t_end": 82.96668749999999,
+  "removed_particles": 0,
+  "removed_ml": 0.0,
+  "live": 160344,
+  "in_beaker_ml": 39.11791992187501,
+  "in_tube_ml": 0.0,
+  "elsewhere_ml": 0.028564453125000007,
+  "sink_deficit_events": 0
+ }
+}

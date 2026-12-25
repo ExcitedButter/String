@@ -1,0 +1,90 @@
+{
+ "camera": {
+  "pass": 0
+ },
+ "n_passes": 3,
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "materials": [
+  [
+   "^/plug_a$",
+   {
+    "name": "Brass lock cylinder",
+    "rgba": [
+     0.72,
+     0.52,
+     0.22
+    ],
+    "rough": 0.3,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/plug_b$",
+   {
+    "name": "Brass keyway",
+    "rgba": [
+     0.6,
+     0.43,
+     0.18
+    ],
+    "rough": 0.35,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/bolt$",
+   {
+    "name": "Steel latch bolt",
+    "rgba": [
+     0.7,
+     0.7,
+     0.72
+    ],
+    "rough": 0.3,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/key$",
+   {
+    "name": "Nickel-silver key",
+    "rgba": [
+     0.78,
+     0.77,
+     0.74
+    ],
+    "rough": 0.22,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/shell$",
+   {
+    "name": "Satin chrome lock body",
+    "rgba": [
+     0.55,
+     0.56,
+     0.58
+    ],
+    "rough": 0.35,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/(cradle|post)$",
+   {
+    "name": "Dark grey stand",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13
+    ],
+    "rough": 0.6
+   }
+  ]
+ ]
+}

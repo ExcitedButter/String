@@ -1,0 +1,38 @@
+{
+  "method": "Primary-agent evidence review; no schema-count target, no physics execution",
+  "events": 16,
+  "candidate_schemas": 9,
+  "selection_rule": "Keep distinct episodes/lessons with evidence and a later use; not one schema per object, event, channel, or task stage",
+  "scope": "See each Event provenance and Schema observed_scope. Historical failure evidence remains historical, not a measurement of the final movie.",
+  "independent_model_inference": false,
+  "automatic_adoption": false,
+  "presentation": "README.md for GitHub; index.html for channel plots; immutable JSON for tools",
+  "supplemental_review": {
+    "available_contact_segments": 43,
+    "new_selected_segments": [
+      25,
+      35
+    ],
+    "other_segments": "Inventory and scalar summaries inspected; not materialized as Events solely for coverage. Sparse aggregate contacts alone do not establish separate reusable lessons for every phase. Original raw recording retained outside Event selection."
+  },
+  "original_harness_review_20261116": {
+    "status": "selected_original_history_review_complete",
+    "source_root": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015",
+    "gl_review_paths_indexed": 9251,
+    "maui_early_reviews_indexed": 508,
+    "indexed_is_not_semantically_reviewed": true,
+    "downloaded_GL_files_sha256_verified": 308,
+    "native_ancestry_windows_prepared": 43,
+    "late_trajectory_windows_inspected": 39,
+    "new_selected_episodes": 13,
+    "new_candidate_schemas": 7,
+    "numeric_refs_verified_for_box": 67,
+    "read_only": true,
+    "new_physics_steps": 0,
+    "bare_agent_used": false,
+    "late_GL_access_restored": true,
+    "coverage_limit": "Targeted review of selected original movie ancestry, saved early failure diagnostics, insertion geometry, unassisted release alternative and delivered adhesive boundary. Not an exhaustive semantic interpretation of every9251review file; no count-based claim of total lessons learned.",
+    "force_clock_note": "New native packets preserve observed_sim_s separately from native state time; unrecorded contacts remain null. Old Events remain immutable.",
+    "prior_revision": "Git history retains the previous2-Schema/3-Event revision."
+  }
+}

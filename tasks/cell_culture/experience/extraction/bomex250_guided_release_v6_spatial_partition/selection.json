@@ -1,0 +1,25 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 10,
+      "evidence": [
+        {
+          "channel": "receiver_reference_ml",
+          "end_index": 10,
+          "start_index": 0
+        }
+      ],
+      "observation": "The saved geometric receiver partition gains most, but not all, spatial reference volume during the pour.",
+      "participants": [
+        "beaker",
+        "water"
+      ],
+      "start_index": 0,
+      "title": "Spatial transfer into receiving beaker",
+      "why_record": "Distinguish delivered volume from tube tilt and account for material outside the receiver.",
+      "why_window": "Keep baseline, response and subsequent state together: The saved geometric receiver partition gains most, but not all, spatial reference volume during the pour."
+    }
+  ],
+  "omitted": []
+}
