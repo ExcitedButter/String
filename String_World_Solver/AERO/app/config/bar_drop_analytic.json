@@ -1,0 +1,58 @@
+{
+  "_comment": "Unit test of math spec §17.1 / [Z25] Fig. 7: a linearly elastic bar against a rigid plane. Problem 2 (gravity, zero initial velocity). The test driver overrides dt and frames to sweep the time step and measure the first-order convergence of the accumulated position and velocity errors.",
+  "simulation": {
+    "dt": 0.01,
+    "frames": 200,
+    "gravity": [0, -9.81, 0],
+    "output_dir": "output/bar_drop_analytic",
+    "save_bgeo": false,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 1e-4,
+    "epsilon": 1e-3,
+    "K_min": 1,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-6,
+    "toi_tie_tolerance": 1e-6,
+    "stall": { "iters": 50, "alpha": 1e-4, "mu_factor": 2.0, "d_hat_factor": 0.5, "max_adaptations": 10 },
+    "ccd": { "s": 0.1, "max_iter": 100, "float_screen": false, "rebuild_quality_ratio": 1.5 },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": { "enable": false, "eps_v": 1e-3, "normal_force": "paper" }
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": { "max_halvings": 30, "energy_tolerance": 1e-12 },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": { "type": "pcg", "preconditioner": "block_jacobi", "rel_tol": 1e-10, "max_iters": 2000, "check_interval": 8 },
+  "materials": {
+    "bar": { "model": "COR", "E": 100000.0, "nu": 0.0, "density": 1000.0 }
+  },
+  "bodies": [
+    {
+      "name": "bar",
+      "type": "tet",
+      "file": "basic/cube_tet.bgeo",
+      "material": "bar",
+      "move_to_origin": true,
+      "scale": [0.1, 1.0, 0.1],
+      "rotation": [0, 0, 0],
+      "translation": [0, 1.0, 0],
+      "initial_velocity": [0, 0, 0],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": false
+    }
+  ],
+  "colliders": [],
+  "planes": [ { "point": [0, 0, 0], "normal": [0, 1, 0], "friction": 0.0 } ],
+  "contact_table": { "exclude": [], "friction": [] },
+  "logging": { "level": "warn", "stats_csv": "stats.csv", "timing": false, "debug_check_penetration": false }
+}

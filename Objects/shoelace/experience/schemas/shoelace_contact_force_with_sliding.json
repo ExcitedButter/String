@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Two original sparse read-only patch diagnostics. Not matched material experiments or real-world friction calibration.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No friction coefficient or dissipative power is identified by these aggregates."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "loaded_motion",
+        "second_loaded_motion"
+      ],
+      "quantity": "Relative tangent velocity plus local force definitions",
+      "why_it_matters": "Distinguishes contact force from sticking and avoids false work inference"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "loaded_motion",
+      "numeric_refs": [
+        {
+          "channel": "hand0_thumb_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 2.100608578028223
+        },
+        {
+          "channel": "hand0_thumb_friction_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 2.0085236709483154
+        },
+        {
+          "channel": "hand0_thumb_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 13.625893044292441
+        }
+      ],
+      "observation": "The thumb patch has force and relative tangential speed during the supplied E10 diagnostic.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "second_loaded_motion",
+      "numeric_refs": [
+        {
+          "channel": "hand0_thumb_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.17102517547865986
+        },
+        {
+          "channel": "hand0_thumb_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 3.8433065925250856
+        }
+      ],
+      "observation": "The E5 diagnostic retains the same distinction under another configuration.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "loaded_motion",
+        "second_loaded_motion"
+      ],
+      "statement": "The archived patches have nonzero normal and friction-force aggregates together with nonzero relative tangential speed."
+    }
+  ],
+  "id": "shoelace_contact_force_with_sliding",
+  "name": "Friction force can coexist with tangential material motion",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "lace",
+            "run_id": "friction_E10_pad_pose_tracking_local_20261101"
+          },
+          {
+            "participant": "lace",
+            "run_id": "friction_E5_early_preload_hold_20261102"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "When checking retention, read relative material velocity with the patch forces; nonzero friction is not a sticking certificate and body-summed force cannot identify local dissipation.",
+      "purpose": "diagnose",
+      "when_insufficient": "Sparse samples do not separate all microslip mechanisms. Body force dotted with mean velocity is explicitly not per-contact work."
+    }
+  ]
+}

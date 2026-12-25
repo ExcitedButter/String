@@ -1,0 +1,91 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 7,
+      "evidence": [
+        {
+          "channel": "plunger_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "eject_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "tip_in_tool_x_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "nose_in_hand_x_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "tip_in_tool_y_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "nose_in_hand_y_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "tip_in_tool_z_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "nose_in_hand_z_m",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "index_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "middle_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "other_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "pinky_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "ring_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_normal_N",
+          "end_index": 7,
+          "start_index": 0
+        }
+      ],
+      "observation": "Recorded joint travel, hand load and tip-relative motion span the complete supplied diagnostic window.",
+      "participants": [
+        "pipette",
+        "tip",
+        "hand"
+      ],
+      "start_index": 0,
+      "title": "Native plunger interaction in an earlier trial",
+      "why_record": "Compare achieved tool and tip response with the intended plunger action; retain failure context and sparse timing.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

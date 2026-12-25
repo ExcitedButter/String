@@ -1,0 +1,95 @@
+{
+  "_comment": "S4 sec. 4 item 2: the paper plane alone (no hand, no strip, no floor plane) in its rest attitude (its own frame unrotated: keel down, wings up), its lowest point 0.3 m above the floor level z = 0.0625 m, falling freely; 100 frames of 0.005 s. Written by tool/plane/gen_teaser_scene.py from asset/aero/plane_a4.json and hand_meta.json; regenerate rather than edit.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 100,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s4/plane_freefall",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.0001,
+    "epsilon": 0.001,
+    "K_min": 6,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 0
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 3.162e-05,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12,
+      "batched": true
+    },
+    "early_accept_velocity_tol": 0.0,
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 1e-08,
+    "max_iters": 10000,
+    "check_interval": 8,
+    "graph": true,
+    "fused": true,
+    "fused_max_rows": 65536
+  },
+  "materials": {
+    "paper": {
+      "model": "cloth_stvk",
+      "mu_mem": 76923.07692307692,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.0001,
+      "k_bend": 0.000915750915750916
+    }
+  },
+  "bodies": [
+    {
+      "name": "plane",
+      "type": "cloth",
+      "file": "aero/plane_a4.obj",
+      "material": "paper",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.7311174428396652, 1.0, 0.3632297759780029],
+      "initial_velocity": [0.0, 0.0, 0.0],
+      "thickness": 5e-05,
+      "friction": 0.3,
+      "self_collision": true
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": false,
+    "debug_check_penetration": true
+  }
+}

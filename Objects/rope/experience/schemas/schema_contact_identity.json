@@ -1,0 +1,176 @@
+{
+  "boundaries": {
+    "observed_scope": "同一Rope的第二次斜向推进0—55和少旋转送绳0—127样本；只验证聚合接触与材料区域接触可以给出不同结论。",
+    "transfer_hypothesis": "对需要保持指定绳段的操作，按材料身份核验可能比总接触判据更可靠；跨物体应用未验证。",
+    "unknowns": [
+      "接触重分配的具体几何过程和摩擦机制未知。",
+      "第二次斜向运行的关节限位超出是否影响重接触过程未知。"
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "identity_recontact",
+        "identity_redistribution"
+      ],
+      "quantity": "任务目标材料区域、逐区域接触与手部位身份",
+      "why_it_matters": "判断重新接触的是原抓持绳段还是其他绳段；不能由总接触数替代。"
+    },
+    {
+      "evidence_ids": [
+        "identity_recontact",
+        "identity_redistribution"
+      ],
+      "quantity": "完整接触覆盖、材料点与手的相对几何",
+      "why_it_matters": "完整覆盖支持区域零接触判断；相对几何用于进一步区分抓持、偶然碰触和滑移，载荷加权世界质心不能替代。"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "RUN_restart_robot_oblique_second_prefix6_r6"
+      ],
+      "id": "identity_recontact",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 24,
+          "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+          "start_index": 24,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 34,
+          "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+          "start_index": 34,
+          "statistic": "first",
+          "value": 8
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 55,
+          "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 3
+        },
+        {
+          "channel": "right_robot__on__rope_geom_001__count",
+          "end_index": 55,
+          "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__on__rope_geom_044__count",
+          "end_index": 55,
+          "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 1
+        }
+      ],
+      "observation": "第二次斜向推进中，右手总接触在样本24归零、34恢复为8；末样本总接触为3，但原区域001接触为0，新区域044接触为1。该运行存在关节限位超出，限制其动作效果解释。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_under75_minrotation_feed_oct7_r6"
+      ],
+      "id": "identity_redistribution",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 127,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 10
+        },
+        {
+          "channel": "left_robot__normal_N",
+          "end_index": 127,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 31.305223867970334
+        },
+        {
+          "channel": "left_robot__on__rope_geom_012__count",
+          "end_index": 127,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0
+        },
+        {
+          "channel": "left_robot__on__rope_geom_011__count",
+          "end_index": 127,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 2
+        }
+      ],
+      "observation": "少旋转送绳分支中，左手总接触全窗至少10，末端总法向载荷仍较大，但区域012末端接触归零，区域011末端有2个接触。此处不把材料区域更替解释为已测得的表面滑移。",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "identity_recontact",
+        "identity_redistribution"
+      ],
+      "statement": "手的总接触数或总载荷持续存在、甚至在中断后恢复时，原先接触的材料区域仍可能已经失去接触；恢复的是其他绳段接触，不能据此宣告原抓持恢复。"
+    }
+  ],
+  "id": "schema_contact_identity",
+  "name": "总接触恢复不等于原材料区域恢复夹持",
+  "physical_context": {
+    "interaction": "双机械手操作绳体时，手与不同材料区域的接触发生重分配。",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_oblique_second_prefix6_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+          }
+        ],
+        "meaning": "与绳体接触并施加约束的机械手。",
+        "role": "操作手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_oblique_second_prefix6_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+          }
+        ],
+        "meaning": "具有可区分材料区域的绳体。",
+        "role": "柔性物体"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "当任务要求保持或重新取得指定材料区域时，先核对该区域与承载手部位，再判断抓持是否保留；总接触恢复仅触发进一步核验。若任务允许材料穿过手或有意换抓，区域更替不自动算失败。",
+      "purpose": "diagnose",
+      "when_insufficient": "材料区域接触不能单独证明防滑夹持、穿环成功或结拓扑；这些判断还需要相对几何与任务指标。"
+    }
+  ]
+}

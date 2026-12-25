@@ -1,0 +1,65 @@
+{
+ "camera": {
+  "pass": 2,
+  "pos_add": [
+   0,
+   0,
+   -160
+  ],
+  "fov_scale": 1.3
+ },
+ "n_passes": 3,
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "materials": [
+  [
+   "^/male$",
+   {
+    "name": "Charcoal acetal buckle (male)",
+    "rgba": [
+     0.24,
+     0.24,
+     0.26
+    ],
+    "rough": 0.38
+   }
+  ],
+  [
+   "^/female$",
+   {
+    "name": "Black acetal buckle (female)",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13
+    ],
+    "rough": 0.42
+   }
+  ],
+  [
+   "^/strap_",
+   {
+    "name": "Black nylon webbing",
+    "rgba": [
+     0.03,
+     0.03,
+     0.035
+    ],
+    "rough": 0.8,
+    "sheen": 0.5
+   }
+  ]
+ ],
+ "smooth": [
+  [
+   "^/strap_",
+   80
+  ]
+ ],
+ "cutaway": {
+  "dz": -160
+ }
+}

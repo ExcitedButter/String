@@ -1,0 +1,71 @@
+{
+ "camera": {
+  "pass": 2,
+  "pos_add": [
+   0,
+   0,
+   -160
+  ]
+ },
+ "n_passes": 3,
+ "shift": [
+  0.033,
+  0.22,
+  0.0
+ ],
+ "materials": [
+  [
+   "^/battery$",
+   {
+    "name": "Green battery wrap",
+    "rgba": [
+     0.04,
+     0.22,
+     0.09
+    ],
+    "rough": 0.28,
+    "coat": 0.3
+   }
+  ],
+  [
+   "^/box$",
+   {
+    "name": "Light grey ABS battery box",
+    "rgba": [
+     0.42,
+     0.42,
+     0.43
+    ],
+    "rough": 0.45
+   }
+  ],
+  [
+   "^/plate$",
+   {
+    "name": "Nickel spring contact",
+    "rgba": [
+     0.75,
+     0.74,
+     0.72
+    ],
+    "rough": 0.25,
+    "metal": 1.0
+   }
+  ],
+  [
+   "^/(cradle_v_p|cradle_v_m|pedestal)$",
+   {
+    "name": "Dark grey stand",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13
+    ],
+    "rough": 0.6
+   }
+  ]
+ ],
+ "cutaway": {
+  "dz": -160
+ }
+}

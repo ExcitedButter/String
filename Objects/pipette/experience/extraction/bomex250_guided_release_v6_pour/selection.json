@@ -1,0 +1,82 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 1880,
+      "evidence": [
+        {
+          "channel": "large_origin_z",
+          "end_index": 1880,
+          "start_index": 0
+        },
+        {
+          "channel": "tilt_rad",
+          "end_index": 1880,
+          "start_index": 0
+        },
+        {
+          "channel": "pinch_thumb_N",
+          "end_index": 1880,
+          "start_index": 0
+        },
+        {
+          "channel": "pinch_index_N",
+          "end_index": 1880,
+          "start_index": 0
+        }
+      ],
+      "observation": "The tube is acquired, raised and rotated toward the receiving beaker; nonzero pinch feedback remains during the measured tilted pose and upright return.",
+      "participants": [
+        "beaker",
+        "large_tube",
+        "robot"
+      ],
+      "start_index": 0,
+      "title": "Loaded tube tilt and upright return",
+      "why_record": "Keep actual pose and grasp response together; a pour command alone does not establish executed tilt or transferred volume.",
+      "why_window": "Keep baseline, response and subsequent state together: The tube is acquired, raised and rotated toward the receiving beaker; nonzero pinch feedback remains during the measured tilted pose and upright return."
+    },
+    {
+      "end_index": 3650,
+      "evidence": [
+        {
+          "channel": "large_origin_z",
+          "end_index": 3650,
+          "start_index": 2529
+        },
+        {
+          "channel": "tilt_rad",
+          "end_index": 3650,
+          "start_index": 2529
+        },
+        {
+          "channel": "pinch_thumb_N",
+          "end_index": 3650,
+          "start_index": 2529
+        },
+        {
+          "channel": "pinch_index_N",
+          "end_index": 3650,
+          "start_index": 2529
+        }
+      ],
+      "observation": "The measured tube origin lowers into the rack; pinch loads then decrease to zero and the tube descends further.",
+      "participants": [
+        "beaker",
+        "large_tube",
+        "robot"
+      ],
+      "start_index": 2529,
+      "title": "Guided tube insertion and release",
+      "why_record": "Review support transition using actual pose and force rather than hand opening alone.",
+      "why_window": "Keep baseline, response and subsequent state together: The measured tube origin lowers into the rack; pinch loads then decrease to zero and the tube descends further."
+    }
+  ],
+  "omitted": [
+    {
+      "end_index": 2528,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 1881
+    }
+  ]
+}

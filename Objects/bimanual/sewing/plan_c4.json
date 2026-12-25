@@ -1,0 +1,1 @@
+{"pull": 3.0, "pull_extra": [1.8, 2.2, 2.5, 3.0], "t_both": 0.4, "grasp": "cross", "pinch": 5.5, "x0": 10.0, "thread_l": 18.0, "t_close": 0.8, "geom": {"HOLE_D": 1.1, "NEEDLE_D": 0.4, "NEEDLE_L": 16.0, "NEEDLE_TP": 1.0, "NEEDLE_SQ": true, "AIM": 0.1, "TH_CELL": 0.12, "TOGGLE": {"l_up": 7.2, "bar_n": 4, "bar_l": 14}}}

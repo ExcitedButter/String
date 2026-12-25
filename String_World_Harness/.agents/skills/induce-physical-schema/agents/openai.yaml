@@ -1,0 +1,4 @@
+interface:
+  display_name: "归纳物理经验"
+  short_description: "从实验 Event 归纳可复用的物理经验，保留支持、反例与边界"
+  default_prompt: "Use $induce-physical-schema to derive reusable physical experience from the supplied Event logs, preserving evidence and uncertainty."

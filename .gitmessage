@@ -1,0 +1,11 @@
+# <type>(<scope>): <specific imperative summary>
+# Types: feat, fix, refactor, docs, test, chore
+# Scopes: objects/<family>, solver/{fem,mpm,aero,tactile,audio}, rendering, harness, repo
+
+Changes:
+
+Validation:
+
+Limits:
+
+Data:

@@ -1,0 +1,395 @@
+{
+  "action": {
+    "scope": "Read actual archived contact reactions and material/robot velocities.\n\nPer-body force sums and patch slip are diagnostics, not a grip certificate.\nNo physical parameters, state or simulator steps are changed.\n"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 4
+  },
+  "id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Sparse diagnostic snapshots, no interpolation. Nonzero friction/normal load does not prove zero local slip. Body-summed dot product mixes patches."
+  ],
+  "object_id": "shoelace",
+  "participants": [
+    "hand0_index",
+    "hand0_thumb",
+    "hand1_index",
+    "hand1_thumb",
+    "lace"
+  ],
+  "physics": {
+    "channels": {
+      "hand0_index_body_friction_dot_mean_relative_velocity_W": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic body_friction_dot_mean_relative_velocity_W; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "W"
+        },
+        "values": [
+          -0.0008740750584264518,
+          -8.089332459449841e-05,
+          0.00010794324583608201,
+          0.0
+        ]
+      },
+      "hand0_index_friction_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic friction_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.21869849851327802,
+          0.44267690375637936,
+          0.010434357914246257,
+          0.0
+        ]
+      },
+      "hand0_index_normal_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic normal_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.29984867136733007,
+          0.5288273406938152,
+          0.008305578477219642,
+          0.0
+        ]
+      },
+      "hand0_index_weighted_relative_tangent_speed_mm_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic weighted_relative_tangent_speed_mm_s; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm/s"
+        },
+        "values": [
+          4.249179572271527,
+          5.936937557735696,
+          10.48320443609014,
+          null
+        ]
+      },
+      "hand0_thumb_body_friction_dot_mean_relative_velocity_W": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic body_friction_dot_mean_relative_velocity_W; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "W"
+        },
+        "values": [
+          -0.007929846313530015,
+          -0.0032882205131951146,
+          -0.0015365775098110813,
+          7.584030390653274e-05
+        ]
+      },
+      "hand0_thumb_friction_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic friction_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.8694062561295527,
+          2.0085236709483154,
+          0.15106025002569662,
+          0.03206709890287957
+        ]
+      },
+      "hand0_thumb_normal_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic normal_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.913530696583052,
+          2.100608578028223,
+          0.1590303150841714,
+          0.0639093292168755
+        ]
+      },
+      "hand0_thumb_weighted_relative_tangent_speed_mm_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic weighted_relative_tangent_speed_mm_s; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand0_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm/s"
+        },
+        "values": [
+          9.191830165225264,
+          11.883984228354027,
+          13.625893044292441,
+          3.149755225265848
+        ]
+      },
+      "hand1_index_body_friction_dot_mean_relative_velocity_W": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic body_friction_dot_mean_relative_velocity_W; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "W"
+        },
+        "values": [
+          -0.004876225594000422,
+          0.0002644464767091817,
+          -0.00035769177022633946,
+          0.00029198984833818425
+        ]
+      },
+      "hand1_index_friction_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic friction_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.8788037286771785,
+          0.14763257991019577,
+          0.250647212992634,
+          0.0732060562712703
+        ]
+      },
+      "hand1_index_normal_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic normal_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.8771483298660812,
+          0.14337350647749925,
+          0.2535299271189014,
+          0.07178752526412545
+        ]
+      },
+      "hand1_index_weighted_relative_tangent_speed_mm_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic weighted_relative_tangent_speed_mm_s; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_index"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm/s"
+        },
+        "values": [
+          5.593926567680765,
+          2.325835764550523,
+          1.5174745288801643,
+          8.763964900606668
+        ]
+      },
+      "hand1_thumb_body_friction_dot_mean_relative_velocity_W": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic body_friction_dot_mean_relative_velocity_W; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "W"
+        },
+        "values": [
+          -0.00037185429489063635,
+          0.00021497726868175353,
+          -0.00018636835364785047,
+          -0.00012593832208403482
+        ]
+      },
+      "hand1_thumb_friction_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic friction_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.08230135300971626,
+          0.16516377617334355,
+          0.06117371539251599,
+          0.11787611756778732
+        ]
+      },
+      "hand1_thumb_normal_vertex_magnitude_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic normal_vertex_magnitude_sum_N; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.07663415717078594,
+          0.17201718274634556,
+          0.12737635931707178,
+          0.11916620853071633
+        ]
+      },
+      "hand1_thumb_weighted_relative_tangent_speed_mm_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded patch diagnostic weighted_relative_tangent_speed_mm_s; body force dot mean velocity is not local friction work",
+          "participants": [
+            "lace",
+            "hand1_thumb"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm/s"
+        },
+        "values": [
+          4.598358465802453,
+          2.120106968804156,
+          3.449357600349252,
+          4.351305375470892
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      3
+    ],
+    "state_time_s": [
+      15.019999999997115,
+      15.519999999996838,
+      16.019999999996596,
+      16.519999999997207
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "hand0_index": {
+        "description": "hand0_index",
+        "native_name": "hand0_index"
+      },
+      "hand0_thumb": {
+        "description": "hand0_thumb",
+        "native_name": "hand0_thumb"
+      },
+      "hand1_index": {
+        "description": "hand1_index",
+        "native_name": "hand1_index"
+      },
+      "hand1_thumb": {
+        "description": "hand1_thumb",
+        "native_name": "hand1_thumb"
+      },
+      "lace": {
+        "description": "FEM lace",
+        "native_name": "lace"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      3
+    ],
+    "observation_sha256": "c540b69c03a32f9d8ea6d5fc39bf4fa1e127eadcdb00856ab26affea577a23a7",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "563d4a666453cf34c806856017d892251f9b4bf9467575eb3567b1639032f026"
+    },
+    "sources": [
+      {
+        "bytes": 15007,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shoelace-diagnostics/879-grasp_friction_diagnosis.json",
+        "role": "saved original Harness evidence",
+        "sha256": "ca01e1e7971784df5eec58d77d6e3b4ba84f8ad77d0b411a378aaeea04e64ecc"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "friction_E10_pad_pose_tracking_local_20261101",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "acquisition_actual_steps_verified": 0,
+  "actual_carry_duration_s": 0.6,
+  "actual_end_s": 1.3000000000033631,
+  "actual_lift_start_s": 0.6950000000004743,
+  "actual_steps": 76800,
+  "all_carry_microsteps_above20mN": true,
+  "all_prediction_checks_pass": true,
+  "available_terminal_post_lift_minimum_front_rise_m": 0.010754205383923052,
+  "available_terminal_post_lift_window_s": 0.3,
+  "continuation_lineage": [
+    {
+      "boundary_s": 0.7000000000004982,
+      "child": "research/mass30_early_lift2126_native",
+      "source": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/mass30_grasp2047_native"
+    }
+  ],
+  "front_rise_reference": "Original same-mass authorized initial state, not the latest continuation boundary",
+  "full_path_verified": false,
+  "harness_status": "completed",
+  "mass_kg": 0.029999999999999992,
+  "microsteps_per_command": 640,
+  "minimum_four_primary_force_N": [
+    0.1267264791139224,
+    0.09057626530063649,
+    0.14917418897737042,
+    0.10233520109348891
+  ],
+  "native_prediction_checks": 120,
+  "original_initial_run": "research/mass30_grasp2047_native",
+  "other_contact_rows": 0,
+  "parent_suffix_excluded": true,
+  "primary_housing_impulse_Ns": 0.0,
+  "reviewer": "Main",
+  "secondary_support": false,
+  "sidewalls_deg": [
+    20.0,
+    20.0
+  ],
+  "source_boundary_s": 0.7000000000004982,
+  "status": "ACTUAL_NATIVE_LOAD_AUDIT",
+  "stop_reason": null,
+  "task_success": false,
+  "thumb_contact_samples": [
+    {
+      "sim_s": 0.7000000000004982,
+      "thumbs": [
+        {
+          "actual_centroid_local_m": [
+            -0.1702088568912394,
+            -0.07700079070659488,
+            -0.0004641228580981041
+          ],
+          "force_N": 0.22125512880741197,
+          "front_inset_mm": 2.5992092934051247,
+          "normal_vs_underside_deg": 0.0,
+          "outer_inset_mm": 4.391143108760598,
+          "side": "left"
+        },
+        {
+          "actual_centroid_local_m": [
+            0.17093673481410745,
+            -0.07700222543917773,
+            -0.0005282726407067858
+          ],
+          "force_N": 0.19044862985458844,
+          "front_inset_mm": 2.5977745608222746,
+          "normal_vs_underside_deg": 0.0,
+          "outer_inset_mm": 3.6632651858925502,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "sim_s": 0.8462500000011965,
+      "thumbs": [
+        {
+          "actual_centroid_local_m": [
+            -0.17087128160774498,
+            -0.07482414149330609,
+            -0.00044998447129933664
+          ],
+          "force_N": 0.2492523341716003,
+          "front_inset_mm": 4.7758585066939165,
+          "normal_vs_underside_deg": 2.9575586669421963e-06,
+          "outer_inset_mm": 3.728718392255026,
+          "side": "left"
+        },
+        {
+          "actual_centroid_local_m": [
+            0.17170617386367493,
+            -0.07356607930105923,
+            -0.00048277500880169127
+          ],
+          "force_N": 0.19110260309101684,
+          "front_inset_mm": 6.033920698940778,
+          "normal_vs_underside_deg": 3.078324659199975e-06,
+          "outer_inset_mm": 2.893826136325078,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "sim_s": 0.9974921875019187,
+      "thumbs": [
+        {
+          "actual_centroid_local_m": [
+            -0.16942165300616727,
+            -0.07223393728542454,
+            -0.000505596744262588
+          ],
+          "force_N": 0.13848493216571323,
+          "front_inset_mm": 7.366062714575461,
+          "normal_vs_underside_deg": 2.0913097891518726e-06,
+          "outer_inset_mm": 5.178346993832738,
+          "side": "left"
+        },
+        {
+          "actual_centroid_local_m": [
+            0.17121040274595753,
+            -0.0756634684936171,
+            -0.0004247039422293095
+          ],
+          "force_N": 0.23790980056538066,
+          "front_inset_mm": 3.936531506382901,
+          "normal_vs_underside_deg": 1.9090959104164224e-06,
+          "outer_inset_mm": 3.3895972540424757,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "sim_s": 1.148742187502641,
+      "thumbs": [
+        {
+          "actual_centroid_local_m": [
+            -0.16973627803429703,
+            -0.07456044525548577,
+            -0.00044221603933990367
+          ],
+          "force_N": 0.29294688566339816,
+          "front_inset_mm": 5.03955474451423,
+          "normal_vs_underside_deg": 0.0,
+          "outer_inset_mm": 4.863721965702977,
+          "side": "left"
+        },
+        {
+          "actual_centroid_local_m": [
+            0.1703808144979423,
+            -0.07723250946642868,
+            -0.00046181021972477353
+          ],
+          "force_N": 0.2302927468784728,
+          "front_inset_mm": 2.367490533571326,
+          "normal_vs_underside_deg": 0.0,
+          "outer_inset_mm": 4.219185502057715,
+          "side": "right"
+        }
+      ]
+    },
+    {
+      "sim_s": 1.299992187503363,
+      "thumbs": [
+        {
+          "actual_centroid_local_m": [
+            -0.1704941634052777,
+            -0.07522945285456675,
+            -0.00047127170348172453
+          ],
+          "force_N": 0.2025926176202661,
+          "front_inset_mm": 4.370547145433251,
+          "normal_vs_underside_deg": 2.6998693283819165e-06,
+          "outer_inset_mm": 4.105836594722301,
+          "side": "left"
+        },
+        {
+          "actual_centroid_local_m": [
+            0.1696573710083778,
+            -0.07937064120154476,
+            -0.0004923510872084641
+          ],
+          "force_N": 0.22697564371869797,
+          "front_inset_mm": 0.22935879845524532,
+          "normal_vs_underside_deg": 2.6998693283819165e-06,
+          "outer_inset_mm": 4.942628991622206,
+          "side": "right"
+        }
+      ]
+    }
+  ],
+  "thumb_table_waiver_used": false,
+  "user_handshape_reference": 1768,
+  "wrong_surface_impulse_Ns": 0.0
+}

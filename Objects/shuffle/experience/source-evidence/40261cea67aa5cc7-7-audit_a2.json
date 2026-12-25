@@ -1,0 +1,516 @@
+{
+  "status": "PASS_QUERY_GEOMETRY_VALIDATION_ONLY",
+  "task_revision": 11,
+  "maximum_independent_gap_error_m": 1.9034524390698637e-17,
+  "cases": [
+    {
+      "name": "proposed",
+      "violations": 13,
+      "types": {
+        "0": 1,
+        "1": 12,
+        "2": 0
+      }
+    }
+  ],
+  "current_state_violations": [
+    {
+      "case": "proposed",
+      "gap_m": -2.811606194282059e-05,
+      "key": 3044058082666,
+      "type": 0,
+      "vertices": [
+        2835,
+        7021,
+        7054,
+        7022
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.8116061942839624e-05,
+      "material_vertices": [
+        {
+          "body": "card_27",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 555,
+          "mano_material_vertex": 582
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 588,
+          "mano_material_vertex": 615
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 556,
+          "mano_material_vertex": 583
+        }
+      ],
+      "robust_beyond20nm": true
+    },
+    {
+      "case": "proposed",
+      "gap_m": -8.595396381675551e-06,
+      "key": 1152934355149015285,
+      "type": 1,
+      "vertices": [
+        4620,
+        4621,
+        7020,
+        7063
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -8.595396381675585e-06,
+      "material_vertices": [
+        {
+          "body": "card_44",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_44",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 597,
+          "mano_material_vertex": 624
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 4.140460361832442e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -1.4562481147525312e-05,
+      "key": 1152934355149015286,
+      "type": 1,
+      "vertices": [
+        4620,
+        4621,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -1.4562481147525373e-05,
+      "material_vertices": [
+        {
+          "body": "card_44",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_44",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 3.543751885247463e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -1.6508971220815568e-05,
+      "key": 1152934647206791414,
+      "type": 1,
+      "vertices": [
+        4725,
+        4726,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -1.6508971220815683e-05,
+      "material_vertices": [
+        {
+          "body": "card_45",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_45",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 3.349102877918432e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -1.8566459941332983e-05,
+      "key": 1152934939264567542,
+      "type": 1,
+      "vertices": [
+        4830,
+        4831,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -1.8566459941333268e-05,
+      "material_vertices": [
+        {
+          "body": "card_46",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_46",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 3.1433540058666734e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -2.052315617010046e-05,
+      "key": 1152935231322343670,
+      "type": 1,
+      "vertices": [
+        4935,
+        4936,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.052315617010038e-05,
+      "material_vertices": [
+        {
+          "body": "card_47",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_47",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 2.9476843829899622e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -2.25845042301131e-05,
+      "key": 1152935523380119798,
+      "type": 1,
+      "vertices": [
+        5040,
+        5041,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.258450423011329e-05,
+      "material_vertices": [
+        {
+          "body": "card_48",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_48",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 2.7415495769886713e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -2.4532998230858977e-05,
+      "key": 1152935815437895926,
+      "type": 1,
+      "vertices": [
+        5145,
+        5146,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.4532998230859458e-05,
+      "material_vertices": [
+        {
+          "body": "card_49",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_49",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 2.5467001769140544e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -2.6591223306869876e-05,
+      "key": 1152936107495672054,
+      "type": 1,
+      "vertices": [
+        5250,
+        5251,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.6591223306869913e-05,
+      "material_vertices": [
+        {
+          "body": "card_50",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_50",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 2.340877669313009e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -2.8547396961741174e-05,
+      "key": 1152936399553448182,
+      "type": 1,
+      "vertices": [
+        5355,
+        5356,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -2.854739696174101e-05,
+      "material_vertices": [
+        {
+          "body": "card_51",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_51",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 2.145260303825899e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -3.060210222883438e-05,
+      "key": 1152936691611224310,
+      "type": 1,
+      "vertices": [
+        5460,
+        5461,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -3.060210222883464e-05,
+      "material_vertices": [
+        {
+          "body": "card_52",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_52",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 1.9397897771165363e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -3.254912527354774e-05,
+      "key": 1152936983669000438,
+      "type": 1,
+      "vertices": [
+        5565,
+        5566,
+        7020,
+        7064
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -3.254912527354782e-05,
+      "material_vertices": [
+        {
+          "body": "card_53",
+          "body_local_vertex": 0
+        },
+        {
+          "body": "card_53",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 554,
+          "mano_material_vertex": 581
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 598,
+          "mano_material_vertex": 625
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 1.745087472645218e-05
+      }
+    },
+    {
+      "case": "proposed",
+      "gap_m": -8.040997994197771e-06,
+      "key": 1152936985816483759,
+      "type": 1,
+      "vertices": [
+        5566,
+        5567,
+        6907,
+        6945
+      ],
+      "xi_m": 5e-05,
+      "independent_gap_m": -8.0409979941979e-06,
+      "material_vertices": [
+        {
+          "body": "card_53",
+          "body_local_vertex": 1
+        },
+        {
+          "body": "card_53",
+          "body_local_vertex": 2
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 441,
+          "mano_material_vertex": 468
+        },
+        {
+          "body": "mano_1_main",
+          "body_local_vertex": 479,
+          "mano_material_vertex": 506
+        }
+      ],
+      "robust_beyond20nm": true,
+      "same_edge_distances_m": {
+        "proposed": 4.19590020058021e-05
+      }
+    }
+  ],
+  "input_and_formal_hashes_unchanged": true,
+  "query_deterministic": true,
+  "no_AL_pair_mutation": true,
+  "physics_executed": false,
+  "physics_frozen": false,
+  "scope": "Full native broadphase and original admissibility/parallel/primitive thickness predicates on these supplied states. Geometry only, no forces or AL convergence. Current card positions retain float32quantization; <20nm gaps inconclusive. Synthetic fixtures are not physical states or adopted inputs."
+}

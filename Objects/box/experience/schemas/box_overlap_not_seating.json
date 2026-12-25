@@ -1,0 +1,173 @@
+{
+  "boundaries": {
+    "observed_scope": "Three original-Harness branches spanning88.475–89.975s,131.475–133.475s and147.17–149.17s, with branch-specific models; not independent matched trials.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "A later authorized front-opening geometry change prevents causal attribution of improved containment to the controller alone."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "positive_overlap_outside",
+        "closed_lid_no_entry",
+        "later_geometric_entry"
+      ],
+      "quantity": "Longitudinal overlap, signed receiving-region margins and native crease angles",
+      "why_it_matters": "Separates projected progress from actual entry geometry"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "positive_overlap_outside",
+      "numeric_refs": [
+        {
+          "channel": "left_overlap_mm",
+          "end_index": 16,
+          "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 9.745349606995427
+        },
+        {
+          "channel": "left_margin_inside_F_mm",
+          "end_index": 16,
+          "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -13.712931794364073
+        },
+        {
+          "channel": "left_free_strip_inside",
+          "end_index": 16,
+          "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0
+        }
+      ],
+      "observation": "The earlier branch has positive longitudinal overlap while the signed front-wall margin is negative and the free-strip containment predicate is false.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "closed_lid_no_entry",
+      "numeric_refs": [
+        {
+          "channel": "lid_deg",
+          "end_index": 21,
+          "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 93.53618730497482
+        },
+        {
+          "channel": "left_overlap_mm",
+          "end_index": 21,
+          "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0
+        },
+        {
+          "channel": "left_free_strip_inside",
+          "end_index": 21,
+          "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0
+        }
+      ],
+      "observation": "A later branch holds the lid near94degrees while overlap remains zero and the strip remains outside.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "late_geometry_migrations"
+      ],
+      "id": "later_geometric_entry",
+      "numeric_refs": [
+        {
+          "channel": "left_margin_inside_F_mm",
+          "end_index": 21,
+          "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 5.118991003832452
+        },
+        {
+          "channel": "right_margin_inside_F_mm",
+          "end_index": 21,
+          "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 6.108440862508918
+        },
+        {
+          "channel": "left_free_strip_inside",
+          "end_index": 21,
+          "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 1.0
+        },
+        {
+          "channel": "right_free_strip_inside",
+          "end_index": 21,
+          "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 1.0
+        }
+      ],
+      "observation": "The later followthrough record has positive front-wall clearance and contained free strips, without establishing release retention.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "positive_overlap_outside",
+        "closed_lid_no_entry",
+        "later_geometric_entry"
+      ],
+      "statement": "A closed-looking lid and positive longitudinal overlap can coexist with tuck material outside the receiving region; clearance and containment distinguish these states."
+    }
+  ],
+  "id": "box_overlap_not_seating",
+  "name": "Projected overlap and closed lid do not establish tab seating",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "entry_monotone_metric_actual22139_run"
+          },
+          {
+            "participant": "box",
+            "run_id": "entry_grasped_connected_feed_actual24327_run"
+          },
+          {
+            "participant": "box",
+            "run_id": "entry_pad_followthrough_actual25581_run"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Check the finite receiving-region margins and the full connected ear/root before accepting insertion. Use overlap and lid angle as partial progress indicators, not a seating certificate.",
+      "purpose": "diagnose",
+      "when_insufficient": "Free-strip containment still omits the rest of the ear and cannot establish release retention. The branches have changed geometry and controls; no isolated correction effect is inferred."
+    }
+  ]
+}

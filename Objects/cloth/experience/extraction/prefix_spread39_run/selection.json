@@ -1,0 +1,47 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 18179,
+      "evidence": [
+        {
+          "channel": "right_hand_target_N",
+          "end_index": 18179,
+          "start_index": 8399
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 18179,
+          "start_index": 8399
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 18179,
+          "start_index": 8399
+        },
+        {
+          "channel": "left_hand_pad0_compression_N",
+          "end_index": 18179,
+          "start_index": 8399
+        }
+      ],
+      "observation": "The right force target rises while its two pad loads initially remain small, later develop, and disappear during intervening openings while the left pair remains loaded.",
+      "participants": [
+        "cloth",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 8399,
+      "title": "Bilateral demand with unequal pad response",
+      "why_record": "Compare bilateral readiness using per-pad response, instead of a target or one loaded hand.",
+      "why_window": "Keep baseline, response and subsequent state together: The right force target rises while its two pad loads initially remain small, later develop, and disappear during intervening openings while the left pair remains loaded."
+    }
+  ],
+  "omitted": [
+    {
+      "end_index": 8398,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 0
+    }
+  ]
+}

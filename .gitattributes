@@ -1,0 +1,6 @@
+# Imported evidence, licenses and patch context are retained byte-for-byte.
+# Check source whitespace normally; do not rewrite these historical artifacts.
+Objects/**/out*/** -whitespace
+String_World_Solver/FEM/extensions/bimanual/patches/*.diff -whitespace
+String_World_Solver/Tactile/**/assets/sharpa/LICENSE -whitespace
+String_World_Solver/Tactile/**/assets/sharpa/NOTICE -whitespace

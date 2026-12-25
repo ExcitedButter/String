@@ -1,0 +1,283 @@
+{
+  "action": {
+    "cutting_then_food_grasp": "Archived execution extends beyond successful force gates to retained failure at204.5 s",
+    "thresholds": "Grasp force checks do not include material-damage acceptance"
+  },
+  "coverage": {
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 6
+  },
+  "id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Sparse readbacks only; null means this metric was not sampled in that snapshot. This is an older original run, not an asserted measurement of the later repaired displayed trajectory.",
+    "FullTask failed at204.5s. Readback force does not establish retention; damage criterion also failed."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread",
+    "hands"
+  ],
+  "physics": {
+    "channels": {
+      "bulk_gap_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: bulk_gap_m",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "m"
+        },
+        "values": [
+          null,
+          0.007927255665280183,
+          0.00800032569223106,
+          null,
+          null,
+          null
+        ]
+      },
+      "held_damage_gt01_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: held_damage_gt01_fraction",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "1"
+        },
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.013234588219159295
+        ]
+      },
+      "largest_component_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: largest_component_fraction",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "1"
+        },
+        "values": [
+          null,
+          0.5540012343143739,
+          0.5539738051159921,
+          null,
+          null,
+          null
+        ]
+      },
+      "left_core_rise_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: left_core_rise_m",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "m"
+        },
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.08158663660287857
+        ]
+      },
+      "left_thumb_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: left_thumb_N",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "N"
+        },
+        "values": [
+          1.2093440561954634,
+          null,
+          null,
+          1.500872339562989,
+          1.4731652036329075,
+          null
+        ]
+      },
+      "right_core_rise_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: right_core_rise_m",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "m"
+        },
+        "values": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          0.07866514474153519
+        ]
+      },
+      "right_thumb_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: right_thumb_N",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "N"
+        },
+        "values": [
+          null,
+          null,
+          null,
+          2.051185604431381,
+          2.0266013652495616,
+          null
+        ]
+      },
+      "second_component_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved sparse gate readback: second_component_fraction",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "1"
+        },
+        "values": [
+          null,
+          0.44595762188876625,
+          0.4459713364879571,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      5
+    ],
+    "state_time_s": [
+      98.0,
+      176.0,
+      192.0,
+      200.5,
+      201.5,
+      204.5
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "72915 material point bread",
+        "native_name": "bread"
+      },
+      "hands": {
+        "description": "Simulated robot grippers",
+        "native_name": "hands"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      5
+    ],
+    "observation_sha256": "81f8cb1ec83914e1198059a80671adddb1f54e87f3131feaeafaf7fa9eca7bb7",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "cdfa883f31c78c6ae11037b19c624788ed619ca95818f470c0b143a123767bda"
+    },
+    "sources": [
+      {
+        "bytes": 376,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/left_support_force_gate.json",
+        "role": "saved observation source",
+        "sha256": "a930ef89c610fe731694555f3ed135729b2253d41a0f6f1ecf9bc8c7e048c560"
+      },
+      {
+        "bytes": 620,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/all_material_cut_gate.json",
+        "role": "saved observation source",
+        "sha256": "a0fb7bf1c289669ac0be2991be32c8a2a506e6b556d994b65c626e7e4ac0d0b3"
+      },
+      {
+        "bytes": 646,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/all_material_cut_gate_t192.000.json",
+        "role": "saved observation source",
+        "sha256": "082dbb5c0ee4b9385a8b20b95c0f9a8564437a8efeccd5be5a170778d9e814c8"
+      },
+      {
+        "bytes": 514,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/food_force_gate_t200.500.json",
+        "role": "saved observation source",
+        "sha256": "3643dc3179178dd1fc08fd21548d348e926dbb401f262ff3c24fbacc27ea59e0"
+      },
+      {
+        "bytes": 515,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/food_force_gate_t201.500.json",
+        "role": "saved observation source",
+        "sha256": "ef586d4db4d7f4c1818de17988d9e8363f2f20c42f66f767b0d5cffceeb5705e"
+      },
+      {
+        "bytes": 717,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/actual_both_held_gate.json",
+        "role": "saved observation source",
+        "sha256": "689def4ec4ce967af60100a8add50e30c32e8a75e2c7ac1a419c16abf49da040"
+      },
+      {
+        "bytes": 336,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/Bread-Knife-Grasp-Replay-Export/provenance/context/run_metadata/uncaught_failure.json",
+        "role": "saved observation source",
+        "sha256": "7575101bab28cb890b77ad176bb447d88c5bf200db1f91c79f4d60e97e128317"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "recovered_four_full_maui_v2167_readbacks",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

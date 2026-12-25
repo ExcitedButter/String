@@ -1,0 +1,391 @@
+[
+  {
+    "id": "m000",
+    "name": "Satin silver robot shells",
+    "rgba": [
+      0.4300000071525574,
+      0.46000000834465027,
+      0.47999998927116394,
+      1.0
+    ],
+    "roughness": 0.3100000023841858,
+    "metallic": 0.41999998688697815,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m001",
+    "name": "Photo surface | Angled athletic midfoot support rib",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m001.png"
+  },
+  {
+    "id": "m002",
+    "name": "Photo surface | Angled athletic midfoot support rib.001",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m002.png"
+  },
+  {
+    "id": "m003",
+    "name": "Photo surface | Angled athletic midfoot support rib.002",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m003.png"
+  },
+  {
+    "id": "m004",
+    "name": "Photo surface | Angled athletic midfoot support rib.003",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m004.png"
+  },
+  {
+    "id": "m005",
+    "name": "Photo surface | Angled athletic midfoot support rib.004",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m005.png"
+  },
+  {
+    "id": "m006",
+    "name": "Photo surface | Angled athletic midfoot support rib.005",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m006.png"
+  },
+  {
+    "id": "m007",
+    "name": "Carbon rubber athletic outsole",
+    "rgba": [
+      0.08500000089406967,
+      0.017999999225139618,
+      0.23000000417232513,
+      1.0
+    ],
+    "roughness": 0.7099999785423279,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m008",
+    "name": "Photo surface | Curved athletic toe rand",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m008.png"
+  },
+  {
+    "id": "m009",
+    "name": "Photo surface | Curved athletic toe rand.001",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m009.png"
+  },
+  {
+    "id": "m010",
+    "name": "Black engineered mesh upper",
+    "rgba": [
+      0.04100000113248825,
+      0.02500000037252903,
+      0.05000000074505806,
+      1.0
+    ],
+    "roughness": 0.8199999928474426,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m011",
+    "name": "Muted cobalt athletic trim",
+    "rgba": [
+      0.06700000166893005,
+      0.02500000037252903,
+      0.12999999523162842,
+      1.0
+    ],
+    "roughness": 0.7300000190734863,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m012",
+    "name": "Purple textile strand A",
+    "rgba": [
+      0.25999999046325684,
+      0.02500000037252903,
+      0.3400000035762787,
+      1.0
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m013",
+    "name": "Violet textile strand",
+    "rgba": [
+      0.25999999046325684,
+      0.02500000037252903,
+      0.3400000035762787,
+      1.0
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m014",
+    "name": "Foam compression groove",
+    "rgba": [
+      0.02800000086426735,
+      0.01600000075995922,
+      0.04500000178813934,
+      1.0
+    ],
+    "roughness": 0.8299999833106995,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m015",
+    "name": "Navy court-shoe structural overlays",
+    "rgba": [
+      0.029999999329447746,
+      0.019999999552965164,
+      0.03799999877810478,
+      1.0
+    ],
+    "roughness": 0.7599999904632568,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m016",
+    "name": "Photo surface | Navy synthetic quarter support",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7599999904632568,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m016.png"
+  },
+  {
+    "id": "m017",
+    "name": "Photo surface | Navy synthetic quarter support.001",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.7599999904632568,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m017.png"
+  },
+  {
+    "id": "m018",
+    "name": "Photo surface | OriginalShoe_PreviousPretty",
+    "rgba": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.8199999928474426,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5,
+    "texture": "materials/m018.png"
+  },
+  {
+    "id": "m019",
+    "name": "Textile padded tongue",
+    "rgba": [
+      0.026000000536441803,
+      0.01600000075995922,
+      0.03400000184774399,
+      1.0
+    ],
+    "roughness": 0.8600000143051147,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m020",
+    "name": "Royal navy padded fabric collar",
+    "rgba": [
+      0.10000000149011612,
+      0.01600000075995922,
+      0.25999999046325684,
+      1.0
+    ],
+    "roughness": 0.8500000238418579,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m021",
+    "name": "Cool gray sculpted cushioning foam",
+    "rgba": [
+      0.0949999988079071,
+      0.02199999988079071,
+      0.23999999463558197,
+      1.0
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m022",
+    "name": "Soft graphite synthetic reinforcement",
+    "rgba": [
+      0.04500000178813934,
+      0.032999999821186066,
+      0.05400000140070915,
+      1.0
+    ],
+    "roughness": 0.7200000286102295,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m023",
+    "name": "Shared straight black lab curtains",
+    "rgba": [
+      0.003000000026077032,
+      0.0035000001080334187,
+      0.0035000001080334187,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m024",
+    "name": "Shared dark area outside worktop",
+    "rgba": [
+      0.00800000037997961,
+      0.008999999612569809,
+      0.008999999612569809,
+      1.0
+    ],
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m025",
+    "name": "Shared neutral real-lab tabletop",
+    "rgba": [
+      0.6499999761581421,
+      0.6499999761581421,
+      0.6499999761581421,
+      1.0
+    ],
+    "roughness": 0.9599999785423279,
+    "metallic": 0.0,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  },
+  {
+    "id": "m026",
+    "name": "Same YAM satin black housing",
+    "rgba": [
+      0.03799999877810478,
+      0.0430000014603138,
+      0.04800000041723251,
+      1.0
+    ],
+    "roughness": 0.3799999952316284,
+    "metallic": 0.550000011920929,
+    "Transmission Weight": 0.0,
+    "IOR": 1.5
+  }
+]

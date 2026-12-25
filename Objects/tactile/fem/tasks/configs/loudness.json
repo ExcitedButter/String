@@ -1,0 +1,61 @@
+{
+ "simulation": {
+  "dt": 0.002,
+  "frames": 1778,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/tactile_task_loudness",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "checkpoint_every": 0
+ },
+ "contact": {
+  "enable": false
+ },
+ "colliders": [
+  {
+   "name": "probe_right",
+   "type": "tri",
+   "file": "../../Objects/tactile/fem/tasks/assets/loudness/probe.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "motion": {
+    "type": "keyframes",
+    "file": "../../Objects/tactile/fem/tasks/assets/loudness/probe_kf.npy",
+    "substeps": 1
+   }
+  }
+ ],
+ "strings": {
+  "file": "../../Objects/tactile/fem/tasks/assets/loudness/strings.json",
+  "colliders": [
+   "probe_right"
+  ],
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "contact": {
+   "stiffness": 20000.0,
+   "damping_ratio": 0.3,
+   "friction": 0.3,
+   "offset": 0.0005,
+   "eps_v": 0.001,
+   "every": 4
+  },
+  "audio": {
+   "rate": 48000,
+   "file": "audio.f32"
+  },
+  "margin": 0.02,
+  "group_nodes": 6,
+  "candidate_cap": 2048
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true
+ }
+}

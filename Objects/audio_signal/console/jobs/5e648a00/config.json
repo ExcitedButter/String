@@ -1,0 +1,114 @@
+{
+ "simulation": {
+  "dt": 0.002,
+  "frames": 687,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/console_5e648a00",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 20,
+  "checkpoint_every": 100000
+ },
+ "contact": {
+  "enable": false
+ },
+ "colliders": [
+  {
+   "name": "harp_frame",
+   "type": "tri",
+   "file": "harp/harp_frame.obj",
+   "thickness": 0.0,
+   "friction": 0.5
+  },
+  {
+   "name": "plectrum_0",
+   "type": "tri",
+   "file": "harp/plectrum.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    -0.025,
+    0.5267805328953943,
+    0.27941441456699534
+   ],
+   "motion": {
+    "type": "translation",
+    "velocity": [
+     0.2873478855663454,
+     -0.08594120518961802,
+     0.00673066943969406
+    ],
+    "start_frame": 100,
+    "end_frame": 187
+   }
+  }
+ ],
+ "strings": {
+  "file": "harp/harp_strings.json",
+  "colliders": [
+   "plectrum_0"
+  ],
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "contact": {
+   "stiffness": 20000.0,
+   "damping_ratio": 0.3,
+   "friction": 0.3,
+   "offset": 0.0005,
+   "eps_v": 0.001,
+   "every": 4
+  },
+  "audio": {
+   "rate": 48000,
+   "file": "audio.f32"
+  },
+  "margin": 0.02,
+  "group_nodes": 6,
+  "candidate_cap": 2048
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true
+ },
+ "_pluck": {
+  "string": "A4",
+  "point_m": [
+   0.0,
+   0.38271795404138964,
+   0.2908127856546952
+  ],
+  "start_frame": 50,
+  "end_frame": 154,
+  "plectrum_radius": 0.008,
+  "direction": [
+   0.8,
+   -0.5960483086158282,
+   0.0687489185093866
+  ],
+  "speed": 0.3
+ },
+ "_events": [
+  {
+   "note": "E3",
+   "t": 0.2,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "left",
+   "f0": 164.81377845643496,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.5193034285293544,
+    0.28
+   ],
+   "start_frame": 100,
+   "end_frame": 187,
+   "t_cross_s": 0.287
+  }
+ ]
+}

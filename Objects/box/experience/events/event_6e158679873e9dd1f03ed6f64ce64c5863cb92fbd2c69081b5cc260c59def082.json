@@ -1,0 +1,1039 @@
+{
+  "action": {
+    "native_samples_aggregated": 190,
+    "source_run": "research/mass30_early_lift2126_native",
+    "summary_window_s": [
+      0.7,
+      0.89
+    ]
+  },
+  "coverage": {
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1,
+    "source_family": "box_general_20261015 original Harness; excludes Bare Agent"
+  },
+  "id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "One interval aggregate; time waveform unavailable in this diagnostic.",
+    "Mean contact contribution excludes inertia, crease and other forces.",
+    "Two intervals differ in duration and control; not a matched causal test."
+  ],
+  "object_id": "box",
+  "participants": [
+    "box",
+    "left_hand",
+    "right_hand"
+  ],
+  "physics": {
+    "channels": {
+      "left_index_left_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -0.8982788405679775
+        ]
+      },
+      "left_index_left_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          1.1118249125649466
+        ]
+      },
+      "left_index_left_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -2.0101037531329236
+        ]
+      },
+      "left_index_left_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -9.708911216612124
+        ]
+      },
+      "left_index_left_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -6.203835815814932
+        ]
+      },
+      "left_index_left_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -3.5050754007971907
+        ]
+      },
+      "left_index_right_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_index_right_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_index_right_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_index_right_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_index_right_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_index_right_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_rollover_final_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval end crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          30.48976525365054
+        ]
+      },
+      "left_rollover_initial_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval start crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          62.62013061599856
+        ]
+      },
+      "left_rollover_mean_rate_rad_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Interval mean native crease rate",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "rad/s"
+        },
+        "values": [
+          -2.96658060179516
+        ]
+      },
+      "left_thumb_left_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_left_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_left_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_left_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          12.831802720057864
+        ]
+      },
+      "left_thumb_left_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          12.844060096745181
+        ]
+      },
+      "left_thumb_left_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -0.01225737668731873
+        ]
+      },
+      "left_thumb_right_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_right_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_right_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_right_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_right_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_thumb_right_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "left_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_wall_final_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval end crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          35.6497379865081
+        ]
+      },
+      "left_wall_initial_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval start crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          27.476100190423285
+        ]
+      },
+      "left_wall_mean_rate_rad_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Interval mean native crease rate",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "rad/s"
+        },
+        "values": [
+          0.7560778427582051
+        ]
+      },
+      "right_index_left_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_left_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_left_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_left_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_left_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_left_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_index_right_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -1.076585678395816
+        ]
+      },
+      "right_index_right_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -0.37298558752014166
+        ]
+      },
+      "right_index_right_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -0.7036000908756739
+        ]
+      },
+      "right_index_right_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -6.185293681225507
+        ]
+      },
+      "right_index_right_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -4.83884602274247
+        ]
+      },
+      "right_index_right_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -1.3464476584830416
+        ]
+      },
+      "right_rollover_final_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval end crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          2.6108726217121667
+        ]
+      },
+      "right_rollover_initial_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval start crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          40.65871750949778
+        ]
+      },
+      "right_rollover_mean_rate_rad_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Interval mean native crease rate",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "rad/s"
+        },
+        "values": [
+          -3.5134101553012953
+        ]
+      },
+      "right_thumb_left_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_left_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_left_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_left_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_left_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_left_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_right_rollover_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_right_rollover_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_right_rollover_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_thumb_right_wall_contact_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          10.310068560518515
+        ]
+      },
+      "right_thumb_right_wall_normal_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          10.3187837160125
+        ]
+      },
+      "right_thumb_right_wall_tangent_moment_Nmm": {
+        "definition": {
+          "clock": "state",
+          "frame": "increasing native hinge coordinate",
+          "meaning": "Recorded interval mean contact contribution, not total dynamics",
+          "participants": [
+            "box",
+            "right_hand"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "N mm"
+        },
+        "values": [
+          -0.008715155493978286
+        ]
+      },
+      "right_wall_final_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval end crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          38.85362423145875
+        ]
+      },
+      "right_wall_initial_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded interval start crease angle",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "deg"
+        },
+        "values": [
+          31.866134618581164
+        ]
+      },
+      "right_wall_mean_rate_rad_s": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Interval mean native crease rate",
+          "participants": [
+            "box"
+          ],
+          "scope": "Saved original Harness observations; no physics recomputation",
+          "unit": "rad/s"
+        },
+        "values": [
+          0.647266263887496
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      0.89
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "box": {
+        "description": "Articulated carton",
+        "native_name": "box"
+      },
+      "left_hand": {
+        "description": "Left thumb/index pair",
+        "native_name": "left_hand"
+      },
+      "right_hand": {
+        "description": "Right thumb/index pair",
+        "native_name": "right_hand"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "59d6c942a8a55faff7cb044bfd26f5c1a002780dc1a7d8d5984a0dc9c8aa59ad",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "5fac2b5327f05bb1321465256166fec34de9ebbcdf19dd722ce7cf6e608435e0"
+    },
+    "sources": [
+      {
+        "bytes": 5319,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/source/research/mass30_contact_moments2187/review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "bd40d07c08c97be5427e40c1b13447abce5781751d090e5bcc4ebc311b19ab1a"
+      },
+      {
+        "bytes": 5847,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/source/research/mass30_early_lift2126_native/main_review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "dd6da4bc9292d52e3349df605b584e380a511b55f8f22cc91309f2525e92b9b5"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "moment_mass30_early_lift2126_native",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

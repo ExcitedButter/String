@@ -1,0 +1,11 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [],
+  "omitted": [
+    {
+      "end_index": 1427,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 0
+    }
+  ]
+}

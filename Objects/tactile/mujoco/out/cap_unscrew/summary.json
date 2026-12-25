@@ -1,0 +1,22 @@
+{
+ "scene": "cap_unscrew",
+ "title": "Unscrewing A Winged Bottle Cap",
+ "notes": "",
+ "duration_s": 4.981999999999673,
+ "frames": 250,
+ "fingertips": {
+  "index": {
+   "peak_normal_N": 1.9736704083119614,
+   "peak_tangential_N": 1.183981342221041,
+   "peak_depth_mm": 0.3390639535396629,
+   "peak_level": 66,
+   "frames_in_contact": 122,
+   "corr_depth_force": 0.926096363735149,
+   "corr_depth_mj_penetration": 0.9997766321288443,
+   "max_abs_depth_minus_mj_penetration_mm": 0.007654830981164672,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 32,
+   "max_force_in_contact_without_map_N": 0.3840435675764285
+  }
+ }
+}

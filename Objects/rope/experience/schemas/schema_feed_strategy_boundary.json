@@ -1,0 +1,378 @@
+{
+  "boundaries": {
+    "observed_scope": "同一Rope的两组检查点内分支比较：under75原推进与少旋转方案、斜向原推进与预加载方案。引用各自完整保存窗口，未计算未提供的共同子窗口统计；不同计划、时长及环境响应仍构成混杂。 新增同起点尾端重分配的静止、5cm轴向目标、5cm横移、转腕横移及15cm轴向目标。这里只支持各自保存窗的方案对比。",
+    "transfer_hypothesis": "相近双手送绳状态可把姿态变化方式和建立接触的顺序作为候选方案变量；优势及任务进展需重新验证。",
+    "unknowns": [
+      "实际手姿态和旋转变化量未提供，不能由计划名称恢复。",
+      "保持接触的分支是否完成要求的穿环进展未知。",
+      "预加载分支的后续推进不能当作重复验证：其初始状态改变，且存在关节限位超出，见 schema_contact_identity 的 identity_recontact。",
+      "实际末端轨迹对局部绳切线的夹角及行程失持阈值未计算；横移原支另有右手关节超限，修正支改变了不止一个控制。"
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "feed_actual",
+        "feed_translation",
+        "feed_oblique_actual",
+        "feed_oblique_preload"
+      ],
+      "quantity": "检查点身份、实际姿态轨迹和动作时长",
+      "why_it_matters": "用于比较方案并区分整体方案效果与旋转、速度或预加载的单因素效果。"
+    },
+    {
+      "evidence_ids": [
+        "feed_actual",
+        "feed_translation",
+        "feed_oblique_actual",
+        "feed_oblique_preload"
+      ],
+      "quantity": "逐材料接触、绳体运动及穿环几何进展",
+      "why_it_matters": "同时判断接触保持和任务是否推进；接触质心及端点世界位置不能替代手相对位姿或有限端帽通行间隙。"
+    },
+    {
+      "evidence_ids": [
+        "direction_upstream_axial5_r6",
+        "direction_upstream_lateral5_r6",
+        "direction_upstream_lateral_turn5_r6",
+        "direction_upstream15_pull_r6"
+      ],
+      "quantity": "完整初态、指令方向与行程、实际材料轨迹、关节有效范围",
+      "why_it_matters": "区分方向试探的局部证据、较长行程边界与控制器无效状态。"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "RUN_restart_robot_under75_actual_feed16_oct7_r6"
+      ],
+      "id": "feed_actual",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 62,
+          "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+          "start_index": 62,
+          "statistic": "first",
+          "value": 5
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 63,
+          "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+          "start_index": 63,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 66,
+          "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+          "start_index": 66,
+          "statistic": "first",
+          "value": 1.0633911110864083
+        }
+      ],
+      "observation": "under75原推进分支中，右手样本62仍有5个接触，样本63归零，绳体速度在样本66出现峰值；仅记录样本顺序，不推断失去接触造成速度峰值。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_under75_actual_feed16_oct7_r6",
+        "RUN_restart_robot_under75_minrotation_feed_oct7_r6"
+      ],
+      "id": "feed_translation",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 127,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 6
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 57,
+          "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+          "start_index": 57,
+          "statistic": "first",
+          "value": 0.11689462054882632
+        }
+      ],
+      "observation": "同检查点的少旋转方案在更长窗口内右手接触数至少6，绳体有效速度样本峰值较低；时长和计划均改变，不能隔离旋转因素。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_oblique_actual_prefix6_r6",
+        "RUN_restart_robot_oblique_matched_hold_r6"
+      ],
+      "id": "feed_oblique_actual",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 15,
+          "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+          "start_index": 15,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 16,
+          "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+          "start_index": 16,
+          "statistic": "first",
+          "value": 1
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 55,
+          "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0
+        }
+      ],
+      "observation": "斜向原推进分支右手出现接触中断和再接触，末样本接触为零；匹配保持分支未出现同样中断，见 schema_hold_requires_state_validation 的 hold_oblique。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_oblique_actual_prefix6_r6",
+        "RUN_restart_robot_oblique_preload2_feed_r6"
+      ],
+      "id": "feed_oblique_preload",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 75,
+          "event_id": "event_7bd3c7a29ed835115690cb9240622518a1e04d4e8524b9563e0014babc327d11",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        },
+        {
+          "channel": "right_robot__normal_N",
+          "end_index": 75,
+          "event_id": "event_7bd3c7a29ed835115690cb9240622518a1e04d4e8524b9563e0014babc327d11",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": 8.157956575987146
+        }
+      ],
+      "observation": "同检查点的预加载送绳方案右手接触数全窗至少2，末端法向载荷增大；其计划和窗口长度不同，尚不能认定预加载是差异的唯一原因。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream_hold_control_r6"
+      ],
+      "id": "direction_upstream_hold_control_r6",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 63,
+          "event_id": "event_f70c654ee52313f9f40bae5b4b3e406dbab465fc0eb9a4b76c1d52000c7b4445",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 8
+        }
+      ],
+      "observation": "同起点静止1.6s，左手接触全窗保持。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream_axial5_r6"
+      ],
+      "id": "direction_upstream_axial5_r6",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 63,
+          "event_id": "event_789c3e0670b2d29122422f4cdc4bf7ee8dc998729e2a10e94847b42dcd9c9dfe",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 6
+        }
+      ],
+      "observation": "名义5cm轴向目标与横移使用相同起点和时长；本支左右手接触全窗保持。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream_lateral5_r6"
+      ],
+      "id": "direction_upstream_lateral5_r6",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 33,
+          "event_id": "event_7237903a6128608f2754605b1346064fec525ae740f56212dd7982b627359dfd",
+          "start_index": 33,
+          "statistic": "first",
+          "value": 0
+        }
+      ],
+      "observation": "名义5cm世界-X横移在样本33左手失触；右手存在0.001864rad关节超限，限制单因素解释。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream_lateral_turn5_r6"
+      ],
+      "id": "direction_upstream_lateral_turn5_r6",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 53,
+          "event_id": "event_ee2465a8e3d6296bf5000074f2adb57b1472d0986b883699b66cdf3bb3d5f40b",
+          "start_index": 53,
+          "statistic": "first",
+          "value": 0
+        }
+      ],
+      "observation": "增加转腕、右手限位裕度并改变时长后，横移仍在样本53失去左手接触；本支无记录的关节超限。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream15_pull_r6"
+      ],
+      "id": "direction_upstream15_pull_r6",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 116,
+          "event_id": "event_40312027b2e27acd096f229262c805320fac3acd94d994f3476406768ae41c56",
+          "start_index": 116,
+          "statistic": "first",
+          "value": 0
+        }
+      ],
+      "observation": "名义15cm轴向目标在样本116失去左手接触；比小幅方案更长，时序和右手限位控制也不同，不能据此拟合安全距离。",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "feed_actual",
+        "feed_translation",
+        "feed_oblique_actual",
+        "feed_oblique_preload",
+        "direction_upstream_hold_control_r6",
+        "direction_upstream_axial5_r6",
+        "direction_upstream_lateral5_r6",
+        "direction_upstream_lateral_turn5_r6",
+        "direction_upstream15_pull_r6"
+      ],
+      "statement": "同一初态的不同搬运或送绳方案可得到接触中断与保持两种结果；小幅方案保留接触，也不能推出沿同方向走得更远仍会保留。应比较完整动作方案，不把一次通过的方向、角度或行程当成通用处方。"
+    }
+  ],
+  "id": "schema_feed_strategy_boundary",
+  "name": "搬运方向和行程须在当前接触状态下验证",
+  "physical_context": {
+    "interaction": "双手接触柔性绳体，移动其中一端或一段，同时要求保留关键抓持。",
+    "physical_conditions": [
+      "动作要求指定材料区域在搬运或送绳中保持接触。"
+    ],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_under75_actual_feed16_oct7_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_oblique_actual_prefix6_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_oblique_preload2_feed_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream_hold_control_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream_axial5_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream_lateral5_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream_lateral_turn5_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream15_pull_r6"
+          }
+        ],
+        "meaning": "移动被接触材料区域的机械手。",
+        "role": "搬运手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_under75_actual_feed16_oct7_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_oblique_actual_prefix6_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_oblique_preload2_feed_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream_hold_control_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream_axial5_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream_lateral5_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream_lateral_turn5_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream15_pull_r6"
+          }
+        ],
+        "meaning": "接受送绳操作的绳体。",
+        "role": "柔性物体"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "遇到搬运失持，优先从同一状态对比方向、姿态变化方式或准备接触的方案；找到可行小段后，再检查增加行程及后续保持，不直接放大原动作。",
+      "purpose": "consider_adjustment",
+      "when_insufficient": "现有对照有时长、姿态、手指限位控制等混杂；计划称“轴向”不等于实测全程沿局部切线，不能给出通用方向或最大行程。"
+    }
+  ]
+}

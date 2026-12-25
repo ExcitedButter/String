@@ -1,0 +1,202 @@
+[
+ {
+  "scene": "shakebox",
+  "clip": "shake_loose_opaque",
+  "expected": {
+   "original": "loose parts",
+   "mute": "chance (no information)",
+   "mono": "loose parts (unchanged)",
+   "swap": "loose parts (unchanged)"
+  }
+ },
+ {
+  "scene": "shakebox",
+  "clip": "shake_fixed_opaque",
+  "expected": {
+   "original": "fixed counterweight",
+   "mute": "chance (no information)",
+   "mono": "fixed counterweight (unchanged)",
+   "swap": "fixed counterweight (unchanged)"
+  }
+ },
+ {
+  "scene": "basketball",
+  "clip": "bb_az120_view",
+  "expected": {
+   "original": "120 deg",
+   "mute": "chance (no information)",
+   "mono": "a ball is being dribbled; side unknown",
+   "swap": "240 deg (mirrored)"
+  }
+ },
+ {
+  "scene": "basketball",
+  "clip": "bb_az180_view",
+  "expected": {
+   "original": "180 deg",
+   "mute": "chance (no information)",
+   "mono": "a ball is being dribbled; side unknown",
+   "swap": "180 deg (mirrored)"
+  }
+ },
+ {
+  "scene": "basketball",
+  "clip": "bb_az240_view",
+  "expected": {
+   "original": "240 deg",
+   "mute": "chance (no information)",
+   "mono": "a ball is being dribbled; side unknown",
+   "swap": "120 deg (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_back_s0_front",
+  "expected": {
+   "original": "back",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "back (unchanged)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_back_s1_front",
+  "expected": {
+   "original": "back",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "back (unchanged)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_back_s2_front",
+  "expected": {
+   "original": "back",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "back (unchanged)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_left_s0_front",
+  "expected": {
+   "original": "left",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "right (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_left_s1_front",
+  "expected": {
+   "original": "left",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "right (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_left_s2_front",
+  "expected": {
+   "original": "left",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "right (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_right_s0_front",
+  "expected": {
+   "original": "right",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "left (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_right_s1_front",
+  "expected": {
+   "original": "right",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "left (mirrored)"
+  }
+ },
+ {
+  "scene": "tabledrop",
+  "clip": "drop_right_s2_front",
+  "expected": {
+   "original": "right",
+   "mute": "chance (no information)",
+   "mono": "it fell and bounced away; side unknown (back: still approaching)",
+   "swap": "left (mirrored)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_FLR_front",
+  "expected": {
+   "original": "right",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "left (mirrored; far stays near the middle)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_FRL_front",
+  "expected": {
+   "original": "left",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "right (mirrored; far stays near the middle)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_LFR_front",
+  "expected": {
+   "original": "right",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "left (mirrored; far stays near the middle)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_LRF_front",
+  "expected": {
+   "original": "far",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "far (near the middle either way)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_RFL_front",
+  "expected": {
+   "original": "left",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "right (mirrored; far stays near the middle)"
+  }
+ },
+ {
+  "scene": "clutter",
+  "clip": "acc_RLF_front",
+  "expected": {
+   "original": "far",
+   "mute": "chance (no information)",
+   "mono": "three accidents heard; place unknown",
+   "swap": "far (near the middle either way)"
+  }
+ }
+]

@@ -1,0 +1,125 @@
+{
+  "boundaries": {
+    "observed_scope": "Original E5 NH axial-EA1.5 settled-free-hold branch34.0–38.0s. This later experiment is not silently substituted into the older delivered E10 animation.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Observed response also includes friction/contact/integration; textile viscosity remains unidentified."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "clearance",
+        "unequal_settling"
+      ],
+      "quantity": "Hand clearance, both-strand native velocity and energy over the same released interval",
+      "why_it_matters": "Separates removal of support from actual free material response"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "clearance",
+      "numeric_refs": [
+        {
+          "channel": "hand0_minimum_clearance_mm",
+          "end_index": 0,
+          "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 54.01974554232269
+        },
+        {
+          "channel": "hand1_minimum_clearance_mm",
+          "end_index": 0,
+          "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 66.25256176371506
+        }
+      ],
+      "observation": "The declared4s saved interval has positive separation lower bounds from both hands.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "unequal_settling",
+      "numeric_refs": [
+        {
+          "channel": "A_rms_speed_median_mm_s",
+          "end_index": 7,
+          "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.23678593667698555
+        },
+        {
+          "channel": "B_rms_speed_median_mm_s",
+          "end_index": 7,
+          "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 4.269391908569265
+        },
+        {
+          "channel": "B_rms_speed_median_mm_s",
+          "end_index": 7,
+          "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 1.0707490599650074
+        },
+        {
+          "channel": "B_elastic_end_mJ",
+          "end_index": 7,
+          "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.1417697834781448
+        }
+      ],
+      "observation": "The second strand remains more active across these half-second windows despite both hands being clear.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "clearance",
+        "unequal_settling"
+      ],
+      "statement": "A release interval has positive saved-frame hand separation while the two strands retain different motion levels and elastic-energy responses."
+    }
+  ],
+  "id": "shoelace_release_clearance_and_settling",
+  "name": "Hands-off clearance and strand settling answer different questions",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "lace",
+            "run_id": "release_E5_NH_axial_EA15_settled_free_hold_20261102"
+          },
+          {
+            "participant": "laceA",
+            "run_id": "settling_E5_NH_axial_EA15_settled_free_hold_20261102"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Verify actual hand clearance before evaluating free settling, then inspect both strands over a declared interval. Do not use empty contact pairs, a quiet strand or empirical decay as a knot or calibrated-damping certificate.",
+      "purpose": "diagnose",
+      "when_insufficient": "AABB separation certifies saved meshes only; windowed native velocities do not certify continuous-time clearance or central knot topology."
+    }
+  ]
+}

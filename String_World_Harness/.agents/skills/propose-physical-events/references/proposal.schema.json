@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "observation": {
+            "type": "string"
+          },
+          "why_record": {
+            "type": "string"
+          },
+          "why_window": {
+            "type": "string"
+          },
+          "start_index": {
+            "type": "integer"
+          },
+          "end_index": {
+            "type": "integer"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "type": "string"
+                },
+                "start_index": {
+                  "type": "integer"
+                },
+                "end_index": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "channel",
+                "start_index",
+                "end_index"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "observation",
+          "why_record",
+          "why_window",
+          "start_index",
+          "end_index",
+          "participants",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coverage_note": {
+      "type": "string"
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_index": {
+            "type": "integer"
+          },
+          "end_index": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_index",
+          "end_index",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "events",
+    "coverage_note",
+    "omitted"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+{"_comment": "Reference input of gen_pick.py --ref e1 --ref-t 4.6 (the fd1 generator): the fields it reads from assets/e1/meta.json of the earlier pick run e1 (string of n = 215 centre-line points per ribbon side, dt 0.002 s). x_2300.npy is that run's simulated state at t = 4.6 s (runs/e1/x_2300.npy), used to locate the left palmar strand.", "n": 215, "args": {"dt": 0.002}}

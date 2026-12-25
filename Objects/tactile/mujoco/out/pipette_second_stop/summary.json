@@ -1,0 +1,22 @@
+{
+ "scene": "pipette_second_stop",
+ "title": "Pipette, Past The First Stop",
+ "notes": "",
+ "duration_s": 4.981999999999673,
+ "frames": 250,
+ "fingertips": {
+  "thumb": {
+   "peak_normal_N": 4.0836835490455,
+   "peak_tangential_N": 2.882025128746731,
+   "peak_depth_mm": 0.9657535698841928,
+   "peak_level": 115,
+   "frames_in_contact": 238,
+   "corr_depth_force": 0.9482078835159478,
+   "corr_depth_mj_penetration": 0.9999999189404942,
+   "max_abs_depth_minus_mj_penetration_mm": 0.0007910626022941125,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}

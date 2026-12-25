@@ -1,0 +1,4 @@
+__pycache__/
+out/*.log
+out/tmp*.mp4
+tasks/assets/*/probe_kf.npy

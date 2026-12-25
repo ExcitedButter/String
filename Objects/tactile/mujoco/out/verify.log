@@ -1,0 +1,47 @@
+PASS  thumb map lies on the collision hull of its pad                  distance: median 0.0000 mm, 95% 0.001 mm, max 0.003 mm (300 pixels sampled)
+PASS  thumb: MuJoCo's ray on the pad mesh from 1 mm outside lands on the pixel 98.7% of sampled pixels at 1.000 +- 0.02 mm
+        (for 78.0% of the pixels the pad is the first hand geom along that ray; the rest sit behind the rim of the fingertip shell)
+PASS  index map lies on the collision hull of its pad                  distance: median 0.0014 mm, 95% 0.015 mm, max 0.035 mm (278 pixels sampled)
+PASS  index: MuJoCo's ray on the pad mesh from 1 mm outside lands on the pixel 100.0% of sampled pixels at 1.000 +- 0.02 mm
+        (for 72.7% of the pixels the pad is the first hand geom along that ray; the rest sit behind the rim of the fingertip shell)
+PASS  middle map lies on the collision hull of its pad                 distance: median 0.0014 mm, 95% 0.015 mm, max 0.035 mm (278 pixels sampled)
+PASS  middle: MuJoCo's ray on the pad mesh from 1 mm outside lands on the pixel 100.0% of sampled pixels at 1.000 +- 0.02 mm
+        (for 72.7% of the pixels the pad is the first hand geom along that ray; the rest sit behind the rim of the fingertip shell)
+PASS  ring map lies on the collision hull of its pad                   distance: median 0.0014 mm, 95% 0.015 mm, max 0.035 mm (278 pixels sampled)
+PASS  ring: MuJoCo's ray on the pad mesh from 1 mm outside lands on the pixel 100.0% of sampled pixels at 1.000 +- 0.02 mm
+        (for 72.7% of the pixels the pad is the first hand geom along that ray; the rest sit behind the rim of the fingertip shell)
+PASS  pinky map lies on the collision hull of its pad                  distance: median 0.0014 mm, 95% 0.015 mm, max 0.035 mm (278 pixels sampled)
+PASS  pinky: MuJoCo's ray on the pad mesh from 1 mm outside lands on the pixel 100.0% of sampled pixels at 1.000 +- 0.02 mm
+        (for 72.7% of the pixels the pad is the first hand geom along that ray; the rest sit behind the rim of the fingertip shell)
+   sphere probe, radius 5 mm:  commanded N | contact N | Tacmap peak mm | MuJoCo penetration mm | pixels | max |analytic - mj_ray| mm | image peak level
+        0.10 |   0.10 | 0.3271 | 0.3272 |   531 | 0.00000 | 63
+        0.25 |   0.25 | 0.5863 | 0.5864 |   923 | 0.00000 | 102
+        0.50 |   0.50 | 0.8728 | 0.8729 |  1349 | 0.00000 | 112
+        1.00 |   1.00 | 1.6853 | 1.6855 |  2487 | 0.00000 | 139
+        1.50 |   1.50 | 2.5281 | 2.5283 |  3542 | 0.00000 | 167
+        2.00 |   2.00 | 3.3708 | 3.3711 |  4459 | 0.00000 | 195
+PASS  sphere: contact force equals the commanded force                 largest difference 0.000 N
+PASS  sphere: Tacmap depth rises with force                            0.327 mm at 0.10 N to 3.371 mm at 2 N
+PASS  sphere: Tacmap peak depth equals MuJoCo's contact penetration    largest difference 0.0003 mm (median 0.0002) over depths 0.327..3.371 mm
+PASS  sphere: closed-form rays equal MuJoCo's mj_ray (two-pass)        largest difference 0.00000 mm on every 5th pixel
+PASS  sphere: pads with no contact read zero                           
+PASS  sphere: probe 1 mm clear of the pad reads zero                   
+   cylinder probe, radius 2 mm:  commanded N | contact N | Tacmap peak mm | MuJoCo penetration mm | pixels | max |analytic - mj_ray| mm | image peak level
+        0.10 |   0.10 | 0.1802 | 0.1803 |   318 | 0.00000 | 34
+        0.25 |   0.25 | 0.5864 | 0.5864 |   961 | 0.00000 | 102
+        0.50 |   0.49 | 0.7865 | 0.7864 |  1257 | 0.00000 | 109
+        1.00 |   1.00 | 0.8730 | 0.8730 |  1378 | 0.00000 | 112
+        1.50 |   1.50 | 1.2647 | 1.2642 |  1893 | 0.00000 | 125
+        2.00 |   2.00 | 1.6865 | 1.6856 |  2398 | 0.00000 | 139
+PASS  cylinder: contact force equals the commanded force               largest difference 0.007 N
+PASS  cylinder: Tacmap depth rises with force                          0.180 mm at 0.10 N to 1.687 mm at 2 N
+PASS  cylinder: Tacmap peak depth equals MuJoCo's contact penetration  largest difference 0.0010 mm (median 0.0001) over depths 0.180..1.686 mm
+PASS  cylinder: closed-form rays equal MuJoCo's mj_ray (two-pass)      largest difference 0.00000 mm on every 5th pixel
+PASS  cylinder: pads with no contact read zero                         
+PASS  cylinder: probe 1 mm clear of the pad reads zero                 
+
+0 failed
+
+real	0m58.636s
+user	0m10.657s
+sys	0m49.040s

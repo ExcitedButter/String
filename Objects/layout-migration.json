@@ -1,0 +1,99 @@
+{
+  "source_branches": {
+    "main": "b5047f1862e04cdcfeec6c96f6b6cf7e28ba14c3",
+    "audio_signal_out": "c158b19f0e5d4f4cbc3b73f7cb7871bca87316cc",
+    "tactile_mujoco_out": "c32d2054bdbca7a008482400b858a822393a8cf8",
+    "bimanual-tasks": "39ac244e860677dca85c7619afb031e6ccea104b"
+  },
+  "moves": [
+    {
+      "from": "audio_signal",
+      "to": "Objects/audio_signal"
+    },
+    {
+      "from": "Bimanual_Tasks",
+      "to": "Objects/bimanual"
+    },
+    {
+      "from": "tactile",
+      "to": "String_World_Solver/Tactile/fem"
+    },
+    {
+      "from": "tactile_mujoco",
+      "to": "String_World_Solver/Tactile/mujoco"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/README.md",
+      "to": "Objects/tactile/fem/README.md"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/configs",
+      "to": "Objects/tactile/fem/configs"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/out",
+      "to": "Objects/tactile/fem/out"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/tasks",
+      "to": "Objects/tactile/fem/tasks"
+    },
+    {
+      "from": "String_World_Solver/Tactile/fem/make_clips.py",
+      "to": "Objects/tactile/fem/make_clips.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/README.md",
+      "to": "Objects/tactile/mujoco/README.md"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/scenes.py",
+      "to": "Objects/tactile/mujoco/scenes.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/viz.py",
+      "to": "Objects/tactile/mujoco/viz.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/report.py",
+      "to": "Objects/tactile/mujoco/report.py"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/out",
+      "to": "Objects/tactile/mujoco/out"
+    },
+    {
+      "from": "String_World_Solver/Tactile/mujoco/env.sh",
+      "to": "Objects/tactile/mujoco/env.sh"
+    },
+    {
+      "from": "Objects/audio_signal/physaudio/physaudio.py",
+      "to": "String_World_Solver/Audio/physaudio.py"
+    },
+    {
+      "from": "Objects/audio_signal/physaudio/validate.py",
+      "to": "String_World_Solver/Audio/validate.py"
+    },
+    {
+      "from": "Objects/bimanual/solver_patches",
+      "to": "String_World_Solver/FEM/extensions/bimanual/patches"
+    },
+    {
+      "from": "Objects/bimanual/common/compliant_hand.py",
+      "to": "String_World_Solver/FEM/extensions/bimanual/compliant_hand.py"
+    },
+    {
+      "from": "Objects/bimanual/common/COMPLIANT_HAND.md",
+      "to": "String_World_Solver/FEM/extensions/bimanual/COMPLIANT_HAND.md"
+    },
+    {
+      "from": "Objects/bimanual/lab_render",
+      "to": "Rendering/bimanual"
+    },
+    {
+      "from": "Rendering/bimanual/tasks",
+      "to": "Objects/bimanual/render_presets"
+    }
+  ],
+  "note": "Moves are applied in order. Historical result files retain their original scientific content."
+}

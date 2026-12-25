@@ -1,0 +1,11 @@
+#!/bin/bash
+# Find the repository without a machine-specific checkout path.
+_sw_checkout="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+while [[ ! -f "$_sw_checkout/String_World_Solver/extensions_env.sh" && "$_sw_checkout" != / ]]; do _sw_checkout="$(dirname "$_sw_checkout")"; done
+source "$_sw_checkout/String_World_Solver/extensions_env.sh"
+unset _sw_checkout
+mkdir -p "$SW_AUDIO_OUT/console/out" "$SW_AUDIO_OUT/console/out_phys" "$SW_FEM_OUTPUT"
+# start.sh [GPU] : (re)start the String_World console on 127.0.0.1:8791
+cd $SW_AUDIO/console
+source "$SW_SOLVER/extensions_env.sh"
+setsid nohup python server.py --port 8791 --gpu ${1:-0} > server.log 2>&1 &

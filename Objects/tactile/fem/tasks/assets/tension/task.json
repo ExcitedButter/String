@@ -1,0 +1,47 @@
+{
+ "task": "tension",
+ "note": "Three strings that look the same, at 100, 200 and 400 N of tension, each pressed 4 mm.",
+ "segments": [
+  [
+   0.1,
+   0.95,
+   "Tension 100 N"
+  ],
+  [
+   1.15,
+   2.0,
+   "Tension 200 N"
+  ],
+  [
+   2.2,
+   3.05,
+   "Tension 400 N"
+  ]
+ ],
+ "contact_z": 0.3,
+ "frames": 1675,
+ "dt": 0.002,
+ "strings": [
+  {
+   "name": "T100",
+   "y": -0.03,
+   "radius": 0.00074,
+   "tension": 100.0,
+   "f0": 174.87395499656844
+  },
+  {
+   "name": "T200",
+   "y": 0.0,
+   "radius": 0.00074,
+   "tension": 200.0,
+   "f0": 247.30911886196935
+  },
+  {
+   "name": "T400",
+   "y": 0.03,
+   "radius": 0.00074,
+   "tension": 400.0,
+   "f0": 349.7479099931369
+  }
+ ]
+}

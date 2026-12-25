@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591"
+  ],
+  "events": [
+    {
+      "bytes": 8516,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/settling_E5_NH_axial_EA15_settled_free_hold_20261102/events/event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591.json",
+      "role": "pure_physical_event",
+      "sha256": "9c6a42b230b550007b22052da173967cc5bea84e2178b3f5ebd81da52d18f158"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shoelace",
+  "observation_sha256": "3662efe1364e8d5ea41ec14e65961b740ee24f28fb2dbaedece256e3ee95e600",
+  "proposal_sha256": "245e32881021c29574a9727ff2cc9516686718532abb85be66020f8dd1cc4c2a",
+  "registration": null,
+  "run_id": "settling_E5_NH_axial_EA15_settled_free_hold_20261102",
+  "selection": {
+    "bytes": 1900,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/settling_E5_NH_axial_EA15_settled_free_hold_20261102/selection.json",
+    "role": "proposal",
+    "sha256": "2610bceb650c5f95708ad66dbd00d3ac0417e2165a2745e61fe426809a48d356"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 8,
+        "sample_indices_inclusive": [
+          0,
+          7
+        ]
+      }
+    ],
+    "proposal_sha256": "245e32881021c29574a9727ff2cc9516686718532abb85be66020f8dd1cc4c2a",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

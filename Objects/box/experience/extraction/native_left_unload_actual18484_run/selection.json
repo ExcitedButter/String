@@ -1,0 +1,46 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 400,
+      "evidence": [
+        {
+          "channel": "base_z_m",
+          "end_index": 400,
+          "start_index": 0
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 400,
+          "start_index": 0
+        },
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 400,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 400,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_normal_sum_N",
+          "end_index": 400,
+          "start_index": 0
+        }
+      ],
+      "observation": "The base position, tilt and lid coordinate remain nearly unchanged through the saved unloading segment while logged hand contacts intermittently disappear.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Carton pose remains near the setdown position during hand unloading",
+      "why_record": "Avoid labelling every pad unload a dropped carton; require material-pose response and support context. Does not establish closure retention.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,133 @@
+{
+  "action": {
+    "source_run": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/observed_placing_full_pro_v1757"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 2
+  },
+  "id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Two saved cut checks; no interpolation or fresh repetition. Same source as later carry-loss Event."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread"
+  ],
+  "physics": {
+    "channels": {
+      "bulk_gap_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded bulk gap at cut checks",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.008942234224628006,
+          0.00928025914437997
+        ]
+      },
+      "component0_mass_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Native material-component mass fraction",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.521291915244169,
+          0.521291915244169
+        ]
+      },
+      "component1_mass_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Native material-component mass fraction",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.4785435095662534,
+          0.4785160803678717
+        ]
+      },
+      "component2_mass_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Native material-component mass fraction",
+          "participants": [
+            "bread"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          4.114379757251594e-05,
+          4.114379757251594e-05
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "state_time_s": [
+      114.0,
+      124.0
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "All original bread material",
+        "native_name": "bread"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "observation_sha256": "938189ac8554925d3c43e47542764f0419077f764f52a9b4090eb11fbabfd588",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "a210aa739fcc5c203a3e05782b175b343260d4f2b96c098d877801410cd1b8f9"
+    },
+    "sources": [
+      {
+        "bytes": 94997,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/00154-result.json",
+        "role": "saved original Harness evidence",
+        "sha256": "96af40fc765829e7f3fb45e92ec43b47c7160ca666d9a818fce7229f9c28759a"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_cut_before_carry_loss1757",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

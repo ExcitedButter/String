@@ -1,0 +1,35 @@
+{
+ "scene": "rope_twirl",
+ "title": "Twirling A Rope",
+ "notes": "",
+ "duration_s": 5.981000000000332,
+ "frames": 300,
+ "fingertips": {
+  "thumb": {
+   "peak_normal_N": 0.48945142901617456,
+   "peak_tangential_N": 0.3777731358468617,
+   "peak_depth_mm": 0.29245179750525957,
+   "peak_level": 56,
+   "frames_in_contact": 247,
+   "corr_depth_force": 0.9868166717645079,
+   "corr_depth_mj_penetration": 0.9999776885554202,
+   "max_abs_depth_minus_mj_penetration_mm": 0.0008075144840869464,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  },
+  "index": {
+   "peak_normal_N": 0.5828059683113698,
+   "peak_tangential_N": 0.40239394020683245,
+   "peak_depth_mm": 1.0731009871278094,
+   "peak_level": 118,
+   "frames_in_contact": 289,
+   "corr_depth_force": 0.8486182922317573,
+   "corr_depth_mj_penetration": 0.9999520009758032,
+   "max_abs_depth_minus_mj_penetration_mm": 0.004058381052027493,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 2,
+   "max_force_in_contact_without_map_N": 0.13788952498673998
+  }
+ }
+}

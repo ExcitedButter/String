@@ -1,0 +1,560 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "hand0_whole_main_card0_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card1_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card2_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card3_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card4_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card5_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card6_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card7_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card8_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card9_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card10_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card11_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card12_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card13_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card14_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card15_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card16_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card17_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card18_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card19_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card20_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card21_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card22_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card23_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card24_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card25_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_whole_main_card26_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card0_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card1_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card2_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card3_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card4_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card5_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card6_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card7_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card8_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card9_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card10_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card11_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card12_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card13_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card14_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card15_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card16_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card17_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card18_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card19_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card20_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card21_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card22_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card23_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card24_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card25_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_opposing_x_main_card26_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card0_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card1_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card2_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card3_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card4_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card5_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card6_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card7_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card8_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card9_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card10_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card11_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card12_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card13_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card14_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card15_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card16_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card17_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card18_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card19_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card20_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card21_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card22_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card23_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card24_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card25_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_whole_main_card26_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card0_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card1_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card2_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card3_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card4_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card5_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card6_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card7_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card8_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card9_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card10_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card11_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card12_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card13_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card14_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card15_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card16_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card17_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card18_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card19_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card20_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card21_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card22_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card23_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card24_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card25_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_opposing_x_main_card26_distance_mm",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "Per-card nearest distance changes when only appropriately oriented opposing main-hand faces are considered.",
+      "participants": [
+        "cards",
+        "hands"
+      ],
+      "start_index": 0,
+      "title": "Nearest hand surface differs from an opposing support surface",
+      "why_record": "Avoid accepting a nearby lateral hand surface as the opposing face of a grasp.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

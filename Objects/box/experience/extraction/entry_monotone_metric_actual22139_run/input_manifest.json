@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 19808,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/analysis/entry_monotone_metric_actual22139_run/observation.json",
+      "role": "observation",
+      "sha256": "c6e7305ad1343e872415e4662e94819b0203dcdf96c22509e6f7faa9413f3eac"
+    },
+    {
+      "bytes": 20531,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/analysis/entry_monotone_metric_actual22139_run/model_input.json",
+      "role": "model_input",
+      "sha256": "3fde970cb530efc839303a1afb00c916207130a9dcbe203855bead8630f724fb"
+    }
+  ],
+  "object_id": "box",
+  "observation_sha256": "096a2134abed81275f435b281d5fa931022b8942562fe32069a051308a22256c",
+  "run_id": "entry_monotone_metric_actual22139_run",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 19,
+    "observation_sha256": "096a2134abed81275f435b281d5fa931022b8942562fe32069a051308a22256c",
+    "sample_count": 17,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

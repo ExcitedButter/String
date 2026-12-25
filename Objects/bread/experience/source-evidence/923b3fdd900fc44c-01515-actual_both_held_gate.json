@@ -1,0 +1,23 @@
+{
+  "held_damage_increase_gt01_fraction": 0.0025920592470685044,
+  "held_damage_mean_increase": 0.001481433748267591,
+  "passed": true,
+  "retention": [
+    {
+      "core_above40mm_fraction": 0.9997430920301439,
+      "core_rise_m": 0.07799473404884338,
+      "hand": "left",
+      "mean_actual_hand_force_N": 0.6425445675849915,
+      "passed": true
+    },
+    {
+      "core_above40mm_fraction": 0.9996269153897401,
+      "core_rise_m": 0.07465116679668427,
+      "hand": "right",
+      "mean_actual_hand_force_N": 0.6861460208892822,
+      "passed": true
+    }
+  ],
+  "scope": "Originalmeanrise25mm/95%coreabove40mm/contact0.1N/helddamage0.5%checks; actualsame-runmaterialIDsfromcut176andpark192.",
+  "time_s": 204.5
+}

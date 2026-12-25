@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>String_World Console</title>
+<style>
+:root{--bg:#101415;--surface:#181d1f;--fg:#e9eeec;--muted:#9aa6a6;--line:#2a3235;--accent:#4fd1c5;--on:#06201d;--str:#7d888c;--c:#f0655d;--f:#6b9bf5;--hot:#ffc24a;--bad:#ff8f6b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 16px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:24px;margin:0}h2{font-size:16px;margin:0}p{margin:0}.muted{color:var(--muted);font-size:13px}
+.stage{background:#0b0e0f;border:1px solid var(--line);border-radius:8px}svg{display:block;width:100%;height:auto;cursor:pointer}
+.s line.vis{stroke:var(--str);stroke-linecap:round}.s.c line.vis{stroke:var(--c)}.s.f line.vis{stroke:var(--f)}.s line.hit{stroke:transparent;stroke-width:14}
+.s.sel line.vis{stroke:var(--hot)}.lbl{font:9px ui-monospace,Menlo,monospace;fill:var(--muted);text-anchor:middle}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+input[type=number],select{width:78px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:inherit}select{width:auto}
+button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:6px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.x{padding:1px 8px}
+video,audio{width:100%;border-radius:6px;background:#000}.stage2{font:13px ui-monospace,Menlo,monospace;color:var(--accent)}.bad{color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="wrap">
+<div><h1>String_World Console</h1><p class="muted">点弦加入一次拨弦,调好时刻和力度后提交。每次提交都会真的运行 solver、琴体声学模型,以及(可选)渲染器。</p></div>
+<div class="stage"><svg id="harp" viewBox="0 0 1000 430"></svg></div>
+<div class="cols">
+ <div class="card"><h2>这次要仿真的拨弦</h2>
+  <table><thead><tr><th>弦</th><th>开始时刻 (s)</th><th>速度 (m/s)</th><th>斜向</th><th>从哪侧</th><th></th></tr></thead><tbody id="ev"></tbody></table>
+  <p class="muted" id="hint">还没有拨弦。点上面的一根弦。最多 12 次。</p>
+  <div class="row"><label>余音 <input type="number" id="ring" value="2" min="0.3" max="10" step="0.1"> s</label>
+   <label><input type="checkbox" id="video" checked> 渲染视频</label>
+   <label>机位 <select id="cam"><option value="CLOSE">特写第一根被拨的弦</option><option value="LEFT">LEFT</option><option value="FRONT">FRONT</option><option value="RIGHT">RIGHT</option><option value="AWAY">只拍琴座,拨弦位置在画面外</option></select></label></div>
+  <div class="row"><button class="primary" id="go" disabled>运行仿真</button><button id="clr">清空</button><span class="stage2" id="stage"></span></div>
+  <p class="muted">速度是拨片穿过弦平面的速度(0.05–1)。斜向 0 表示垂直穿过,越大越偏向沿弦平面划。纯音频约 20 秒出结果,带视频约 1.5 分钟。</p>
+ </div>
+ <div class="card"><h2>结果</h2><div id="res"><p class="muted">运行后在这里听声音、看视频和 solver 测到的数据。</p></div></div>
+</div></div>
+<script>
+const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);let S=[],ev=[],busy=false;
+function draw(){const svg=$("harp"),n=S.length,mx=Math.max(...S.map(s=>s.len));S.forEach((s,i)=>{const x=34+932*i/(n-1),h=26+330*s.len/mx,yb=388-18*(1-i/(n-1));
+ const g=document.createElementNS(NS,"g");g.setAttribute("class","s"+(s.n[0]=="C"?" c":s.n[0]=="F"?" f":""));g.dataset.i=i;
+ for(const [c,w] of [["vis",(1.1+2.4*Math.sqrt(s.len/mx)).toFixed(2)],["hit",null]]){const l=document.createElementNS(NS,"line");l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("y1",yb-h);l.setAttribute("y2",yb);l.setAttribute("class",c);if(w)l.setAttribute("stroke-width",w);g.appendChild(l)}
+ const t=document.createElementNS(NS,"title");t.textContent=s.n+" · "+s.f0.toFixed(1)+" Hz · "+s.mat;g.appendChild(t);
+ g.addEventListener("click",()=>add(s.n));svg.appendChild(g);
+ if(s.n[0]=="C"||i==n-1){const t=document.createElementNS(NS,"text");t.setAttribute("x",x);t.setAttribute("y",412);t.setAttribute("class","lbl");t.textContent=s.n;svg.appendChild(t)}})}
+function add(n){if(ev.length>=12||busy)return;const last=ev.length?ev[ev.length-1].t:-0.3;ev.push({note:n,t:Math.round((last+0.5)*100)/100,speed:0.3,across:0.3,side:"left"});render()}
+function render(){const tb=$("ev");tb.textContent="";ev.forEach((e,k)=>{const tr=document.createElement("tr");
+ const num=(key,min,max,step)=>{const i=document.createElement("input");i.type="number";i.value=e[key];i.min=min;i.max=max;i.step=step;i.addEventListener("change",()=>{e[key]=parseFloat(i.value)||0});const td=document.createElement("td");td.appendChild(i);return td};
+ const a=document.createElement("td");a.textContent=e.note;tr.appendChild(a);tr.appendChild(num("t",0.05,20,0.05));tr.appendChild(num("speed",0.05,1,0.05));tr.appendChild(num("across",-1,1,0.1));
+ const sd=document.createElement("select");[["left","左"],["right","右"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sd.appendChild(o)});sd.value=e.side;sd.addEventListener("change",()=>e.side=sd.value);const tds=document.createElement("td");tds.appendChild(sd);tr.appendChild(tds);
+ const b=document.createElement("button");b.textContent="×";b.className="x";b.setAttribute("aria-label","删除");b.addEventListener("click",()=>{ev.splice(k,1);render()});const tdb=document.createElement("td");tdb.appendChild(b);tr.appendChild(tdb);tb.appendChild(tr)});
+ $("hint").hidden=ev.length>0;$("go").disabled=!ev.length||busy;
+ document.querySelectorAll("g.s").forEach(g=>g.classList.toggle("sel",ev.some(e=>e.note==S[g.dataset.i].n)))}
+const ST={queued:"排队中",simulating:"solver 运行中",["synthesizing sound"]:"计算声音",["rendering video"]:"渲染视频",done:"完成",error:"出错"};
+async function go(){busy=true;render();$("stage").textContent="提交中";
+ try{const r=await fetch("/run",{method:"POST",body:JSON.stringify({events:ev,ring:parseFloat($("ring").value),video:$("video").checked,camera:$("cam").value})});const j=await r.json();if(!r.ok)throw new Error(j.error);poll(j.id,Date.now())}
+ catch(e){$("stage").textContent="";$("res").innerHTML="";const p=document.createElement("p");p.className="bad";p.textContent="提交失败:"+e.message;$("res").appendChild(p);busy=false;render()}}
+async function poll(id,t0){let j;try{j=await (await fetch("/status/"+id)).json()}catch(e){setTimeout(()=>poll(id,t0),2000);return}
+ $("stage").textContent=(ST[j.stage]||j.stage)+" · "+Math.round((Date.now()-t0)/1000)+" s";
+ if(j.stage!="done"&&j.stage!="error"){if(j.audio&&!document.getElementById("au"))show(j);setTimeout(()=>poll(id,t0),1500);return}
+ show(j);busy=false;render()}
+function show(j){const r=$("res");r.textContent="";const add=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;r.appendChild(e);return e};
+ if(j.stage=="error"){add("p","仿真失败:"+j.error+"。日志在 /file/"+j.id+"/sim.log","bad");return}
+ if(j.video){const v=add("video");v.controls=true;v.src=j.video}else if(j.audio){const a=add("audio");a.controls=true;a.id="au";a.src=j.audio}
+ if(j.req.video&&!j.video&&j.stage!="done")add("p","视频渲染中,先听声音。","muted");if(j.video_error)add("p","视频渲染失败:"+j.video_error,"bad");
+ if(j.stuck)add("p","注意:仿真结束时仍有弦贴着拨片,这次拨弦可能没弹开。换个斜向或从另一侧再试。","bad");
+ if(j.sounded&&j.sounded.length){const t=add("table");t.innerHTML="<thead><tr><th>发声的弦</th><th>设计 Hz</th><th>实测 Hz</th><th>偏差 cents</th><th>T60 s</th><th>最大位移 mm</th></tr></thead>";const b=document.createElement("tbody");
+  j.sounded.forEach(x=>{const tr=document.createElement("tr");[x.note,x.f0.toFixed(1),x.peak_hz.toFixed(2),(x.cents>0?"+":"")+x.cents.toFixed(1),x.t60,x.amp_mm.toFixed(2)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});b.appendChild(tr)});t.appendChild(b)}
+ if(j.peak_pa!=null)add("p","麦克风处峰值声压 "+j.peak_pa.toFixed(3)+" Pa · solver "+j.frames+" 步用时 "+j.t_sim+" s"+(j.t_sound?" · 声音 "+j.t_sound+" s":"")+(j.t_render?" · 渲染 "+j.t_render+" s":""),"muted")}
+$("go").addEventListener("click",go);$("clr").addEventListener("click",()=>{ev=[];render()});
+fetch("/strings").then(r=>r.json()).then(m=>{S=m;draw()});
+</script></body></html>

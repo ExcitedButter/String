@@ -1,0 +1,22 @@
+{
+ "scene": "button_click",
+ "title": "Push Button With A Click",
+ "notes": "",
+ "duration_s": 4.991999999999672,
+ "frames": 500,
+ "fingertips": {
+  "index": {
+   "peak_normal_N": 0.8341130749713175,
+   "peak_tangential_N": 0.09881959882821756,
+   "peak_depth_mm": 5.0992695334210305,
+   "peak_level": 252,
+   "frames_in_contact": 488,
+   "corr_depth_force": 0.9740144121217024,
+   "corr_depth_mj_penetration": 0.999999942492434,
+   "max_abs_depth_minus_mj_penetration_mm": 0.015046349287296756,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}
