@@ -152,7 +152,7 @@ class RepositoryLayoutTests(unittest.TestCase):
             self.assertNotIn('/home/' + 'ubuntu/', path.read_text(), str(path))
 
     def test_local_markdown_links(self):
-        docs = [ROOT / name for name in ('README.md', 'GUIDE.md', 'REPRODUCIBILITY.md', 'AGENTS.md',
+        docs = [ROOT / name for name in ('README.md', 'REPRODUCIBILITY.md', 'AGENTS.md',
                                             'tasks/README.md', 'String_World/README.md',
                                             'Rendering/README.md', 'Rendering/harness/replay/README.md')]
         docs.extend(repository_files(ROOT, AREAS, '.md'))

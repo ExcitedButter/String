@@ -1,23 +1,12 @@
 <div align="center">
 
-<a href="https://excitedbutter.github.io/STRING_web/"><img src="docs/media/readme/title.png" width="440" alt="STRING"></a>
+<a href="https://excitedbutter.github.io/STRING_web/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/title-dark.png"><img src="docs/media/readme/title-light.png" width="865" alt="STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World. Zhi Cao, Zesen Zhao, Zixuan Lu, Yining Hong (equal contribution), Peihao Li, Yin Yang, Zhuoqing Mao, Chenfanfu Jiang, Li Fei-Fei, Jiajun Wu and Huang Huang (equal advising). University of Michigan, University of Utah, Stanford University, University of California Berkeley, University of Southern California, University of California Los Angeles."></picture></a>
 
-**A Schema-Thinking Robot Agent That Learns<br>from Embodied Experience in a Multiphysics World**
-
-[Zhi Cao](https://excitedbutter.github.io/)<sup>1,3,\*</sup> &nbsp;&nbsp; [Zesen Zhao](https://www.linkedin.com/in/zesen-zhao-b1b859244/)<sup>1,\*</sup> &nbsp;&nbsp; [Zixuan Lu](https://zixuanvickylu.github.io/)<sup>2,\*</sup> &nbsp;&nbsp; [Yining Hong](https://yininghong.com/)<sup>3,\*</sup> &nbsp;&nbsp; [Peihao Li](https://peihao.li/)<sup>4</sup> &nbsp;&nbsp; [Yin Yang](https://yangzzzy.github.io/)<sup>2</sup><br>
-[Zhuoqing Mao](https://web.eecs.umich.edu/~zmao/)<sup>5</sup> &nbsp;&nbsp; [Chenfanfu Jiang](https://www.math.ucla.edu/~cffjiang/)<sup>6</sup> &nbsp;&nbsp; [Li Fei-Fei](https://profiles.stanford.edu/fei-fei-li)<sup>3</sup> &nbsp;&nbsp; [Jiajun Wu](https://jiajunwu.com/)<sup>3,†</sup> &nbsp;&nbsp; [Huang Huang](https://qingh097.github.io/)<sup>3,†</sup>
-
-<sub><sup>1</sup>University of Michigan &nbsp;&nbsp; <sup>2</sup>University of Utah &nbsp;&nbsp; <sup>3</sup>Stanford University &nbsp;&nbsp; <sup>4</sup>University of California, Berkeley &nbsp;&nbsp; <sup>5</sup>University of Southern California &nbsp;&nbsp; <sup>6</sup>University of California, Los Angeles</sub>
-
-<img src="docs/media/readme/logos.png" width="720" alt="University of Michigan, University of Utah, Stanford University, University of California Berkeley, University of Southern California, University of California Los Angeles">
-
-<sub><sup>\*</sup>Equal contribution &nbsp;&nbsp; <sup>†</sup>Equal advising</sub>
-
-<a href="https://arxiv.org/abs/2611.39251"><img src="https://img.shields.io/badge/Paper-arXiv%202611.39251-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper arXiv 2611.39251"></a>
-<a href="https://excitedbutter.github.io/STRING_web/"><img src="https://img.shields.io/badge/Project-page-B5317F?style=for-the-badge" alt="Project page"></a>
-<a href="https://excitedbutter.github.io/STRING_web/#film"><img src="https://img.shields.io/badge/Video-film-4457D8?style=for-the-badge" alt="Video film"></a>
-<a href="https://github.com/ExcitedButter/String/releases/tag/objects-20261116"><img src="https://img.shields.io/badge/Replay%20data-download-111827?style=for-the-badge" alt="Replay data download"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-111827?style=for-the-badge" alt="License MIT"></a>
+<a href="https://arxiv.org/abs/2611.39251"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn1-dark.png"><img src="docs/media/readme/btn1-light.png" height="40" alt="Paper"></picture></a>&nbsp;
+<a href="https://excitedbutter.github.io/STRING_web/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn2-dark.png"><img src="docs/media/readme/btn2-light.png" height="40" alt="Project page"></picture></a>&nbsp;
+<a href="https://excitedbutter.github.io/STRING_web/#film"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn3-dark.png"><img src="docs/media/readme/btn3-light.png" height="40" alt="Video"></picture></a>&nbsp;
+<a href="https://github.com/ExcitedButter/String/releases/tag/objects-20261116"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn4-dark.png"><img src="docs/media/readme/btn4-light.png" height="40" alt="Replay data"></picture></a>&nbsp;
+<a href="#citation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/btn5-dark.png"><img src="docs/media/readme/btn5-light.png" height="40" alt="BibTeX"></picture></a>
 
 </div>
 
@@ -35,7 +24,7 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 How to use this repository:
 
 1. [Ask a coding agent](#1-ask-a-coding-agent) to turn a real-world video into a simulation.
-2. [Reproduce an example](#2-reproduce-an-example) from the paper, one command per step.
+2. [Reproduce an example](#2-reproduce-an-example) step by step without an agent, and [contribute](#how-to-contribute) your own.
 3. [Measure real-time performance](#3-real-time-experiments) of the six STRING World scenes.
 
 Also here: [replay data](#replay-data) · [license and provenance](#license-and-provenance) · [citation](#citation)
@@ -88,21 +77,10 @@ Also here: [replay data](#replay-data) · [license and provenance](#license-and-
 ## 1. Ask a coding agent
 
 <div align="center">
-<img src="docs/media/readme/agent-demo.webp" width="880" alt="Illustration of the workflow: a real-world video of cutting bread and a prompt are given to a coding agent, which watches the video, builds the scene, simulates, measures and renders, and returns a STRING simulation next to the reference.">
-<br>
-<sub>Illustration of the workflow. Left: the human demonstration from the paper. Right: the STRING simulation of the same task.</sub>
+<img src="docs/media/readme/agent-demo.webp" width="100%" alt="A prompt box with a real-world video of a hand cutting bread attached. The prompt is typed and sent, the coding agent answers, and the film cuts to the STRING simulation of the same task and to rendered STRING World scenes.">
 </div>
 
-**Step 1.** Clone the repository and open the folder in a coding agent such as Claude Code or Codex.
-
-```sh
-git clone https://github.com/ExcitedButter/String.git
-cd String
-```
-
-**Step 2.** Attach a real-world video of the task you want to simulate.
-
-**Step 3.** Paste this prompt.
+Open the repository in a coding agent, attach a real-world video and send this prompt.
 
 ```text
 Use the attached real-world video as the reference.
@@ -111,49 +89,86 @@ generate the simulated scene, the robot motion and a rendered video.
 Follow the real-world video and the earlier renders in Rendering/.
 ```
 
-**Step 4.** Make the request specific. Each line below is optional and goes after the prompt.
-
-| Add this | Example |
-| --- | --- |
-| The closest existing task | `Start from tasks/water_pour.` |
-| What should match the video | `Match the tilt and timing of the pour.` |
-| What should change | `Move the beaker 5 cm to the right.` |
-| What to measure | `Measure how much water lands inside.` |
-| What to report | `Report the run command and what you verified.` |
-
-`python3 -B tasks/run.py --list` prints every task the agent can start from. Open [`docs/easy-start.html`](docs/easy-start.html) in a browser to preview your video and build the prompt. The video stays on your computer.
-
-The agent follows [AGENTS.md](AGENTS.md). Replays run on a CPU. Full simulations need the GPU and environments in the [reproduction guide](REPRODUCIBILITY.md).
-
 ## 2. Reproduce an example
 
-**Check the repository.** This needs Python 3.11 and Git, and no GPU or downloads.
+### Run it step by step, without a coding agent
+
+**Step 1. Get the code.** You need Git, Python 3.11 and `uv`.
+
+```sh
+git clone https://github.com/ExcitedButter/String.git
+cd String
+export SW_OUT="$HOME/string-runs"      # runs are written here, outside the checkout
+```
+
+**Step 2. Check the checkout.** No GPU and no downloads.
 
 ```sh
 python3 -B tasks/validate_repository.py
 python3 -B -m unittest discover -s tasks
 ```
 
-**Replay the paper box example.** This needs Python 3.11 and `uv`. It downloads the recording, checks every file and reads all 900 frames on the CPU.
+**Step 3. Pick a task.** The paper box example replays 900 recorded frames on the CPU.
 
 ```sh
-export SW_OUT="$HOME/string-runs"
 python3 -B tasks/run.py --list         # every task and its variants
 python3 -B tasks/run.py box --plan     # what will run, without running it
-python3 -B tasks/run.py box --setup    # environment and downloads
-python3 -B tasks/run.py box --check    # inputs are complete
-python3 -B tasks/run.py box            # run
 ```
 
-The last command prints the run directory. Read `receipt.json`, the stage logs and `frames.json` there.
+**Step 4. Prepare it.**
 
-**Run another task.** Replace `box` with any name from the [task directory](tasks/README.md#task-directory). The same five steps apply.
+```sh
+python3 -B tasks/run.py box --setup    # environment and downloads
+python3 -B tasks/run.py box --check    # inputs are complete
+```
+
+**Step 5. Run it.**
+
+```sh
+python3 -B tasks/run.py box
+```
+
+The command prints the run directory. Read `receipt.json`, the stage logs and `frames.json` there.
+
+**Step 6. Run another task.** Replace `box` with any name from the [task directory](tasks/README.md#task-directory). Full simulations need the GPU and environments in the [reproduction guide](REPRODUCIBILITY.md).
 
 | To do this | Read |
 | --- | --- |
 | Find the code and evidence behind each paper task | [Reproduction guide](REPRODUCIBILITY.md#paper-tasks) |
 | Check a whole group of tasks at once | [Group commands](tasks/README.md#check-a-group-of-tasks) |
 | See solver timing and the six shot comparisons | [Reproduction and safety report](SAFETY_CHECK.md) |
+
+### How to contribute
+
+**Step 1. Put the change in the right place.**
+
+| You are adding | It goes in |
+| --- | --- |
+| A new task, scene, policy or camera preset | `tasks/<id>/`, with its own README and a line in the [task directory](tasks/README.md#task-directory) |
+| Reusable physics, contact, materials or sensor models | [`String_World/`](String_World/README.md) |
+| Agent workflow | [`String_Agent/`](String_Agent/README.md) |
+| A shared renderer | [`Rendering/`](Rendering/README.md) |
+
+**Step 2. Run the checks.** A change to numerical code also needs the physical checks of the solver it touches.
+
+```sh
+python3 -B tasks/validate_repository.py
+python3 -B -m unittest discover -s tasks
+git diff --check
+```
+
+**Step 3. Commit with this subject format.**
+
+```text
+<type>(<scope>): <specific imperative summary>
+
+feat(objects/bimanual): add force-controlled button task
+fix(solver/audio): resolve acoustic cache outside the checkout
+```
+
+Types are `feat`, `fix`, `refactor`, `docs`, `test` and `chore`. Scopes are `objects/<task>`, `solver/fem`, `solver/mpm`, `solver/aero`, `solver/tactile`, `solver/audio`, `rendering`, `harness` and `repo`. For code changes, the commit body states Changes, Validation, Limits and Data.
+
+**Step 4. Open a pull request.** Say which commands you ran and what they printed. Do not commit run outputs, caches or environments. Coding agents follow the same rules in [AGENTS.md](AGENTS.md).
 
 ## 3. Real-time experiments
 
@@ -198,7 +213,17 @@ Source code, small configurations and evidence records live in Git. The recordin
 
 STRING is released under the [MIT License](LICENSE). The MIT License covers the work of the STRING authors. Third-party components and datasets keep their own license or notice, and material whose upstream states no license ([Cirrus](String_World/solvers/AERO/src/cirrus/IMPORT.md), houjson, the trapped-balls meshes) is not relicensed. See the [FEM license](String_World/solvers/FEM/LICENSE), [third-party notices](String_World/solvers/FEM/THIRD_PARTY_NOTICES.md) and [source provenance](String_World/README.md#source-boundary).
 
-[Contributors and upstream sources](GUIDE.md#contributors-and-provenance) · [Contribution guide](AGENTS.md)
+### Contributors
+
+This table summarizes the authors recorded in the Git history. It does not assign authorship of imported upstream libraries to the person who integrated them.
+
+| Contributor | Work recorded in this repository | Current locations |
+| --- | --- | --- |
+| [VVeiCao](https://github.com/VVeiCao) | 15 bimanual tasks, policies, task checks and 33 demonstration videos; compliant-finger extensions and solver patches | [tasks](tasks/BIMANUAL.md), [FEM extensions](String_World/solvers/FEM/extensions/bimanual/README.md), [Rendering/harness/bimanual](Rendering/harness/bimanual/) |
+| [wx83](https://github.com/wx83) | Harp plucks and audio scenarios; physical acoustics and binaural models; FEM tactile reconstruction, string probes, ten MuJoCo tactile scenes and curated outputs | [Audio tasks](tasks/AUDIO.md), [Tactile tasks](tasks/TACTILE.md), [Audio](String_World/sensors/audio/README.md), [Tactile](String_World/sensors/tactile/README.md) |
+| [ZiXuanVickyLu](https://github.com/ZiXuanVickyLu) | FEM vibrating strings, harp soundboard/cavity and plastic bending; MPM snowball, water pour, surface tension and the pipette pour re-simulation; AERO shell-air coupling import | [FEM](String_World/solvers/FEM/README.md), [MPM](String_World/solvers/MPM/README.md), [AERO](String_World/solvers/AERO/README.md) |
+| [SenmiaoORZ](https://github.com/SenmiaoORZ) | Consolidation of Harness, solver, rendering and seven object asset libraries; individual physical Schema records | [Harness](String_Agent/README.md), [tasks](tasks/README.md), [Rendering](Rendering/README.md) |
+| [Zhi Cao / ExcitedButter](https://github.com/ExcitedButter) (also recorded as Zhi) | Initial shared FEM/MPM repository, project rename, feature-branch integration, portable paths, repository architecture and contributor documentation | Repository setup, [migration manifest](tasks/layout-migration.json), [AGENTS.md](AGENTS.md) and shared path support |
 
 ## Citation
 

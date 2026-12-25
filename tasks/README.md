@@ -311,7 +311,7 @@ The command produces only JSON.
 | [tabledrop](tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. |
 | [water_pour](water_pour/README.md) | Pour water from a moving tube and check particle transport. |
 
-[Two-arm setup](BIMANUAL.md) · [Audio](AUDIO.md) · [Touch](TACTILE.md) · [Basketball controls](basketball/CONTROLS.md) · [Repository guide](../GUIDE.md)
+[Two-arm setup](BIMANUAL.md) · [Audio](AUDIO.md) · [Touch](TACTILE.md) · [Basketball controls](basketball/CONTROLS.md) · [Repository overview](../README.md)
 
 The shared solver lives in [String World](../String_World/README.md).
 [Rendering](../Rendering/README.md) provides the common viewers and camera tools.
