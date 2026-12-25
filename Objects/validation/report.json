@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "objects": 7,
+  "geometry_frames_per_object": 900,
+  "full_replay_streams": 14,
+  "full_replay_frames": 12600,
+  "full_replay_camera_modes": [
+    "original",
+    "custom"
+  ],
+  "original_source_paths_hidden": true,
+  "relocated_package_camera_probes": 7,
+  "original_lab_rig_and_packed_texture_loads": 7,
+  "lab_appearance_validation": "One first-frame Cycles render per object, plus separate pipette1080p first/pour previews. Not a full beauty rerender or manual per-frame review.",
+  "full_render_core_sha256": [
+    "eb9d92bc0a248b18d554671f9ec50d20d96ab420e2b1549926bde1324aa82ec0"
+  ],
+  "packaged_player_sha256": "e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9",
+  "relocation_changes": "Package entry-point path resolver only; rendering core retained and relocated custom-view probes passed.",
+  "physical_steps": 0,
+  "harness_tests": 266,
+  "experience_events": 105,
+  "experience_schemas": 41,
+  "experience_numeric_citations_verified": 298,
+  "motion": "Saved exact evaluated geometry and rigid transforms; no integration, resampling or altered physical actions.",
+  "limitations": [
+    "MuJoCo raster does not reproduce Cycles lighting/material quality. Use blender_replay.py for original Lab appearance.",
+    "All saved Schemas remain candidates; historical event sources remain explicitly historical.",
+    "Visual replay package is not a deterministic physical resimulation guarantee."
+  ],
+  "experience_source_commit": "95d3cbd75d289c4cbb77f46af900e28ecd8f0bcb",
+  "experience_revision": "20261116 original Harness history review",
+  "geometry_validation_reused": "Geometry, actions, Lab materials, cameras and replay code are byte-identical to the previously independently validated20261115asset. No rerender or physical simulation was run for this revision.",
+  "prior_validation_scope": "Previous asset revision before repository reorganization. Current layout checks: repository-layout.json."
+}

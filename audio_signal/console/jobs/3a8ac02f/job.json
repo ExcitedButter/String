@@ -1,0 +1,92 @@
+{
+ "id": "3a8ac02f",
+ "req": {
+  "events": [
+   {
+    "note": "C4",
+    "t": 0.2,
+    "speed": 0.3,
+    "across": 0.3,
+    "side": "left"
+   },
+   {
+    "note": "G4",
+    "t": 0.7,
+    "speed": 0.3,
+    "across": 0.3,
+    "side": "right"
+   }
+  ],
+  "ring": 1.5,
+  "video": true,
+  "camera": "CLOSE"
+ },
+ "stage": "done",
+ "frames": 1187,
+ "events": [
+  {
+   "note": "C4",
+   "t": 0.2,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "left",
+   "f0": 261.6255653005986,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.44996223557049414,
+    0.28
+   ],
+   "start_frame": 100,
+   "end_frame": 187,
+   "t_cross_s": 0.287
+  },
+  {
+   "note": "G4",
+   "t": 0.7,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "right",
+   "f0": 391.99543598174927,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.3951023778760515,
+    0.28
+   ],
+   "start_frame": 350,
+   "end_frame": 437,
+   "t_cross_s": 0.787
+  }
+ ],
+ "t_sim": 12.3,
+ "contact_steps": 76,
+ "stuck": false,
+ "peak_pa": 0.15917922835313145,
+ "rms_pa": 0.011795149306252462,
+ "t_sound": 6.3,
+ "sounded": [
+  {
+   "note": "C4",
+   "f0": 261.6,
+   "peak_hz": 261.66,
+   "cents": 0.2,
+   "t60": "4.81",
+   "fmax_n": 8.922,
+   "amp_mm": 6.63
+  },
+  {
+   "note": "G4",
+   "f0": 392.0,
+   "peak_hz": 392.09,
+   "cents": 0.4,
+   "t60": "3.27",
+   "fmax_n": 10.314,
+   "amp_mm": 12.24
+  }
+ ],
+ "audio": "/file/3a8ac02f/sound.wav",
+ "video": "/file/3a8ac02f/clip.mp4",
+ "t_render": 69.4,
+ "t_total": 88.2
+}

@@ -1,0 +1,12 @@
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA H100 80GB HBM3" (79 GiB, sm_90, mempool enabled)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.16.0
+Module newton._src.geometry.raycast a75c473 load on device 'cuda:0' took 2.22 ms  (cached)
+Module newton._src.viewer.kernels 01f8575 load on device 'cuda:0' took 4.16 ms  (cached)
+Module newton._src.utils.mesh cd7824e load on device 'cuda:0' took 3.06 ms  (cached)
+Module newton._src.viewer.gl.opengl e73cea9 load on device 'cuda:0' took 1.58 ms  (cached)
+wrote /home/ubuntu/av_eval/string_world_audio/selfdrop/out_norobot_tmp/front.mp4 

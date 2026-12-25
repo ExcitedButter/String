@@ -1,0 +1,59 @@
+{
+  "event_count": 2,
+  "event_ids": [
+    "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+    "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc"
+  ],
+  "events": [
+    {
+      "bytes": 41874,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shuffle/hand_shuffle_phys/events/event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34.json",
+      "role": "pure_physical_event",
+      "sha256": "fbe29ab2e5852880dcba349fb6e18ad3302ae54adb3af2f5ac6dbd292e398948"
+    },
+    {
+      "bytes": 28006,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shuffle/hand_shuffle_phys/events/event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc.json",
+      "role": "pure_physical_event",
+      "sha256": "76eadfbea4d0ab79c6c15458350e9fb93979455ffce2f54e927e46b5ad16e012"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shuffle",
+  "observation_sha256": "c16e86303c941a105993789f93c39a5c1d697123b553b65dcd1417c1689145e8",
+  "proposal_sha256": "214d2a65b00d939f7d5d3e9751c132abaf7fea2a581f8e86d817de633e7e9785",
+  "registration": null,
+  "run_id": "hand_shuffle_phys",
+  "selection": {
+    "bytes": 2303,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shuffle/hand_shuffle_phys/selection.json",
+    "role": "proposal",
+    "sha256": "331f1aa3409ad798e7a9ff8b406c1bc45deb5cd160dc5b27a9154701febe94a6"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 2,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 2,
+        "sample_indices_inclusive": [
+          0,
+          230
+        ]
+      },
+      {
+        "event_index": 1,
+        "evidence_reference_count": 4,
+        "sample_indices_inclusive": [
+          230,
+          363
+        ]
+      }
+    ],
+    "proposal_sha256": "214d2a65b00d939f7d5d3e9751c132abaf7fea2a581f8e86d817de633e7e9785",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

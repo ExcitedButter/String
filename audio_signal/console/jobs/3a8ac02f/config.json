@@ -1,0 +1,154 @@
+{
+ "simulation": {
+  "dt": 0.002,
+  "frames": 1187,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/console_3a8ac02f",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 20,
+  "checkpoint_every": 100000
+ },
+ "contact": {
+  "enable": false
+ },
+ "colliders": [
+  {
+   "name": "harp_frame",
+   "type": "tri",
+   "file": "harp/harp_frame.obj",
+   "thickness": 0.0,
+   "friction": 0.5
+  },
+  {
+   "name": "plectrum_0",
+   "type": "tri",
+   "file": "harp/plectrum.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    -0.025,
+    0.4574292947784618,
+    0.2792978413393641
+   ],
+   "motion": {
+    "type": "translation",
+    "velocity": [
+     0.28734788556634544,
+     -0.0858257469923282,
+     0.00807055225863315
+    ],
+    "start_frame": 100,
+    "end_frame": 187
+   }
+  },
+  {
+   "name": "plectrum_1",
+   "type": "tri",
+   "file": "harp/plectrum.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    0.025,
+    0.4025569329945557,
+    0.27917561660304013
+   ],
+   "motion": {
+    "type": "translation",
+    "velocity": [
+     -0.28734788556634544,
+     -0.08568202604559813,
+     0.00947539304049726
+    ],
+    "start_frame": 350,
+    "end_frame": 437
+   }
+  }
+ ],
+ "strings": {
+  "file": "harp/harp_strings.json",
+  "colliders": [
+   "plectrum_0",
+   "plectrum_1"
+  ],
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "contact": {
+   "stiffness": 20000.0,
+   "damping_ratio": 0.3,
+   "friction": 0.3,
+   "offset": 0.0005,
+   "eps_v": 0.001,
+   "every": 4
+  },
+  "audio": {
+   "rate": 48000,
+   "file": "audio.f32"
+  },
+  "margin": 0.02,
+  "group_nodes": 6,
+  "candidate_cap": 2048
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true
+ },
+ "_pluck": {
+  "string": "A4",
+  "point_m": [
+   0.0,
+   0.38271795404138964,
+   0.2908127856546952
+  ],
+  "start_frame": 50,
+  "end_frame": 154,
+  "plectrum_radius": 0.008,
+  "direction": [
+   0.8,
+   -0.5960483086158282,
+   0.0687489185093866
+  ],
+  "speed": 0.3
+ },
+ "_events": [
+  {
+   "note": "C4",
+   "t": 0.2,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "left",
+   "f0": 261.6255653005986,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.44996223557049414,
+    0.28
+   ],
+   "start_frame": 100,
+   "end_frame": 187,
+   "t_cross_s": 0.287
+  },
+  {
+   "note": "G4",
+   "t": 0.7,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "right",
+   "f0": 391.99543598174927,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.3951023778760515,
+    0.28
+   ],
+   "start_frame": 350,
+   "end_frame": 437,
+   "t_cross_s": 0.787
+  }
+ ]
+}

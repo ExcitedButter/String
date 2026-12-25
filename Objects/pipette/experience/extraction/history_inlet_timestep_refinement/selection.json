@@ -1,0 +1,34 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "final_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "peak_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "source_impulse_relative_difference",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The paired refinement report records a dose difference under the original unchanged criteria.",
+      "participants": [
+        "fluid"
+      ],
+      "start_index": 0,
+      "title": "Dose differs in the recorded inlet time-refinement comparison",
+      "why_record": "Do not mistake internal volume accounting for time-step-converged delivered dose.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

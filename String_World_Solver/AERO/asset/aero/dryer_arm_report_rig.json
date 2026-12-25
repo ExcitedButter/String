@@ -1,0 +1,318 @@
+{
+ "generator": "tool/plane/pose_dryer_arm.py",
+ "base_m": [
+  1.1228292429,
+  0.7771707571,
+  0.4
+ ],
+ "yaw_deg": 45.0,
+ "grip": {
+  "ysign": 1,
+  "roll_deg": 60.0,
+  "slide_m": 0.035,
+  "fingers_on_handle": 4,
+  "rod_radius_m": 0.014,
+  "rod_axis_wrist_m": [
+   0.033373002021121326,
+   0.1282268052758261
+  ],
+  "template": {
+   "rod_radius_m": 0.014,
+   "rod_gap_m": 0.0005,
+   "cost": 0.936535822390704,
+   "nfev": 50,
+   "thumb_along": true,
+   "thumb_tilt_deg": 70.0,
+   "rod_axis_wrist_m": [
+    0.033373002021121326,
+    0.1282268052758261
+   ],
+   "hand_q_deg": {
+    "index_MCP_FE": 34.441296053378075,
+    "index_PIP": 97.13353813402301,
+    "index_DIP": 33.68349378009141,
+    "middle_MCP_FE": 41.218853313008516,
+    "middle_PIP": 96.66646899541746,
+    "middle_DIP": 28.64661780899564,
+    "ring_MCP_FE": 28.98055585826747,
+    "ring_PIP": 97.13353813402301,
+    "ring_DIP": 34.170190067621355,
+    "pinky_MCP_FE": 18.713555410758882,
+    "pinky_PIP": 97.13353813402301,
+    "pinky_DIP": 31.457429808696613,
+    "thumb_CMC_FE": 28.817405026472745,
+    "thumb_CMC_AA": -17.137167291728932,
+    "thumb_MCP_FE": 20.877079813782455,
+    "thumb_MCP_AA": 17.137167291728932,
+    "thumb_IP": 46.988198616744484
+   },
+   "joint_margin_deg": 2.8647889756541187
+  },
+  "polish": {
+   "cost_before": 0.011239623583172011,
+   "cost_after": 0.0005027516663278285,
+   "nfev": 10,
+   "hand_q_change_deg_max": 12.634615900052228
+  },
+  "index_to_barrel_m": 0.05709857378507668,
+  "index_station_t_m": 0.004699987035958031,
+  "thumb": {
+   "pad_m": 0.0010830143627372577,
+   "pad_link": "thumb_DP",
+   "point_m": [
+    0.7079108857549159,
+    1.0141205428425586,
+    0.9598404393501357
+   ],
+   "handle_t_m": -0.062084340531909116,
+   "radial_from_barrel_axis_m": 0.042569708029990744,
+   "below_barrel_axis_m": 0.04015956064986426,
+   "on_handle": true,
+   "tip_dir": [
+    -0.752377808462076,
+    -0.2296176039438536,
+    0.6174167063603698
+   ],
+   "tip_toward_barrel": 0.36883254549536615,
+   "within_m": 0.0013,
+   "ok": true
+  },
+  "natural": {
+   "rule": "R32 (a): ysign +1 only; the rows with every clearance and the joint margin >= 10 deg ranked by the most fingers on the slim part, the smallest slide (the hand highest), the largest margin, the roll nearest -10; polished in turn until the thumb's pad settles on the handle within POLISH_NEAR without penetration",
+   "thumb_tilt_deg": 70.0,
+   "tried": [
+    {
+     "ysign": 1,
+     "roll_deg": 60.0,
+     "slide_m": 0.035,
+     "on_handle": 4,
+     "margin_deg": 21.161287830719658,
+     "hand_dryer_m": 0.000995109304883523,
+     "thumb_pad_m": 0.0010830143627372577,
+     "thumb_on_handle": true,
+     "thumb_toward_barrel": 0.36883254549536615,
+     "accepted": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "wrist_error_mm": 4.753900621909468e-05,
+  "wrist_error_deg": 3.022986469439707e-06,
+  "q_deg": {
+   "arm1": 91.47437232686568,
+   "arm2": 105.56253247911283,
+   "arm3": 90.85965047241385,
+   "arm4": 59.577923704850434,
+   "arm5": -68.83891957943361,
+   "arm6": 54.13026586614885,
+   "thumb_CMC_FE": 30.554613843682056,
+   "thumb_CMC_AA": -17.137167291728932,
+   "thumb_MCP_FE": 20.8957438364366,
+   "thumb_MCP_AA": 15.74510061000478,
+   "thumb_IP": 47.14107969874643,
+   "index_MCP_FE": 30.854400518401842,
+   "index_MCP_AA": 0.0,
+   "index_PIP": 93.64914556825386,
+   "index_DIP": 33.68349378009141,
+   "middle_MCP_FE": 41.41562303112393,
+   "middle_MCP_AA": 0.0,
+   "middle_PIP": 97.05777689802447,
+   "middle_DIP": 28.64661780899564,
+   "ring_MCP_FE": 37.87920718668049,
+   "ring_MCP_AA": 0.0,
+   "ring_PIP": 97.13353813387144,
+   "ring_DIP": 34.17019890684408,
+   "pinky_CMC": 0.0,
+   "pinky_MCP_FE": 31.34817131081111,
+   "pinky_MCP_AA": 0.0,
+   "pinky_PIP": 97.13353813402301,
+   "pinky_DIP": 31.457429808696613
+  },
+  "hand_dryer_m": 0.000995109304883523,
+  "arm_dryer_m": 0.03,
+  "jet_downstream_m": 0.09169212853136346,
+  "right_arm_path_m": 0.11159381754629426,
+  "table_min_z_above_top_m": 0.081500001317735,
+  "joint_margin_deg": 21.161287830719658,
+  "joint_margin_joint": "arm5",
+  "elbow_rise_m": 0.14891862838589415,
+  "jet_margin_m": 0.006837857478228196,
+  "jet_at": {
+   "link": "link4",
+   "x_m": 0.8754596916057145,
+   "axis_m": 0.0918378574782282,
+   "edge_m": 0.035,
+   "keep_out_m": 0.085
+  }
+ },
+ "scan": {
+  "candidates": 78,
+  "feasible": 9,
+  "by_ysign": {
+   "1": {
+    "candidates": 78,
+    "reach_the_wrist": 9,
+    "feasible": 9
+   },
+   "-1": {
+    "candidates": 0,
+    "reach_the_wrist": 0,
+    "feasible": 0
+   }
+  },
+  "rolls_deg": [
+   -60.0,
+   -50.0,
+   -40.0,
+   -30.0,
+   -20.0,
+   -10.0,
+   0.0,
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0
+  ],
+  "slides_m": [
+   0.02,
+   0.025,
+   0.03,
+   0.035,
+   0.04,
+   0.045
+  ],
+  "chosen": {
+   "ysign": 1,
+   "roll_deg": 60.0,
+   "slide_m": 0.035
+  },
+  "rule": "most fingers on the handle's slim part, then the largest joint margin, then the closest to roll -10 and slide 0.055"
+ },
+ "problems": [],
+ "rig": {
+  "dryer": {
+   "obj": "dryer_rig.obj",
+   "record": "dryer_rig.json",
+   "scale": 1.2939107824955107,
+   "scale_factor": 1.6
+  },
+  "jet": {
+   "shift_m": 0.2,
+   "outlet_x_m": 0.875,
+   "center_m": [
+    0.8,
+    1.0,
+    1.0
+   ],
+   "note": "the jet's cylinder the keep-out is measured against: the dryer record's air_cylinder (R29: shifted along its axis by jet_shift_m from gen_throw_motion.DRYER)"
+  },
+  "yaw_fixed": true,
+  "yaw_note": "the facing given (--yaw): perpendicular to the base line, both bases facing the same way; the arm's first joint carries the difference",
+  "first_joint_deg": 91.47437232686568,
+  "stout_radius_m": 0.019200000000000002,
+  "rod_radius_m": 0.014,
+  "slides_m": [
+   0.02,
+   0.025,
+   0.03,
+   0.035,
+   0.04,
+   0.045
+  ],
+  "rolls_deg": [
+   -60.0,
+   -50.0,
+   -40.0,
+   -30.0,
+   -20.0,
+   -10.0,
+   0.0,
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0
+  ],
+  "right_motions": [
+   "throw_motion_rig_h093.npz",
+   "throw_motion_rig_h097.npz",
+   "throw_motion_rig_h100.npz",
+   "throw_motion_rig_h106.npz"
+  ],
+  "right_path_note": "the right arm's path the clearance is measured against: every motion named, their links sampled and the frames interpolated (right_path_tree)",
+  "plume_edge": {
+   "file": "plume_edge_rig.json",
+   "threshold_m_s": 1.0,
+   "margin_m": 0.05,
+   "frames": [
+    100,
+    120,
+    136,
+    160,
+    196
+   ],
+   "x_m": [
+    0.925,
+    0.975,
+    1.025,
+    1.075,
+    1.125,
+    1.175,
+    1.225,
+    1.275,
+    1.325,
+    1.375,
+    1.425,
+    1.475,
+    1.525,
+    1.575,
+    1.625,
+    1.675,
+    1.725,
+    1.775,
+    1.825,
+    1.875,
+    1.925,
+    1.975,
+    2.025,
+    2.075,
+    2.125,
+    2.175
+   ],
+   "edge_radius_m": [
+    0.035,
+    0.04,
+    0.05,
+    0.055,
+    0.065,
+    0.075,
+    0.08,
+    0.085,
+    0.08,
+    0.09,
+    0.09,
+    0.09,
+    0.09,
+    0.095,
+    0.095,
+    0.1,
+    0.095,
+    0.095,
+    0.115,
+    0.135,
+    0.135,
+    0.135,
+    0.135,
+    0.135,
+    0.135,
+    0.135
+   ],
+   "rule": "R32 (b): the dryer's arm's links downstream of the outlet keep edge_radius_m(x) + margin_m from the jet's axis (the IK terms and the measurement jet_margin_m / jet_at); the fixed 0.16 m of S4/S5 no longer applies to this arm"
+  },
+  "grasp_rule": "R32 (a): the natural grasp, ysign +1, the thumb's pad on the handle"
+ }
+}

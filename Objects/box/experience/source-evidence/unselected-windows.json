@@ -1,0 +1,154 @@
+[
+  {
+    "run_id": "native_connected_manual_actual17824_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_lower_ingress13355_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_compact_free_arm_actual18255_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_supported_execution15017_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_world_support6244_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_receiving_attempt14259_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_receiving_lead_execution13235_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_right_reorientation_actual18182_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_late_flat_actual17893_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_native_corrected_execution13390_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_response_stick_native12064_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_press_supported_A_native11538_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_observed_U_final_native11660_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_rollover_contact17003_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_early_no_extra_shift_native11395_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_pressside_only_U_native11991_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_upper_lead_receiver_mu1009089_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_coordinated_support_mu1009331_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_early_handoff_native11358_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_manual_closed_ear_actual18085_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_moment_driven_lid_actual18616_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_press_admittance_execution13165_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_bilateral_mu0808279_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_continuous_thumb_execution13535_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_table_setdown_actual18101_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_U_priority_native12250_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_press_followthrough13270_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_ingress_pace6183_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_task_relevant_entry_actual18601_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_ingress_execution13345_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_thumb_withdraw_actual17962_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_receiving_continuation14440_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_unpaced_U_role_native11504_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_receiving_handoff14603_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_thumb_press_execution13560_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_projected_progress13296_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_coordinated_setdown_actual18333_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  },
+  {
+    "run_id": "native_table_execution14888_run",
+    "reason": "Archived full packet remains available; lower-priority/redundant to selected contact, motion and setdown contrasts in this interim review. Not a claim of no information."
+  }
+]

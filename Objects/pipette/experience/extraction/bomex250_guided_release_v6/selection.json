@@ -1,0 +1,98 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 3500,
+      "evidence": [
+        {
+          "channel": "native__plunger_m",
+          "end_index": 3500,
+          "start_index": 2000
+        },
+        {
+          "channel": "liquid__aspirated_m3",
+          "end_index": 3500,
+          "start_index": 2000
+        },
+        {
+          "channel": "liquid__dispensed_m3",
+          "end_index": 3500,
+          "start_index": 2000
+        },
+        {
+          "channel": "liquid__tip_m3",
+          "end_index": 3500,
+          "start_index": 2000
+        },
+        {
+          "channel": "liquid__small_tube_m3",
+          "end_index": 3500,
+          "start_index": 2000
+        }
+      ],
+      "observation": "During aspiration and dispense strokes the saved reduced volumes change between tip and destination.",
+      "participants": [
+        "large_tube",
+        "pipette",
+        "robot",
+        "small_tube",
+        "tip",
+        "water"
+      ],
+      "start_index": 2000,
+      "title": "Piston stroke and fluid transfer",
+      "why_record": "Check transferred volume and residual volume separately from mechanism travel.",
+      "why_window": "Keep baseline, response and subsequent state together: During aspiration and dispense strokes the saved reduced volumes change between tip and destination."
+    },
+    {
+      "end_index": 4650,
+      "evidence": [
+        {
+          "channel": "native__eject_m",
+          "end_index": 4650,
+          "start_index": 3850
+        },
+        {
+          "channel": "native__socket_contacts",
+          "end_index": 4650,
+          "start_index": 3850
+        },
+        {
+          "channel": "native__tip_com_z",
+          "end_index": 4650,
+          "start_index": 3850
+        }
+      ],
+      "observation": "Eject travel increases while socket contacts persist initially, then socket contact count reaches zero and stays zero during subsequent retraction.",
+      "participants": [
+        "large_tube",
+        "pipette",
+        "robot",
+        "small_tube",
+        "tip",
+        "water"
+      ],
+      "start_index": 3850,
+      "title": "Eject stroke and socket separation",
+      "why_record": "Distinguish command onset from observed detachment.",
+      "why_window": "Keep baseline, response and subsequent state together: Eject travel increases while socket contacts persist initially, then socket contact count reaches zero and stays zero during subsequent retraction."
+    }
+  ],
+  "omitted": [
+    {
+      "end_index": 1999,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 0
+    },
+    {
+      "end_index": 3849,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 3501
+    },
+    {
+      "end_index": 9680,
+      "reason": "Available archived samples outside selected comparison windows; not interpreted as absence of activity.",
+      "start_index": 4651
+    }
+  ]
+}

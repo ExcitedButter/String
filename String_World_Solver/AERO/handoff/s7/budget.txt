@@ -1,0 +1,12 @@
+baseline B1: 388.3 ms a step, 67.31 min per simulated second
+per Newton 0.564 ms, other shell 5.4 ms, per solve CCD 1.76 rest 1.16, air rest 3.3
+pcg kernel share 0.961, queued 0.021, idle 0.018; PCG 229.5-300.7, per Newton 6.5-9.8, per solve 11.4-12.7
+| shell | 157.3 | 247.4-323.2 |
+| air begin_step | 93.9 | 47.8-59.1 |
+| Robin | 105.5 | 60.2-70.8 |
+| commit | 29.6 | 17.8-20.7 |
+| snapshot | 0 | 0.6-0.7 |
+| driver | 2.0 | 0.5-1.0 |
+| total | 388.3 | 374.4-475.5 |
+minutes per simulated second 25.0-31.7; factor over the baseline 2.12-2.70
+Poisson iteration after A3-A5: 0.77 x 0.571 = 0.440 to 0.77 x 0.671 = 0.517 ms (B1's median 0.790 ms: 0.451-0.530)

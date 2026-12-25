@@ -1,0 +1,17 @@
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA H100 80GB HBM3" (79 GiB, sm_90, mempool enabled)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.16.0
+Module newton._src.geometry.inertia f54b3d2 load on device 'cuda:0' took 2.43 ms  (cached)
+Module validate_and_correct_inertia_kernel_5e18b3cd 5e18b3c load on device 'cuda:0' took 2.94 ms  (cached)
+Module newton._src.geometry.bvh cca3a6c load on device 'cuda:0' took 2.75 ms  (cached)
+Module newton._src.sim.articulation daa0137 load on device 'cuda:0' took 10.57 ms  (cached)
+Module newton._src.viewer.gl.opengl e73cea9 load on device 'cuda:0' took 1.98 ms  (cached)
+Module newton._src.viewer.kernels 01f8575 load on device 'cuda:0' took 3.15 ms  (cached)
+Module newton._src.geometry.raycast a75c473 load on device 'cuda:0' took 3.59 ms  (cached)
+Module newton._src.viewer.viewer_gl 51f08e7 load on device 'cuda:0' took 2.89 ms  (cached)
+Module newton._src.utils.mesh cd7824e load on device 'cuda:0' took 3.53 ms  (cached)
+wrote /home/ubuntu/av_eval/string_world_audio/selfdrop/out_robot/tmp/drop_left_s1_verify.mp4 {'left': {'frames': 0, 'worst_palm_error_cm': None}, 'right': {'frames': 191, 'worst_palm_error_cm': 0.0}}

@@ -1,0 +1,22 @@
+{
+  "status": "FAILED_GRASP_LOSS",
+  "stop_time_s": 24.633333333333336,
+  "observed_cloth_loss": true,
+  "nearest_cloth_to_jaw_m_at24p58": 0.061132550657017476,
+  "actual_pad_normal_N_at24p58": [
+    0.0,
+    0.0
+  ],
+  "actual_housing_projected_N_at24p58": [
+    0.0,
+    0.0
+  ],
+  "robot_collision_after_loss": "left_handgeom_12|left_handgeom_24",
+  "native_iteration_cap": 0.0,
+  "native_prescribed_hits": 0.0,
+  "restore_checkpoint": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/bunched08_run/checkpoints/step_00006960",
+  "restore_time_s": 23.2,
+  "failed_state_not_for_restoration": true,
+  "observation": "Thumb main-pad load faded and housing carried the opposing load during the rise. Material remained at the jaw until final lift, then slipped and all contact disappeared.",
+  "hypothesis_not_yet_validated": "Compare stronger holding force on the same final-rise trajectory; distinguish actual force response from target and retain unchanged FEM/contact."
+}

@@ -1,0 +1,36 @@
+{
+  "coverage_note": "Original Harness late continuation only; observation, assisted boundary and unassisted alternative are kept separate. No replay or new physics.",
+  "events": [
+    {
+      "end_index": 1000,
+      "evidence": [
+        {
+          "channel": "tuck_deg",
+          "end_index": 1000,
+          "start_index": 0
+        },
+        {
+          "channel": "lid_deg",
+          "end_index": 1000,
+          "start_index": 0
+        },
+        {
+          "channel": "logged_hand_contacts",
+          "end_index": 1000,
+          "start_index": 0
+        }
+      ],
+      "observation": "As logged hand contacts vanish, the tuck angle decreases through the saved unassisted-release branch.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Tuck reopening in the saved release alternative",
+      "why_record": "Keep the actual release response as a counterexample to judging a closed-looking configuration as retained.",
+      "why_window": "Full saved physical episode; geometric samples and force clocks retain their native coverage."
+    }
+  ],
+  "omitted": []
+}

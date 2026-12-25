@@ -1,0 +1,109 @@
+{
+  "boundaries": {
+    "observed_scope": "Original MLS static-grid diagnostics at1.5s and5s under identical material and time step; no new simulation in this review.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No result beyond the reported times or final BOMEX geometry inferred."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "longer_drift",
+        "grid_boundary"
+      ],
+      "quantity": "Time-resolved COM/level error over the use horizon",
+      "why_it_matters": "Prevents short-window stability being treated as long operation validation"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "longer_drift",
+      "numeric_refs": [
+        {
+          "channel": "COM_error_m",
+          "end_index": 1,
+          "event_id": "event_4b36febeb0ee4cf521e107de6c847e431c3e2c9c19d72a72e9ec479d88bdb7b3",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -0.0005989655831556348
+        },
+        {
+          "channel": "COM_error_m",
+          "end_index": 1,
+          "event_id": "event_4b36febeb0ee4cf521e107de6c847e431c3e2c9c19d72a72e9ec479d88bdb7b3",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -0.0013591510188642533
+        }
+      ],
+      "observation": "The finer-grid source COM error grows between1.5s and5s.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "grid_boundary",
+      "numeric_refs": [
+        {
+          "channel": "COM_error_m",
+          "end_index": 1,
+          "event_id": "event_df41e5b399051cf1cf7f1c289d437529f7e651189e748ef4fca6adabd9d608e8",
+          "start_index": 0,
+          "statistic": "first",
+          "value": -0.0005788949938333732
+        },
+        {
+          "channel": "COM_error_m",
+          "end_index": 1,
+          "event_id": "event_df41e5b399051cf1cf7f1c289d437529f7e651189e748ef4fca6adabd9d608e8",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -0.0014529483521610945
+        }
+      ],
+      "observation": "The1mm variant also has greater long-horizon COM error; both original reports retain the failed long check.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "longer_drift",
+        "grid_boundary"
+      ],
+      "statement": "Both recorded grid variants pass the original short static check but develop larger COM errors at the longer observation horizon."
+    }
+  ],
+  "id": "pipette_static_test_horizon",
+  "name": "A short static-fluid check need not cover longer handling",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "fluid",
+            "run_id": "history_source_static_mls_fine_v2"
+          },
+          {
+            "participant": "fluid",
+            "run_id": "history_source_static_mls_1mm_v2"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Match the static-validation horizon to the intended holding or pouring duration. Keep later drift evidence when deciding whether a short stable preview supports a longer liquid operation.",
+      "purpose": "diagnose",
+      "when_insufficient": "These are two diagnostic horizons and two fixed grids, not a continuous convergence study or a demonstrated monotonic benefit from grid refinement."
+    }
+  ]
+}

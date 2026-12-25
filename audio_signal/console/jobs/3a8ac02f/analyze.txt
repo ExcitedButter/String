@@ -1,0 +1,6 @@
+run output/output/console_3a8ac02f: 47 strings, 2.37 s of audio at 48000 Hz, solver dt 0.0020 s
+last string contact at step 415 (t = 0.830 s); spectra from t = 0.880 s
+channel 1 (out of the string plane)
+        f0 Hz   peak Hz   cents    T60 s   Fmax N   amp mm  partials found (Hz)
+C4      261.6    261.66    +0.2     4.81    8.922     6.63  [523.4, 785.1]
+G4      392.0    392.09    +0.4     3.27   10.314    12.24  [1176.7]

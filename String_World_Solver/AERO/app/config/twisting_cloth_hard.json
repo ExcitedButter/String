@@ -1,0 +1,157 @@
+{
+  "_comment": "Reproduction of Zheng et al. 2025 Figure 22, 'Twisting cloth (hard)', from the authors' OGC script (Barrier-Free-Supplementary, OGC/example_cloth_twist.py) and Table 2: a 50x50 sheet, gravity 0, h = 1/60, the two opposite edges gripped and counter-rotated about the sheet's long axis (the line through the centre between the grips, so each gripped edge spins in place) at pi/3 rad/s each, reversing every 15 s (a triangle wave), 2 Newton iterations per step (K_min 2, eps 0.99), delta = 2 mm. Cloth: mu_mem 1e3, k_bend 1e-3 (Table 2). From OGC's sources (newton solver_vbd.py, warp integrator_euler.py, the square_cloth.usd asset): the sheet is 1.5 m grip-to-grip by 1.0 m (150 x 100 units at scale 0.01); tri_ke is an areal modulus, so mu = mu_mem / t; density is areal (0.2 kg/m^2 = 200 kg/m^3 x 1 mm); the bending energy is 1/2 edge_ke |e| (theta - theta0)^2, so our k_bend |e|/hbar (theta - theta0)^2 needs k_bend = edge_ke hbar / 2 = 3.4e-6 on this mesh (hbar = (A1 + A2)/(3 |e|) = 6.8 mm); the self-contact radius is a single 2 mm gap, so d_hat = 1 mm with xi = 0.5 mm per primitive. Still ours: StVK with nu 0.3, thickness 1 mm. newton.inner_max_iters is 1 so that the two outer iterations are exactly the paper's two Newton steps.",
+  "simulation": {
+    "dt": 0.016666666666666666,
+    "frames": 1800,
+    "gravity": [
+      0,
+      0,
+      0
+    ],
+    "output_dir": "output/twisting_cloth_hard",
+    "save_bgeo": true,
+    "save_every": 6
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.001,
+    "epsilon": 0.99,
+    "K_min": 2,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 10
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "auto",
+    "self_collision_default": true,
+    "friction": {
+      "enable": false,
+      "eps_v": 0.001,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 1,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12
+    },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 0.0001,
+    "max_iters": 2000
+  },
+  "materials": {
+    "sheet": {
+      "model": "cloth_stvk",
+      "mu_mem": 1000.0,
+      "nu": 0.3,
+      "density": 200.0,
+      "thickness": 0.001,
+      "k_bend": 3.4e-06
+    }
+  },
+  "bodies": [
+    {
+      "name": "sheet",
+      "type": "cloth",
+      "file": "twisting_cloth/sheet_50x50.obj",
+      "material": "sheet",
+      "move_to_origin": false,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true,
+      "dirichlet": [
+        {
+          "select": {
+            "bbox_min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_max": [
+              0.005,
+              1.0,
+              1.0
+            ]
+          },
+          "motion": {
+            "type": "keyframes",
+            "file": "twisting_cloth/grip_hard_left.npy",
+            "substeps": 1
+          }
+        },
+        {
+          "select": {
+            "bbox_min": [
+              0.995,
+              0.0,
+              0.0
+            ],
+            "bbox_max": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "motion": {
+            "type": "keyframes",
+            "file": "twisting_cloth/grip_hard_right.npy",
+            "substeps": 1
+          }
+        }
+      ]
+    }
+  ],
+  "colliders": [],
+  "planes": [],
+  "spheres": [],
+  "contact_table": {
+    "exclude": [],
+    "friction": []
+  },
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": true,
+    "debug_check_penetration": false
+  }
+}

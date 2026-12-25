@@ -1,0 +1,27 @@
+[project]
+name = "aero-plane-tools"
+version = "0.1.0"
+description = "S4 tools: the paper plane generator; with the robot group, the IK throw and the hand bake; S3's aero_video.py"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "trimesh>=4",
+    "pytest>=8",
+    # tool/aero_video.py (S3 Task 11): PNG frames to an MP4 (H.264 through the ffmpeg binary imageio-ffmpeg ships) and a frame strip;
+    # Pillow reads, scales and writes the frames (imported by aero_video.py itself, not only through imageio)
+    "imageio>=2.31",
+    "imageio-ffmpeg>=0.5",
+    "pillow>=10",
+]
+
+[dependency-groups]
+# Tasks 2-3 (the IK throw, the hand bake): `uv sync --project tool/plane --group robot`
+robot = [
+    "warp-lang>=1.16.0",
+    "newton>=1.5.1",
+]
+
+[tool.uv]
+# a collection of scripts, not an installable package
+package = false

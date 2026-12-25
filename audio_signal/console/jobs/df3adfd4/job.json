@@ -1,0 +1,59 @@
+{
+ "id": "df3adfd4",
+ "req": {
+  "events": [
+   {
+    "note": "E3",
+    "t": 0.2,
+    "speed": 0.3,
+    "across": 0.3,
+    "side": "left"
+   }
+  ],
+  "ring": 1.0,
+  "video": true,
+  "camera": "AWAY"
+ },
+ "stage": "done",
+ "frames": 687,
+ "events": [
+  {
+   "note": "E3",
+   "t": 0.2,
+   "speed": 0.3,
+   "across": 0.3,
+   "side": "left",
+   "f0": 164.81377845643496,
+   "material": "natural gut",
+   "point_m": [
+    0.0,
+    0.5193034285293544,
+    0.28
+   ],
+   "start_frame": 100,
+   "end_frame": 187,
+   "t_cross_s": 0.287
+  }
+ ],
+ "t_sim": 13.9,
+ "contact_steps": 39,
+ "stuck": false,
+ "peak_pa": 0.30600994303094226,
+ "rms_pa": 0.10822154955619291,
+ "t_sound": 5.6,
+ "sounded": [
+  {
+   "note": "E3",
+   "f0": 164.8,
+   "peak_hz": 164.94,
+   "cents": 1.3,
+   "t60": "7.61",
+   "fmax_n": 10.793,
+   "amp_mm": 7.93
+  }
+ ],
+ "audio": "/file/df3adfd4/sound.wav",
+ "video": "/file/df3adfd4/view.mp4",
+ "t_render": 41.9,
+ "t_total": 61.6
+}

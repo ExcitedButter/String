@@ -1,0 +1,121 @@
+{
+  "boundaries": {
+    "observed_scope": "Latest v2776 local184–216.5s continuation,terminal216.5s checks, original all72915-particle material; native gate also reports physical plate contact separately.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Transient recontacts between saved endpoints are not excluded."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "food_deposition",
+        "knife_rest"
+      ],
+      "quantity": "Receiver mass, object contact and tool rest at final withdrawal",
+      "why_it_matters": "Distinguishes serving completion from a supported display pose"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "food_deposition",
+      "numeric_refs": [
+        {
+          "channel": "plate0_outer_fraction",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.475800589727765
+        },
+        {
+          "channel": "plate1_outer_fraction",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.5162586573407391
+        },
+        {
+          "channel": "final_max_robot_bread_reaction_N",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "Both plates contain recorded bread mass and the final robot-bread reaction is zero.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "knife_rest",
+      "numeric_refs": [
+        {
+          "channel": "hand_normal_N",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "table_normal_N",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.5731262195415486
+        },
+        {
+          "channel": "knife_speed_m_s",
+          "end_index": 0,
+          "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.00042270351492180677
+        }
+      ],
+      "observation": "The knife has zero hand load, positive table load and low sampled speed.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "food_deposition",
+        "knife_rest"
+      ],
+      "statement": "The latest local serving endpoint combines plate mass deposition with zero robot-bread reaction and a slowly moving table-supported knife."
+    }
+  ],
+  "id": "bread_serving_release_boundary",
+  "name": "Serving needs deposition and unloading beyond a held pose",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "bread",
+            "run_id": "latest_served_and_unloaded"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "At the end of serving, inspect the food on each receiver and actual unloading separately from earlier lifted geometry. Keep the knife-rest observation distinct from the food result.",
+      "purpose": "diagnose",
+      "when_insufficient": "A single endpoint and local continuation do not certify an independently repeated full pickup-cut-serve run; footprint mass is not itself a plate contact measurement."
+    }
+  ]
+}

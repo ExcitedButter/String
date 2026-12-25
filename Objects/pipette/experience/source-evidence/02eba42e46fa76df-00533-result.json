@@ -1,0 +1,20 @@
+{
+  "exception": null,
+  "max_tracking_error_m": 0.007606685858043063,
+  "maximum_overlap_m": 0.0007477289371729693,
+  "scope": "COARSE_RETURN_FROM_VERIFIED_PIPETTE_CHECKPOINT_ONLY",
+  "simulated_seconds": 8.758000000002264,
+  "small_tube_uL": 1033.74787907186,
+  "stop_reason": "released_pipette_not_stable_in_rack",
+  "wall_seconds": 66.22194128669798,
+  "warning_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

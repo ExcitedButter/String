@@ -1,0 +1,1118 @@
+{
+ "convention": "robot at the origin facing +y; azimuth clockwise from straight ahead seen from above (90 = right, 270 = left); wav channel 0 = left ear",
+ "gain": 0.8916383876577633,
+ "clips": [
+  {
+   "file": "drop_back_s0.wav",
+   "front_video": "drop_back_s0_front.mp4",
+   "verify_video": "drop_back_s0_verify.mp4",
+   "condition": "back",
+   "answer": "it bounced back under the table toward the robot",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    0.15,
+    -0.05
+   ],
+   "end_azimuth_deg": 108.1,
+   "end_distance_m": 0.15,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 0.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 487.94
+    },
+    {
+     "t": 1.8381,
+     "kind": "floor",
+     "p": [
+      0.031,
+      0.788,
+      -0.003
+     ],
+     "azimuth_deg": 2.3,
+     "distance_m": 0.789,
+     "itd_ms_right_ear_leads": 0.01,
+     "impulse_mNs": 303.91
+    },
+    {
+     "t": 2.2291,
+     "kind": "floor",
+     "p": [
+      0.045,
+      0.573,
+      -0.002
+     ],
+     "azimuth_deg": 4.5,
+     "distance_m": 0.575,
+     "itd_ms_right_ear_leads": 0.015,
+     "impulse_mNs": 194.23
+    },
+    {
+     "t": 2.5329,
+     "kind": "floor",
+     "p": [
+      0.062,
+      0.4,
+      -0.002
+     ],
+     "azimuth_deg": 8.8,
+     "distance_m": 0.404,
+     "itd_ms_right_ear_leads": 0.022,
+     "impulse_mNs": 143.81
+    },
+    {
+     "t": 2.7856,
+     "kind": "floor",
+     "p": [
+      0.091,
+      0.263,
+      -0.001
+     ],
+     "azimuth_deg": 19.2,
+     "distance_m": 0.278,
+     "itd_ms_right_ear_leads": 0.033,
+     "impulse_mNs": 119.92
+    },
+    {
+     "t": 2.9984,
+     "kind": "floor",
+     "p": [
+      0.11,
+      0.154,
+      -0.001
+     ],
+     "azimuth_deg": 35.6,
+     "distance_m": 0.189,
+     "itd_ms_right_ear_leads": 0.04,
+     "impulse_mNs": 107.89
+    },
+    {
+     "t": 3.1806,
+     "kind": "floor",
+     "p": [
+      0.129,
+      0.06,
+      -0.001
+     ],
+     "azimuth_deg": 65.1,
+     "distance_m": 0.142,
+     "itd_ms_right_ear_leads": 0.047,
+     "impulse_mNs": 95.41
+    },
+    {
+     "t": 3.3351,
+     "kind": "floor",
+     "p": [
+      0.141,
+      -0.015,
+      -0.001
+     ],
+     "azimuth_deg": 96.1,
+     "distance_m": 0.142,
+     "itd_ms_right_ear_leads": 0.051,
+     "impulse_mNs": 75.87
+    }
+   ]
+  },
+  {
+   "file": "drop_back_s1.wav",
+   "front_video": "drop_back_s1_front.mp4",
+   "verify_video": "drop_back_s1_verify.mp4",
+   "condition": "back",
+   "answer": "it bounced back under the table toward the robot",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    -0.07,
+    -0.09
+   ],
+   "end_azimuth_deg": 216.9,
+   "end_distance_m": 0.11,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 360.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 487.93
+    },
+    {
+     "t": 1.8389,
+     "kind": "floor",
+     "p": [
+      -0.031,
+      0.788,
+      -0.003
+     ],
+     "azimuth_deg": 357.8,
+     "distance_m": 0.788,
+     "itd_ms_right_ear_leads": -0.01,
+     "impulse_mNs": 306.18
+    },
+    {
+     "t": 2.2261,
+     "kind": "floor",
+     "p": [
+      -0.046,
+      0.57,
+      -0.002
+     ],
+     "azimuth_deg": 355.3,
+     "distance_m": 0.571,
+     "itd_ms_right_ear_leads": -0.016,
+     "impulse_mNs": 212.72
+    },
+    {
+     "t": 2.5259,
+     "kind": "floor",
+     "p": [
+      -0.055,
+      0.398,
+      -0.002
+     ],
+     "azimuth_deg": 352.1,
+     "distance_m": 0.402,
+     "itd_ms_right_ear_leads": -0.019,
+     "impulse_mNs": 136.79
+    },
+    {
+     "t": 2.7734,
+     "kind": "floor",
+     "p": [
+      -0.051,
+      0.252,
+      -0.001
+     ],
+     "azimuth_deg": 348.5,
+     "distance_m": 0.258,
+     "itd_ms_right_ear_leads": -0.018,
+     "impulse_mNs": 111.1
+    },
+    {
+     "t": 2.9804,
+     "kind": "floor",
+     "p": [
+      -0.062,
+      0.132,
+      -0.001
+     ],
+     "azimuth_deg": 334.8,
+     "distance_m": 0.146,
+     "itd_ms_right_ear_leads": -0.023,
+     "impulse_mNs": 78.42
+    },
+    {
+     "t": 3.1706,
+     "kind": "floor",
+     "p": [
+      -0.063,
+      0.031,
+      -0.001
+     ],
+     "azimuth_deg": 296.3,
+     "distance_m": 0.07,
+     "itd_ms_right_ear_leads": -0.023,
+     "impulse_mNs": 47.59
+    },
+    {
+     "t": 3.3434,
+     "kind": "floor",
+     "p": [
+      -0.067,
+      -0.06,
+      -0.001
+     ],
+     "azimuth_deg": 228.4,
+     "distance_m": 0.09,
+     "itd_ms_right_ear_leads": -0.024,
+     "impulse_mNs": 70.02
+    }
+   ]
+  },
+  {
+   "file": "drop_back_s2.wav",
+   "front_video": "drop_back_s2_front.mp4",
+   "verify_video": "drop_back_s2_verify.mp4",
+   "condition": "back",
+   "answer": "it bounced back under the table toward the robot",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    0.51,
+    0.72
+   ],
+   "end_azimuth_deg": 35.6,
+   "end_distance_m": 0.88,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 0.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 488.89
+    },
+    {
+     "t": 1.8411,
+     "kind": "floor",
+     "p": [
+      0.16,
+      0.82,
+      -0.003
+     ],
+     "azimuth_deg": 11.0,
+     "distance_m": 0.835,
+     "itd_ms_right_ear_leads": 0.05,
+     "impulse_mNs": 312.02
+    },
+    {
+     "t": 2.2384,
+     "kind": "floor",
+     "p": [
+      0.294,
+      0.607,
+      -0.002
+     ],
+     "azimuth_deg": 25.9,
+     "distance_m": 0.674,
+     "itd_ms_right_ear_leads": 0.097,
+     "impulse_mNs": 208.49
+    },
+    {
+     "t": 2.5424,
+     "kind": "floor",
+     "p": [
+      0.385,
+      0.436,
+      -0.002
+     ],
+     "azimuth_deg": 41.5,
+     "distance_m": 0.582,
+     "itd_ms_right_ear_leads": 0.13,
+     "impulse_mNs": 134.89
+    },
+    {
+     "t": 2.8306,
+     "kind": "floor",
+     "p": [
+      0.429,
+      0.401,
+      -0.001
+     ],
+     "azimuth_deg": 47.0,
+     "distance_m": 0.587,
+     "itd_ms_right_ear_leads": 0.145,
+     "impulse_mNs": 90.14
+    },
+    {
+     "t": 3.0266,
+     "kind": "floor",
+     "p": [
+      0.457,
+      0.507,
+      -0.001
+     ],
+     "azimuth_deg": 42.0,
+     "distance_m": 0.682,
+     "itd_ms_right_ear_leads": 0.151,
+     "impulse_mNs": 98.13
+    },
+    {
+     "t": 3.1884,
+     "kind": "floor",
+     "p": [
+      0.479,
+      0.599,
+      -0.001
+     ],
+     "azimuth_deg": 38.6,
+     "distance_m": 0.767,
+     "itd_ms_right_ear_leads": 0.154,
+     "impulse_mNs": 28.68
+    },
+    {
+     "t": 3.3374,
+     "kind": "floor",
+     "p": [
+      0.504,
+      0.682,
+      -0.001
+     ],
+     "azimuth_deg": 36.4,
+     "distance_m": 0.848,
+     "itd_ms_right_ear_leads": 0.158,
+     "impulse_mNs": 58.44
+    }
+   ]
+  },
+  {
+   "file": "drop_left_s0.wav",
+   "front_video": "drop_left_s0_front.mp4",
+   "verify_video": "drop_left_s0_verify.mp4",
+   "condition": "left",
+   "answer": "it bounced away to the left, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    -1.66,
+    1.14
+   ],
+   "end_azimuth_deg": 304.3,
+   "end_distance_m": 2.02,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 360.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 489.21
+    },
+    {
+     "t": 1.8504,
+     "kind": "floor",
+     "p": [
+      -0.471,
+      1.127,
+      -0.003
+     ],
+     "azimuth_deg": 337.3,
+     "distance_m": 1.222,
+     "itd_ms_right_ear_leads": -0.13,
+     "impulse_mNs": 324.8
+    },
+    {
+     "t": 2.2434,
+     "kind": "floor",
+     "p": [
+      -0.767,
+      1.137,
+      -0.002
+     ],
+     "azimuth_deg": 326.0,
+     "distance_m": 1.371,
+     "itd_ms_right_ear_leads": -0.202,
+     "impulse_mNs": 212.2
+    },
+    {
+     "t": 2.5484,
+     "kind": "floor",
+     "p": [
+      -1.009,
+      1.145,
+      -0.002
+     ],
+     "azimuth_deg": 318.6,
+     "distance_m": 1.526,
+     "itd_ms_right_ear_leads": -0.254,
+     "impulse_mNs": 149.12
+    },
+    {
+     "t": 2.7921,
+     "kind": "floor",
+     "p": [
+      -1.194,
+      1.139,
+      -0.001
+     ],
+     "azimuth_deg": 313.6,
+     "distance_m": 1.65,
+     "itd_ms_right_ear_leads": -0.29,
+     "impulse_mNs": 99.9
+    },
+    {
+     "t": 2.9924,
+     "kind": "floor",
+     "p": [
+      -1.358,
+      1.136,
+      -0.001
+     ],
+     "azimuth_deg": 309.9,
+     "distance_m": 1.771,
+     "itd_ms_right_ear_leads": -0.318,
+     "impulse_mNs": 105.97
+    },
+    {
+     "t": 3.1749,
+     "kind": "floor",
+     "p": [
+      -1.492,
+      1.133,
+      -0.001
+     ],
+     "azimuth_deg": 307.2,
+     "distance_m": 1.874,
+     "itd_ms_right_ear_leads": -0.339,
+     "impulse_mNs": 59.07
+    },
+    {
+     "t": 3.3434,
+     "kind": "floor",
+     "p": [
+      -1.622,
+      1.135,
+      -0.001
+     ],
+     "azimuth_deg": 305.0,
+     "distance_m": 1.98,
+     "itd_ms_right_ear_leads": -0.357,
+     "impulse_mNs": 68.64
+    }
+   ]
+  },
+  {
+   "file": "drop_left_s1.wav",
+   "front_video": "drop_left_s1_front.mp4",
+   "verify_video": "drop_left_s1_verify.mp4",
+   "condition": "left",
+   "answer": "it bounced away to the left, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    -1.67,
+    1.17
+   ],
+   "end_azimuth_deg": 305.0,
+   "end_distance_m": 2.04,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 360.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 488.31
+    },
+    {
+     "t": 1.8481,
+     "kind": "floor",
+     "p": [
+      -0.469,
+      1.151,
+      -0.003
+     ],
+     "azimuth_deg": 337.9,
+     "distance_m": 1.243,
+     "itd_ms_right_ear_leads": -0.128,
+     "impulse_mNs": 325.4
+    },
+    {
+     "t": 2.2479,
+     "kind": "floor",
+     "p": [
+      -0.787,
+      1.169,
+      -0.002
+     ],
+     "azimuth_deg": 326.0,
+     "distance_m": 1.409,
+     "itd_ms_right_ear_leads": -0.205,
+     "impulse_mNs": 201.4
+    },
+    {
+     "t": 2.5571,
+     "kind": "floor",
+     "p": [
+      -1.029,
+      1.176,
+      -0.002
+     ],
+     "azimuth_deg": 318.8,
+     "distance_m": 1.563,
+     "itd_ms_right_ear_leads": -0.256,
+     "impulse_mNs": 166.42
+    },
+    {
+     "t": 2.8071,
+     "kind": "floor",
+     "p": [
+      -1.223,
+      1.178,
+      -0.001
+     ],
+     "azimuth_deg": 313.9,
+     "distance_m": 1.698,
+     "itd_ms_right_ear_leads": -0.292,
+     "impulse_mNs": 123.73
+    },
+    {
+     "t": 3.0196,
+     "kind": "floor",
+     "p": [
+      -1.385,
+      1.175,
+      -0.001
+     ],
+     "azimuth_deg": 310.3,
+     "distance_m": 1.816,
+     "itd_ms_right_ear_leads": -0.319,
+     "impulse_mNs": 70.49
+    },
+    {
+     "t": 3.1979,
+     "kind": "floor",
+     "p": [
+      -1.518,
+      1.171,
+      -0.001
+     ],
+     "azimuth_deg": 307.6,
+     "distance_m": 1.918,
+     "itd_ms_right_ear_leads": -0.34,
+     "impulse_mNs": 54.54
+    },
+    {
+     "t": 3.3624,
+     "kind": "floor",
+     "p": [
+      -1.643,
+      1.171,
+      -0.001
+     ],
+     "azimuth_deg": 305.5,
+     "distance_m": 2.018,
+     "itd_ms_right_ear_leads": -0.358,
+     "impulse_mNs": 83.87
+    }
+   ]
+  },
+  {
+   "file": "drop_left_s2.wav",
+   "front_video": "drop_left_s2_front.mp4",
+   "verify_video": "drop_left_s2_verify.mp4",
+   "condition": "left",
+   "answer": "it bounced away to the left, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3081,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    -1.72,
+    1.39
+   ],
+   "end_azimuth_deg": 309.1,
+   "end_distance_m": 2.21,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3081,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 360.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 488.95
+    },
+    {
+     "t": 1.8566,
+     "kind": "floor",
+     "p": [
+      -0.486,
+      1.203,
+      -0.003
+     ],
+     "azimuth_deg": 338.0,
+     "distance_m": 1.297,
+     "itd_ms_right_ear_leads": -0.13,
+     "impulse_mNs": 336.35
+    },
+    {
+     "t": 2.2629,
+     "kind": "floor",
+     "p": [
+      -0.814,
+      1.252,
+      -0.002
+     ],
+     "azimuth_deg": 327.0,
+     "distance_m": 1.494,
+     "itd_ms_right_ear_leads": -0.206,
+     "impulse_mNs": 219.29
+    },
+    {
+     "t": 2.5739,
+     "kind": "floor",
+     "p": [
+      -1.063,
+      1.3,
+      -0.002
+     ],
+     "azimuth_deg": 320.7,
+     "distance_m": 1.679,
+     "itd_ms_right_ear_leads": -0.253,
+     "impulse_mNs": 162.33
+    },
+    {
+     "t": 2.8284,
+     "kind": "floor",
+     "p": [
+      -1.261,
+      1.325,
+      -0.001
+     ],
+     "azimuth_deg": 316.4,
+     "distance_m": 1.829,
+     "itd_ms_right_ear_leads": -0.287,
+     "impulse_mNs": 105.01
+    },
+    {
+     "t": 3.0304,
+     "kind": "floor",
+     "p": [
+      -1.418,
+      1.348,
+      -0.001
+     ],
+     "azimuth_deg": 313.5,
+     "distance_m": 1.956,
+     "itd_ms_right_ear_leads": -0.311,
+     "impulse_mNs": 83.12
+    },
+    {
+     "t": 3.2086,
+     "kind": "floor",
+     "p": [
+      -1.561,
+      1.37,
+      -0.001
+     ],
+     "azimuth_deg": 311.3,
+     "distance_m": 2.077,
+     "itd_ms_right_ear_leads": -0.331,
+     "impulse_mNs": 63.33
+    },
+    {
+     "t": 3.3614,
+     "kind": "floor",
+     "p": [
+      -1.685,
+      1.389,
+      -0.001
+     ],
+     "azimuth_deg": 309.5,
+     "distance_m": 2.184,
+     "itd_ms_right_ear_leads": -0.346,
+     "impulse_mNs": 56.65
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s0.wav",
+   "front_video": "drop_right_s0_front.mp4",
+   "verify_video": "drop_right_s0_verify.mp4",
+   "condition": "right",
+   "answer": "it bounced away to the right, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    1.71,
+    1.2
+   ],
+   "end_azimuth_deg": 54.9,
+   "end_distance_m": 2.09,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 0.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 488.43
+    },
+    {
+     "t": 1.8486,
+     "kind": "floor",
+     "p": [
+      0.467,
+      1.149,
+      -0.003
+     ],
+     "azimuth_deg": 22.1,
+     "distance_m": 1.24,
+     "itd_ms_right_ear_leads": 0.128,
+     "impulse_mNs": 310.35
+    },
+    {
+     "t": 2.2521,
+     "kind": "floor",
+     "p": [
+      0.775,
+      1.169,
+      -0.002
+     ],
+     "azimuth_deg": 33.5,
+     "distance_m": 1.402,
+     "itd_ms_right_ear_leads": 0.202,
+     "impulse_mNs": 221.15
+    },
+    {
+     "t": 2.5571,
+     "kind": "floor",
+     "p": [
+      1.019,
+      1.187,
+      -0.002
+     ],
+     "azimuth_deg": 40.6,
+     "distance_m": 1.565,
+     "itd_ms_right_ear_leads": 0.253,
+     "impulse_mNs": 153.63
+    },
+    {
+     "t": 2.8041,
+     "kind": "floor",
+     "p": [
+      1.222,
+      1.201,
+      -0.001
+     ],
+     "azimuth_deg": 45.5,
+     "distance_m": 1.713,
+     "itd_ms_right_ear_leads": 0.29,
+     "impulse_mNs": 106.68
+    },
+    {
+     "t": 2.9976,
+     "kind": "floor",
+     "p": [
+      1.387,
+      1.208,
+      -0.001
+     ],
+     "azimuth_deg": 48.9,
+     "distance_m": 1.839,
+     "itd_ms_right_ear_leads": 0.317,
+     "impulse_mNs": 62.46
+    },
+    {
+     "t": 3.1739,
+     "kind": "floor",
+     "p": [
+      1.531,
+      1.207,
+      -0.001
+     ],
+     "azimuth_deg": 51.7,
+     "distance_m": 1.95,
+     "itd_ms_right_ear_leads": 0.339,
+     "impulse_mNs": 74.52
+    },
+    {
+     "t": 3.3349,
+     "kind": "floor",
+     "p": [
+      1.658,
+      1.204,
+      -0.001
+     ],
+     "azimuth_deg": 54.0,
+     "distance_m": 2.049,
+     "itd_ms_right_ear_leads": 0.357,
+     "impulse_mNs": 43.2
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s1.wav",
+   "front_video": "drop_right_s1_front.mp4",
+   "verify_video": "drop_right_s1_verify.mp4",
+   "condition": "right",
+   "answer": "it bounced away to the right, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 7,
+   "end_xy": [
+    1.63,
+    1.08
+   ],
+   "end_azimuth_deg": 56.5,
+   "end_distance_m": 1.95,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 0.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 489.33
+    },
+    {
+     "t": 1.8511,
+     "kind": "floor",
+     "p": [
+      0.471,
+      1.129,
+      -0.003
+     ],
+     "azimuth_deg": 22.7,
+     "distance_m": 1.224,
+     "itd_ms_right_ear_leads": 0.13,
+     "impulse_mNs": 326.25
+    },
+    {
+     "t": 2.2584,
+     "kind": "floor",
+     "p": [
+      0.789,
+      1.142,
+      -0.002
+     ],
+     "azimuth_deg": 34.6,
+     "distance_m": 1.389,
+     "itd_ms_right_ear_leads": 0.207,
+     "impulse_mNs": 211.21
+    },
+    {
+     "t": 2.5764,
+     "kind": "floor",
+     "p": [
+      1.038,
+      1.142,
+      -0.002
+     ],
+     "azimuth_deg": 42.2,
+     "distance_m": 1.543,
+     "itd_ms_right_ear_leads": 0.26,
+     "impulse_mNs": 154.12
+    },
+    {
+     "t": 2.8254,
+     "kind": "floor",
+     "p": [
+      1.232,
+      1.124,
+      -0.002
+     ],
+     "azimuth_deg": 47.6,
+     "distance_m": 1.667,
+     "itd_ms_right_ear_leads": 0.298,
+     "impulse_mNs": 100.3
+    },
+    {
+     "t": 3.0489,
+     "kind": "floor",
+     "p": [
+      1.383,
+      1.109,
+      -0.001
+     ],
+     "azimuth_deg": 51.3,
+     "distance_m": 1.773,
+     "itd_ms_right_ear_leads": 0.324,
+     "impulse_mNs": 101.73
+    },
+    {
+     "t": 3.2414,
+     "kind": "floor",
+     "p": [
+      1.518,
+      1.094,
+      -0.001
+     ],
+     "azimuth_deg": 54.2,
+     "distance_m": 1.871,
+     "itd_ms_right_ear_leads": 0.346,
+     "impulse_mNs": 59.01
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s2.wav",
+   "front_video": "drop_right_s2_front.mp4",
+   "verify_video": "drop_right_s2_verify.mp4",
+   "condition": "right",
+   "answer": "it bounced away to the right, behind the table",
+   "release_s": 0.896,
+   "ball_last_in_camera_view_s": 1.17,
+   "first_impact_s": 1.3079,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 8,
+   "end_xy": [
+    1.67,
+    1.34
+   ],
+   "end_azimuth_deg": 51.3,
+   "end_distance_m": 2.14,
+   "still_moving_at_end": true,
+   "impacts": [
+    {
+     "t": 1.3079,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      1.144,
+      0.046
+     ],
+     "azimuth_deg": 0.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 488.39
+    },
+    {
+     "t": 1.8479,
+     "kind": "floor",
+     "p": [
+      0.476,
+      1.175,
+      -0.003
+     ],
+     "azimuth_deg": 22.0,
+     "distance_m": 1.268,
+     "itd_ms_right_ear_leads": 0.129,
+     "impulse_mNs": 333.25
+    },
+    {
+     "t": 2.2541,
+     "kind": "floor",
+     "p": [
+      0.79,
+      1.242,
+      -0.002
+     ],
+     "azimuth_deg": 32.5,
+     "distance_m": 1.472,
+     "itd_ms_right_ear_leads": 0.201,
+     "impulse_mNs": 210.65
+    },
+    {
+     "t": 2.5624,
+     "kind": "floor",
+     "p": [
+      1.029,
+      1.281,
+      -0.002
+     ],
+     "azimuth_deg": 38.8,
+     "distance_m": 1.643,
+     "itd_ms_right_ear_leads": 0.248,
+     "impulse_mNs": 143.45
+    },
+    {
+     "t": 2.8151,
+     "kind": "floor",
+     "p": [
+      1.209,
+      1.31,
+      -0.002
+     ],
+     "azimuth_deg": 42.7,
+     "distance_m": 1.783,
+     "itd_ms_right_ear_leads": 0.28,
+     "impulse_mNs": 90.69
+    },
+    {
+     "t": 3.0269,
+     "kind": "floor",
+     "p": [
+      1.373,
+      1.319,
+      -0.001
+     ],
+     "azimuth_deg": 46.2,
+     "distance_m": 1.904,
+     "itd_ms_right_ear_leads": 0.306,
+     "impulse_mNs": 95.1
+    },
+    {
+     "t": 3.2086,
+     "kind": "floor",
+     "p": [
+      1.518,
+      1.33,
+      -0.001
+     ],
+     "azimuth_deg": 48.8,
+     "distance_m": 2.019,
+     "itd_ms_right_ear_leads": 0.328,
+     "impulse_mNs": 51.14
+    },
+    {
+     "t": 3.3691,
+     "kind": "floor",
+     "p": [
+      1.647,
+      1.34,
+      -0.001
+     ],
+     "azimuth_deg": 50.9,
+     "distance_m": 2.123,
+     "itd_ms_right_ear_leads": 0.345,
+     "impulse_mNs": 50.97
+    }
+   ]
+  }
+ ]
+}

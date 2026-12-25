@@ -1,0 +1,29 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 1,
+      "evidence": [
+        {
+          "channel": "COM_error_m",
+          "end_index": 1,
+          "start_index": 0
+        },
+        {
+          "channel": "level_error_m",
+          "end_index": 1,
+          "start_index": 0
+        }
+      ],
+      "observation": "The original short and long horizon checks retain different fluid COM errors.",
+      "participants": [
+        "fluid"
+      ],
+      "start_index": 0,
+      "title": "Longer static observation reveals drift beyond the short gate",
+      "why_record": "Retain the time-horizon limit of a short static validation rather than generalizing it to the whole pour.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

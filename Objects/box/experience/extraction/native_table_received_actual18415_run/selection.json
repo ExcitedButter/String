@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 1000,
+      "evidence": [
+        {
+          "channel": "base_z_m",
+          "end_index": 1000,
+          "start_index": 0
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 1000,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 1000,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_normal_sum_N",
+          "end_index": 1000,
+          "start_index": 0
+        }
+      ],
+      "observation": "Base height and tilt decrease as sparse hand contact loads change and include unloaded snapshots.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Carton descends and levels during setdown",
+      "why_record": "Keep the approach-to-support context before interpreting later hand unloading; decreasing hand load need not be treated in isolation.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,52 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8"
+  ],
+  "events": [
+    {
+      "bytes": 175950,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/analysis/restart_robot_preloaded_axis_lower_r6/events/event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8.json",
+      "role": "pure_physical_event",
+      "sha256": "c0bdfd297c4c5b0d10859b0eff65b65e95db307d4c891c6582c508d05c0f30af"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "rope_specimen_identity_pending",
+  "observation_sha256": "a241da288ff29e008ff699ca97bec6ca6bd2601241503c41b02052ac4c1a2297",
+  "proposal_sha256": "a9d41d6a11cd0d0774f1621027282dfb067acb003809377e1f96b9278f946da2",
+  "registration": {
+    "events": [
+      {
+        "id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+        "status": "registered"
+      }
+    ],
+    "task_revision": 1
+  },
+  "run_id": "restart_robot_preloaded_axis_lower_r6",
+  "selection": {
+    "bytes": 1417,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/analysis/restart_robot_preloaded_axis_lower_r6/selection.json",
+    "role": "proposal",
+    "sha256": "e01c81d2f5c9bae6b0fecf89a42e70c42e254d60072da4f7893d636bbceaf2ae"
+  },
+  "status": "registered",
+  "task_revision": 1,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 4,
+        "sample_indices_inclusive": [
+          0,
+          79
+        ]
+      }
+    ],
+    "proposal_sha256": "a9d41d6a11cd0d0774f1621027282dfb067acb003809377e1f96b9278f946da2",
+    "semantic_validation": false
+  },
+  "workspace": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/research"
+}

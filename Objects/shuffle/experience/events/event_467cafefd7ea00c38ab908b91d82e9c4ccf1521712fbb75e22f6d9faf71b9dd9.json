@@ -1,0 +1,553 @@
+{
+  "action": {
+    "cache_stage": "last_local_solve_before_multiplier_update",
+    "snapshot": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/adapter/conditional_merit_v115/native_run/observer/f0009_o0043_last_preAL.json"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "20ms instantaneous recorded normal/friction cache, not40ms or continuous force history.",
+    "Per-step impulses are derived from mass-weighted float32 saved positions under zero initial velocity; they include finite-difference rounding and are not instrumented forces.",
+    "Exploratory group48–53 was selected from observed coarse trajectory. Refined late dynamics and successful grip are not established by this analysis."
+  ],
+  "object_id": "shuffle",
+  "participants": [
+    "cards",
+    "hands"
+  ],
+  "physics": {
+    "channels": {
+      "left_all_card_card_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          1.6306400674181987e-16
+        ]
+      },
+      "left_all_card_card_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          4.87890977618477e-18
+        ]
+      },
+      "left_all_card_card_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -1.1275702593849246e-16
+        ]
+      },
+      "left_all_hand_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.1935258993478505
+        ]
+      },
+      "left_all_hand_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.02656116462439293
+        ]
+      },
+      "left_all_hand_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.29062313028187564
+        ]
+      },
+      "left_all_table_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_all_table_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_all_table_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_all_weight_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Weight of declared material subset",
+          "participants": [
+            "cards"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.34471010435723803
+        ]
+      },
+      "right_outer_six_card_card_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.00043421922935242714
+        ]
+      },
+      "right_outer_six_card_card_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.027440544004720954
+        ]
+      },
+      "right_outer_six_card_card_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.06577658532128229
+        ]
+      },
+      "right_outer_six_hand_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.06784094539097416
+        ]
+      },
+      "right_outer_six_hand_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.07073177290396145
+        ]
+      },
+      "right_outer_six_hand_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.22279838280025066
+        ]
+      },
+      "right_outer_six_table_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_outer_six_table_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_outer_six_table_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_outer_six_weight_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Weight of declared material subset",
+          "participants": [
+            "cards"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.07660224541271961
+        ]
+      },
+      "right_remaining_card_card_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0004342192293523535
+        ]
+      },
+      "right_remaining_card_card_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.02744054400472066
+        ]
+      },
+      "right_remaining_card_card_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0657765853212792
+        ]
+      },
+      "right_remaining_hand_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          -0.0866947058374399
+        ]
+      },
+      "right_remaining_hand_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.27219219702914654
+        ]
+      },
+      "right_remaining_hand_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.808383417444704
+        ]
+      },
+      "right_remaining_table_x_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_remaining_table_y_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_remaining_table_z_N": {
+        "definition": {
+          "clock": "force",
+          "frame": "recorded world",
+          "meaning": "Signed aggregate recorded contact force at20ms; local-solve cache stage",
+          "participants": [
+            "cards",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_remaining_weight_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Weight of declared material subset",
+          "participants": [
+            "cards"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.2681078589445187
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      0.02
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cards": {
+        "description": "All54 cards partitioned into declared subsets",
+        "native_name": "cards"
+      },
+      "hands": {
+        "description": "Prescribed meshes",
+        "native_name": "hands"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "05d568884d885e92544988c046680cdfe5f8f8fe55e00fe7a219eb1b2a904d67",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "fd9492642b0fa889b9550440bb756183ffe3849527dc0adc59218fdee79f392b"
+    },
+    "sources": [
+      {
+        "bytes": 327060,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/shuffle/00175-result.json",
+        "role": "saved original Harness evidence",
+        "sha256": "ed07bbecc4f881e78fc794dbc0168a263a326d26f278a4a13da9c218395247d5"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_packet_support118",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

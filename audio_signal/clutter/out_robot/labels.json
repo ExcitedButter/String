@@ -1,0 +1,438 @@
+{
+ "convention": "robot at the origin facing +y; azimuth clockwise from straight ahead seen from above (90 = right, 270 = left); wav channel 0 = left ear",
+ "gain": 0.0768883690304917,
+ "clips": [
+  {
+   "file": "acc_FLR.wav",
+   "video": "acc_FLR_front.mp4",
+   "verify_video": "acc_FLR_verify.mp4",
+   "order": [
+    "far",
+    "left",
+    "right"
+   ],
+   "answer_latest": "right",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "far",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "left",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "right",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  },
+  {
+   "file": "acc_FRL.wav",
+   "video": "acc_FRL_front.mp4",
+   "verify_video": "acc_FRL_verify.mp4",
+   "order": [
+    "far",
+    "right",
+    "left"
+   ],
+   "answer_latest": "left",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "far",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "right",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "left",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  },
+  {
+   "file": "acc_LFR.wav",
+   "video": "acc_LFR_front.mp4",
+   "verify_video": "acc_LFR_verify.mp4",
+   "order": [
+    "left",
+    "far",
+    "right"
+   ],
+   "answer_latest": "right",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "left",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "far",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "right",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  },
+  {
+   "file": "acc_LRF.wav",
+   "video": "acc_LRF_front.mp4",
+   "verify_video": "acc_LRF_verify.mp4",
+   "order": [
+    "left",
+    "right",
+    "far"
+   ],
+   "answer_latest": "far",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "left",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "right",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "far",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  },
+  {
+   "file": "acc_RFL.wav",
+   "video": "acc_RFL_front.mp4",
+   "verify_video": "acc_RFL_verify.mp4",
+   "order": [
+    "right",
+    "far",
+    "left"
+   ],
+   "answer_latest": "left",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "right",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "far",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "left",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  },
+  {
+   "file": "acc_RLF.wav",
+   "video": "acc_RLF_front.mp4",
+   "verify_video": "acc_RLF_verify.mp4",
+   "order": [
+    "right",
+    "left",
+    "far"
+   ],
+   "answer_latest": "far",
+   "narrow_view_s": [
+    0.8,
+    3.9
+   ],
+   "any_accident_seen_in_narrow_view": false,
+   "accidents": [
+    {
+     "place": "right",
+     "release_s": 1.5,
+     "first_impact_s": 1.703,
+     "n_impacts": 1,
+     "impulse_mNs": 105.1,
+     "rest_xy": [
+      0.4,
+      0.468
+     ],
+     "azimuth_deg": 40.5,
+     "distance_m": 0.62,
+     "itd_ms_right_ear_leads": 0.235,
+     "contact_ms": [
+      0.271
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "left",
+     "release_s": 2.3,
+     "first_impact_s": 2.503,
+     "n_impacts": 1,
+     "impulse_mNs": 106.1,
+     "rest_xy": [
+      -0.4,
+      0.571
+     ],
+     "azimuth_deg": 325.0,
+     "distance_m": 0.7,
+     "itd_ms_right_ear_leads": -0.208,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    },
+    {
+     "place": "far",
+     "release_s": 3.1,
+     "first_impact_s": 3.303,
+     "n_impacts": 1,
+     "impulse_mNs": 106.3,
+     "rest_xy": [
+      0.171,
+      0.8
+     ],
+     "azimuth_deg": 12.1,
+     "distance_m": 0.82,
+     "itd_ms_right_ear_leads": 0.09,
+     "contact_ms": [
+      0.27
+     ],
+     "seen_in_narrow_view": false
+    }
+   ]
+  }
+ ]
+}

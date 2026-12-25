@@ -1,0 +1,29 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "cuff_x_m",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "root_x_m",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "At the saved terminal diagnostic, the cuff median lies farther outward than the sleeve root.",
+      "participants": [
+        "cloth"
+      ],
+      "start_index": 0,
+      "title": "Cuff lies outside its root after a fold transport attempt",
+      "why_record": "Retain an unsuccessful sleeve transport following an initially promising short lift.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

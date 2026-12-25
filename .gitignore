@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/Rendering/outputs/
+/Rendering/frames/
+/Objects/.downloads/
+/Objects/*/.replay-install-*/
+/Objects/*/replay/animation/
+/Objects/*/replay/geometry/
+/Objects/*/replay/materials/
+/Objects/*/replay/mujoco/
+/Objects/*/replay/native_sources/
+/Objects/*/replay/rendering/

@@ -1,0 +1,10 @@
+{
+  "full_history_audit_20261116": {
+    "bare_agent_used": false,
+    "coverage_limit": "Unavailable observations, rejected commands, unconverged steps, projection-only and resource-interrupted runs are not treated as accepted physical outcomes.",
+    "new_physics_steps": 0,
+    "original_reports": 476,
+    "review_method": "All saved report files parsed and indexed; experiment families and conflicting outcomes reviewed, with full native/derived sequences for selected episodes. Not every scalar in every historical file interpreted.",
+    "source_archive_sha256": "0d1a4604fa07c69669cd8d08b07b51164669d40dc6ecb063e2a0cd3bc7ca67b8"
+  }
+}

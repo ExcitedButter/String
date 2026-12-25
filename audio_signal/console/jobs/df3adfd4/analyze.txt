@@ -1,0 +1,5 @@
+run output/output/console_df3adfd4: 47 strings, 1.37 s of audio at 48000 Hz, solver dt 0.0020 s
+last string contact at step 172 (t = 0.344 s); spectra from t = 0.394 s
+channel 1 (out of the string plane)
+        f0 Hz   peak Hz   cents    T60 s   Fmax N   amp mm  partials found (Hz)
+E3      164.8    164.94    +1.3     7.61   10.793     7.93  [329.6, 494.9, 660.2, 825.5, 990.8]

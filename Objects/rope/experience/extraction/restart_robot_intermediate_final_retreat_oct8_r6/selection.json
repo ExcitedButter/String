@@ -1,0 +1,42 @@
+{
+  "coverage_note": "主Agent应用现有 propose-physical-events skill，在完整历史审计后选择；不是隔离模型自动扫描全历史。完整仿真窗的末尾状态可能比最后接触样本晚25ms，本文仅记录实际保存的接触样本。",
+  "events": [
+    {
+      "end_index": 187,
+      "evidence": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 187,
+          "start_index": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 187,
+          "start_index": 0
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 187,
+          "start_index": 0
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 187,
+          "start_index": 0
+        }
+      ],
+      "observation": "整个退出窗双手无绳接触，桌面对绳的向上力持续，中心线运动逐渐减小。",
+      "participants": [
+        "left_robot",
+        "right_robot",
+        "rope",
+        "table"
+      ],
+      "start_index": 0,
+      "title": "双手退出期间桌面支撑持续",
+      "why_record": "检验松手不是只在一个末帧成立；不据此声称绳结承载能力已验证。",
+      "why_window": "保留这次短测试从起始基线、内部变化到末段响应的完整有效保存窗；不把同一次失触过程的载荷、接触与运动变化再拆成多条。"
+    }
+  ],
+  "omitted": []
+}

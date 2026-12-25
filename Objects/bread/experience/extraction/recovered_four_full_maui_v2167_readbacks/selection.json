@@ -1,0 +1,50 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 5,
+      "evidence": [
+        {
+          "channel": "bulk_gap_m",
+          "end_index": 5,
+          "start_index": 0
+        },
+        {
+          "channel": "left_thumb_N",
+          "end_index": 5,
+          "start_index": 0
+        },
+        {
+          "channel": "right_thumb_N",
+          "end_index": 5,
+          "start_index": 0
+        },
+        {
+          "channel": "left_core_rise_m",
+          "end_index": 5,
+          "start_index": 0
+        },
+        {
+          "channel": "right_core_rise_m",
+          "end_index": 5,
+          "start_index": 0
+        },
+        {
+          "channel": "held_damage_gt01_fraction",
+          "end_index": 5,
+          "start_index": 0
+        }
+      ],
+      "observation": "Sparse cut readbacks show two bulk components; later force and lift readbacks coexist with an excessive damaged fraction and retained failed continuation.",
+      "participants": [
+        "bread",
+        "hands"
+      ],
+      "start_index": 0,
+      "title": "Cut separation, loaded grasp and material damage",
+      "why_record": "Avoid using cutting or grasp force alone as an intact food-handling criterion.",
+      "why_window": "Keep baseline, response and subsequent state together: Sparse cut readbacks show two bulk components; later force and lift readbacks coexist with an excessive damaged fraction and retained failed continuation."
+    }
+  ],
+  "omitted": []
+}

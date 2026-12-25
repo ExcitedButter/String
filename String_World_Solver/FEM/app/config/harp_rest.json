@@ -1,0 +1,54 @@
+{
+ "simulation": {
+  "dt": 0.002,
+  "frames": 500,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/harp_rest",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "checkpoint_every": 250
+ },
+ "contact": {
+  "enable": false
+ },
+ "colliders": [
+  {
+   "name": "harp_frame",
+   "type": "tri",
+   "file": "harp/harp_frame.obj",
+   "thickness": 0.0,
+   "friction": 0.5
+  }
+ ],
+ "strings": {
+  "file": "harp/harp_strings.json",
+  "colliders": [],
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "contact": {
+   "stiffness": 20000.0,
+   "damping_ratio": 0.3,
+   "friction": 0.3,
+   "offset": 0.0005,
+   "eps_v": 0.001,
+   "every": 4
+  },
+  "audio": {
+   "rate": 48000,
+   "file": "audio.f32"
+  },
+  "margin": 0.02,
+  "group_nodes": 6,
+  "candidate_cap": 2048
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true
+ }
+}

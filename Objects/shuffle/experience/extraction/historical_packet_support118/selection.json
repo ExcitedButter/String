@@ -1,0 +1,170 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_all_hand_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_hand_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_hand_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_card_card_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_card_card_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_card_card_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_table_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_table_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_table_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_all_weight_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_hand_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_hand_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_hand_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_card_card_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_card_card_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_card_card_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_table_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_table_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_table_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_remaining_weight_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_hand_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_hand_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_hand_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_card_card_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_card_card_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_card_card_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_table_x_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_table_y_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_table_z_N",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_outer_six_weight_N",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "Hand, inter-card and table forces have different signed contributions for the whole packet and the outer-six-card subset.",
+      "participants": [
+        "cards",
+        "hands"
+      ],
+      "start_index": 0,
+      "title": "Card-subset force transmission at a saved native solve boundary",
+      "why_record": "Prevent total hand force on a stack from being mistaken for support transmitted to every layer.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

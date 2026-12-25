@@ -1,0 +1,235 @@
+{
+ "run": "bb",
+ "convention": "azimuth clockwise from straight ahead, seen from above; channel 0 = left ear",
+ "head_radius_m": 0.0875,
+ "source": {
+  "peak_floor_force_N": 858.8279789820821,
+  "peak_hand_force_N": 79.58202261042943,
+  "cavity_modes_hz": [
+   946.9570569354221,
+   1520.3810434203851,
+   2044.1279975180755,
+   2702.394168437347
+  ]
+ },
+ "gain": 0.0008808511927636577,
+ "clips": [
+  {
+   "file": "bb_az090.wav",
+   "azimuth_deg": 90,
+   "distance_m": 3.0,
+   "answer": "to the right",
+   "ball_azimuth_per_bounce": [
+    90.0,
+    89.4,
+    88.6,
+    88.6,
+    88.2,
+    88.7,
+    88.8,
+    88.6,
+    88.1
+   ],
+   "itd_ms_right_ear_leads": 0.509,
+   "ild_db_right_minus_left": 1.23,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az120.wav",
+   "azimuth_deg": 120,
+   "distance_m": 3.0,
+   "answer": "behind, to the right",
+   "ball_azimuth_per_bounce": [
+    120.0,
+    119.4,
+    118.6,
+    118.6,
+    118.2,
+    118.7,
+    118.8,
+    118.6,
+    118.1
+   ],
+   "itd_ms_right_ear_leads": 0.429,
+   "ild_db_right_minus_left": 1.06,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az150.wav",
+   "azimuth_deg": 150,
+   "distance_m": 3.0,
+   "answer": "behind, to the right",
+   "ball_azimuth_per_bounce": [
+    150.0,
+    149.4,
+    148.6,
+    148.6,
+    148.2,
+    148.7,
+    148.8,
+    148.6,
+    148.1
+   ],
+   "itd_ms_right_ear_leads": 0.241,
+   "ild_db_right_minus_left": 0.61,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az180.wav",
+   "azimuth_deg": 180,
+   "distance_m": 3.0,
+   "answer": "directly behind",
+   "ball_azimuth_per_bounce": [
+    180.0,
+    179.4,
+    178.6,
+    178.6,
+    178.2,
+    178.7,
+    178.8,
+    178.6,
+    178.1
+   ],
+   "itd_ms_right_ear_leads": 0.01,
+   "ild_db_right_minus_left": 0.02,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az210.wav",
+   "azimuth_deg": 210,
+   "distance_m": 3.0,
+   "answer": "behind, to the left",
+   "ball_azimuth_per_bounce": [
+    210.0,
+    209.4,
+    208.6,
+    208.6,
+    208.2,
+    208.7,
+    208.8,
+    208.6,
+    208.1
+   ],
+   "itd_ms_right_ear_leads": -0.223,
+   "ild_db_right_minus_left": -0.56,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az240.wav",
+   "azimuth_deg": 240,
+   "distance_m": 3.0,
+   "answer": "behind, to the left",
+   "ball_azimuth_per_bounce": [
+    240.0,
+    239.4,
+    238.6,
+    238.6,
+    238.2,
+    238.7,
+    238.8,
+    238.6,
+    238.1
+   ],
+   "itd_ms_right_ear_leads": -0.416,
+   "ild_db_right_minus_left": -1.03,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  },
+  {
+   "file": "bb_az270.wav",
+   "azimuth_deg": 270,
+   "distance_m": 3.0,
+   "answer": "to the left",
+   "ball_azimuth_per_bounce": [
+    270.0,
+    269.4,
+    268.6,
+    268.6,
+    268.2,
+    268.7,
+    268.8,
+    268.6,
+    268.1
+   ],
+   "itd_ms_right_ear_leads": -0.509,
+   "ild_db_right_minus_left": -1.23,
+   "n_floor_bounces": 9,
+   "bounce_times_s": [
+    0.259,
+    0.924,
+    1.541,
+    2.153,
+    2.752,
+    3.341,
+    3.924,
+    4.51,
+    5.099
+   ]
+  }
+ ]
+}

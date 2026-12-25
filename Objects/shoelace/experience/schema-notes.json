@@ -1,0 +1,30 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "unassigned_events": [
+    {
+      "event_id": "event_5001ebafcb60b895d7a88e92a85586e60c10c9d8f0d6ff1d4ffcf31914d3ef4e",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_dfc20347b2f0323f271578fa8704304b0d241cff77ce9bbf452abfc3bce9c6c2",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_27d4cd4517f19bb78387aafc1fd116107dd0e763c118c4e4386b45afdb6975ae",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_5edc29cf1200bb97b9e84591a52536dfec544b04db4e54eea05d01fd5f4fb465",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_3ef1286ddae27ffa9e5c9aecfc92dc535b71d16ce7cdf2af31a831920399f83e",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_9e76f8fb4511513f8ebe314f82e3029073bd3f12fd559461b8aa127c693ba658",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    }
+  ],
+  "updates": []
+}

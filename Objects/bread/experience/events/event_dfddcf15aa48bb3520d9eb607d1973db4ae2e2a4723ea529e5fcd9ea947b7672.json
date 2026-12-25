@@ -1,0 +1,169 @@
+{
+  "action": {
+    "scope": "Originalmeanrise25mm/95%coreabove40mm/contact0.1N/helddamage0.5%checks; actualsame-runmaterialIDsfromcut176andpark192."
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Sparse actual held-state check only; not continuous carry proof."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread",
+    "hands"
+  ],
+  "physics": {
+    "channels": {
+      "left_core_above40mm_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: core_above40mm_fraction",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.9997430920301439
+        ]
+      },
+      "left_core_rise_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: core_rise_m",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.07799473404884338
+        ]
+      },
+      "left_mean_actual_hand_force_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: mean_actual_hand_force_N",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.6425445675849915
+        ]
+      },
+      "right_core_above40mm_fraction": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: core_above40mm_fraction",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.9996269153897401
+        ]
+      },
+      "right_core_rise_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: core_rise_m",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.07465116679668427
+        ]
+      },
+      "right_mean_actual_hand_force_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Saved held-state diagnostic: mean_actual_hand_force_N",
+          "participants": [
+            "bread",
+            "hands"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.6861460208892822
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      204.5
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "Both cut halves",
+        "native_name": "bread"
+      },
+      "hands": {
+        "description": "Finite-drive hands",
+        "native_name": "hands"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "f5ce3629ef02cd6dc9f9701b39d8161ca31406951d6b83e7498730de1a5ae920",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "396cb803d93ef39cebdf37db43c50dfab2d6d2b2b17df4f8fc737d358a77536d"
+    },
+    "sources": [
+      {
+        "bytes": 721,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/01515-actual_both_held_gate.json",
+        "role": "saved original Harness evidence",
+        "sha256": "923b3fdd900fc44c3f684f7302834d46611598bcfa38b8516b9f793940750c85"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "latest_bilateral_carry",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

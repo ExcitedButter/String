@@ -1,0 +1,229 @@
+{
+  "_comment": "S3 Task 9, V6(c) (tool/gen_aero_scenes.py v6; doc/aero-s3-measurements.md section 4): 5 cards of 5 x 8 cm (card_5x8_5mm.obj, 5 mm quads; V5's card material: sigma_s 200 g/m^2, k_bend E t^3 / (24 (1 - nu^2))) stacked level at the contact offset spacing (per-body offset 5e-05 m, the card shuffle's, friction 0.02; pair offset plus d_hat apart), on the shell's support plane at z = 0.0648796875 m, 2.38 mm above the air's floor (z = 0.0625 m), which the air does not see: the stack lies in the first row of L_b 5 cells above its centre, the faces above it going to the top card (V6(c)'s deviation: on the air's floor the stack is invisible to the air); their centre 30 cm downstream of the outlet of a dryer (the teaser's: radius 2 cm, length 15 cm, 12 m/s ramped over 0.1 s, its dye) whose axis lies along +x 3 cm above the floor, at (0.2, 0.5, 0.0925) m, in a 1 m box with the floor z- NEUMANN and five open sides, particles in the band and the nozzle; L_b 5, flowmap_stride 1; the teaser's contact; S3 section 5's coupling; the shell's debug penetration sweep on; 100 frames of 0.005 s.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 100,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s3/v6/c_stack",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.0001,
+    "epsilon": 0.001,
+    "K_min": 6,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 0
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 3.162e-05,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12,
+      "batched": true
+    },
+    "early_accept_velocity_tol": 0.0,
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 1e-08,
+    "max_iters": 10000,
+    "check_interval": 8,
+    "graph": true,
+    "fused": true,
+    "fused_max_rows": 65536
+  },
+  "materials": {
+    "card": {
+      "model": "cloth_stvk",
+      "mu_mem": 336538.4615384615,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.00025,
+      "k_bend": 0.0025040064102564105
+    }
+  },
+  "bodies": [
+    {
+      "name": "card0",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8_5mm.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.575, 0.5, 0.0650296875],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false
+    },
+    {
+      "name": "card1",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8_5mm.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.575, 0.5, 0.06522968750000001],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false
+    },
+    {
+      "name": "card2",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8_5mm.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.575, 0.5, 0.0654296875],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false
+    },
+    {
+      "name": "card3",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8_5mm.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.575, 0.5, 0.0656296875],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false
+    },
+    {
+      "name": "card4",
+      "type": "cloth",
+      "file": "asset/aero/s3/card_5x8_5mm.obj",
+      "material": "card",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.575, 0.5, 0.06582968750000001],
+      "thickness": 5e-05,
+      "friction": 0.02,
+      "self_collision": false
+    }
+  ],
+  "planes": [
+    {
+      "point": [0.0, 0.0, 0.0648796875],
+      "normal": [0.0, 0.0, 1.0],
+      "friction": 0.5
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": false,
+    "debug_check_penetration": true
+  },
+  "coupling": {
+    "h0": 4.9e-05,
+    "beta": {
+      "rule": "sheet_mass",
+      "alpha": 1.0
+    },
+    "tau_min": 0.001,
+    "eps_r": 0.01,
+    "eps_a": 1e-06,
+    "k_max": 8,
+    "min_sweeps": 1,
+    "snapshot": "when_needed",
+    "n_redo": 3,
+    "c_s": 2.0,
+    "probe_stride": 20,
+    "resolve_warm": true,
+    "resolve_from_iterate": false,
+    "ledger_csv": "ledger.csv"
+  },
+  "air": {
+    "simulator": "euler",
+    "driver": {
+      "cfl": 0.5,
+      "first_frame": 0,
+      "fps": 200,
+      "last_frame": 100,
+      "min_step_frame_fraction": 0.0,
+      "output_base_dir": "output/s3/v6/c_stack",
+      "queue_size": 10,
+      "snapshot_stride": 0
+    },
+    "scene": {
+      "test": "box",
+      "coarse_level": 1,
+      "fine_level": 5,
+      "flowmap_stride": 1,
+      "refine_threshold": 0.1,
+      "gravity": 0.0,
+      "particle_life": 0.05,
+      "sdf_isovalue": 0.025,
+      "reserve_particles_m": 1,
+      "dump_stride": 2,
+      "box": {
+        "domain_tiles": [1, 1, 1],
+        "boundary": {
+          "x-": "open",
+          "x+": "open",
+          "y-": "open",
+          "y+": "open",
+          "z-": "neumann",
+          "z+": "open"
+        },
+        "inflow_velocity": [0.0, 0.0, 0.0],
+        "rho": 1.2,
+        "band_cells": 2,
+        "particles_per_cell": 4,
+        "seed": [
+          "band",
+          "nozzle"
+        ],
+        "solids": [
+          {
+            "shape": "cylinder",
+            "center": [0.2, 0.5, 0.0925],
+            "axis": [1.0, 0.0, 0.0],
+            "radius": 0.02,
+            "length": 0.15,
+            "outlet": {
+              "speed": 12.0,
+              "ramp": 0.1
+            },
+            "intake": true,
+            "dye": true
+          }
+        ],
+        "dump_format": 2,
+        "ledger": true
+      }
+    }
+  }
+}

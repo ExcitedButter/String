@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf"
+  ],
+  "events": [
+    {
+      "bytes": 13308,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/friction_E10_pad_pose_tracking_local_20261101/events/event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf.json",
+      "role": "pure_physical_event",
+      "sha256": "d6886d58b4d282a62159ddcb68e9ee1255c6d749e08953d633f3c8702d2f3f37"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shoelace",
+  "observation_sha256": "c540b69c03a32f9d8ea6d5fc39bf4fa1e127eadcdb00856ab26affea577a23a7",
+  "proposal_sha256": "563d4a666453cf34c806856017d892251f9b4bf9467575eb3567b1639032f026",
+  "registration": null,
+  "run_id": "friction_E10_pad_pose_tracking_local_20261101",
+  "selection": {
+    "bytes": 3290,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shoelace/friction_E10_pad_pose_tracking_local_20261101/selection.json",
+    "role": "proposal",
+    "sha256": "f2d734d6b9f8b3a4a0bb7d3389353bb095879417f2bec29bb1d11d1dedd149cd"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 16,
+        "sample_indices_inclusive": [
+          0,
+          3
+        ]
+      }
+    ],
+    "proposal_sha256": "563d4a666453cf34c806856017d892251f9b4bf9467575eb3567b1639032f026",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

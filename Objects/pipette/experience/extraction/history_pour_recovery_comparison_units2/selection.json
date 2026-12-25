@@ -1,0 +1,55 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "fluid_particle_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "native_qpos",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "beaker_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "large_tube_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "outside_near_table_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "outside_vessels_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "total_spatial_difference_uL",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "Recovered and reference pours have similar vessel inventories while particle-state comparison retains larger differences.",
+      "participants": [
+        "fluid",
+        "robot"
+      ],
+      "start_index": 0,
+      "title": "Macroscopic volume similarity coexists with microscopic recovery differences",
+      "why_record": "Preserve failed recovery tolerances instead of calling similar rendered pours exact physics replay.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

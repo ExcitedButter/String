@@ -1,0 +1,4724 @@
+{
+  "scope": "Read-only local contact coordinates during a physical hand adjustment.\n\nAn increased pad margin alone does not prove grasp. Report both hands, loaded\npatches, material intervals and the carried fold's actual motion separately.\n",
+  "rows": [
+    {
+      "time_s": 12.039999999998766,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.505241177253186,
+                0.41978465266310766,
+                1.0039080828049323
+              ],
+              "axial_distance_from_distal_tip_mm": 3.8866309961319705
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2901960784313726,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                19.71604964847156,
+                5.411599051081434,
+                -2.6874020606428948
+              ],
+              "axial_distance_from_distal_tip_mm": 7.872733419712966
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                32.27740398907718,
+                6.3121526171534175,
+                -1.3397983371625557
+              ],
+              "axial_distance_from_distal_tip_mm": 0.114468184307992
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.059999999998755,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.129731919061058,
+                1.0951062064573114,
+                -0.6350667029400728
+              ],
+              "axial_distance_from_distal_tip_mm": 4.262140254324097
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.074255577308236,
+                5.259667991453618,
+                -1.1623619502436737
+              ],
+              "axial_distance_from_distal_tip_mm": 6.51452749087629
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.097429869296473,
+                3.9941390960774408,
+                -5.285748459299441
+              ],
+              "axial_distance_from_distal_tip_mm": 3.294442304088697
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.079999999998744,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.413068837891387,
+                0.6092765632344876,
+                0.44588082296602033
+              ],
+              "axial_distance_from_distal_tip_mm": 3.9788033354937675
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                20.94941038782412,
+                5.273384909686329,
+                -1.4719353770332313
+              ],
+              "axial_distance_from_distal_tip_mm": 6.639372680360408
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.70276026335019,
+                3.565332549054462,
+                -4.387667443750511
+              ],
+              "axial_distance_from_distal_tip_mm": 2.689111910034979
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.099999999998733,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.57675997219873,
+                0.3661149838026192,
+                1.2562190744339548
+              ],
+              "axial_distance_from_distal_tip_mm": 3.8151122011864276
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2901960784313726,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                20.658233657447308,
+                5.483217078131243,
+                -2.023345766579389
+              ],
+              "axial_distance_from_distal_tip_mm": 6.930549410737216
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.707654281911843,
+                5.041915614556884,
+                -4.501440933542778
+              ],
+              "axial_distance_from_distal_tip_mm": 2.684217891473325
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.119999999998722,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.78757748851287,
+                -0.01691799172685443,
+                0.7655818500318572
+              ],
+              "axial_distance_from_distal_tip_mm": 3.604294684872285
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                20.920155328754113,
+                5.383535317154356,
+                -1.1231145796059274
+              ],
+              "axial_distance_from_distal_tip_mm": 6.668627739430413
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                30.472634578998328,
+                4.316920398398903,
+                -3.3628394319314254
+              ],
+              "axial_distance_from_distal_tip_mm": 1.9192375943868425
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.328573047333999,
+                -5.122901140134691,
+                -5.873375841171618
+              ],
+              "axial_distance_from_distal_tip_mm": 21.26021002085055
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.139999999998711,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.7018246766024,
+                0.21441867860204808,
+                0.8129550096862025
+              ],
+              "axial_distance_from_distal_tip_mm": 3.6900474967827557
+            }
+          ],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.51514626352524,
+                3.331710022896367,
+                -4.657758414002576
+              ],
+              "axial_distance_from_distal_tip_mm": 2.8767259098599305
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.526872642861654,
+                -5.3446645757014295,
+                -5.504754805948549
+              ],
+              "axial_distance_from_distal_tip_mm": 21.0619104253229
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.576234554951302,
+                -6.903588555145089,
+                -0.2075623880834421
+              ],
+              "axial_distance_from_distal_tip_mm": 19.01254851323325
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.1599999999987,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.995094984943858,
+                -0.3881173803683268,
+                1.3745774862721578
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3967771884412974
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.620004014399562,
+                5.340438204493958,
+                -0.25816281653610923
+              ],
+              "axial_distance_from_distal_tip_mm": 5.968779053784963
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.39401038968559,
+                4.2364154535379575,
+                -4.8820930274822585
+              ],
+              "axial_distance_from_distal_tip_mm": 2.9978617836995785
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.179999999998689,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.727353374605045,
+                0.15042153709410025,
+                0.792175929444196
+              ],
+              "axial_distance_from_distal_tip_mm": 3.66451879878011
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.41289068895123,
+                5.301447176035893,
+                -0.7479627621775907
+              ],
+              "axial_distance_from_distal_tip_mm": 6.1758923792332965
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.554320038109665,
+                3.805568180823414,
+                -4.716068594732936
+              ],
+              "axial_distance_from_distal_tip_mm": 2.837552135275503
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.405564927774855,
+                -5.176303596291258,
+                -5.793643907186133
+              ],
+              "axial_distance_from_distal_tip_mm": 21.183218140409693
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.598434908300332,
+                -6.908870246238255,
+                -0.19679945971771548
+              ],
+              "axial_distance_from_distal_tip_mm": 18.990348159884217
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.199999999998678,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.688258583081485,
+                0.28556280652626637,
+                0.6437062077730464
+              ],
+              "axial_distance_from_distal_tip_mm": 3.703613590303672
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.48974721030857,
+                5.152361744408533,
+                -1.1429878898087504
+              ],
+              "axial_distance_from_distal_tip_mm": 6.099035857875957
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.480698899384308,
+                3.9418698409335,
+                -4.763398782427975
+              ],
+              "axial_distance_from_distal_tip_mm": 2.911173274000863
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.327517183754717,
+                -5.086169615807808,
+                -5.979491129979935
+              ],
+              "axial_distance_from_distal_tip_mm": 21.261265884429832
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.219999999998667,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.660396963521492,
+                0.3236339044084396,
+                0.9417340430627603
+              ],
+              "axial_distance_from_distal_tip_mm": 3.7314752098636625
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                20.939643393858024,
+                5.355955277238033,
+                -1.3767206074865717
+              ],
+              "axial_distance_from_distal_tip_mm": 6.649139674326503
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.804684681572983,
+                4.30318297946954,
+                -5.740096692584692
+              ],
+              "axial_distance_from_distal_tip_mm": 3.5871874918121867
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.718981624118525,
+                -5.395322420444766,
+                -5.769393872454259
+              ],
+              "axial_distance_from_distal_tip_mm": 20.869801444066027
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.61640602293318,
+                -6.9137356957345855,
+                -0.2175529988589804
+              ],
+              "axial_distance_from_distal_tip_mm": 18.97237704525137
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.239999999998656,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.7176786079363,
+                0.24502195877447744,
+                0.8119839113396873
+              ],
+              "axial_distance_from_distal_tip_mm": 3.674193565448857
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                21.02174177985883,
+                5.454935490296838,
+                -1.408547435301475
+              ],
+              "axial_distance_from_distal_tip_mm": 6.5670412883256954
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.935177599266037,
+                4.502106635219948,
+                -5.566133784274457
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4566945741191337
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.547547055483787,
+                -6.057114404995808,
+                -2.911011503675931
+              ],
+              "axial_distance_from_distal_tip_mm": 20.041236012700764
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.259999999998644,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.913663066763963,
+                -0.07247714113420027,
+                0.709234362341243
+              ],
+              "axial_distance_from_distal_tip_mm": 3.478209106621194
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.59452477169891,
+                4.856238984678414,
+                -1.9831232403519747
+              ],
+              "axial_distance_from_distal_tip_mm": 5.994258296485616
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.982350517632163,
+                4.525891394920932,
+                -5.443145409408192
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4095216557530064
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.279999999998633,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.84801552724034,
+                0.06309686335844282,
+                0.6150617776556857
+              ],
+              "axial_distance_from_distal_tip_mm": 3.543856646144816
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.12584206125686,
+                5.241167488514186,
+                -1.8117103279823352
+              ],
+              "axial_distance_from_distal_tip_mm": 6.462941006927663
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.105566147599465,
+                4.074414240455555,
+                -5.359879769462396
+              ],
+              "axial_distance_from_distal_tip_mm": 3.286306025785706
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.518702181335324,
+                -5.236475411860054,
+                -5.848002246592668
+              ],
+              "axial_distance_from_distal_tip_mm": 21.070080886849226
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.618028952396148,
+                -6.908456866243174,
+                -0.21600934972199795
+              ],
+              "axial_distance_from_distal_tip_mm": 18.970754115788402
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.299999999998622,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.68306040470076,
+                0.35879372882369004,
+                0.5287079148219715
+              ],
+              "axial_distance_from_distal_tip_mm": 3.7088117686843933
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.333572152641533,
+                5.1453375197448,
+                -1.6341789588981135
+              ],
+              "axial_distance_from_distal_tip_mm": 6.2552109155429925
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.08767605269458,
+                4.242792396507614,
+                -5.326390516681543
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3041961206905883
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.319999999998611,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.961589704539,
+                -0.2176097138510928,
+                1.498455105842181
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4302824688461526
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.312289980831004,
+                5.245669553211086,
+                -1.3987959038400908
+              ],
+              "axial_distance_from_distal_tip_mm": 6.276493087353521
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.75596245760701,
+                5.0485714217633975,
+                -5.994357600272927
+              ],
+              "axial_distance_from_distal_tip_mm": 3.635909715778162
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.454259385786215,
+                -5.974396487408412,
+                -3.3159036205235335
+              ],
+              "axial_distance_from_distal_tip_mm": 20.134523682398335
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.3399999999986,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.863054446286927,
+                0.052493397840045794,
+                0.5858246751818961
+              ],
+              "axial_distance_from_distal_tip_mm": 3.528817727098229
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.240504794320042,
+                5.221986677463139,
+                -1.689377446046345
+              ],
+              "axial_distance_from_distal_tip_mm": 6.348278273864485
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.18272828563336,
+                4.046294739315358,
+                -5.223163056992655
+              ],
+              "axial_distance_from_distal_tip_mm": 3.209143887751811
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.237265003026947,
+                -5.808876394880977,
+                -3.787601178240147
+              ],
+              "axial_distance_from_distal_tip_mm": 20.351518065157602
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.359999999998589,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.78263729393281,
+                0.14254321226829608,
+                0.47328116308044177
+              ],
+              "axial_distance_from_distal_tip_mm": 3.6092348794523437
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.64572955715847,
+                5.217708386212119,
+                -1.0466064485946045
+              ],
+              "axial_distance_from_distal_tip_mm": 5.943053511026055
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.261921496287385,
+                4.0767035402149165,
+                -5.110286417422862
+              ],
+              "axial_distance_from_distal_tip_mm": 3.1299506770977836
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.031664438939304,
+                -5.6854590024111005,
+                -2.9659883685073956
+              ],
+              "axial_distance_from_distal_tip_mm": 20.557118629245245
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.379999999998578,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.774259906346604,
+                0.17387701669060449,
+                0.7189963874007607
+              ],
+              "axial_distance_from_distal_tip_mm": 3.61761226703855
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.28627450980392155
+              ],
+              "local_contact_center_mm": [
+                22.695017171820876,
+                5.059274822425147,
+                0.3800202520822191
+              ],
+              "axial_distance_from_distal_tip_mm": 4.893765896363651
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.0767636142993,
+                4.140500562890535,
+                -5.400693067081131
+              ],
+              "axial_distance_from_distal_tip_mm": 3.315108559085872
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.52710769042993,
+                -5.254463500579464,
+                -5.792174371959851
+              ],
+              "axial_distance_from_distal_tip_mm": 21.06167537775462
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.750373843194492,
+                -6.911852348052664,
+                -0.29812531967576417
+              ],
+              "axial_distance_from_distal_tip_mm": 18.83840922499006
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.399999999998567,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.755128948696907,
+                0.23911547329903537,
+                0.5522047862540509
+              ],
+              "axial_distance_from_distal_tip_mm": 3.6367432246882485
+            }
+          ],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.001094463702035,
+                4.739371018843409,
+                -5.594608882206548
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3907777096831326
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.481586096525805,
+                -5.221473199477417,
+                -5.809259016690291
+              ],
+              "axial_distance_from_distal_tip_mm": 21.107196971658745
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.7689893566872,
+                -6.912739507902901,
+                -0.3155721764545178
+              ],
+              "axial_distance_from_distal_tip_mm": 18.819793711497347
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.419999999998556,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.98767399421043,
+                -0.06773943332494413,
+                0.44678828867342074
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4041981791747276
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.53528052180391,
+                5.235635578414856,
+                -1.2911466036410844
+              ],
+              "axial_distance_from_distal_tip_mm": 6.053502546380616
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.904203864163012,
+                4.467332508839974,
+                -5.699978942961522
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4876683092221574
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.542532937629888,
+                -5.2698601089706285,
+                -5.775452813422125
+              ],
+              "axial_distance_from_distal_tip_mm": 21.046250130554665
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.770958465514555,
+                -6.912780698087733,
+                -0.3223419609195862
+              ],
+              "axial_distance_from_distal_tip_mm": 18.817824602669994
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.439999999998545,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.77322581579116,
+                0.2619028448899281,
+                0.4839201692023951
+              ],
+              "axial_distance_from_distal_tip_mm": 3.6186463575939958
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2901960784313726,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                20.660365944627674,
+                5.538390325140318,
+                -1.8293770838380223
+              ],
+              "axial_distance_from_distal_tip_mm": 6.9284171235568515
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.100593092704766,
+                3.9755476217222094,
+                -5.345740148886124
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2912790806804044
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.414943242556915,
+                -5.9087930082146976,
+                -3.587138922013747
+              ],
+              "axial_distance_from_distal_tip_mm": 20.173839825627635
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.459999999998534,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.01402360417429,
+                -0.16757659077414164,
+                1.2705462417625668
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3778485692108653
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.396233465360524,
+                5.21272082873674,
+                -1.4538585871030794
+              ],
+              "axial_distance_from_distal_tip_mm": 6.192549602824001
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.949364046078387,
+                4.563348845433703,
+                -4.114161901746845
+              ],
+              "axial_distance_from_distal_tip_mm": 2.4425081273067826
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.463854158960153,
+                -5.2111526191602895,
+                -5.818771973141681
+              ],
+              "axial_distance_from_distal_tip_mm": 21.124928909224398
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.789308689246763,
+                -6.912569921608243,
+                -0.35879952102307944
+              ],
+              "axial_distance_from_distal_tip_mm": 18.799474378937788
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.479999999998522,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.837901337044908,
+                0.15327560798049564,
+                0.8797007393599423
+              ],
+              "axial_distance_from_distal_tip_mm": 3.553970836340247
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                21.164176256901047,
+                5.3418640057466416,
+                -1.8251132522115643
+              ],
+              "axial_distance_from_distal_tip_mm": 6.4246068112834775
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.082725288538636,
+                4.132497460458987,
+                -5.397703783401465
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3091468848465317
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.612987285164627,
+                -6.054617606864527,
+                -3.055047976005689
+              ],
+              "axial_distance_from_distal_tip_mm": 19.975795783019926
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.499999999998511,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.94875702528404,
+                0.012370475289504083,
+                0.9813769060430747
+              ],
+              "axial_distance_from_distal_tip_mm": 3.443115148101118
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.77717603222601,
+                5.10009450827618,
+                -1.5453182858408652
+              ],
+              "axial_distance_from_distal_tip_mm": 5.8116070359585175
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.224402778936287,
+                4.008468466716398,
+                -5.169889343476236
+              ],
+              "axial_distance_from_distal_tip_mm": 3.1674693944488825
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.530643238267435,
+                -5.261387296986945,
+                -5.785684607690924
+              ],
+              "axial_distance_from_distal_tip_mm": 21.058139829917117
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.780698550356785,
+                -6.905319911111729,
+                -0.39843283270536267
+              ],
+              "axial_distance_from_distal_tip_mm": 18.808084517827766
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.5199999999985,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.094090884086704,
+                -0.2931507017151579,
+                0.9726029209900159
+              ],
+              "axial_distance_from_distal_tip_mm": 3.297781289298453
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.701624996103085,
+                5.201033649972494,
+                -1.5254624301620165
+              ],
+              "axial_distance_from_distal_tip_mm": 5.887158072081442
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.38823529411764707,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.080839836283257,
+                4.690631798896935,
+                -5.458646694368197
+              ],
+              "axial_distance_from_distal_tip_mm": 3.311032337101911
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.072376087416383,
+                -5.665425545057602,
+                -4.063387661698209
+              ],
+              "axial_distance_from_distal_tip_mm": 20.51640698076817
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.53999999999849,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.926994871551962,
+                0.05972781931260765,
+                0.838194153941384
+              ],
+              "axial_distance_from_distal_tip_mm": 3.464877301833192
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.881484070624474,
+                5.058828787106649,
+                -1.3113872709261165
+              ],
+              "axial_distance_from_distal_tip_mm": 5.707298997560051
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.937602308197622,
+                4.173515221208212,
+                -5.6275581956889
+              ],
+              "axial_distance_from_distal_tip_mm": 3.454269865187546
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.63325621141678,
+                -5.337686787250259,
+                -5.7368213828951085
+              ],
+              "axial_distance_from_distal_tip_mm": 20.95552685676777
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.781033138463147,
+                -6.908363025058642,
+                -0.39692853259112365
+              ],
+              "axial_distance_from_distal_tip_mm": 18.807749929721403
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.559999999998478,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.894744325820387,
+                0.16938339149494866,
+                0.6189462039526041
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4971278475647676
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.70342912383727,
+                5.194861684701336,
+                -1.3796144498522942
+              ],
+              "axial_distance_from_distal_tip_mm": 5.885353944347256
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.941393360703042,
+                4.1046099407334085,
+                -5.613574561984542
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4504788126821264
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.531665264248978,
+                -5.26261532145129,
+                -5.780375342168136
+              ],
+              "axial_distance_from_distal_tip_mm": 21.057117803935572
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.794946092642869,
+                -6.914913979916339,
+                -0.39885416745296653
+              ],
+              "axial_distance_from_distal_tip_mm": 18.793836975541684
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.579999999998467,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.013719909111952,
+                -0.09519222910668833,
+                0.9257020399315887
+              ],
+              "axial_distance_from_distal_tip_mm": 3.378152264273203
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.905091620486708,
+                5.155235166902238,
+                -1.0936347071715247
+              ],
+              "axial_distance_from_distal_tip_mm": 5.683691447697817
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.08221121141239,
+                4.074422797891507,
+                -5.403090044701986
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3096609619727815
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.556052016510568,
+                -5.279135030261974,
+                -5.766413043203181
+              ],
+              "axial_distance_from_distal_tip_mm": 21.032731051673984
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.792197558372596,
+                -6.907508647272876,
+                -0.4028982192373184
+              ],
+              "axial_distance_from_distal_tip_mm": 18.796585509811955
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.599999999998456,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                28.997865354704057,
+                -0.059609955653507025,
+                0.7478647213559078
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3940068186810968
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.155499719771928,
+                5.145313353175733,
+                -0.6816889706228774
+              ],
+              "axial_distance_from_distal_tip_mm": 5.433283348412598
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.057129948023437,
+                4.227448074453551,
+                -5.457634041164795
+              ],
+              "axial_distance_from_distal_tip_mm": 3.334742225361731
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.587782321574229,
+                -5.303569350394936,
+                -5.7562789799395055
+              ],
+              "axial_distance_from_distal_tip_mm": 21.00100074661032
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.807195109227969,
+                -6.910592966876275,
+                -0.4158871113677629
+              ],
+              "axial_distance_from_distal_tip_mm": 18.78158795895658
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.619999999998445,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.09113419221699,
+                -0.224381503353626,
+                0.9749324617445954
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3007379811681656
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.383070958384042,
+                5.274436184827581,
+                -1.5275677444435523
+              ],
+              "axial_distance_from_distal_tip_mm": 6.2057121098004835
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.115441119254143,
+                4.0258682705229365,
+                -5.342246262579883
+              ],
+              "axial_distance_from_distal_tip_mm": 3.276431054131026
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.5510131207867826,
+                -5.2779713624416775,
+                -5.776777960621099
+              ],
+              "axial_distance_from_distal_tip_mm": 21.03776994739777
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.812350455087108,
+                -6.912783589614047,
+                -0.4175374477009613
+              ],
+              "axial_distance_from_distal_tip_mm": 18.776432613097445
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.639999999998434,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.058233427468288,
+                -0.18151402489966895,
+                1.2104448848681182
+              ],
+              "axial_distance_from_distal_tip_mm": 3.333638745916866
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.80609606061455,
+                5.094103745187186,
+                -1.6643152831980845
+              ],
+              "axial_distance_from_distal_tip_mm": 5.782687007569978
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.917643384421872,
+                4.180426792285733,
+                -5.656042779167936
+              ],
+              "axial_distance_from_distal_tip_mm": 3.474228788963297
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.496953845662166,
+                -5.966907106569311,
+                -3.2828112867908708
+              ],
+              "axial_distance_from_distal_tip_mm": 20.091829222522385
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.659999999998423,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.103284364927454,
+                -0.24060121426552275,
+                0.7764218576415418
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2885878084577027
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.833724265980432,
+                5.081258131793147,
+                -1.533375894607078
+              ],
+              "axial_distance_from_distal_tip_mm": 5.755058802204095
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.185921590082902,
+                3.925742918092104,
+                -5.229008385612118
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2059505833022666
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.5599893110934415,
+                -6.0045540219450855,
+                -3.189177702807209
+              ],
+              "axial_distance_from_distal_tip_mm": 20.02879375709111
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.679999999998412,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.087096974734596,
+                -0.21894691689137533,
+                1.2599753680943981
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3047751986505607
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.862020667956944,
+                4.900201165374695,
+                -2.0336296968095513
+              ],
+              "axial_distance_from_distal_tip_mm": 5.726762400227583
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.125498373241157,
+                4.007445487787854,
+                -5.330025885523051
+              ],
+              "axial_distance_from_distal_tip_mm": 3.266373800144013
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.408304451567481,
+                -5.174627622883077,
+                -5.810766463814059
+              ],
+              "axial_distance_from_distal_tip_mm": 21.18047861661707
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.843891189069199,
+                -6.906489760484945,
+                -0.43280758690461346
+              ],
+              "axial_distance_from_distal_tip_mm": 18.74489187911535
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.6999999999984,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.30196078431372547
+              ],
+              "local_contact_center_mm": [
+                29.027345077279975,
+                -0.16854313522400513,
+                1.3768987314153118
+              ],
+              "axial_distance_from_distal_tip_mm": 3.364527096105182
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.57567166125554,
+                4.925689316545905,
+                -0.903316794280293
+              ],
+              "axial_distance_from_distal_tip_mm": 5.013111406928984
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.047170047430342,
+                4.083290596052716,
+                -5.454791044069563
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3447021259548277
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.532872588615102,
+                -5.267051149054375,
+                -5.7608132770137646
+              ],
+              "axial_distance_from_distal_tip_mm": 21.05591047956945
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.845239534981928,
+                -6.90627026930244,
+                -0.4383684498584001
+              ],
+              "axial_distance_from_distal_tip_mm": 18.743543533202622
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.71999999999839,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.00307968977338,
+                -0.03535813528244496,
+                0.9942632230046453
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3887924836117773
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.766853063783568,
+                4.735448126715802,
+                -1.0959904159312344
+              ],
+              "axial_distance_from_distal_tip_mm": 4.821930004400957
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.087242619454116,
+                4.052569621896905,
+                -5.395571427161414
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3046295539310537
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.5937276170721155,
+                -5.315067420818916,
+                -5.731394274781736
+              ],
+              "axial_distance_from_distal_tip_mm": 20.995055451112435
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.852058208983973,
+                -6.912116805824949,
+                -0.44538470387646256
+              ],
+              "axial_distance_from_distal_tip_mm": 18.736724859200578
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.739999999998378,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.044855115045937,
+                -0.07980220497077112,
+                1.1014807870060435
+              ],
+              "axial_distance_from_distal_tip_mm": 3.34701705833922
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                21.703724406893407,
+                5.206142355860048,
+                -1.4167602041425023
+              ],
+              "axial_distance_from_distal_tip_mm": 5.885058661291118
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.809455176294183,
+                4.301925926339243,
+                -5.84587859349978
+              ],
+              "axial_distance_from_distal_tip_mm": 3.582416997090988
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.591105714928328,
+                -6.017597798596014,
+                -3.214118412054204
+              ],
+              "axial_distance_from_distal_tip_mm": 19.997677353256222
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.759999999998367,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.06448271083479,
+                -0.1197589844698364,
+                0.9727123337240269
+              ],
+              "axial_distance_from_distal_tip_mm": 3.327389462550366
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.105637210332823,
+                5.0177450249209405,
+                -1.4920736283106708
+              ],
+              "axial_distance_from_distal_tip_mm": 5.483145857851705
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.167923670369774,
+                3.9944248754751053,
+                -5.27953245753231
+              ],
+              "axial_distance_from_distal_tip_mm": 3.223948503015394
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.513220909420142,
+                -5.255307968954925,
+                -5.761346413414448
+              ],
+              "axial_distance_from_distal_tip_mm": 21.075562158764406
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.863476407541135,
+                -6.908848256229146,
+                -0.4508013981680158
+              ],
+              "axial_distance_from_distal_tip_mm": 18.725306660643415
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.779999999998356,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                28.943694167007408,
+                0.06498619400645847,
+                0.41776463133867503
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4481780063777485
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.382969056848253,
+                4.5419007063647046,
+                -2.3483247245333576
+              ],
+              "axial_distance_from_distal_tip_mm": 5.205814011336272
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.211362844284903,
+                3.743881894522541,
+                -5.193444877027647
+              ],
+              "axial_distance_from_distal_tip_mm": 3.180509329100266
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.568772943733442,
+                -6.003834269697436,
+                -3.218084534167339
+              ],
+              "axial_distance_from_distal_tip_mm": 20.020010124451108
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.799999999998345,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                28.715304608716995,
+                0.4011141769275904,
+                -0.46540864546148303
+              ],
+              "axial_distance_from_distal_tip_mm": 3.6765675646681615
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.166772561467557,
+                5.00468817746026,
+                -1.4097463568484385
+              ],
+              "axial_distance_from_distal_tip_mm": 5.422010506716968
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.532942149479364,
+                4.836635343511759,
+                -6.333429102486751
+              ],
+              "axial_distance_from_distal_tip_mm": 3.8589300239058044
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.074787060905831,
+                -5.647222420327395,
+                -4.448343303369945
+              ],
+              "axial_distance_from_distal_tip_mm": 20.51399600727872
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.819999999998334,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.087630990102326,
+                -0.12515920477746625,
+                0.6840246426823483
+              ],
+              "axial_distance_from_distal_tip_mm": 3.304241183282829
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.359590281537546,
+                4.9189961476024555,
+                -1.3091091992726995
+              ],
+              "axial_distance_from_distal_tip_mm": 5.229192786646981
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.299504201485377,
+                3.6035875523724146,
+                -5.064065629149903
+              ],
+              "axial_distance_from_distal_tip_mm": 3.092367971899792
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.58213796149729,
+                -5.310842658021737,
+                -5.7271426761073085
+              ],
+              "axial_distance_from_distal_tip_mm": 21.00664510668726
+            },
+            {
+              "material_interval": [
+                0.40784313725490196,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                8.88484896429527,
+                -6.913226382472587,
+                -0.4481902672286161
+              ],
+              "axial_distance_from_distal_tip_mm": 18.70393410388928
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.839999999998323,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                28.65650613534651,
+                0.49956886120182364,
+                -0.6532551734173198
+              ],
+              "axial_distance_from_distal_tip_mm": 3.7353660380386455
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                21.955415882975323,
+                5.14970166300185,
+                -1.4733233301337048
+              ],
+              "axial_distance_from_distal_tip_mm": 5.633367185209202
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.641759124562057,
+                4.719385787547309,
+                -6.162452746873717
+              ],
+              "axial_distance_from_distal_tip_mm": 3.7501130488231116
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.584755005007764,
+                -5.312942280115736,
+                -5.727125065232544
+              ],
+              "axial_distance_from_distal_tip_mm": 21.004028063176783
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.859999999998312,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.081664919752367,
+                -0.09606473227217503,
+                0.44228728855590266
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3102072536327873
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.30717372426354,
+                5.003972077028918,
+                -1.3365603984592491
+              ],
+              "axial_distance_from_distal_tip_mm": 5.281609343920988
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.960718458945006,
+                4.191541249481473,
+                -5.636111720820838
+              ],
+              "axial_distance_from_distal_tip_mm": 3.4311537144401627
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.507108323712292,
+                -5.9596536264707485,
+                -3.2992672870804114
+              ],
+              "axial_distance_from_distal_tip_mm": 20.08167474447226
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.8799999999983,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.06430720713313,
+                -0.0974243575419653,
+                0.38205315436323783
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3275649662520244
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.329853543007047,
+                4.8802888325777545,
+                -1.451718258284701
+              ],
+              "axial_distance_from_distal_tip_mm": 5.25892952517748
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.196389564163137,
+                3.8570704382452394,
+                -5.247238469447978
+              ],
+              "axial_distance_from_distal_tip_mm": 3.1954826092220334
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                6.585745432970722,
+                -5.311508807606423,
+                -5.724925611166195
+              ],
+              "axial_distance_from_distal_tip_mm": 21.00303763521383
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.89999999999829,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.118044087735868,
+                -0.1438131918769475,
+                0.6726674009886163
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2738280856492894
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.570869476570046,
+                4.943107610808976,
+                -1.1146509096131807
+              ],
+              "axial_distance_from_distal_tip_mm": 5.017913591614482
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.08508466812361,
+                4.187626146733664,
+                -5.4692779152416735
+              ],
+              "axial_distance_from_distal_tip_mm": 3.3067875052615605
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                7.535716065348136,
+                -5.971478878832073,
+                -3.315036972620009
+              ],
+              "axial_distance_from_distal_tip_mm": 20.053067002836414
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 12.919999999998279,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.14114085049451,
+                -0.17542596334305702,
+                0.572195095265847
+              ],
+              "axial_distance_from_distal_tip_mm": 3.250731322890648
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.451361717278733,
+                4.887215257754053,
+                -1.448318514120028
+              ],
+              "axial_distance_from_distal_tip_mm": 5.137421350905794
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.305833065494756,
+                3.8101871106901055,
+                -5.106027879420318
+              ],
+              "axial_distance_from_distal_tip_mm": 3.086039107890414
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.939999999998268,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.143440557179193,
+                -0.16187812999631737,
+                0.5141714426382366
+              ],
+              "axial_distance_from_distal_tip_mm": 3.248431616205961
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.55077921452366,
+                4.898299047555769,
+                -1.2127637549208037
+              ],
+              "axial_distance_from_distal_tip_mm": 5.038003853660864
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.352108979767063,
+                3.8428416357307014,
+                -5.0701024101112235
+              ],
+              "axial_distance_from_distal_tip_mm": 3.039763193618105
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.959999999998256,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.15577275146419,
+                -0.18286300168087233,
+                0.5157839888107677
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2360994219209624
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.448649581840954,
+                4.915397373153068,
+                -1.3898656639973355
+              ],
+              "axial_distance_from_distal_tip_mm": 5.140133486343571
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.56773217731734,
+                3.625360969019803,
+                -4.759637002914267
+              ],
+              "axial_distance_from_distal_tip_mm": 2.824139996067829
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.979999999998245,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.14345306539187,
+                -0.16856533911439872,
+                0.40850484358141054
+              ],
+              "axial_distance_from_distal_tip_mm": 3.2484191079932834
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.52150285739996,
+                4.902276285574111,
+                -1.350555690411198
+              ],
+              "axial_distance_from_distal_tip_mm": 5.067280210784567
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.19215278898852,
+                3.716183739998804,
+                -5.299848751145945
+              ],
+              "axial_distance_from_distal_tip_mm": 3.19971938439665
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 12.999999999998234,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.223450410220376,
+                -0.29871086233353156,
+                0.6214213657527246
+              ],
+              "axial_distance_from_distal_tip_mm": 3.168421763164779
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.390779997715523,
+                4.9452687951204295,
+                -1.4405335813286668
+              ],
+              "axial_distance_from_distal_tip_mm": 5.198003070469002
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.11604403407308,
+                4.325657843566455,
+                -5.519497834156226
+              ],
+              "axial_distance_from_distal_tip_mm": 3.275828139312088
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.019999999998223,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.2988832662581,
+                -0.39473608517674325,
+                0.33969002554479555
+              ],
+              "axial_distance_from_distal_tip_mm": 3.092988907127059
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.2823529411764706,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.459202793145284,
+                4.925062839045614,
+                -1.430342671315719
+              ],
+              "axial_distance_from_distal_tip_mm": 5.129580275039243
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.457736359089477,
+                4.0064337598471385,
+                -5.01619706816575
+              ],
+              "axial_distance_from_distal_tip_mm": 2.934135814295691
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.039999999998212,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.13206627290546,
+                -0.08644093881857173,
+                0.7513344535099822
+              ],
+              "axial_distance_from_distal_tip_mm": 3.259805900479699
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                22.425044695615284,
+                4.859849021228903,
+                -1.6821511506060123
+              ],
+              "axial_distance_from_distal_tip_mm": 5.163738372569241
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                28.360967380809335,
+                5.839593869909015,
+                -6.85564335138552
+              ],
+              "axial_distance_from_distal_tip_mm": 4.030904792575833
+            }
+          ],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.059999999998201,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.284971060567614,
+                -0.33320289972531514,
+                0.6466739270821065
+              ],
+              "axial_distance_from_distal_tip_mm": 3.106901112817542
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.562966841146785,
+                4.869438974880245,
+                -1.4239232269902307
+              ],
+              "axial_distance_from_distal_tip_mm": 5.025816227037741
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.319935445051907,
+                4.524424189402158,
+                -5.287617845095511
+              ],
+              "axial_distance_from_distal_tip_mm": 3.0719367283332626
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                7.461752923913339,
+                -6.0701244158683405,
+                -4.5842963912654895
+              ],
+              "axial_distance_from_distal_tip_mm": 20.12703014427121
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.07999999999819,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.410221582785482,
+                -0.5707862460676144,
+                0.8719176473133071
+              ],
+              "axial_distance_from_distal_tip_mm": 2.9816505905996724
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.860676150677538,
+                4.716434943234523,
+                -1.4598127798244025
+              ],
+              "axial_distance_from_distal_tip_mm": 4.72810691750699
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.534930855126536,
+                4.612608283778825,
+                -5.056638827173034
+              ],
+              "axial_distance_from_distal_tip_mm": 2.856941318258633
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4
+              ],
+              "local_contact_center_mm": [
+                7.596299667261181,
+                -6.15856400307099,
+                -4.215606053989267
+              ],
+              "axial_distance_from_distal_tip_mm": 19.99248340092337
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.099999999998179,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.521801629585855,
+                -0.6921213370402997,
+                0.5937565781941239
+              ],
+              "axial_distance_from_distal_tip_mm": 2.8700705437992995
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                22.972334823078775,
+                4.678998523722314,
+                -1.4420208791747178
+              ],
+              "axial_distance_from_distal_tip_mm": 4.61644824510575
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.38020863978043,
+                5.194240849394872,
+                -5.362520467767161
+              ],
+              "axial_distance_from_distal_tip_mm": 3.011663533604738
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4
+              ],
+              "local_contact_center_mm": [
+                7.627269994398298,
+                -6.0867368833966475,
+                -4.455834018538049
+              ],
+              "axial_distance_from_distal_tip_mm": 19.96151307378625
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.119999999998168,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.564067887933717,
+                -0.756523551898518,
+                0.6398044749515505
+              ],
+              "axial_distance_from_distal_tip_mm": 2.82780428545144
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                23.075621800318096,
+                4.516086312447635,
+                -1.7207844911870462
+              ],
+              "axial_distance_from_distal_tip_mm": 4.513161267866429
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.41568627450980394
+              ],
+              "local_contact_center_mm": [
+                29.460565634672577,
+                5.289196242805541,
+                -5.510247784076489
+              ],
+              "axial_distance_from_distal_tip_mm": 2.9313065387125934
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4
+              ],
+              "local_contact_center_mm": [
+                7.584796836708966,
+                -6.039516711406822,
+                -4.54575395782819
+              ],
+              "axial_distance_from_distal_tip_mm": 20.003986231475583
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.139999999998157,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.707163773704405,
+                -0.9548790570208635,
+                0.6090895330331069
+              ],
+              "axial_distance_from_distal_tip_mm": 2.6847083996807513
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                23.287370246850312,
+                4.404866960171162,
+                -1.649459504217085
+              ],
+              "axial_distance_from_distal_tip_mm": 4.301412821334213
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                30.11636488058204,
+                5.699115005733705,
+                -4.67810840486852
+              ],
+              "axial_distance_from_distal_tip_mm": 2.2755072928031286
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.707966694111435,
+                -6.139261746507562,
+                -4.15986465318752
+              ],
+              "axial_distance_from_distal_tip_mm": 19.880816374073117
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.159999999998146,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2980392156862745
+              ],
+              "local_contact_center_mm": [
+                29.639803764044757,
+                -0.8178736454944652,
+                0.2676201095531469
+              ],
+              "axial_distance_from_distal_tip_mm": 2.7520684093403984
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                23.4112608130914,
+                4.3315693027805136,
+                -1.73938043334616
+              ],
+              "axial_distance_from_distal_tip_mm": 4.177522255093127
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                30.38310559087132,
+                6.097400238973929,
+                -4.67512922529939
+              ],
+              "axial_distance_from_distal_tip_mm": 2.0087665825138483
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.677387719470276,
+                -6.207167980544307,
+                -3.948456384738234
+              ],
+              "axial_distance_from_distal_tip_mm": 19.911395348714276
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.179999999998135,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                29.774175297264787,
+                -1.0160967763445028,
+                0.3043458086105632
+              ],
+              "axial_distance_from_distal_tip_mm": 2.61769687612037
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                23.730041127718046,
+                4.086427470906217,
+                -1.7430327043206493
+              ],
+              "axial_distance_from_distal_tip_mm": 3.8587419404664813
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                30.573033381734295,
+                6.2940047139065065,
+                -4.688333202888547
+              ],
+              "axial_distance_from_distal_tip_mm": 1.8188387916508766
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.777615428750123,
+                -6.383643124956415,
+                -3.5930745411354184
+              ],
+              "axial_distance_from_distal_tip_mm": 19.811167639434426
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.199999999998123,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2901960784313726,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                30.135506556442643,
+                -1.6704020879415322,
+                0.7743849204498229
+              ],
+              "axial_distance_from_distal_tip_mm": 2.256365616942514
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                24.271938786228265,
+                3.6205578221126236,
+                -1.832518910973366
+              ],
+              "axial_distance_from_distal_tip_mm": 3.31684428195626
+            }
+          ],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                31.05474621153637,
+                6.355337414979712,
+                -4.114607685985951
+              ],
+              "axial_distance_from_distal_tip_mm": 1.3371259618488
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.928998188428548,
+                -6.212845505097786,
+                -4.158486998053885
+              ],
+              "axial_distance_from_distal_tip_mm": 19.659784879756003
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.219999999998112,
+      "hands": {
+        "0": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.2901960784313726,
+                0.29411764705882354
+              ],
+              "local_contact_center_mm": [
+                30.515174151207045,
+                -2.514956640922784,
+                0.5209819700933728
+              ],
+              "axial_distance_from_distal_tip_mm": 1.8766980221781095
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.28627450980392155,
+                0.2901960784313726
+              ],
+              "local_contact_center_mm": [
+                25.002874575432177,
+                3.2756652614064055,
+                -1.051372203069465
+              ],
+              "axial_distance_from_distal_tip_mm": 2.585908492752351
+            }
+          ],
+          "opposed": true
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                31.21161831362229,
+                6.316458025689896,
+                -3.937821189783715
+              ],
+              "axial_distance_from_distal_tip_mm": 1.1802538597628816
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                7.911362505069537,
+                -6.248685010235567,
+                -3.9916627211449685
+              ],
+              "axial_distance_from_distal_tip_mm": 19.677420563115014
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.239999999998101,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                31.244271731346384,
+                6.313828667757891,
+                -4.104191455476365
+              ],
+              "axial_distance_from_distal_tip_mm": 1.1476004420387862
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.000880348610238,
+                -6.365530517697867,
+                -3.575489376039234
+              ],
+              "axial_distance_from_distal_tip_mm": 19.587902719574313
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.25999999999809,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4117647058823529
+              ],
+              "local_contact_center_mm": [
+                31.32077151277455,
+                6.264672284461782,
+                -3.7726398576461326
+              ],
+              "axial_distance_from_distal_tip_mm": 1.0711006606106201
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.240753489002978,
+                -6.314465072974468,
+                -3.6051144149295267
+              ],
+              "axial_distance_from_distal_tip_mm": 19.348029579181574
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.27999999999808,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                31.37439984915967,
+                6.224601216022455,
+                -3.7056490945263936
+              ],
+              "axial_distance_from_distal_tip_mm": 1.017472324225499
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.221998344617424,
+                -6.277463001772976,
+                -3.6727397296557696
+              ],
+              "axial_distance_from_distal_tip_mm": 19.36678472356713
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.299999999998068,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                31.387841508454155,
+                6.3580255102560495,
+                -3.945421357434864
+              ],
+              "axial_distance_from_distal_tip_mm": 1.004030664931016
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.424737815110051,
+                -6.271196239603959,
+                -3.6564538303425165
+              ],
+              "axial_distance_from_distal_tip_mm": 19.1640452530745
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.319999999998057,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                31.41837589594202,
+                6.4057622157080445,
+                -3.9019391699103547
+              ],
+              "axial_distance_from_distal_tip_mm": 0.973496277443149
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.905803134051695,
+                -6.226469952770208,
+                -3.7478033926687915
+              ],
+              "axial_distance_from_distal_tip_mm": 18.682979934132856
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.339999999998046,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                31.524363759439012,
+                6.465785408743165,
+                -3.7428286230656242
+              ],
+              "axial_distance_from_distal_tip_mm": 0.8675084139461581
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.40784313725490196
+              ],
+              "local_contact_center_mm": [
+                8.96040600827666,
+                -6.1436924920357425,
+                -3.969465176893742
+              ],
+              "axial_distance_from_distal_tip_mm": 18.628377059907894
+            }
+          ],
+          "opposed": true
+        }
+      }
+    },
+    {
+      "time_s": 13.359999999998035,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [
+            {
+              "material_interval": [
+                0.4,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                31.807358039788777,
+                6.51718330275508,
+                -3.075076555177325
+              ],
+              "axial_distance_from_distal_tip_mm": 0.5845141335963921
+            }
+          ],
+          "index": [
+            {
+              "material_interval": [
+                0.4,
+                0.403921568627451
+              ],
+              "local_contact_center_mm": [
+                9.450385048673736,
+                -5.818350181677942,
+                -4.555010668893322
+              ],
+              "axial_distance_from_distal_tip_mm": 18.138398019510817
+            }
+          ],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.379999999998024,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.399999999998013,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.419999999998002,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [
+            {
+              "material_interval": [
+                0.396078431372549,
+                0.4
+              ],
+              "local_contact_center_mm": [
+                21.737755235415804,
+                -3.991006175665535,
+                -4.149401155163603
+              ],
+              "axial_distance_from_distal_tip_mm": 5.851027832768748
+            }
+          ],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.43999999999799,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                21.672187396149624,
+                -3.3476616333117097,
+                -4.6619756600507065
+              ],
+              "axial_distance_from_distal_tip_mm": 5.916595672034928
+            }
+          ],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.45999999999798,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.39215686274509803
+              ],
+              "local_contact_center_mm": [
+                22.497893757943253,
+                -3.2925857433546724,
+                -4.274556055103106
+              ],
+              "axial_distance_from_distal_tip_mm": 5.090889310241299
+            }
+          ],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.479999999997968,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [
+            {
+              "material_interval": [
+                0.39215686274509803,
+                0.396078431372549
+              ],
+              "local_contact_center_mm": [
+                23.51658174290641,
+                -3.913838634130244,
+                -2.7277402618193074
+              ],
+              "axial_distance_from_distal_tip_mm": 4.072201325278138
+            }
+          ],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.499999999997957,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.519999999997946,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.539999999997935,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.559999999997924,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.579999999997913,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.599999999997902,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.61999999999789,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.63999999999788,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.659999999997869,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.679999999997857,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.699999999997846,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.719999999997835,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.739999999997824,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    },
+    {
+      "time_s": 13.759999999997813,
+      "hands": {
+        "0": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        },
+        "1": {
+          "thumb": [],
+          "index": [],
+          "opposed": false
+        }
+      }
+    }
+  ],
+  "actual_transport": {
+    "0": {
+      "section_for_diagnostic": 75,
+      "material_point_displacement_mm": [
+        24.85539588865865,
+        0.9837353193059318,
+        -25.901802967812444
+      ],
+      "wrist_displacement_mm": [
+        -2.1332760018365207,
+        -0.008065942864524112,
+        -0.0026644462642333444
+      ],
+      "point_relative_wrist_change_mm": [
+        26.98867189049517,
+        0.9918012621704559,
+        -25.89913852154821
+      ]
+    },
+    "1": {
+      "section_for_diagnostic": 104,
+      "material_point_displacement_mm": [
+        -36.46602698601914,
+        8.432194664250645,
+        -45.05433189065468
+      ],
+      "wrist_displacement_mm": [
+        2.1367666034995403,
+        0.009010206571014034,
+        0.03156918088247085
+      ],
+      "point_relative_wrist_change_mm": [
+        -38.60279358951868,
+        8.42318445767963,
+        -45.08590107153715
+      ]
+    }
+  },
+  "material_points_are_not_constraints": true,
+  "no_grasp_or_knot_certificate": true
+}

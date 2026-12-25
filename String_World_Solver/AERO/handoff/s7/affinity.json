@@ -1,0 +1,106 @@
+{
+ "ccd": "CCD1",
+ "mask": 4294901760,
+ "cpus": "16-31",
+ "l3_mb": 32,
+ "why": "the steady CCD with the lower launch round trip (choose_ccd)",
+ "time": "2026-10-15T22:16:00",
+ "gpu_driver": "NVIDIA GeForce RTX 4090, driver 610.88",
+ "canary": "E:\\Github\\aero_solver\\.worktrees\\s7-perf\\output\\s7\\baseline\\bin\\aero_canary.exe",
+ "candidates": [
+  {
+   "ccd": "CCD0",
+   "mask": 65535,
+   "cpus": "0-15",
+   "l3_mb": 96
+  },
+  {
+   "ccd": "CCD1",
+   "mask": 4294901760,
+   "cpus": "16-31",
+   "l3_mb": 32
+  }
+ ],
+ "repeats": {
+  "CCD0": [
+   {
+    "launch_us": 29.9,
+    "pcg_us_per_iter": 21.9179,
+    "air_ms_per_step": 69.4774
+   },
+   {
+    "launch_us": 29.9,
+    "pcg_us_per_iter": 22.4595,
+    "air_ms_per_step": 71.1897
+   },
+   {
+    "launch_us": 8.8,
+    "pcg_us_per_iter": 21.8887,
+    "air_ms_per_step": 54.4145
+   },
+   {
+    "launch_us": 9.2,
+    "pcg_us_per_iter": 21.9798,
+    "air_ms_per_step": 52.5047
+   },
+   {
+    "launch_us": 29.9,
+    "pcg_us_per_iter": 21.8155,
+    "air_ms_per_step": 69.0813
+   }
+  ],
+  "CCD1": [
+   {
+    "launch_us": 9.1,
+    "pcg_us_per_iter": 21.7833,
+    "air_ms_per_step": 56.7257
+   },
+   {
+    "launch_us": 9.0,
+    "pcg_us_per_iter": 21.9,
+    "air_ms_per_step": 56.8036
+   },
+   {
+    "launch_us": 9.0,
+    "pcg_us_per_iter": 21.9589,
+    "air_ms_per_step": 56.8374
+   },
+   {
+    "launch_us": 9.3,
+    "pcg_us_per_iter": 21.9077,
+    "air_ms_per_step": 56.4285
+   },
+   {
+    "launch_us": 9.0,
+    "pcg_us_per_iter": 21.7798,
+    "air_ms_per_step": 56.4643
+   }
+  ]
+ },
+ "stats": {
+  "CCD0": {
+   "median": {
+    "launch_us": 29.9,
+    "pcg_us_per_iter": 21.9179,
+    "air_ms_per_step": 69.0813
+   },
+   "spread": {
+    "launch_us": 0.705685618729097,
+    "pcg_us_per_iter": 0.0293823769612964,
+    "air_ms_per_step": 0.27047840732586104
+   }
+  },
+  "CCD1": {
+   "median": {
+    "launch_us": 9.0,
+    "pcg_us_per_iter": 21.9,
+    "air_ms_per_step": 56.7257
+   },
+   "spread": {
+    "launch_us": 0.03333333333333341,
+    "pcg_us_per_iter": 0.008178082191780744,
+    "air_ms_per_step": 0.007208372924441702
+   }
+  }
+ }
+}

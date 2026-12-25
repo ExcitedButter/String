@@ -1,0 +1,14 @@
+[
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/evidence/projections/restart_robot_kp800_kd8_hold_r6/derived_source.json",
+    "sha256": "a44caa3bd5562629b8dddd82340fa82383f2dbd9138a18209a5f61d4527432af",
+    "bytes": 60349,
+    "bundled": "source-evidence/a44caa3bd5562629-derived_source.json"
+  },
+  {
+    "original_source": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/evidence/projections/restart_robot_strong_servo_hold_r6/derived_source.json",
+    "sha256": "f88c760a4fa25cd2460ccae983ba67a3d5c10cd0cbd8d992e61665a3c859287c",
+    "bytes": 53590,
+    "bundled": "source-evidence/f88c760a4fa25cd2-derived_source.json"
+  }
+]
