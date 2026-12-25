@@ -1,0 +1,102 @@
+{
+  "action": {
+    "interval_s": [
+      34.6667,
+      36.06666666666667
+    ],
+    "scope": "Original sleeve fold diagnostic"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_d37bacc3d3cef6af7f0d01c4a25c9e2a867a4384191401c14f8ee4051b253734",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Terminal numeric position only. Earlier inward/upward motion and robot-target arrival are qualitative original review evidence; no fabricated trajectory."
+  ],
+  "object_id": "cloth",
+  "participants": [
+    "cloth"
+  ],
+  "physics": {
+    "channels": {
+      "cuff_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Saved median cuff position",
+          "participants": [
+            "cloth"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.19314008951187134
+        ]
+      },
+      "root_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Saved median sleeve root position",
+          "participants": [
+            "cloth"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.13204210996627808
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      36.06666666666667
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cloth": {
+        "description": "Garment sleeve",
+        "native_name": "cloth"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "21c9096c57762d67f4f0665c404718973963628850f654b4291105a26243c742",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "24dafb8111334dcf9b9f0ff10c79d189715f46131d616a5c47614b55f608c196"
+    },
+    "sources": [
+      {
+        "bytes": 1001,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/cloth/02215-B427_left_fold_failure_review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "9f2bff223068415c09d4f4a0e92247f2d916744b9f68ebfac354673691f9e7c1"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_cuff_return427",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

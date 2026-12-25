@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "scope": "Method hypotheses, not object-specific answers",
+  "cases": [
+    {
+      "id": "contact_migration",
+      "tags": [
+        "grasp",
+        "slip",
+        "geometry"
+      ],
+      "symptom": "物体从指间离开，增大合力仍不稳定",
+      "hypotheses": [
+        "接触迁到指尖圆顶",
+        "法向/支撑方向改变",
+        "真实摩擦不足"
+      ],
+      "queries": [
+        "pad_coordinates",
+        "mesh_section",
+        "contact_distribution"
+      ],
+      "discriminating_check": "固定驱动，比较接触位置、法线与同一材料区域的运动。",
+      "applicability": "已知有限厚度指腹与物体几何。",
+      "counterexample": "没有可靠几何/材料对应时，不能直接归因为滑移。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "opposed_loads",
+      "tags": [
+        "force",
+        "grasp",
+        "material"
+      ],
+      "symptom": "对向接触力很大，但目标材料没有被保留",
+      "hypotheses": [
+        "力作用在错误材料区域",
+        "载荷绕过目标区域",
+        "局部滚动或几何排出"
+      ],
+      "queries": [
+        "contact_distribution",
+        "material_tracking"
+      ],
+      "discriminating_check": "检查带材料身份的接触序列与保留区间，不以合力标量判断抓稳。",
+      "applicability": "载荷时间与材料映射一致。",
+      "counterexample": "真实高法向力也可能稳定；大力不是失败的充分条件。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "section_geometry",
+      "tags": [
+        "section",
+        "penetration",
+        "geometry"
+      ],
+      "symptom": "投影看似穿透或穿过，三维关系不确定",
+      "hypotheses": [
+        "厚度/截面被忽略",
+        "交叉层序错",
+        "窄带顶点排序制造假截面"
+      ],
+      "queries": [
+        "mesh_section",
+        "multiview_reprojection"
+      ],
+      "discriminating_check": "核查真实网格平面交线与多视角遮挡，逐段确认局部拓扑。",
+      "applicability": "有可信表面网格；曲线模型需显式截面。",
+      "counterexample": "共面/退化交线不提供唯一截面，静态截面不证明连续无碰撞。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "material_correspondence",
+      "tags": [
+        "tracking",
+        "slip",
+        "strain"
+      ],
+      "symptom": "视觉点轨迹连续，应变或滑移却异常",
+      "hypotheses": [
+        "最近空间点换了材料",
+        "每帧弧长重新归一化",
+        "真实拉伸"
+      ],
+      "queries": [
+        "material_mapping",
+        "deformation_state"
+      ],
+      "discriminating_check": "用可信材料标记或已知参考映射对照几何跟踪。",
+      "applicability": "应变需要参考构形与材料对应。",
+      "counterexample": "纯视觉轨迹可以准确反映形状但不支持材料应变。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "cache_time",
+      "tags": [
+        "force",
+        "observer",
+        "timing"
+      ],
+      "symptom": "接触位置和力或加速度互相不一致",
+      "hypotheses": [
+        "不同步的求解缓存",
+        "加载旧位置后重新 forward",
+        "真实短暂冲击"
+      ],
+      "queries": [
+        "native_mujoco_observer"
+      ],
+      "discriminating_check": "在规定积分时机捕获缓存，并比较加观察器前后状态。",
+      "applicability": "核对后端和积分器支持范围。",
+      "counterexample": "新算 forward 的力是新状态估计，不能当历史观测。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "representation_limits",
+      "tags": [
+        "pressure",
+        "thickness",
+        "stress"
+      ],
+      "symptom": "想用压力、压薄或应力解释行为，但模型没有相应状态",
+      "hypotheses": [
+        "模型只有点接触",
+        "固定截面没有压缩自由度",
+        "缺本构内部 hook"
+      ],
+      "queries": [
+        "capabilities",
+        "represented_thickness",
+        "constitutive_internal_telemetry"
+      ],
+      "discriminating_check": "先核查表示与单位；必要时接入真实求解器内部状态或更换并验证表示。",
+      "applicability": "以 registry 标示的实现与覆盖为准。",
+      "counterexample": "不能用合力除任意面积来制造连续压力场。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "fit_confounds",
+      "tags": [
+        "fit",
+        "calibration",
+        "boundary"
+      ],
+      "symptom": "材料参数不断极端化才能减小观测误差",
+      "hypotheses": [
+        "相机/尺度错",
+        "初态或参考构形错",
+        "边界轨迹不准",
+        "材料模型不足"
+      ],
+      "queries": [
+        "reprojection",
+        "boundary_review",
+        "parameter_response"
+      ],
+      "discriminating_check": "依次固定可靠几何与边界，用简单事件区分模型机制。",
+      "applicability": "比较同一观测、时钟、有效掩码。",
+      "counterexample": "参数极端不总是错误；需要先验与激励证据。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "prefix_regression",
+      "tags": [
+        "prefix",
+        "continuity",
+        "control"
+      ],
+      "symptom": "修改后段动作使已接受前段退化",
+      "hypotheses": [
+        "控制插值/时轴改变",
+        "初态/模型变化",
+        "拼接导出不一致"
+      ],
+      "queries": [
+        "compare_prefix"
+      ],
+      "discriminating_check": "比较最终导出序列的时间、关节、控制、材料状态及模型身份。",
+      "applicability": "仅对真正共享的时钟与字段比较。",
+      "counterexample": "关节一致不保证物体状态一致，缺字段不能按通过处理。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    },
+    {
+      "id": "adequate_fit",
+      "tags": [
+        "fit",
+        "stopping",
+        "uncertainty"
+      ],
+      "symptom": "优化消耗持续增加，但关键行为已在误差预算内",
+      "hypotheses": [
+        "已达到观测分辨率",
+        "未辨识参数继续漂移",
+        "局部失败被均值掩盖"
+      ],
+      "queries": [
+        "fit_metrics",
+        "event_residuals",
+        "numerical_sensitivity"
+      ],
+      "discriminating_check": "按事先登记的分事件标准检查，通过即冻结；失败只定位具体缺口。",
+      "applicability": "稳定、几何、边界硬条件必须满足。",
+      "counterexample": "低平均 loss 不足以覆盖错误拓扑、释放或隐藏窗口。",
+      "source": "Generalized reconstruction/manipulation lessons; no prior episode data or fitted constants"
+    }
+  ]
+}

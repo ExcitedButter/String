@@ -1,0 +1,677 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "Two selected windows from the saved prefix and repaired suffix of one cloth task; reference definition changes at60.6s. These are not independent replications. Extended with the full saved70–89s later-handling window; sources remain separate across the60.6s reset.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "Cloth strain and stable material contact identity not provided; no held-out control or hardware test."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "earlier_acquisition",
+            "later_counterexample"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Before transferring sheet support, compare each pad response with demand and verify the intended contacted material, rather than increasing demand or trusting one already-loaded hand."
+        },
+        {
+          "evidence_ids": [
+            "zero_demand_loaded"
+          ],
+          "quantity": "Actual pad reactions during zero-demand motion",
+          "why_it_matters": "Avoid interpreting a zero target as separation"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "earlier_acquisition",
+          "numeric_refs": [
+            {
+              "channel": "right_hand_target_N",
+              "end_index": 9599,
+              "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+              "start_index": 9599,
+              "statistic": "first",
+              "value": 2.0
+            },
+            {
+              "channel": "right_hand_pad0_compression_N",
+              "end_index": 9599,
+              "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+              "start_index": 9599,
+              "statistic": "first",
+              "value": 0.02415825098273131
+            },
+            {
+              "channel": "right_hand_pad1_compression_N",
+              "end_index": 9599,
+              "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+              "start_index": 9599,
+              "statistic": "first",
+              "value": 0.002208592539881791
+            },
+            {
+              "channel": "right_hand_pad0_compression_N",
+              "end_index": 11999,
+              "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+              "start_index": 11999,
+              "statistic": "first",
+              "value": 1.906944091905955
+            },
+            {
+              "channel": "right_hand_pad1_compression_N",
+              "end_index": 11999,
+              "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+              "start_index": 11999,
+              "statistic": "first",
+              "value": 1.7146235748655134
+            }
+          ],
+          "observation": "At32s right demand is2N with very small two-pad response; by40s both pads have substantial compression.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "cloth_boundary"
+          ],
+          "id": "later_counterexample",
+          "numeric_refs": [
+            {
+              "channel": "right_hand_target_N",
+              "end_index": 15869,
+              "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+              "start_index": 15869,
+              "statistic": "first",
+              "value": 8.0
+            },
+            {
+              "channel": "right_hand_pad0_compression_N",
+              "end_index": 15869,
+              "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+              "start_index": 15869,
+              "statistic": "first",
+              "value": 0.0
+            },
+            {
+              "channel": "right_hand_pad1_compression_N",
+              "end_index": 15869,
+              "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+              "start_index": 15869,
+              "statistic": "first",
+              "value": 0.0
+            },
+            {
+              "channel": "right_hand_pad0_compression_N",
+              "end_index": 18119,
+              "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+              "start_index": 18119,
+              "statistic": "first",
+              "value": 2.304369108352865
+            },
+            {
+              "channel": "right_hand_pad1_compression_N",
+              "end_index": 18119,
+              "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+              "start_index": 18119,
+              "statistic": "first",
+              "value": 2.413097998067327
+            }
+          ],
+          "observation": "During the later native block, higher right demand again coexists with zero two-pad compression before a later acquisition.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "zero_demand_loaded",
+          "numeric_refs": [
+            {
+              "channel": "right_target_N",
+              "end_index": 4878,
+              "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+              "start_index": 4878,
+              "statistic": "first",
+              "value": 0.0
+            },
+            {
+              "channel": "right_pad0_N",
+              "end_index": 4878,
+              "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+              "start_index": 4878,
+              "statistic": "first",
+              "value": 4.056779332935547
+            },
+            {
+              "channel": "right_pad1_N",
+              "end_index": 4878,
+              "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+              "start_index": 4878,
+              "statistic": "first",
+              "value": 3.8593449973549108
+            }
+          ],
+          "observation": "At86.26s the target is zero while both actual pad loads are positive; the complete episode preserves surrounding motion.",
+          "role": "counterexample"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "earlier_acquisition",
+            "later_counterexample",
+            "zero_demand_loaded"
+          ],
+          "statement": "In these recorded acquisitions, an increased force target can coexist with little or no two-pad compression; bilateral readiness must be judged from the achieved response of each participating pad. Conversely, zero demand need not imply zero achieved contact loading during later handling."
+        }
+      ],
+      "id": "cloth_demand_response_separation",
+      "name": "Requested grip is not acquired bilateral support",
+      "physical_context": {
+        "interaction": "Force-controlled pads acquiring a deformable sheet",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cloth",
+                "run_id": "prefix_spread39_run"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "repaired_suffix83_run"
+              }
+            ],
+            "meaning": "Deformable body",
+            "role": "sheet"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "right_hand",
+                "run_id": "prefix_spread39_run"
+              },
+              {
+                "participant": "right_hand",
+                "run_id": "repaired_suffix83_run"
+              }
+            ],
+            "meaning": "Pad pair seeking contact",
+            "role": "acquiring_hand"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "right",
+                "run_id": "full_repaired_suffix_300hz_70"
+              }
+            ],
+            "meaning": "Pad pair during unloading",
+            "role": "later_pad_pair"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Before transferring sheet support, compare each pad response with demand and verify the intended contacted material, rather than increasing demand or trusting one already-loaded hand.",
+          "purpose": "diagnose",
+          "when_insufficient": "Compression alone cannot establish slip margin, correct material identity or load retention; no isolated causal effect of changing target force is established."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Original r28 branches:35–38.5s trace,58.7–59.2s failed lift,58.7–60.3s later spread and60.3–61.9s subsequent spread. Interval summaries stay summaries, not interpolated time series.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "Patch coverage, finger geometry and force-control posture changed between trials.",
+          "Neither local material tracking nor a short lift certifies an entire fold."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "failed_lift",
+            "later_transport",
+            "earlier_complete_trace",
+            "retained_spread"
+          ],
+          "quantity": "Fixed material displacement relative to the actual pad frame",
+          "why_it_matters": "Rejects robot-only motion with a lost grasp"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "failed_lift",
+          "numeric_refs": [
+            {
+              "channel": "right_handgeom_14_maximum_drift_m",
+              "end_index": 0,
+              "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.037574704035655784
+            },
+            {
+              "channel": "right_handgeom_14_translation_z_m",
+              "end_index": 0,
+              "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.003576150849991279
+            },
+            {
+              "channel": "right_pad0_N",
+              "end_index": 0,
+              "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "The full0.5s failed lift has large material-to-pad drift, little vertical material displacement and zero terminal pad force.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "later_transport",
+          "numeric_refs": [
+            {
+              "channel": "right_handgeom_14_translation_z_m",
+              "end_index": 0,
+              "event_id": "event_d264e0587ff0c4d2bf69fdb65b3f881ee9fa77b169bbf31cb1949d429cb35b0f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.20056426577669506
+            },
+            {
+              "channel": "right_handgeom_14_maximum_drift_m",
+              "end_index": 0,
+              "event_id": "event_d264e0587ff0c4d2bf69fdb65b3f881ee9fa77b169bbf31cb1949d429cb35b0f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0010565530913151005
+            }
+          ],
+          "observation": "The later1.6s spread transports the original right material by about20cm with much smaller pad-frame drift.",
+          "role": "counterexample"
+        },
+        {
+          "fact_refs": [],
+          "id": "earlier_complete_trace",
+          "numeric_refs": [
+            {
+              "channel": "right_handgeom_14_z_m",
+              "end_index": 105,
+              "event_id": "event_a410a1a9bdb90459eb27000a09a2b6d015e94cd04aad2aaac97ea4228254f51e",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 0.07979302888208056
+            },
+            {
+              "channel": "right_handgeom_14_drift_m",
+              "end_index": 105,
+              "event_id": "event_a410a1a9bdb90459eb27000a09a2b6d015e94cd04aad2aaac97ea4228254f51e",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0015982361676835921
+            }
+          ],
+          "observation": "The complete3.5s earlier lift records the right contact-region rise and pad-frame drift rather than just a wrist endpoint.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "retained_spread",
+          "numeric_refs": [
+            {
+              "channel": "right_handgeom_14_maximum_drift_m",
+              "end_index": 0,
+              "event_id": "event_33376fac893ca7cad83987eee9ac17fe5fd1321dba53a1ae6656f3faebf4a31f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0026740462905282874
+            },
+            {
+              "channel": "right_pad0_N",
+              "end_index": 0,
+              "event_id": "event_33376fac893ca7cad83987eee9ac17fe5fd1321dba53a1ae6656f3faebf4a31f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 2.2717013357125455
+            }
+          ],
+          "observation": "The following revised spread retains the reported material displacement with actual terminal loading.",
+          "role": "boundary"
+        },
+        {
+          "fact_refs": [],
+          "id": "sleeve_failure_boundary",
+          "numeric_refs": [
+            {
+              "channel": "cuff_x_m",
+              "end_index": 0,
+              "event_id": "event_d37bacc3d3cef6af7f0d01c4a25c9e2a867a4384191401c14f8ee4051b253734",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -0.19314008951187134
+            },
+            {
+              "channel": "root_x_m",
+              "end_index": 0,
+              "event_id": "event_d37bacc3d3cef6af7f0d01c4a25c9e2a867a4384191401c14f8ee4051b253734",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -0.13204210996627808
+            }
+          ],
+          "observation": "A separate failed sleeve attempt ends with the cuff outside its root; its review reports an earlier promising short lift.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "failed_lift",
+            "later_transport",
+            "earlier_complete_trace",
+            "retained_spread",
+            "sleeve_failure_boundary"
+          ],
+          "statement": "The failed lift shows centimetres of pad-frame material drift with negligible cloth rise, while later recorded acquisitions transport the tracked cloth region with millimetre-scale drift."
+        }
+      ],
+      "id": "cloth_material_transport_test",
+      "name": "Material transport distinguishes a grasp from a closing hand",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cloth",
+                "run_id": "historical_lift68"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "historical_spread72"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "material_transport35_38p5"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "historical_spread82"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "historical_cuff_return427"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "After closure, apply and observe a bounded material-transport test before proceeding to a long spread or fold. Bind the check to the intended material patch, not only the wrist path or closed-pad gap.",
+          "purpose": "diagnose",
+          "when_insufficient": "These different initial contacts and controls are not a controlled experiment isolating a repair. Local transport is not proof of exact-corner capture or long-term retention."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Original bunched33 checkpoint diagnosis and bunched08 terminal failed-lift observation. Full interval reports retained; unavailable intermediate forces remain absent.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No causal attribution to one finger or universal acquisition threshold."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "empty_close",
+            "lost_lift"
+          ],
+          "quantity": "Actual material location and per-pad load when a closing limit is reached",
+          "why_it_matters": "Distinguishes empty closure from a held object"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "empty_close",
+          "numeric_refs": [
+            {
+              "channel": "target_motion_m",
+              "end_index": 0,
+              "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.019968945648387533
+            },
+            {
+              "channel": "pad0_N",
+              "end_index": 0,
+              "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "pad1_N",
+              "end_index": 0,
+              "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "The entry target moves about2cm while both right main pads read zero.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "lost_lift",
+          "numeric_refs": [
+            {
+              "channel": "cloth_to_jaw_m",
+              "end_index": 0,
+              "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.061132550657017476
+            },
+            {
+              "channel": "main_pad0_N",
+              "end_index": 0,
+              "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "The early lift diagnosis records cloth far from the jaw with zero compression.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "empty_close",
+            "lost_lift"
+          ],
+          "statement": "A closing hand can reach a collision guard with both main pads unloaded after the target material moves; another early lift ends with the cloth separated and no pad load."
+        }
+      ],
+      "id": "cloth_empty_closure_and_acquisition",
+      "name": "A finger collision stop is not material acquisition",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cloth",
+                "run_id": "historical_empty_closure33"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "historical_bunched08_loss"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Reobserve the actual cloth location and pad coverage when closure reaches a limit. Do not increase closure or certify acquisition from the finger-pair stop alone.",
+          "purpose": "diagnose",
+          "when_insufficient": "The aggregate entry movement does not isolate which part of the hand displaced the cloth; numerical convergence is a separate question."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Final123–128.8s r28 suffix;300Hz force/readback and30Hz saved geometry have different sampling and remain distinct Events.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "A reconstructed geometric movie is not a continuous native-state proof."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "pad_unloading",
+            "material_response"
+          ],
+          "quantity": "Actual unloading plus subsequent all-material motion",
+          "why_it_matters": "Prevents stopping the evaluation at the open command"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "pad_unloading",
+          "numeric_refs": [
+            {
+              "channel": "left_pad0_N",
+              "end_index": 1740,
+              "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "right_pad0_N",
+              "end_index": 1740,
+              "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "Both pad pairs end unloaded after the final opening.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "material_response",
+          "numeric_refs": [
+            {
+              "channel": "vertex_speed_p95_m_s",
+              "end_index": 173,
+              "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.20005647763609885
+            },
+            {
+              "channel": "vertex_speed_p95_m_s",
+              "end_index": 173,
+              "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0010529805615078654
+            },
+            {
+              "channel": "vertex_speed_p100_m_s",
+              "end_index": 173,
+              "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.693652331829071
+            }
+          ],
+          "observation": "All-vertex speed statistics retain the garment response through the same terminal interval.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "pad_unloading",
+            "material_response"
+          ],
+          "statement": "The final opening episode includes pad unloading while the full garment continues to move during the saved terminal interval."
+        }
+      ],
+      "id": "cloth_release_and_material_settling",
+      "name": "Release requires unloading and subsequent material observation",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cloth",
+                "run_id": "full_repaired_suffix_300hz_123"
+              },
+              {
+                "participant": "cloth",
+                "run_id": "terminal_geometry_settling"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Continue observing the garment after commanded opening and measured unloading. Check all-material motion before calling the final shape settled.",
+          "purpose": "diagnose",
+          "when_insufficient": "Zero pad load does not prove zero geometric contact; saved30Hz finite differences miss faster motion and do not alone establish a flat or correctly folded shirt."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [],
+  "updates": [
+    {
+      "change": "Extended the retained demand/response distinction with a later zero-demand counterexample.",
+      "prior_schema_id": "cloth_demand_response_separation",
+      "reason": "Zero demand coexists with actual loaded contact; earlier evidence remains unchanged."
+    }
+  ]
+}

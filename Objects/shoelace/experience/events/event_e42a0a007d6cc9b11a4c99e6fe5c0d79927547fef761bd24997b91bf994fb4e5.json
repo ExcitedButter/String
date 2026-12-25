@@ -1,0 +1,373 @@
+{
+  "action": {
+    "interval_s": [
+      13.019999999998223,
+      14.499999999997403
+    ],
+    "tracked_sections": {
+      "0": 75,
+      "1": 104
+    }
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Whole-window displacement summary only; not time-resolved movement or a causal material comparison."
+  ],
+  "object_id": "shoelace",
+  "participants": [
+    "hand0",
+    "hand1",
+    "lace"
+  ],
+  "physics": {
+    "channels": {
+      "0_material_point_displacement_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.7567975850939783
+        ]
+      },
+      "0_material_point_displacement_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.895540401429325
+        ]
+      },
+      "0_material_point_displacement_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.1378102491255566
+        ]
+      },
+      "0_point_relative_wrist_change_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.9907689799155128
+        ]
+      },
+      "0_point_relative_wrist_change_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -0.1738277272386561
+        ]
+      },
+      "0_point_relative_wrist_change_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.37989328515865284
+        ]
+      },
+      "0_wrist_displacement_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          1.7660286051784657
+        ]
+      },
+      "0_wrist_displacement_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          2.069368128667981
+        ]
+      },
+      "0_wrist_displacement_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand0"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.5177035342842093
+        ]
+      },
+      "1_material_point_displacement_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.0032493390559616
+        ]
+      },
+      "1_material_point_displacement_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -0.6810229781747876
+        ]
+      },
+      "1_material_point_displacement_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "material_point_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.2950624807876732
+        ]
+      },
+      "1_point_relative_wrist_change_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.0025881032786066
+        ]
+      },
+      "1_point_relative_wrist_change_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -0.6846271172966725
+        ]
+      },
+      "1_point_relative_wrist_change_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "point_relative_wrist_change_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -1.2967830452206703
+        ]
+      },
+      "1_wrist_displacement_mm_x": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          -0.000661235777354996
+        ]
+      },
+      "1_wrist_displacement_mm_y": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0036041391218849528
+        ]
+      },
+      "1_wrist_displacement_mm_z": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "wrist_displacement_mm over entire declared adjustment",
+          "participants": [
+            "lace",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "mm"
+        },
+        "values": [
+          0.0017205644329970626
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      14.499999999997403
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "hand0": {
+        "description": "Left hand",
+        "native_name": "hand0"
+      },
+      "hand1": {
+        "description": "Right hand",
+        "native_name": "hand1"
+      },
+      "lace": {
+        "description": "FEM shoelace",
+        "native_name": "lace"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "029d4354f4067cfc95e0ac13a05ac49d94d9ed278e2845ee46588d1b39c3a294",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "cf2e083626768a06692f2804171b41e4c901cc5f15e61496d72027b415bf2480"
+    },
+    "sources": [
+      {
+        "bytes": 177913,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shoelace-diagnostics/2370-pad_transport.json",
+        "role": "saved original Harness evidence",
+        "sha256": "4759a19e9b78dd7794b7a5867283e290f5dec98b90a024da2e7ce3a66bc838b8"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "transport_held_green_deepen3_E50_gpu2_13p0_14p5_20261031",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

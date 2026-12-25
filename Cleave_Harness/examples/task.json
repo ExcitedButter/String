@@ -1,0 +1,30 @@
+{
+  "objective": "示例任务：核查 toy 对象 0–1 秒的观测几何；使用前替换为真实用户目标",
+  "object_id": "example_object",
+  "mode": "reconstruction_4d",
+  "deliverable_claims": [
+    {
+      "object_id": "example_object",
+      "mode": "reconstruction_4d",
+      "aspect": "multiview_geometry",
+      "time_window_s": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraints": {
+    "raw_data": "read_only",
+    "attachments": "not_authorized_for_native_manipulation"
+  },
+  "pipeline": {
+    "profile": "reconstruction",
+    "target": {
+      "dataset": "synthetic_clip",
+      "window_s": [
+        0,
+        1
+      ]
+    }
+  }
+}

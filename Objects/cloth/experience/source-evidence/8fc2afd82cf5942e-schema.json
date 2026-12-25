@@ -1,0 +1,23 @@
+{
+  "time": "Seconds on combined physical timeline. Contact samples start after first integrated step.",
+  "side_order": [
+    "left",
+    "right"
+  ],
+  "fields": {
+    "nominal_joint_target_rad": "Original nominal path reconstructed at 300Hz by the source interpolation; distinct from observed joint angles and motor ctrl.",
+    "nominal_world_from_palm": "FK of nominal target, 4x4 homogeneous matrix, meters, rotation matrix; not hardware-calibrated TCP.",
+    "actual_world_from_palm": "FK of saved actual qpos, same convention.",
+    "pad_target_normal_force_N": "Per-hand target used by simulated normal-force controller.",
+    "pad_actual_compression_N": "Per-hand, per-pad simulated main-face compression, N.",
+    "force_weighted_contact_world_m": "Simulated force-weighted contact location, meters; NaN when contact_point_valid=false.",
+    "central_pad_midpoint_world_m": "Actual pad-center midpoint; not a material contact point.",
+    "vertex_ids": "Zero-based indices into object/vertices_world_m.npy and object/reference.obj vertex order.",
+    "intent_original": "Verbatim source command scope, an intention rather than an outcome.",
+    "start_s/end_s": "Accepted command interval on combined timeline, intended [start,end); final point included in recorded arrays.",
+    "source_depth": "0=current command review; >0=inherited source review potentially altered by current retargeting."
+  },
+  "planned_observed_separation": true,
+  "physical_force_measurement": false,
+  "permanent_material_attachment": false
+}

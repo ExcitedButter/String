@@ -1,0 +1,51 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_thumb_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_index_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_rollover_initial_deg",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_rollover_final_deg",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_rollover_initial_deg",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "right_rollover_final_deg",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "Recorded thumb and index mean contact moments oppose each other about each sidewall; the rollover crease angles decrease while sidewall angles increase.",
+      "participants": [
+        "box",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 0,
+      "title": "Opposed contact moments and crease responses during a loaded lift",
+      "why_record": "Diagnose grasp forces that simultaneously oppose one desired crease motion and assist a different one; retain full interval aggregates without inventing a force waveform.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e"
+  ],
+  "events": [
+    {
+      "bytes": 219197,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/cleave_E10/events/event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e.json",
+      "role": "pure_physical_event",
+      "sha256": "322470c9151bcafc6e88992bf3eede519560bb9885047e27a87621e4bb4d84d6"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "shoelace",
+  "observation_sha256": "6420ce6d242baba70c0c849fc0926c0b499c880c70d1251a2b879b3ae6189da4",
+  "proposal_sha256": "0416a18ab0a53b7c17999991fd6b77624a4c1db9901d07b9c192d6aba8ffaf52",
+  "registration": null,
+  "run_id": "cleave_E10",
+  "selection": {
+    "bytes": 1657,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/cleave_E10/selection.json",
+    "role": "proposal",
+    "sha256": "4869cecf9df1d9edd1fde196bc050ed97d73667f1b8fd5618ab62265dda64117"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 5,
+        "sample_indices_inclusive": [
+          0,
+          395
+        ]
+      }
+    ],
+    "proposal_sha256": "0416a18ab0a53b7c17999991fd6b77624a4c1db9901d07b9c192d6aba8ffaf52",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

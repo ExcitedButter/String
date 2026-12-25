@@ -1,0 +1,39 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 1,
+      "evidence": [
+        {
+          "channel": "component0_mass_fraction",
+          "end_index": 1,
+          "start_index": 0
+        },
+        {
+          "channel": "component1_mass_fraction",
+          "end_index": 1,
+          "start_index": 0
+        },
+        {
+          "channel": "component2_mass_fraction",
+          "end_index": 1,
+          "start_index": 0
+        },
+        {
+          "channel": "bulk_gap_m",
+          "end_index": 1,
+          "start_index": 0
+        }
+      ],
+      "observation": "Both saved post-cut checks have two dominant material components and a recorded gap.",
+      "participants": [
+        "bread"
+      ],
+      "start_index": 0,
+      "title": "Two dominant bread components before the failed carry",
+      "why_record": "Link the cut state to its own later carry failure rather than conflating severing with full service success.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

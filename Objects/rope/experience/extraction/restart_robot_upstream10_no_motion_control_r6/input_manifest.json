@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 152008,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/analysis/restart_robot_upstream10_no_motion_control_r6/observation.json",
+      "role": "observation",
+      "sha256": "b21444a090c23af1b21d7aaaf9cd72c0ef7206f1f8b17dbc8b12a03626d20e0a"
+    },
+    {
+      "bytes": 137396,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_history_v1/analysis/restart_robot_upstream10_no_motion_control_r6/model_input.json",
+      "role": "model_input",
+      "sha256": "40bc3529b239df52fb7ba7eab496df1ec5fcb18d209228f572c7ac510c4a3afb"
+    }
+  ],
+  "object_id": "rope_specimen_identity_pending",
+  "observation_sha256": "f6a7af3be80dcfd4665c591d8fedf9550274e2bea5b0c150f92a0d61d8c791a6",
+  "run_id": "restart_robot_upstream10_no_motion_control_r6",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 48,
+    "observation_sha256": "f6a7af3be80dcfd4665c591d8fedf9550274e2bea5b0c150f92a0d61d8c791a6",
+    "sample_count": 92,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

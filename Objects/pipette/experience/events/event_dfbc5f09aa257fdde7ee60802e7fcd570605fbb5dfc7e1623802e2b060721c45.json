@@ -1,0 +1,119 @@
+{
+  "action": {
+    "protocol": {
+      "bytes": 639,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/source_pour/inlet_halfdt_protocol_v1.json",
+      "role": "evidence",
+      "sha256": "41722edd8f8992660b8d44b7855a11f5cf559ae78c62259581642d4614cbd157"
+    },
+    "scope": "Dose and reaction temporal sensitivity in independent inlet interval; no full PDE field convergence or full task success claim"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_dfbc5f09aa257fdde7ee60802e7fcd570605fbb5dfc7e1623802e2b060721c45",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Comparison summary, not physical time0. Native histories are in original referenced evidence. Both inlet checks pass but dose refinement criteria fail."
+  ],
+  "object_id": "pipette",
+  "participants": [
+    "fluid"
+  ],
+  "physics": {
+    "channels": {
+      "final_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original paired inlet refinement diagnostic: final_difference_uL",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          29.107078094202166
+        ]
+      },
+      "peak_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original paired inlet refinement diagnostic: peak_difference_uL",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          29.034324748909285
+        ]
+      },
+      "source_impulse_relative_difference": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original paired inlet refinement diagnostic: source_impulse_relative_difference",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          2.6922560594185904e-05
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      0.0
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "fluid": {
+        "description": "Pipette/source liquid",
+        "native_name": "fluid"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "68a5711aa2b533304f7456bfbc61e3f16e80ae4280465776c9e48644fc8290b1",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "a36c59c92c943b0bd2c0a383f4ea1d417aaa5c4db41d9fecafb6777ccc8c3bc1"
+    },
+    "sources": [
+      {
+        "bytes": 2476,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/pipette-repeatability/5-inlet_time_refinement_v1.json",
+        "role": "saved original Harness evidence",
+        "sha256": "5df5e805bcdae43f232b6b38aa7086fcc2c523169bd28bbb121f873f678d29ea"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "history_inlet_timestep_refinement",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/main_E10_refresh_balanced_12p02_14p5_20261031/pad_transport.json",
+    "sha256": "93bb68c891289b1b390e013565f5d09915df683340b6f8d770e90d2cb898efa0",
+    "bytes": 128495,
+    "bundled": "source-evidence/93bb68c891289b1b-2238-pad_transport.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/side_rebound_material_20261030/runs/rebound_warm_E10_20261030/pad_transport.json",
+    "sha256": "15bd609271f6eea0b88db15c76be2b6fd138c2ec6d0cc472c49cf1c297498197",
+    "bytes": 414407,
+    "bundled": "source-evidence/15bd609271f6eea0-2759-pad_transport.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/result.json",
+    "sha256": "1e62ab08538f347cb990d853d2b9384f44765099a8ce3ed3fc473a1b88c2d46c",
+    "bytes": 71683,
+    "bundled": "source-evidence/1e62ab08538f347c-01632-result.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_central_cinch_20261031/runs/held_green_deepen3_E50_gpu2_13p0_14p5_20261031/pad_transport.json",
+    "sha256": "4759a19e9b78dd7794b7a5867283e290f5dec98b90a024da2e7ce3a66bc838b8",
+    "bytes": 177913,
+    "bundled": "source-evidence/4759a19e9b78dd77-2370-pad_transport.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/NH10_newmaterial_finish_surface_seat_20261103_maui/release_geometry_timeline.json",
+    "sha256": "b3180b5054d48f7050bdb0efca8dc89b934cd33ab3ecf191a1cebd2669753528",
+    "bytes": 759,
+    "bundled": "source-evidence/b3180b5054d48f70-1793-release_geometry_timeline.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/NH10_fixed_release_shear4_20261103/release_geometry_timeline.json",
+    "sha256": "a083474357708e6c633bfa1e4315d5ab7ca240b35fd24309b2d0ae1d6605b2b2",
+    "bytes": 760,
+    "bundled": "source-evidence/a083474357708e6c-1362-release_geometry_timeline.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/NH10_extra_outward30mm_release_20261102/release_geometry_timeline.json",
+    "sha256": "67426bfa104930da7e8ae88fedad8e22eead1c2fd1f2b8f1e6c8416f48e84ea9",
+    "bytes": 760,
+    "bundled": "source-evidence/67426bfa104930da-1345-release_geometry_timeline.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/main_E10_preclose_tracking_draw_13p62_15p3_20261031/grasp_friction_diagnosis.json",
+    "sha256": "960c430b7d7220d5b18835e683fcac5b3913a95c0ad3dfefecdb0022a79cccbd",
+    "bytes": 18640,
+    "bundled": "source-evidence/960c430b7d7220d5-2225-grasp_friction_diagnosis.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/E5_NH_axial_EA15_settled_free_hold_20261102/release_response.json",
+    "sha256": "813cfc007b1baddb58bf24a8c32f8695c6d03fd4041be0e17d2177709b709323",
+    "bytes": 18351,
+    "bundled": "source-evidence/813cfc007b1baddb-1093-release_response.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/E5_early_preload_hold_20261102/grasp_friction_diagnosis.json",
+    "sha256": "b7cb77843a9416fa277c685f9ecd1878b221c8570cde18f1635a66433273026b",
+    "bytes": 15365,
+    "bundled": "source-evidence/b7cb77843a9416fa-1178-grasp_friction_diagnosis.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/E10_pad_pose_tracking_local_20261101/grasp_friction_diagnosis.json",
+    "sha256": "ca01e1e7971784df5eec58d77d6e3b4ba84f8ad77d0b411a378aaeea04e64ecc",
+    "bytes": 15007,
+    "bundled": "source-evidence/ca01e1e7971784df-879-grasp_friction_diagnosis.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/cleave_bridge_20261026/main_E10_cinch_20261031/runs/E5_NH_axial_EA15_settled_free_hold_20261102/release_geometry_timeline.json",
+    "sha256": "2abf6c0ad857e24d1953b16a528cb05d5e382a4b9b3279868afddf4498484a22",
+    "bytes": 756,
+    "bundled": "source-evidence/2abf6c0ad857e24d-1092-release_geometry_timeline.json"
+  }
+]

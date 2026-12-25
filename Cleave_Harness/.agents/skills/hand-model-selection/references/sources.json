@@ -1,0 +1,23 @@
+[
+  {
+    "repo": "https://github.com/rolpotamias/WiLoR",
+    "commit": "fcb911312a38fa8badd30d9656a167485d61b8f9",
+    "readme_url": "https://raw.githubusercontent.com/rolpotamias/WiLoR/fcb911312a38fa8badd30d9656a167485d61b8f9/README.md",
+    "readme_sha256": "fdc196b6213f9a9fb7fbfd85b7df3e560cc01b2a917170f6d527150c568cdaae",
+    "inspected_utc": "2026-10-02T20:58:50.403177+00:00"
+  },
+  {
+    "repo": "https://github.com/geopavlakos/hamer",
+    "commit": "3a01849f4148352e9260b69bf28b65d1671a4905",
+    "readme_url": "https://raw.githubusercontent.com/geopavlakos/hamer/3a01849f4148352e9260b69bf28b65d1671a4905/README.md",
+    "readme_sha256": "8c794047f7d965650799e13bf9337edc47e1cfbce61fbf337cdca11bcb91b18c",
+    "inspected_utc": "2026-10-02T20:58:50.294366+00:00"
+  },
+  {
+    "repo": "https://github.com/ZhengdiYu/Dyn-HaMR",
+    "commit": "fa9cd7412c205fd15ee4139c8caacf79bf6167e6",
+    "readme_url": "https://raw.githubusercontent.com/ZhengdiYu/Dyn-HaMR/fa9cd7412c205fd15ee4139c8caacf79bf6167e6/README.md",
+    "readme_sha256": "be77c0acd3183e367b41c72ab185bebd01fb112d3c038c435baeb60ea4f26cbf",
+    "inspected_utc": "2026-10-02T20:58:50.422802+00:00"
+  }
+]

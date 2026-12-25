@@ -1,0 +1,23 @@
+{
+  "actual_qpos_bitwise_matches_each_control_record": true,
+  "actual_trajectory": {
+    "bytes": 1003424,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/adhesion_actual25650_run/actual_trajectory.npz",
+    "role": "evidence",
+    "sha256": "15e5d369fedbf02c28eb6977b16e84811153ab6f261257c29edebd9c538ca4d7"
+  },
+  "at_least3s_well_separated": true,
+  "clearance_threshold_m": 0.01,
+  "continuous_minimum_clearance_start_s": 149.72500000072336,
+  "distance_query_caps_at_m": 0.012,
+  "distance_scope": "Registered whole-hand/paper finite collision-guard pairs; report evaluated immediately before each actual5ms execution.",
+  "geometry_source": {
+    "bytes": 68032040,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/adhesion_release25649_run/action_first20787.json",
+    "role": "evidence",
+    "sha256": "db675f0a16812afc37b100ac990ac2fbb0771c8be7eb3b83425f3845f3ee8932"
+  },
+  "minimum_reported_clearance_last3s_m": 0.012,
+  "native_contact_absence_verified_separately": true,
+  "remaining_duration_s": 3.9450000000188368
+}

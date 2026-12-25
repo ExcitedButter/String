@@ -1,0 +1,1314 @@
+{
+  "method_note": "Primary-agent synthesis from original box_general_20261015 Harness evidence only, with no Bare Agent data and no new physics. The9251review paths were indexed, not individually interpreted. The selected movie ancestry, saved early diagnostics, insertion geometry and release alternatives were reviewed. Thirteen new Events retain native quantities and explicit sparse/delayed clocks; prior Events stay immutable. Historical model changes, manual initialization, ideal side locks and final authorized internal glue remain limitations. These are candidate experiences, not automatically adopted scientific results. Empty physical_conditions means no additional necessary or sufficient physical restriction was established, not universal applicability.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "Only the historical terminal1s observation from an incomplete carton run; does not describe current final152s renderer as failed or successful.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "Manual ear placements and ideal side latch assumptions exist earlier in this lineage; no autonomous closure claim."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "loaded_relative_motion"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Pair load readback with relative motion and insertion geometry before labeling contact a retained lock."
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "historical_scope"
+          ],
+          "id": "loaded_relative_motion",
+          "numeric_refs": [
+            {
+              "channel": "hand0_max_tangent_speed_m_s",
+              "end_index": 124,
+              "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+              "start_index": 124,
+              "statistic": "first",
+              "value": 0.0617984730387215
+            },
+            {
+              "channel": "hand0_normal_N",
+              "end_index": 124,
+              "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+              "start_index": 124,
+              "statistic": "first",
+              "value": 0.5677133877496281
+            },
+            {
+              "channel": "hand0_count",
+              "end_index": 124,
+              "event_id": "event_f1696c3b690ced6c89472c46c899a9359e8d12c5eaf46118df7552c905a4f655",
+              "start_index": 124,
+              "statistic": "first",
+              "value": 2.0
+            }
+          ],
+          "observation": "A sample with maximum tangential speed retains positive recorded normal load and contact rows.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "loaded_relative_motion"
+          ],
+          "statement": "Positive normal load can coexist with relative tangential movement; aggregate force alone does not establish a stationary grasp or locked tab."
+        }
+      ],
+      "id": "box_loaded_contact_not_lock",
+      "name": "Loaded contact is not a kinematic lock",
+      "physical_context": {
+        "interaction": "Carton contacted by moving gripper",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "historical_terminal_contact_window"
+              }
+            ],
+            "meaning": "Folded shell",
+            "role": "carton"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "hand0",
+                "run_id": "historical_terminal_contact_window"
+              }
+            ],
+            "meaning": "Moving loaded hand",
+            "role": "gripper"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Pair load readback with relative motion and insertion geometry before labeling contact a retained lock.",
+          "purpose": "diagnose",
+          "when_insufficient": "Tangential movement may be intentional sliding; this window cannot establish unintended slip or distinguish contact mechanisms."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Two sparse historical branch segments; not independent replications or a continuous rollout. Branch state and assistance differ.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "Full contact-vector sign convention and external support balance are needed for net-support conclusions; historical ideal latches/manual placements remain."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "receiving_configuration",
+            "table_return_configuration"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Resolve contact force vectors in a documented frame and sign convention before using a force readback to judge upward support or load transfer."
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "receiving_configuration",
+          "numeric_refs": [
+            {
+              "channel": "hand0_normal_sum_N",
+              "end_index": 20,
+              "event_id": "event_8a2df4b21c57239d382ccb4f1916cfbe884c9a256385504686e50d17f774c440",
+              "start_index": 20,
+              "statistic": "first",
+              "value": 0.6516670044004225
+            },
+            {
+              "channel": "hand0_world_Fz_N",
+              "end_index": 20,
+              "event_id": "event_8a2df4b21c57239d382ccb4f1916cfbe884c9a256385504686e50d17f774c440",
+              "start_index": 20,
+              "statistic": "first",
+              "value": -0.5467799895115418
+            }
+          ],
+          "observation": "At the selected receiving-contact sample the scalar normal sum and signed vertical component differ.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "table_return_configuration",
+          "numeric_refs": [
+            {
+              "channel": "hand0_normal_sum_N",
+              "end_index": 23,
+              "event_id": "event_c7656be0a5290a235d269c97a01a88d29555a1b4e70f1e73c4bf3e8edf30a485",
+              "start_index": 23,
+              "statistic": "first",
+              "value": 0.42508815151732715
+            },
+            {
+              "channel": "hand0_world_Fz_N",
+              "end_index": 23,
+              "event_id": "event_c7656be0a5290a235d269c97a01a88d29555a1b4e70f1e73c4bf3e8edf30a485",
+              "start_index": 23,
+              "statistic": "first",
+              "value": -0.12022566301491669
+            }
+          ],
+          "observation": "The same distinction is observed in a separate table-return branch.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "receiving_configuration",
+            "table_return_configuration"
+          ],
+          "statement": "Positive contact-normal magnitudes do not identify the direction of the net force: the saved signed vertical components differ from the scalar normal sums in both selected configurations."
+        }
+      ],
+      "id": "box_force_direction_separation",
+      "name": "Contact magnitude does not identify vertical support",
+      "physical_context": {
+        "interaction": "Carton manipulated with multi-directional contacts",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "historical_contact_segment_25"
+              },
+              {
+                "participant": "box",
+                "run_id": "historical_contact_segment_35"
+              }
+            ],
+            "meaning": "Folded shell",
+            "role": "carton"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "hand0",
+                "run_id": "historical_contact_segment_25"
+              },
+              {
+                "participant": "hand0",
+                "run_id": "historical_contact_segment_35"
+              }
+            ],
+            "meaning": "Contacting hand",
+            "role": "gripper"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Resolve contact force vectors in a documented frame and sign convention before using a force readback to judge upward support or load transfer.",
+          "purpose": "diagnose",
+          "when_insufficient": "These saved vector signs have not been reinterpreted as force-on-carton versus force-on-hand; no claim of upward/downward support, grasp success or friction margin follows from this record."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "31 saved5ms diagnostic boundaries,1.335–1.485s, from original failure_trace1844_native as reported by failure_motion1845; a failed execution, not a successful controller demonstration.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "Other controller constraints and contact geometry change within the record; causal attribution among them is unresolved."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "command_tracking"
+          ],
+          "quantity": "Executed and achieved relative normal velocity in the same contact convention",
+          "why_it_matters": "Distinguishes the action sent to the servo from actual approach"
+        },
+        {
+          "evidence_ids": [
+            "orientation_counterexample"
+          ],
+          "quantity": "Actual normal load and orientation error over the same interval",
+          "why_it_matters": "Detects the counterexample to accepting improved alignment alone"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "command_tracking",
+          "numeric_refs": [
+            {
+              "channel": "left_thumb_command_relative_approach_mm_s",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.6137650605236646
+            },
+            {
+              "channel": "left_thumb_actual_relative_approach_mm_s",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": -1.8266214890403503
+            },
+            {
+              "channel": "right_index_command_relative_approach_mm_s",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 2.7876712037517675
+            },
+            {
+              "channel": "right_index_actual_relative_approach_mm_s",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": -6.113342596440512
+            }
+          ],
+          "observation": "At the first saved boundary, closing commands coexist with separating achieved relative motion at the left thumb and right index.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "orientation_counterexample",
+          "numeric_refs": [
+            {
+              "channel": "left_thumb_support_orientation_error_deg",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 12.334222307746348
+            },
+            {
+              "channel": "left_thumb_support_orientation_error_deg",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 7.013512683261826
+            },
+            {
+              "channel": "left_thumb_normal_N",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.5522163484413907
+            },
+            {
+              "channel": "left_thumb_normal_N",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.18164522487621917
+            },
+            {
+              "channel": "left_thumb_force_correction_mm_s",
+              "end_index": 30,
+              "event_id": "event_3f9b2a1040868b9af519ebe09dd59268578f13179fb53a0b5151ad5a51976d22",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 15.0
+            }
+          ],
+          "observation": "Across the complete150ms record, the left thumb orientation error decreases while its normal load decreases and the force-correction demand reaches15mm/s.",
+          "role": "counterexample"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "command_tracking",
+            "orientation_counterexample"
+          ],
+          "statement": "During this failed continuation, commanded closing can coexist with achieved separation; improving the thumb orientation also fails to preserve its load."
+        }
+      ],
+      "id": "box_contact_approach_tracking",
+      "name": "Closing commands need achieved relative approach",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "failure_motion1845"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Before increasing a grip target or changing alignment, compare actual finger-minus-material normal velocity with the executed command. If they disagree, investigate servo tracking and material motion; alignment progress alone is not a reason to accept the grasp.",
+          "purpose": "diagnose",
+          "when_insufficient": "The signs apply to the recorded contact-normal convention. This trace does not isolate a single cause of force loss or establish a universal speed/force limit."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "The18.29–19.585s accepted ancestry segment from native_loaded_U_execution13631_run; sparse delayed contact memory is matched only to its explicit force clock.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "This is contact identity evidence, not an independent grasp-success test or proof of adequate upward support."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "sidewall_only",
+            "base_contact_later"
+          ],
+          "quantity": "Per-panel contact identity and normal-load readback, with the saved force clock",
+          "why_it_matters": "Separates wall loading from base contact before releasing a support"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "sidewall_only",
+          "numeric_refs": [
+            {
+              "channel": "hand0_normal_sum_N",
+              "end_index": 0,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.19648962990711255
+            },
+            {
+              "channel": "hand0_left_wall_normal_N",
+              "end_index": 0,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.19648962990711255
+            },
+            {
+              "channel": "hand0_base_normal_N",
+              "end_index": 0,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.0
+            }
+          ],
+          "observation": "The first logged left-hand load is entirely on the left wall, with zero saved base load.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "base_contact_later",
+          "numeric_refs": [
+            {
+              "channel": "hand0_normal_sum_N",
+              "end_index": 259,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 259,
+              "statistic": "first",
+              "value": 0.21213735925966817
+            },
+            {
+              "channel": "hand0_base_normal_N",
+              "end_index": 259,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 259,
+              "statistic": "first",
+              "value": 0.21213735925966817
+            },
+            {
+              "channel": "hand0_left_wall_normal_N",
+              "end_index": 259,
+              "event_id": "event_52ad458f8913b51b136c6889c4b1c636be02b13a4984131bfd6c560bc4649c26",
+              "start_index": 259,
+              "statistic": "first",
+              "value": 0.0
+            }
+          ],
+          "observation": "At the last saved contact boundary the left hand instead loads the base and has zero left-wall load.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "sidewall_only",
+            "base_contact_later"
+          ],
+          "statement": "A positive total hand load does not identify base support: the same hand loads a wall at one boundary and the base later in this segment."
+        }
+      ],
+      "id": "box_support_panel_identity",
+      "name": "Hand load must be bound to the supporting panel",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "native_native_loaded_U_execution13631_run"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Before a support handoff, check the contacted panel and contact location, rather than using total thumb/hand pressure as proof that the underside is supported.",
+          "purpose": "diagnose",
+          "when_insufficient": "Base contact alone is still insufficient for bearing capacity: its direction, location, opposing contacts and subsequent object motion also matter."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Two distinct original Harness ancestry segments,30.39–32.785s and85.22–87.47s. They differ in control and configuration and are not a controlled test of table support.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "The comparison establishes a diagnostic distinction, not why the later branch rotates the lid better."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "body_motion",
+            "crease_motion"
+          ],
+          "quantity": "Native hinge coordinate and free-base orientation",
+          "why_it_matters": "Distinguishes relative crease rotation from whole-body motion"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "body_motion",
+          "numeric_refs": [
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 479,
+              "event_id": "event_6f9b682ba8d2c8b38f576ddd5c688ccb715e4a376eec5d62e755ecfcbace9d98",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 7.474767139993105
+            },
+            {
+              "channel": "hinge_lid_rad",
+              "end_index": 479,
+              "event_id": "event_6f9b682ba8d2c8b38f576ddd5c688ccb715e4a376eec5d62e755ecfcbace9d98",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 0.0008856280510430303
+            }
+          ],
+          "observation": "During the first segment, free-base tilt changes while the lid joint coordinate changes very little.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "crease_motion",
+          "numeric_refs": [
+            {
+              "channel": "hinge_lid_rad",
+              "end_index": 450,
+              "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 0.7763679733519069
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 450,
+              "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.3610743593487052
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 450,
+              "event_id": "event_3dfd26a0c864daa0b8cf5b4171212c9ab86fd1e23098e93251819d02219e18ae",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 0.0032471280264936473
+            }
+          ],
+          "observation": "In the later branch, the lid coordinate changes substantially while base tilt stays close to level.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "body_motion",
+            "crease_motion"
+          ],
+          "statement": "Carton rotation can dominate visible motion without appreciable lid rotation; a later supported configuration exhibits the converse, with substantial lid rotation and little base tilt."
+        }
+      ],
+      "id": "box_body_motion_vs_crease_motion",
+      "name": "Whole-box motion and folding progress are different",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "native_ingress_execution15111_run"
+              },
+              {
+                "participant": "box",
+                "run_id": "native_continuing_lid_actual18631_run"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Measure the target crease angle relative to its parent panel before crediting folding progress. Track base pose separately so rigid-body reorientation does not satisfy the fold criterion.",
+          "purpose": "diagnose",
+          "when_insufficient": "A changing lid angle does not by itself prove seating, tab insertion or closure retention."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Consecutive selected ancestry segments72.2–77.2s and77.205–79.205s. Each remains a separate Event; no artificial interpolation or uninterrupted contact trace is claimed.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "Which support carries each part of the load cannot be reconstructed from hand-only contact memory."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "setdown_context",
+            "pose_retained",
+            "unloaded_snapshot"
+          ],
+          "quantity": "Object height/orientation before and through unloading, plus receiving-support context",
+          "why_it_matters": "Separates setdown from falling after pad-force loss"
+        },
+        {
+          "evidence_ids": [
+            "unloaded_snapshot"
+          ],
+          "quantity": "Achieved hand loads with explicit force timestamps",
+          "why_it_matters": "Prevents null gaps or command targets being treated as measured unloading"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "setdown_context",
+          "numeric_refs": [
+            {
+              "channel": "base_z_m",
+              "end_index": 1000,
+              "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.03764117208535499
+            },
+            {
+              "channel": "base_z_m",
+              "end_index": 1000,
+              "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0006115192555926182
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 1000,
+              "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 28.045994788038012
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 1000,
+              "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.19172476485452172
+            }
+          ],
+          "observation": "The saved setdown segment descends and levels the carton base.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "pose_retained",
+          "numeric_refs": [
+            {
+              "channel": "base_z_m",
+              "end_index": 400,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0006232476224778442
+            },
+            {
+              "channel": "base_z_m",
+              "end_index": 400,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 0.0005636127512979741
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 400,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.2043758259627949
+            },
+            {
+              "channel": "hinge_lid_rad",
+              "end_index": 400,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": -2.6082508569919005e-05
+            }
+          ],
+          "observation": "During the subsequent unloading segment the native base-height range is small and the lid coordinate is nearly unchanged.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "unloaded_snapshot",
+          "numeric_refs": [
+            {
+              "channel": "hand0_normal_sum_N",
+              "end_index": 7,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 7,
+              "statistic": "first",
+              "value": 0.0
+            },
+            {
+              "channel": "base_z_m",
+              "end_index": 7,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 7,
+              "statistic": "first",
+              "value": 0.0006198648867697809
+            },
+            {
+              "channel": "base_tilt_deg",
+              "end_index": 7,
+              "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+              "start_index": 7,
+              "statistic": "first",
+              "value": 0.20243293201008017
+            }
+          ],
+          "observation": "A saved boundary has zero logged load for the left hand while the low, near-level base pose remains.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "setdown_context",
+            "pose_retained",
+            "unloaded_snapshot"
+          ],
+          "statement": "After descending into a low, near-level setdown pose, this carton remains near that pose during left-hand unloading; a zero hand-load snapshot need not mean the object was dropped."
+        }
+      ],
+      "id": "box_setdown_unload_context",
+      "name": "Hand unloading after setdown is not necessarily dropping",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "native_table_received_actual18415_run"
+              },
+              {
+                "participant": "box",
+                "run_id": "native_left_unload_actual18484_run"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Judge release using the object trajectory and receiving-support context. Distinguish an intentional setdown from unsupported fall before treating pad-force loss as task failure.",
+          "purpose": "diagnose",
+          "when_insufficient": "The archive omits a complete external-support wrench and includes earlier ideal side latches; this is not proof of friction-only closure or arbitrary unsupported release."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Original30g carton lift audit:190 native samples over0.7–0.89s and a separate5-sample branch over0.7–0.705s. Durations and controls differ; neither branch is a matched causal test.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "Crease resistance, inertia and omitted forces contribute to motion; neither a general optimal grip nor a numerical force threshold is established."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "opposed_sidewall_moments",
+            "short_branch_boundary"
+          ],
+          "quantity": "Contact moment contributions about the actual hinge axis, by digit and component",
+          "why_it_matters": "Detects opposing grasp/fold effects hidden by scalar load"
+        },
+        {
+          "evidence_ids": [
+            "fold_response"
+          ],
+          "quantity": "Actual hinge-angle response and interval duration",
+          "why_it_matters": "Checks which panel moved without attributing total motion to contact contributions alone"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "opposed_sidewall_moments",
+          "numeric_refs": [
+            {
+              "channel": "left_thumb_left_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 12.831802720057864
+            },
+            {
+              "channel": "left_index_left_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -9.708911216612124
+            },
+            {
+              "channel": "right_thumb_right_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 10.310068560518515
+            },
+            {
+              "channel": "right_index_right_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -6.185293681225507
+            }
+          ],
+          "observation": "Left thumb and index mean contributions have opposite signs about the left-wall hinge; the right pair has the same antagonistic pattern.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "fold_response",
+          "numeric_refs": [
+            {
+              "channel": "left_rollover_initial_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 62.62013061599856
+            },
+            {
+              "channel": "left_rollover_final_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 30.48976525365054
+            },
+            {
+              "channel": "right_rollover_initial_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 40.65871750949778
+            },
+            {
+              "channel": "right_rollover_final_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 2.6108726217121667
+            },
+            {
+              "channel": "left_wall_initial_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 27.476100190423285
+            },
+            {
+              "channel": "left_wall_final_deg",
+              "end_index": 0,
+              "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 35.6497379865081
+            }
+          ],
+          "observation": "The rollover coordinates decrease in this interval while the sidewalls increase.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "short_branch_boundary",
+          "numeric_refs": [
+            {
+              "channel": "left_thumb_left_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 14.690159153416921
+            },
+            {
+              "channel": "left_index_left_wall_contact_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -11.973971890713772
+            },
+            {
+              "channel": "left_index_left_rollover_normal_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 2.244578281547139
+            },
+            {
+              "channel": "left_index_left_rollover_tangent_moment_Nmm",
+              "end_index": 0,
+              "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -2.5257257136288214
+            }
+          ],
+          "observation": "The short alternative branch also has opposing wall moments; the left-index normal and tangential contributions to rollover oppose one another.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "opposed_sidewall_moments",
+            "fold_response",
+            "short_branch_boundary"
+          ],
+          "statement": "The recorded grasp contacts contribute opposing moments about a sidewall hinge, and a rollover contact can have opposing normal and tangential moment components; loading a grasp is not equivalent to producing the intended fold moment."
+        }
+      ],
+      "id": "box_grasp_fold_moment_competition",
+      "name": "Grasp contact moments can compete with folding",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "moment_mass30_early_lift2126_native"
+              },
+              {
+                "participant": "box",
+                "run_id": "moment_mass30_semantic_balanced2183_native"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "When a panel fold stalls or reverses under a loaded grasp, inspect each contact contribution about the intended crease and consider its location and direction before simply increasing normal force.",
+          "purpose": "diagnose",
+          "when_insufficient": "These are contact-wrench contributions, not total dynamics. They cannot by themselves predict acceleration or determine which force adjustment will succeed."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Three original-Harness branches spanning88.475–89.975s,131.475–133.475s and147.17–149.17s, with branch-specific models; not independent matched trials.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "A later authorized front-opening geometry change prevents causal attribution of improved containment to the controller alone."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "positive_overlap_outside",
+            "closed_lid_no_entry",
+            "later_geometric_entry"
+          ],
+          "quantity": "Longitudinal overlap, signed receiving-region margins and native crease angles",
+          "why_it_matters": "Separates projected progress from actual entry geometry"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "positive_overlap_outside",
+          "numeric_refs": [
+            {
+              "channel": "left_overlap_mm",
+              "end_index": 16,
+              "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 9.745349606995427
+            },
+            {
+              "channel": "left_margin_inside_F_mm",
+              "end_index": 16,
+              "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+              "start_index": 0,
+              "statistic": "first",
+              "value": -13.712931794364073
+            },
+            {
+              "channel": "left_free_strip_inside",
+              "end_index": 16,
+              "event_id": "event_805e57b8dab8062f871d808e1add2cc4fc516217f6ac9b314b5cbe2b8c8efdc9",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0
+            }
+          ],
+          "observation": "The earlier branch has positive longitudinal overlap while the signed front-wall margin is negative and the free-strip containment predicate is false.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "closed_lid_no_entry",
+          "numeric_refs": [
+            {
+              "channel": "lid_deg",
+              "end_index": 21,
+              "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 93.53618730497482
+            },
+            {
+              "channel": "left_overlap_mm",
+              "end_index": 21,
+              "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0
+            },
+            {
+              "channel": "left_free_strip_inside",
+              "end_index": 21,
+              "event_id": "event_9675e4c3764ab240f81476d299a390ec976ca7d2bf103c9aa88906ac5eaf3f20",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0
+            }
+          ],
+          "observation": "A later branch holds the lid near94degrees while overlap remains zero and the strip remains outside.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "late_geometry_migrations"
+          ],
+          "id": "later_geometric_entry",
+          "numeric_refs": [
+            {
+              "channel": "left_margin_inside_F_mm",
+              "end_index": 21,
+              "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 5.118991003832452
+            },
+            {
+              "channel": "right_margin_inside_F_mm",
+              "end_index": 21,
+              "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 6.108440862508918
+            },
+            {
+              "channel": "left_free_strip_inside",
+              "end_index": 21,
+              "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 1.0
+            },
+            {
+              "channel": "right_free_strip_inside",
+              "end_index": 21,
+              "event_id": "event_62fd7a75e702e221b72d77ad55ced114e1c003b3108d0a70e74807dc6d900910",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 1.0
+            }
+          ],
+          "observation": "The later followthrough record has positive front-wall clearance and contained free strips, without establishing release retention.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "positive_overlap_outside",
+            "closed_lid_no_entry",
+            "later_geometric_entry"
+          ],
+          "statement": "A closed-looking lid and positive longitudinal overlap can coexist with tuck material outside the receiving region; clearance and containment distinguish these states."
+        }
+      ],
+      "id": "box_overlap_not_seating",
+      "name": "Projected overlap and closed lid do not establish tab seating",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "entry_monotone_metric_actual22139_run"
+              },
+              {
+                "participant": "box",
+                "run_id": "entry_grasped_connected_feed_actual24327_run"
+              },
+              {
+                "participant": "box",
+                "run_id": "entry_pad_followthrough_actual25581_run"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Check the finite receiving-region margins and the full connected ear/root before accepting insertion. Use overlap and lid angle as partial progress indicators, not a seating certificate.",
+          "purpose": "diagnose",
+          "when_insufficient": "Free-strip containment still omits the rest of the ear and cannot establish release retention. The branches have changed geometry and controls; no isolated correction effect is inferred."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Unassisted-release alternative146.17–151.17s and delivered adhesive suffix149.17–153.67s, both original Harness. The unassisted alternative is not inserted into the delivered video.",
+        "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+        "unknowns": [
+          "No general friction-only closing rule or reliable autonomous full-task closure is established by these records."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "unassisted_reopening",
+            "after_hand_unload"
+          ],
+          "quantity": "Actual hand-contact history and retained object/crease geometry through release",
+          "why_it_matters": "Distinguishes a supported pose from a configuration that persists after unloading"
+        },
+        {
+          "evidence_ids": [
+            "assisted_limit"
+          ],
+          "quantity": "Model constraints, assistance and branch lineage",
+          "why_it_matters": "Prevents adhesive retention being attributed to passive friction"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "unassisted_reopening",
+          "numeric_refs": [
+            {
+              "channel": "tuck_deg",
+              "end_index": 1000,
+              "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 85.86882885462303
+            },
+            {
+              "channel": "tuck_deg",
+              "end_index": 1000,
+              "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 63.88850037068656
+            }
+          ],
+          "observation": "The alternate release starts near86degrees and the tuck reopens to about64degrees.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "after_hand_unload",
+          "numeric_refs": [
+            {
+              "channel": "logged_hand_contacts",
+              "end_index": 1000,
+              "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+              "start_index": 30,
+              "statistic": "max",
+              "value": 0.0
+            },
+            {
+              "channel": "tuck_deg",
+              "end_index": 1000,
+              "event_id": "event_d99d6cde589058853b9e7a3751a15163b27667077e38b278f03e07b0c0f33846",
+              "start_index": 30,
+              "statistic": "delta",
+              "value": -5.7242545157676545
+            }
+          ],
+          "observation": "All saved broad hand-contact rows are zero over the final4.855s of the branch, while the tuck continues to reopen.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "adhesive_release",
+            "late_geometry_migrations"
+          ],
+          "id": "assisted_limit",
+          "numeric_refs": [
+            {
+              "channel": "maximum_lid_gap_mm",
+              "end_index": 900,
+              "event_id": "event_26de640a44c778a921be9907c6be4c054d6d7a90fd1a0e19dbb6da02b257a309",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.10339333137604542
+            }
+          ],
+          "observation": "The delivered internal-glue branch maintains a small maximum lid gap; its review explicitly excludes friction-only success.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "unassisted_reopening",
+            "after_hand_unload",
+            "assisted_limit"
+          ],
+          "statement": "The saved release alternative reopens after hand unloading despite starting in a near-closed shape. The small-gap delivered suffix uses declared internal adhesion and therefore does not establish friction-only locking."
+        }
+      ],
+      "id": "box_closed_shape_not_release_retention",
+      "name": "Closed geometry must survive an actual release test",
+      "physical_context": {
+        "interaction": "Robot manipulation and folding of an articulated carton",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "box",
+                "run_id": "release_same_model_release_actual25485_run"
+              },
+              {
+                "participant": "box",
+                "run_id": "adhesive_release_geometry"
+              }
+            ],
+            "meaning": "Articulated carton",
+            "role": "carton"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Require a specified hands-off observation interval and retained crease/ear geometry before accepting a self-retaining closure; keep glue-assisted and unassisted outcomes under separate model conditions.",
+          "purpose": "diagnose",
+          "when_insufficient": "These are different branches and controls, not a matched experiment measuring the causal effect of glue. Earlier ideal side locks and opening revisions also limit autonomy claims."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [],
+  "updates": []
+}

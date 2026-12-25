@@ -1,0 +1,102 @@
+{
+  "action": {
+    "run": "source_static_mls_fine_v2",
+    "scope": "Grid change under identical MLS material and time steps; original1.5s gate and added5s diagnostic kept separate"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 2
+  },
+  "id": "event_4b36febeb0ee4cf521e107de6c847e431c3e2c9c19d72a72e9ec479d88bdb7b3",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Only two reported diagnostic horizons; intermediate motion not reconstructed. Short gate passes; longer COM criterion fails."
+  ],
+  "object_id": "pipette",
+  "participants": [
+    "fluid"
+  ],
+  "physics": {
+    "channels": {
+      "COM_error_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original fluid COM error against the static reference",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.0005989655831556348,
+          -0.0013591510188642533
+        ]
+      },
+      "level_error_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original fluid level error",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.0008549792665170503,
+          -0.0015719071539286311
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "state_time_s": [
+      1.5000000000003968,
+      5.000000000001121
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "fluid": {
+        "description": "Resting source liquid",
+        "native_name": "fluid"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      1
+    ],
+    "observation_sha256": "1ada7eec674e5b951e85e322b2a17d87ab3b31b70a5ada0780e323be265106df",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "9c73030a62beefb2e6b11a56a4d8be1cd69ea4e694d3c11748a97340a61b884d"
+    },
+    "sources": [
+      {
+        "bytes": 2256,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/pipette-repeatability/7-mls_static_grid_assessment_v1.json",
+        "role": "saved original Harness evidence",
+        "sha256": "dcb8e0e681df012d21f957f68657ca1435520007586622e7d9e8283eebee26ac"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "history_source_static_mls_fine_v2",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

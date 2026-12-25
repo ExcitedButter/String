@@ -1,0 +1,14 @@
+{
+  "id": "three_view_rgb_ir",
+  "source_actor": "human",
+  "camera_roles": ["cam1", "cam2", "head"],
+  "streams_per_camera": ["rgb", "ir_left", "ir_right"],
+  "metadata_inputs": ["capture_metadata", "native_timestamps"],
+  "depth": "use_valid_recorded_depth_or_reconstruct_from_calibrated_stereo",
+  "device_serials": null,
+  "intrinsics": null,
+  "within_device_transforms": null,
+  "between_camera_extrinsics": null,
+  "calibration_policy": "Reuse verified matching device/stream calibration; verify extrinsics per acquisition and recalibrate if changed or invalid",
+  "status": "shared_capture_contract_not_calibration_values"
+}

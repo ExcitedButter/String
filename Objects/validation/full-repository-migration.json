@@ -1,0 +1,571 @@
+{
+  "passed": true,
+  "date": "2026-11-16T10:53:18.252718+00:00",
+  "target_repository": "https://github.com/ExcitedButter/Cleave",
+  "solver_source_parent": "7dd1aac672ec81b0f0a1e8e5fcbd46b194bf9827",
+  "source_history_preserved": true,
+  "layout": [
+    "Cleave_Harness",
+    "Cleave_Solver",
+    "Rendering",
+    "Objects"
+  ],
+  "source_identity": {
+    "passed": true,
+    "solver_source_files": 1613,
+    "source_parent": "7dd1aac672ec81b0f0a1e8e5fcbd46b194bf9827",
+    "unchanged_experience_and_replay_files": 596,
+    "object_source_commit": "0157c1b3b6f7deeaaa5b8e383433ceba244a39c7"
+  },
+  "harness_tests": 266,
+  "harness_failures": 0,
+  "installer_unit_tests": 5,
+  "payload_files_verified": 40076,
+  "payload_parts_expected": 18,
+  "payload_repository": "ExcitedButter/Cleave",
+  "payload_release_tag": "objects-20261116",
+  "payload_content_unchanged": true,
+  "isolated_cpu_render_probes": [
+    {
+      "case": "rope",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "rope-original.log",
+      "receipt": {
+        "case": "rope",
+        "frame": 0,
+        "source_frame": 3,
+        "camera": "original",
+        "rig": "rig-0003.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 8,
+        "packed_images": 2,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "rope",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "rope-custom.log",
+      "receipt": {
+        "case": "rope",
+        "frame": 0,
+        "source_frame": 3,
+        "camera": "custom",
+        "rig": "rig-0003.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 8,
+        "packed_images": 2,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "cloth",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "cloth-original.log",
+      "receipt": {
+        "case": "cloth",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 7,
+        "packed_images": 3,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "cloth",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "cloth-custom.log",
+      "receipt": {
+        "case": "cloth",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 7,
+        "packed_images": 3,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shuffle",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shuffle-original.log",
+      "receipt": {
+        "case": "shuffle",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 61,
+        "packed_images": 5,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shuffle",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shuffle-custom.log",
+      "receipt": {
+        "case": "shuffle",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 61,
+        "packed_images": 5,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "bread",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "bread-original.log",
+      "receipt": {
+        "case": "bread",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 9,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "bread",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "bread-custom.log",
+      "receipt": {
+        "case": "bread",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 9,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "pipette",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "pipette-original.log",
+      "receipt": {
+        "case": "pipette",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 19,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "pipette",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "pipette-custom.log",
+      "receipt": {
+        "case": "pipette",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 19,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shoelace",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shoelace-original.log",
+      "receipt": {
+        "case": "shoelace",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 27,
+        "packed_images": 13,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shoelace",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shoelace-custom.log",
+      "receipt": {
+        "case": "shoelace",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 27,
+        "packed_images": 13,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "box",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "box-original.log",
+      "receipt": {
+        "case": "box",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Room fill",
+          "Overhead"
+        ],
+        "material_count": 6,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "box",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "box-custom.log",
+      "receipt": {
+        "case": "box",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Room fill",
+          "Overhead"
+        ],
+        "material_count": 6,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    }
+  ],
+  "new_physics_steps": 0,
+  "scope": "Source relocation and same-repository payload migration. Verified full seven-object file hashes and 14 original/custom CPU Cycles first-frame probes with original source directories hidden. Complete saved-state scans and prior full MuJoCo playback receipts are preserved separately; no new physical simulation or full beauty-video rerender.",
+  "target_release_download_test": {
+    "passed": true,
+    "source_repository": "ExcitedButter/Cleave",
+    "release_id": 446911742,
+    "case": "box",
+    "file_count": 630,
+    "installed_files_sha256_verified": true
+  },
+  "render_image_comparison": [
+    {
+      "case": "rope",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "16c7c0d9cc5b4f10809ab5252a0f34d38368c9a532d366e0336f938f91b6cc7d"
+    },
+    {
+      "case": "rope",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "177bc1b72bdf682a7d465fff3b43a11151c6ecfb868ad1d7f87b7ae6fdc793a3"
+    },
+    {
+      "case": "cloth",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "01604d3d17e0587ecc24fb57f3579c27d67042115974b6cad786958d984619ac"
+    },
+    {
+      "case": "cloth",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "a9523304697d43390838d777d94be379e6d103e7cafa7a3c69f9783cbbf3670f"
+    },
+    {
+      "case": "shuffle",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "20ef949c561a5156152d40e0cd41ac2e2b8fea7534abc8283581b7f46f7ffb7a"
+    },
+    {
+      "case": "shuffle",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "922fc9cfd37a2f3bbc71b806e0a6a2a1a8fef179e80f6ccbc38fb0e672085433"
+    },
+    {
+      "case": "bread",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "33ed29bd36babba2d8c443ecc1f251e5c7d97cfbfd70a0c18dd8597043538548"
+    },
+    {
+      "case": "bread",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "a5b92701b9bd75411386975d950e2b2de99e4fb0d51dc3b5c57e0d2cf8707ac1"
+    },
+    {
+      "case": "pipette",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "d4f65eb6febfb8602bb37e3b6a1b6f68d0bc3f2ede0c109db514a282f78db895"
+    },
+    {
+      "case": "pipette",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "36f5fe999dc74df5a4ef15443c43d16cc05fba3abb62fb966807f22e8c625741"
+    },
+    {
+      "case": "shoelace",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "44205fd0c9351e4bb9e2b4a83207f73fecdf93e08178b5bf6f06f55596a5df80"
+    },
+    {
+      "case": "shoelace",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "726d7b6bcdad12fd06a326f96dea2791feebaac83773eef8e9bdd8f5aaa677e6"
+    },
+    {
+      "case": "box",
+      "camera": "original",
+      "matches_previous_render": false,
+      "sha256": "2075fd2d2cebd61f726f01add7de81044b18545123b4b0844ac7e409e00195a1"
+    },
+    {
+      "case": "box",
+      "camera": "custom",
+      "matches_previous_render": false,
+      "sha256": "2f32c283c8b7c14569815a0573848030d08289db9489219e96896a69b86adf0b"
+    }
+  ],
+  "render_pixel_comparison": [
+    {
+      "case": "rope",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "rope",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "cloth",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "cloth",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "shuffle",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "shuffle",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "bread",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "bread",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "pipette",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "pipette",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "shoelace",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "shoelace",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "box",
+      "camera": "original",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    },
+    {
+      "case": "box",
+      "camera": "custom",
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0
+    }
+  ],
+  "render_comparison_note": "PNG file hashes are compared separately from decoded pixel values; fresh renders have image metadata differences. Sampled checks do not claim a full beauty rerender.",
+  "manual_visual_review": {
+    "reviewed": true,
+    "scope": "14 first-frame contact images covering each object in original/custom camera. Lab appearance, scene content and alternative camera match retained source.",
+    "all_sampled_pixels_match_previous": true
+  },
+  "target_release_parts_verified": 18,
+  "target_release_bytes": 9917747200,
+  "target_release_all_digests_match": true
+}

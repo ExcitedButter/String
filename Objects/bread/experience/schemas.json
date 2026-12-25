@@ -1,0 +1,763 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "Sparse readbacks from the original v2167 bread run, including failed continuation at204.5s; historical evidence, not an assertion about the newer repaired final video.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "No continuous damage series supplied; force, geometry and material definition may differ from later rendered version."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "cut_components",
+            "force_then_damage"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "After establishing support, check material damage together with piece retention before accepting transport or increasing grasp load."
+        },
+        {
+          "evidence_ids": [
+            "earlier_partial_lift_damage"
+          ],
+          "quantity": "Damage accumulation during partial lift, alongside material rise",
+          "why_it_matters": "Detect an irreversible preservation failure before accepting a complete lift"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "cut_components",
+          "numeric_refs": [
+            {
+              "channel": "bulk_gap_m",
+              "end_index": 1,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 1,
+              "statistic": "first",
+              "value": 0.007927255665280183
+            },
+            {
+              "channel": "largest_component_fraction",
+              "end_index": 1,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 1,
+              "statistic": "first",
+              "value": 0.5540012343143739
+            },
+            {
+              "channel": "second_component_fraction",
+              "end_index": 1,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 1,
+              "statistic": "first",
+              "value": 0.44595762188876625
+            }
+          ],
+          "observation": "Sparse original cut queries show separated bulk components.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "damage_criterion",
+            "retained_failure"
+          ],
+          "id": "force_then_damage",
+          "numeric_refs": [
+            {
+              "channel": "left_thumb_N",
+              "end_index": 4,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 4,
+              "statistic": "first",
+              "value": 1.4731652036329075
+            },
+            {
+              "channel": "right_thumb_N",
+              "end_index": 4,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 4,
+              "statistic": "first",
+              "value": 2.0266013652495616
+            },
+            {
+              "channel": "left_core_rise_m",
+              "end_index": 5,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 5,
+              "statistic": "first",
+              "value": 0.08158663660287857
+            },
+            {
+              "channel": "right_core_rise_m",
+              "end_index": 5,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 5,
+              "statistic": "first",
+              "value": 0.07866514474153519
+            },
+            {
+              "channel": "held_damage_gt01_fraction",
+              "end_index": 5,
+              "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+              "start_index": 5,
+              "statistic": "first",
+              "value": 0.013234588219159295
+            }
+          ],
+          "observation": "Loaded force gates and positive core rise coexist with a damage-fraction criterion violation at the retained failed continuation.",
+          "role": "counterexample"
+        },
+        {
+          "fact_refs": [],
+          "id": "earlier_partial_lift_damage",
+          "numeric_refs": [
+            {
+              "channel": "left_fixed_core_rise_m",
+              "end_index": 0,
+              "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.01011897623538971
+            },
+            {
+              "channel": "fraction_damage_increase_gt01",
+              "end_index": 0,
+              "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0066652952067475825
+            },
+            {
+              "channel": "threshold_unchanged",
+              "end_index": 0,
+              "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.005
+            }
+          ],
+          "observation": "An earlier partial lift exceeds the original damaged-mass criterion while core rise is still small.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "cut_components",
+            "force_then_damage",
+            "earlier_partial_lift_damage"
+          ],
+          "statement": "Passing a grip-load check and lifting the bulk can still violate material-preservation criteria; transport acceptance must consider damage as well as support."
+        }
+      ],
+      "id": "bread_grip_damage_tradeoff",
+      "name": "Load and lift do not certify intact food handling",
+      "physical_context": {
+        "interaction": "Grasp and lift of cut deformable food",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "bread",
+                "run_id": "recovered_four_full_maui_v2167_readbacks"
+              },
+              {
+                "participant": "bread",
+                "run_id": "historical_partial_damage606"
+              }
+            ],
+            "meaning": "Cut material pieces",
+            "role": "food"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "hands",
+                "run_id": "recovered_four_full_maui_v2167_readbacks"
+              }
+            ],
+            "meaning": "Loaded contact pads",
+            "role": "gripper"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "After establishing support, check material damage together with piece retention before accepting transport or increasing grasp load.",
+          "purpose": "diagnose",
+          "when_insufficient": "The observations do not isolate grasp force as the cause of damage and do not define a generally safe force."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Historical v2167 single-run knife preparation and cutting,95–176s; 100Hz exact subset with native1ms contact aggregation. Not a measurement of later repaired footage.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "No controlled force intervention; scalar normal magnitude and vector resultant differ by definition."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "before_cut",
+            "during_cut"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Separate blade–material reaction from tool–robot and tool–table reactions when diagnosing whether cutting contact has begun or selecting a force limit."
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "before_cut",
+          "numeric_refs": [
+            {
+              "channel": "rigid_knife_sum_normal_N",
+              "end_index": 6790,
+              "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+              "start_index": 1300,
+              "statistic": "max",
+              "value": 68.16159733268414
+            },
+            {
+              "channel": "material_knife_force_norm_N",
+              "end_index": 6790,
+              "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+              "start_index": 1300,
+              "statistic": "max",
+              "value": 0.0
+            }
+          ],
+          "observation": "During the saved preparation interval, rigid normal load is present and the sampled material resultant is zero.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "during_cut",
+          "numeric_refs": [
+            {
+              "channel": "material_knife_force_norm_N",
+              "end_index": 9400,
+              "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+              "start_index": 6800,
+              "statistic": "max",
+              "value": 4.4622931480407715
+            },
+            {
+              "channel": "rigid_knife_sum_normal_N",
+              "end_index": 9400,
+              "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+              "start_index": 6800,
+              "statistic": "max",
+              "value": 48.11889621644099
+            }
+          ],
+          "observation": "Material reaction becomes nonzero in the later cutting interval while rigid contact remains loaded.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "before_cut",
+            "during_cut"
+          ],
+          "statement": "A knife can sustain substantial rigid-contact load while its material-contact resultant is zero; tool loading must be separated by contact source before interpreting cutting resistance."
+        }
+      ],
+      "id": "bread_force_source_separation",
+      "name": "Total tool loading does not isolate cutting resistance",
+      "physical_context": {
+        "interaction": "Grasped knife contacting environment and deformable food",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "knife",
+                "run_id": "v2167_knife_force_sources_100hz"
+              }
+            ],
+            "meaning": "Knife subjected to multiple contact sources",
+            "role": "tool"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "bread",
+                "run_id": "v2167_knife_force_sources_100hz"
+              }
+            ],
+            "meaning": "Cut deformable material",
+            "role": "food"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "robot",
+                "run_id": "v2167_knife_force_sources_100hz"
+              },
+              {
+                "participant": "table",
+                "run_id": "v2167_knife_force_sources_100hz"
+              }
+            ],
+            "meaning": "Robot and environment contacts",
+            "role": "other_supports"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Separate blade–material reaction from tool–robot and tool–table reactions when diagnosing whether cutting contact has begun or selecting a force limit.",
+          "purpose": "diagnose",
+          "when_insufficient": "Resultant cancellation, contact aggregation and different sample clocks prevent treating a total normal sum as blade resistance; no optimal cutting threshold is established."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Original knife-cut Harness: observed_placing_full_pro_v1757 cut checks114/124s and full saved135.5–139.45s carry failure; latest local v2776 held snapshot204.5s.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "Different source branches and controls; no isolated repair-effect or general success rate."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "cut_state",
+            "carry_loss",
+            "other_side_boundary",
+            "later_held_snapshot"
+          ],
+          "quantity": "Both halves material height and palm-relative motion with actual load throughout carry",
+          "why_it_matters": "Prevents cut success masking later one-sided loss"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "cut_state",
+          "numeric_refs": [
+            {
+              "channel": "component0_mass_fraction",
+              "end_index": 1,
+              "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.521291915244169
+            },
+            {
+              "channel": "component1_mass_fraction",
+              "end_index": 1,
+              "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.4785160803678717
+            },
+            {
+              "channel": "bulk_gap_m",
+              "end_index": 1,
+              "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.00928025914437997
+            }
+          ],
+          "observation": "Two dominant material components and a gap precede carrying in this source.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "carry_loss",
+          "numeric_refs": [
+            {
+              "channel": "right_core_rise_m",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.08135242760181427
+            },
+            {
+              "channel": "right_core_rise_m",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.010368667542934418
+            },
+            {
+              "channel": "right_sampled_mean_hand_force_N",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "right_palm_local_core_center_drift_m",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.09016695048869987
+            }
+          ],
+          "observation": "Right-half height and sampled hand load fall while its palm-relative drift rises.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "other_side_boundary",
+          "numeric_refs": [
+            {
+              "channel": "left_core_rise_m",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.07652543485164642
+            },
+            {
+              "channel": "left_sampled_mean_hand_force_N",
+              "end_index": 79,
+              "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.6364893192738637
+            }
+          ],
+          "observation": "The other half remains elevated and loaded at the same final saved time.",
+          "role": "counterexample"
+        },
+        {
+          "fact_refs": [],
+          "id": "later_held_snapshot",
+          "numeric_refs": [
+            {
+              "channel": "right_core_rise_m",
+              "end_index": 0,
+              "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.07465116679668427
+            },
+            {
+              "channel": "right_mean_actual_hand_force_N",
+              "end_index": 0,
+              "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.6861460208892822
+            }
+          ],
+          "observation": "The later local branch has a successful sampled bilateral held check, not a fresh full-run replication.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "cut_state",
+            "carry_loss",
+            "other_side_boundary",
+            "later_held_snapshot"
+          ],
+          "statement": "The source with two dominant cut components later loses right-hand contact and right-half height during carrying, while the left half remains raised."
+        }
+      ],
+      "id": "bread_cut_not_sustained_carry",
+      "name": "A severed pair still needs sustained bilateral retention",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "bread",
+                "run_id": "historical_carry_loss1757"
+              },
+              {
+                "participant": "bread",
+                "run_id": "historical_cut_before_carry_loss1757"
+              },
+              {
+                "participant": "bread",
+                "run_id": "latest_bilateral_carry"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "After accepting the cut, recheck each half through the carry interval using material height, motion relative to the palm and achieved contact. A successful initial lift is insufficient.",
+          "purpose": "diagnose",
+          "when_insufficient": "The20Hz saved history has gaps; the later held snapshot is a separate local continuation and cannot erase the earlier failure or establish full carry continuity."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Complete declared cut-interval statistics100–114s and160–172s from two original finite-drive branches; different controls and states, not an isolated finger-count trial.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No force threshold or hardware torque safety margin is inferred."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "pinch_load",
+            "four_digit_load"
+          ],
+          "quantity": "Digit-resolved force, moment and active-time fractions",
+          "why_it_matters": "Determines which fingers actually carry the tool"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "pinch_load",
+          "numeric_refs": [
+            {
+              "channel": "thumb_mean_contact_normal_sum_N",
+              "end_index": 0,
+              "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 41.906572925700125
+            },
+            {
+              "channel": "index_mean_contact_normal_sum_N",
+              "end_index": 0,
+              "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 36.10742223417408
+            }
+          ],
+          "observation": "Original pinch branch thumb and index mean loads are explicitly measured.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "four_digit_load",
+          "numeric_refs": [
+            {
+              "channel": "thumb_mean_contact_normal_sum_N",
+              "end_index": 0,
+              "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 17.536121893435276
+            },
+            {
+              "channel": "middle_mean_contact_normal_sum_N",
+              "end_index": 0,
+              "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 5.208207516978707
+            },
+            {
+              "channel": "ring_active_fraction_above_original10mN",
+              "end_index": 0,
+              "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.97625
+            }
+          ],
+          "observation": "The four-digit branch has distinct mean loads and less-than-continuous ring activity under the original10mN criterion.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "pinch_load",
+            "four_digit_load"
+          ],
+          "statement": "The declared pinch and four-digit cut branches distribute contact loads differently, and a declared four-digit configuration does not load every finger continuously."
+        }
+      ],
+      "id": "bread_digit_load_distribution",
+      "name": "Finger count does not describe how a knife is supported",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "bread",
+                "run_id": "historical_cut_centered_motion_full_maui_v1974"
+              },
+              {
+                "participant": "bread",
+                "run_id": "historical_cut_fresh_robust_four_early156_v2705"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Evaluate the achieved digit-wise forces and moments through cutting before accepting a nominal multi-finger grasp or adjusting a particular finger.",
+          "purpose": "diagnose",
+          "when_insufficient": "Cut-window aggregates do not provide simultaneous force peaks or hardware capacity. Both source runs later fail and are not full-task successes."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Latest v2776 local184–216.5s continuation,terminal216.5s checks, original all72915-particle material; native gate also reports physical plate contact separately.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "Transient recontacts between saved endpoints are not excluded."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "food_deposition",
+            "knife_rest"
+          ],
+          "quantity": "Receiver mass, object contact and tool rest at final withdrawal",
+          "why_it_matters": "Distinguishes serving completion from a supported display pose"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "food_deposition",
+          "numeric_refs": [
+            {
+              "channel": "plate0_outer_fraction",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.475800589727765
+            },
+            {
+              "channel": "plate1_outer_fraction",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.5162586573407391
+            },
+            {
+              "channel": "final_max_robot_bread_reaction_N",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "Both plates contain recorded bread mass and the final robot-bread reaction is zero.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "knife_rest",
+          "numeric_refs": [
+            {
+              "channel": "hand_normal_N",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "table_normal_N",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.5731262195415486
+            },
+            {
+              "channel": "knife_speed_m_s",
+              "end_index": 0,
+              "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.00042270351492180677
+            }
+          ],
+          "observation": "The knife has zero hand load, positive table load and low sampled speed.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "food_deposition",
+            "knife_rest"
+          ],
+          "statement": "The latest local serving endpoint combines plate mass deposition with zero robot-bread reaction and a slowly moving table-supported knife."
+        }
+      ],
+      "id": "bread_serving_release_boundary",
+      "name": "Serving needs deposition and unloading beyond a held pose",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "bread",
+                "run_id": "latest_served_and_unloaded"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "At the end of serving, inspect the food on each receiver and actual unloading separately from earlier lifted geometry. Keep the knife-rest observation distinct from the food result.",
+          "purpose": "diagnose",
+          "when_insufficient": "A single endpoint and local continuation do not certify an independently repeated full pickup-cut-serve run; footprint mass is not itself a plate contact measurement."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [],
+  "updates": [
+    {
+      "change": "Added a separate earlier partial-lift damage failure.",
+      "prior_schema_id": "bread_grip_damage_tradeoff",
+      "reason": "The original criterion fails before substantial rise, not only at a later held endpoint."
+    }
+  ]
+}

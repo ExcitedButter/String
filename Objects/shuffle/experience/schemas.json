@@ -1,0 +1,406 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "One prescribed-IK FEM shuffle with initialized grasp constraints; two event windows share a boundary and are not independent trials.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "No recorded contact force, actuator tracking, controlled perturbation or real-hardware validation."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "bend_cycle",
+            "later_motion"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Use shape deviation to identify relaxation, then examine centroid/pose history before ending placement observation."
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "bend_cycle",
+          "numeric_refs": [
+            {
+              "channel": "median_card_plane_rms_m",
+              "end_index": 230,
+              "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 7.426513626285214e-09
+            },
+            {
+              "channel": "median_card_plane_rms_m",
+              "end_index": 230,
+              "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.003063569776713848
+            },
+            {
+              "channel": "median_card_plane_rms_m",
+              "end_index": 230,
+              "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0001096696505555883
+            }
+          ],
+          "observation": "Median best-fit-plane deviation increases during manipulation then decreases.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "later_motion",
+          "numeric_refs": [
+            {
+              "channel": "median_card_plane_rms_m",
+              "end_index": 363,
+              "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+              "start_index": 230,
+              "statistic": "last",
+              "value": 3.073777406825684e-05
+            },
+            {
+              "channel": "packet_centroid_x_m",
+              "end_index": 363,
+              "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+              "start_index": 230,
+              "statistic": "delta",
+              "value": 0.00701819674577564
+            },
+            {
+              "channel": "packet_centroid_y_m",
+              "end_index": 363,
+              "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+              "start_index": 230,
+              "statistic": "delta",
+              "value": -0.001368194818496704
+            }
+          ],
+          "observation": "Later packet motion continues even when plane deviation is small.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "bend_cycle",
+            "later_motion"
+          ],
+          "statement": "Return toward flat card shapes does not imply that the packet has stopped changing position; shape and placement should be checked separately."
+        }
+      ],
+      "id": "shuffle_shape_pose_separation",
+      "name": "Flatness and placement stability are separate",
+      "physical_context": {
+        "interaction": "Manipulated flexible packet relaxes and is repositioned",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cards",
+                "run_id": "hand_shuffle_phys"
+              }
+            ],
+            "meaning": "Collection of deforming cards",
+            "role": "packet"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Use shape deviation to identify relaxation, then examine centroid/pose history before ending placement observation.",
+          "purpose": "diagnose",
+          "when_insufficient": "Plane deviation is not strain, force or energy; centroid stability alone cannot certify no card ejection or correct interleaving."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "54-card original exploratory native prefix,0–40ms geometry and20ms local-solve force cache; not the earlier7.26s visual demo or a completed physical shuffle. Later original v231 reanalysis of the last v230 saved20/22ms geometries retains the same per-layer coverage issue; no all-free success follows.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No stable grasp or shuffle-success conclusion from these short prefixes."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "layer_motion",
+            "subset_load"
+          ],
+          "quantity": "Per-layer material motion and subset-resolved signed support",
+          "why_it_matters": "Detects failures hidden by packet totals"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "layer_motion",
+          "numeric_refs": [
+            {
+              "channel": "card53_relative_tangential_motion_mm",
+              "end_index": 20,
+              "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 18.816566735770916
+            },
+            {
+              "channel": "card27_relative_tangential_motion_mm",
+              "end_index": 20,
+              "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.7308362905404868
+            },
+            {
+              "channel": "card53_signed_initial_normal_gap_mm",
+              "end_index": 20,
+              "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 3.955579400625007
+            }
+          ],
+          "observation": "The outer material witness has large relative tangential motion by40ms while inner-layer separation differs.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "subset_load",
+          "numeric_refs": [
+            {
+              "channel": "right_outer_six_hand_z_N",
+              "end_index": 0,
+              "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.22279838280025066
+            },
+            {
+              "channel": "right_outer_six_card_card_z_N",
+              "end_index": 0,
+              "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -0.06577658532128229
+            },
+            {
+              "channel": "right_outer_six_weight_N",
+              "end_index": 0,
+              "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.07660224541271961
+            }
+          ],
+          "observation": "The outer-six subset receives hand vertical force and a separate opposing inter-card contribution at20ms.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "late_handoff_boundary",
+          "numeric_refs": [
+            {
+              "channel": "hand0_both_envelope_cards",
+              "end_index": 1,
+              "event_id": "event_23c89b2eae86563eb920a104bc8d2ec7fa59424e45f1642966b4071a6fe863cd",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 27.0
+            },
+            {
+              "channel": "hand1_both_envelope_cards",
+              "end_index": 1,
+              "event_id": "event_23c89b2eae86563eb920a104bc8d2ec7fa59424e45f1642966b4071a6fe863cd",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 4.0
+            }
+          ],
+          "observation": "At the last saved20/22ms handoff geometries, only4of27right cards lie within both main/thumb envelopes while all27left cards do.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "layer_motion",
+            "subset_load",
+            "late_handoff_boundary"
+          ],
+          "statement": "Different layers separate by different amounts under the same prescribed hand movement, and inter-card forces alter how hand support reaches the outer-card subset."
+        }
+      ],
+      "id": "shuffle_layerwise_support",
+      "name": "Packet-wide proximity and load can hide departing layers",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cards",
+                "run_id": "historical_material_witness145"
+              },
+              {
+                "participant": "cards",
+                "run_id": "historical_packet_support118"
+              },
+              {
+                "participant": "cards",
+                "run_id": "late_handoff_geometry231"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Before bending or releasing a packet, inspect the least-supported layers and their actual relative motion. Use subset force transmission rather than total hand load as evidence that the whole stack is held.",
+          "purpose": "diagnose",
+          "when_insufficient": "Fixed-witness gaps are not instantaneous contact distances; the20ms force cache and40ms geometry trace are different observations and do not form a continuous force history."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "One saved geometry query from the original54-card Harness; an actual mesh query, not a grasp experiment.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No general distance threshold or material-independent pinch rule has been identified."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "surface_subset"
+          ],
+          "quantity": "Nearest distances constrained by surface orientation and layer",
+          "why_it_matters": "Prevents a lateral near miss being counted as opposing support"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "surface_subset",
+          "numeric_refs": [
+            {
+              "channel": "hand0_whole_main_card0_distance_mm",
+              "end_index": 0,
+              "event_id": "event_762164bebafdcbb0f1c246c5c76af3d83cd97f080c83761f7c2828f5d5040df5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.2822406290949099
+            },
+            {
+              "channel": "hand0_opposing_x_main_card0_distance_mm",
+              "end_index": 0,
+              "event_id": "event_762164bebafdcbb0f1c246c5c76af3d83cd97f080c83761f7c2828f5d5040df5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 3.259318368944934
+            }
+          ],
+          "observation": "Card0 has different nearest distances to whole main-hand surfaces and the opposing-x subset.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "feasibility_boundary",
+          "numeric_refs": [
+            {
+              "channel": "gap_objective_before",
+              "end_index": 0,
+              "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 4.543997893618607
+            },
+            {
+              "channel": "gap_objective_after",
+              "end_index": 0,
+              "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.8311042379808153
+            },
+            {
+              "channel": "violating_features",
+              "end_index": 0,
+              "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 13.0
+            },
+            {
+              "channel": "orientation_margin",
+              "end_index": 0,
+              "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -0.0034511212570659255
+            }
+          ],
+          "observation": "A later static candidate lowers its gap objective but violates13native-clearance features and the orientation guard. It was not physically executed.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "surface_subset",
+            "feasibility_boundary"
+          ],
+          "statement": "The same card can be close to some hand surface yet substantially farther from the subset of surfaces oriented to oppose it. A later gap-reducing static adjustment is still geometrically inadmissible."
+        }
+      ],
+      "id": "shuffle_opposing_surface_coverage",
+      "name": "The nearest hand surface may not oppose the packet",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "cards",
+                "run_id": "historical_opposing_geometry147"
+              },
+              {
+                "participant": "cards",
+                "run_id": "late_static_candidate232"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "When planning a packet pinch, check actual opposing surface coverage across the layers before using a small nearest-surface distance as readiness evidence. Retain full clearance and orientation checks after any gap-reducing pose adjustment.",
+          "purpose": "diagnose",
+          "when_insufficient": "Surface orientation and distance do not alone establish contact force, friction margin or dynamic retention."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [],
+  "updates": []
+}

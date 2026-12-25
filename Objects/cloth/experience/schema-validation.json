@@ -1,0 +1,180 @@
+{
+  "events": 12,
+  "input_sha256": "13972ee913a2df39a4e5e4e7c61f486cea71018c2a4eb792f55b5215bad617b8",
+  "numeric_checks": [
+    {
+      "computed": 2.0,
+      "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.02415825098273131,
+      "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.002208592539881791,
+      "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 1.906944091905955,
+      "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 1.7146235748655134,
+      "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 8.0,
+      "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 2.304369108352865,
+      "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 2.413097998067327,
+      "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 4.056779332935547,
+      "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 3.8593449973549108,
+      "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+      "schema_id": "cloth_demand_response_separation"
+    },
+    {
+      "computed": 0.037574704035655784,
+      "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.003576150849991279,
+      "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.20056426577669506,
+      "event_id": "event_d264e0587ff0c4d2bf69fdb65b3f881ee9fa77b169bbf31cb1949d429cb35b0f",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.0010565530913151005,
+      "event_id": "event_d264e0587ff0c4d2bf69fdb65b3f881ee9fa77b169bbf31cb1949d429cb35b0f",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.07979302888208056,
+      "event_id": "event_a410a1a9bdb90459eb27000a09a2b6d015e94cd04aad2aaac97ea4228254f51e",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.0015982361676835921,
+      "event_id": "event_a410a1a9bdb90459eb27000a09a2b6d015e94cd04aad2aaac97ea4228254f51e",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.0026740462905282874,
+      "event_id": "event_33376fac893ca7cad83987eee9ac17fe5fd1321dba53a1ae6656f3faebf4a31f",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 2.2717013357125455,
+      "event_id": "event_33376fac893ca7cad83987eee9ac17fe5fd1321dba53a1ae6656f3faebf4a31f",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": -0.19314008951187134,
+      "event_id": "event_d37bacc3d3cef6af7f0d01c4a25c9e2a867a4384191401c14f8ee4051b253734",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": -0.13204210996627808,
+      "event_id": "event_d37bacc3d3cef6af7f0d01c4a25c9e2a867a4384191401c14f8ee4051b253734",
+      "schema_id": "cloth_material_transport_test"
+    },
+    {
+      "computed": 0.019968945648387533,
+      "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+      "schema_id": "cloth_empty_closure_and_acquisition"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+      "schema_id": "cloth_empty_closure_and_acquisition"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+      "schema_id": "cloth_empty_closure_and_acquisition"
+    },
+    {
+      "computed": 0.061132550657017476,
+      "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+      "schema_id": "cloth_empty_closure_and_acquisition"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+      "schema_id": "cloth_empty_closure_and_acquisition"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+      "schema_id": "cloth_release_and_material_settling"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+      "schema_id": "cloth_release_and_material_settling"
+    },
+    {
+      "computed": 0.20005647763609885,
+      "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+      "schema_id": "cloth_release_and_material_settling"
+    },
+    {
+      "computed": 0.0010529805615078654,
+      "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+      "schema_id": "cloth_release_and_material_settling"
+    },
+    {
+      "computed": 0.693652331829071,
+      "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+      "schema_id": "cloth_release_and_material_settling"
+    }
+  ],
+  "physics_steps": 0,
+  "schemas": 4,
+  "semantic_adoption": false,
+  "status": "saved_candidate_experience"
+}

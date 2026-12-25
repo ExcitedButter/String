@@ -1,0 +1,928 @@
+{
+ "simulation": {
+  "dt": 0.02,
+  "frames": 500,
+  "gravity": [
+   0,
+   -9.81,
+   0
+  ],
+  "output_dir": "output/paper_ramen",
+  "save_bgeo": true,
+  "save_every": 1
+ },
+ "materials": {
+  "noodle": {
+   "model": "SNH",
+   "E": 32000.0,
+   "nu": 0.3,
+   "density": 100.0,
+   "snh_lambda_reparam": true
+  }
+ },
+ "bodies": [
+  {
+   "name": "noodle_00",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.5,
+    8.0,
+    -0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_01",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.5,
+    8.0,
+    -0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_02",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.5,
+    8.0,
+    0.0
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_03",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.5,
+    8.0,
+    0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_04",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.5,
+    8.0,
+    0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_05",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.25,
+    8.0,
+    -0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_06",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.25,
+    8.0,
+    -0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_07",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.25,
+    8.0,
+    0.0
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_08",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.25,
+    8.0,
+    0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_09",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.25,
+    8.0,
+    0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_10",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    8.0,
+    -0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_11",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    8.0,
+    -0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_12",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    8.0,
+    0.0
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_13",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    8.0,
+    0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_14",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    8.0,
+    0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_15",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.25,
+    8.0,
+    -0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_16",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.25,
+    8.0,
+    -0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_17",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.25,
+    8.0,
+    0.0
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_18",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.25,
+    8.0,
+    0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_19",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.25,
+    8.0,
+    0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_20",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.5,
+    8.0,
+    -0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_21",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.5,
+    8.0,
+    -0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_22",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.5,
+    8.0,
+    0.0
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_23",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.5,
+    8.0,
+    0.25
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  },
+  {
+   "name": "noodle_24",
+   "type": "tet",
+   "file": "paper_assets/noodle.mesh",
+   "material": "noodle",
+   "move_to_origin": true,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.5,
+    8.0,
+    0.5
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.1,
+   "self_collision": true
+  }
+ ],
+ "colliders": [
+  {
+   "name": "bowl",
+   "type": "tri",
+   "file": "paper_assets/bowl.obj",
+   "thickness": 0.0,
+   "friction": 0.1,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "motion": null
+  },
+  {
+   "name": "chopstick_a",
+   "type": "tri",
+   "file": "paper_assets/chopstick2.obj",
+   "thickness": 0.0,
+   "friction": 0.1,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.808138,
+    5.4775,
+    0.4
+   ],
+   "motion": {
+    "type": "keyframes",
+    "file": "paper_assets/gen/ramen_chopstick_a.npy",
+    "substeps": 1
+   }
+  },
+  {
+   "name": "chopstick_b",
+   "type": "tri",
+   "file": "paper_assets/chopstick2.obj",
+   "thickness": 0.0,
+   "friction": 0.1,
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.808138,
+    5.4775,
+    -0.4
+   ],
+   "motion": {
+    "type": "keyframes",
+    "file": "paper_assets/gen/ramen_chopstick_b.npy",
+    "substeps": 1
+   }
+  }
+ ],
+ "planes": [
+  {
+   "point": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "friction": 0.1
+  }
+ ],
+ "contact": {
+  "enable": true,
+  "d_hat": 0.001,
+  "epsilon": 0.001,
+  "K_min": 6,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 8
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "auto",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  },
+  "drop_parallel_edge_pairs": false
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12,
+   "batched": true
+  },
+  "early_accept_velocity_tol": 0.0,
+  "increment_velocity_tol": 0.0
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 0.0001,
+  "max_iters": 2000,
+  "check_interval": 8,
+  "graph": true,
+  "fused": true,
+  "fused_max_rows": 65536
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true,
+  "debug_check_penetration": false
+ }
+}

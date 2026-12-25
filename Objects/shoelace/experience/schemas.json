@@ -1,0 +1,643 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "Final saved E10 block only, separated from native/E50 migrations. Derived geometry channels; no new physics.",
+        "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+        "unknowns": [
+          "No tension/contact trace or held-out loading trial. A material change and changed initial condition prevent isolated comparison with E50."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "settling"
+          ],
+          "quantity": "The per-participant response channels and their native definitions/time windows used below",
+          "why_it_matters": "Observe free portions of the strand and its configuration after release, not only anchor or shoe motion, before deciding the final state is stable."
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "settling",
+          "numeric_refs": [
+            {
+              "channel": "lace1_end0_z_m",
+              "end_index": 395,
+              "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 0.0
+            },
+            {
+              "channel": "lace1_end1_z_m",
+              "end_index": 395,
+              "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": -0.044369321200065315
+            },
+            {
+              "channel": "lace1_centroid_z_m",
+              "end_index": 395,
+              "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": -0.02630123345773097
+            },
+            {
+              "channel": "lace1_mean_vertex_delta_m",
+              "end_index": 395,
+              "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.0026874889475033367
+            },
+            {
+              "channel": "lace1_mean_vertex_delta_m",
+              "end_index": 395,
+              "event_id": "event_79dec5338095b93c34eed31cc67872361443a6be06c5bd410320904f3c8f5c9e",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 5.442652998188428e-06
+            }
+          ],
+          "observation": "Selected material-point heights remain fixed while another sampled vertex and centroid heights descend.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "settling"
+          ],
+          "statement": "A recorded material point can remain stationary while the free strand continues falling and settling; that local stability cannot certify stability of the entire tied configuration."
+        }
+      ],
+      "id": "shoelace_anchor_free_strand_separation",
+      "name": "A stationary material point does not establish whole-strand stability",
+      "physical_context": {
+        "interaction": "Deformable strand settling after manipulation",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "lace",
+                "run_id": "cleave_E10"
+              }
+            ],
+            "meaning": "Deforming lace with a stationary recorded material point",
+            "role": "strand"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "shoe",
+                "run_id": "cleave_E10"
+              }
+            ],
+            "meaning": "Stationary shoe",
+            "role": "support"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Observe free portions of the strand and its configuration after release, not only anchor or shoe motion, before deciding the final state is stable.",
+          "purpose": "diagnose",
+          "when_insufficient": "Geometric settling does not prove knot tightness, holding capacity or no slip under a later load."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Full original adjustment diagnostics12.04–13.76s,E50 13.02–14.5s,and delivered E10 10.92–18.8s; branches and intended actions differ.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No causal conclusion about E10 versus E50."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "one_side_then_loss",
+            "retained_bilateral",
+            "delivered_release_boundary"
+          ],
+          "quantity": "Both hands patch identity and evolution, with intended release context",
+          "why_it_matters": "Separates incomplete acquisition from intentional final release"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "one_side_then_loss",
+          "numeric_refs": [
+            {
+              "channel": "1_index_patch_count",
+              "end_index": 86,
+              "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 0.0
+            },
+            {
+              "channel": "0_opposed",
+              "end_index": 86,
+              "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "1_opposed",
+              "end_index": 86,
+              "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "The failed adjustment has no right index patch at its start and no opposed patches on either hand at its end.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "retained_bilateral",
+          "numeric_refs": [
+            {
+              "channel": "0_opposed",
+              "end_index": 74,
+              "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 0.0
+            },
+            {
+              "channel": "1_opposed",
+              "end_index": 74,
+              "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 0.0
+            }
+          ],
+          "observation": "The E50 adjustment retains both opposed predicates through the supplied interval.",
+          "role": "counterexample"
+        },
+        {
+          "fact_refs": [],
+          "id": "delivered_release_boundary",
+          "numeric_refs": [
+            {
+              "channel": "0_thumb_patch_count",
+              "end_index": 394,
+              "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            },
+            {
+              "channel": "1_thumb_patch_count",
+              "end_index": 394,
+              "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.0
+            }
+          ],
+          "observation": "The delivered E10 suffix ends with both patch counts empty; opening/release context must be distinguished from an acquisition failure.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "one_side_then_loss",
+            "retained_bilateral",
+            "delivered_release_boundary"
+          ],
+          "statement": "The balanced-refresh branch begins with opposed contact on one hand but no opposed index contact on the other and later loses both; another branch retains bilateral opposed patches through its saved adjustment."
+        }
+      ],
+      "id": "shoelace_bilateral_patch_tracking",
+      "name": "A contact patch on one hand is not a bilateral held fold",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "lace",
+                "run_id": "history_main_E10_refresh_balanced_12p02_14p5_20261031"
+              },
+              {
+                "participant": "lace",
+                "run_id": "history_held_green_deepen3_E50_gpu2_13p0_14p5_20261031"
+              },
+              {
+                "participant": "lace",
+                "run_id": "history_rebound_warm_E10_20261030"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Before a two-hand draw, check each hand and the material intervals shared by opposing patches. Recheck through motion; a deeper individual pad margin is not enough.",
+          "purpose": "diagnose",
+          "when_insufficient": "The opposed predicate and patch count do not prove adequate force or no slip. E10 and E50 branches have different material/init histories, so this is not a controlled stiffness comparison."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Whole-interval tracked-section displacement reports for two original adjustments; summary observations are not synthetic time series.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No knot topology or full-task success inferred."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "large_relative_motion",
+            "smaller_relative_motion"
+          ],
+          "quantity": "Fixed material and actual wrist motion over the same interval",
+          "why_it_matters": "Rejects wrist-only progress when the lace slips"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "large_relative_motion",
+          "numeric_refs": [
+            {
+              "channel": "0_point_relative_wrist_change_mm_z",
+              "end_index": 0,
+              "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -25.89913852154821
+            },
+            {
+              "channel": "1_point_relative_wrist_change_mm_z",
+              "end_index": 0,
+              "event_id": "event_d8007def46ed76449689173da17f7d8cac195d04b8968e2008e9e9dafca760f7",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -45.08590107153715
+            }
+          ],
+          "observation": "The refresh branch accumulates centimetre-scale material-to-wrist displacement.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "smaller_relative_motion",
+          "numeric_refs": [
+            {
+              "channel": "0_point_relative_wrist_change_mm_z",
+              "end_index": 0,
+              "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.37989328515865284
+            },
+            {
+              "channel": "1_point_relative_wrist_change_mm_z",
+              "end_index": 0,
+              "event_id": "event_e42a0a007d6cc9b11a4c99e6fe5c0d79927547fef761bd24997b91bf994fb4e5",
+              "start_index": 0,
+              "statistic": "last",
+              "value": -1.2967830452206703
+            }
+          ],
+          "observation": "The other original held-adjustment branch has millimetre-scale relative displacement.",
+          "role": "counterexample"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "large_relative_motion",
+            "smaller_relative_motion"
+          ],
+          "statement": "Tracked lace sections move far relative to their wrists in one adjustment, while another held adjustment has much smaller relative material displacement."
+        }
+      ],
+      "id": "shoelace_actual_material_transport",
+      "name": "A moving wrist must be compared with fixed lace material",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "lace",
+                "run_id": "transport_main_E10_refresh_balanced_12p02_14p5_20261031"
+              },
+              {
+                "participant": "lace",
+                "run_id": "transport_held_green_deepen3_E50_gpu2_13p0_14p5_20261031"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Validate a held draw using fixed material sections in the moving-hand frame. Separate desired wrist motion from actual lace transport before attributing knot progress to the hands.",
+          "purpose": "diagnose",
+          "when_insufficient": "Endpoint aggregates can hide transient loss and recapture; branch controls/material differ and the tracked section does not represent every part of the lace."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Two original sparse read-only patch diagnostics. Not matched material experiments or real-world friction calibration.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "No friction coefficient or dissipative power is identified by these aggregates."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "loaded_motion",
+            "second_loaded_motion"
+          ],
+          "quantity": "Relative tangent velocity plus local force definitions",
+          "why_it_matters": "Distinguishes contact force from sticking and avoids false work inference"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "loaded_motion",
+          "numeric_refs": [
+            {
+              "channel": "hand0_thumb_normal_vertex_magnitude_sum_N",
+              "end_index": 3,
+              "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 2.100608578028223
+            },
+            {
+              "channel": "hand0_thumb_friction_vertex_magnitude_sum_N",
+              "end_index": 3,
+              "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 2.0085236709483154
+            },
+            {
+              "channel": "hand0_thumb_weighted_relative_tangent_speed_mm_s",
+              "end_index": 3,
+              "event_id": "event_34480fd945de2baf5a949db30020069904846060f2499f80002ddf5460b7e9cf",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 13.625893044292441
+            }
+          ],
+          "observation": "The thumb patch has force and relative tangential speed during the supplied E10 diagnostic.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "second_loaded_motion",
+          "numeric_refs": [
+            {
+              "channel": "hand0_thumb_normal_vertex_magnitude_sum_N",
+              "end_index": 3,
+              "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.17102517547865986
+            },
+            {
+              "channel": "hand0_thumb_weighted_relative_tangent_speed_mm_s",
+              "end_index": 3,
+              "event_id": "event_4a74785805dd145a3da668519bc748dae8cf13a2a84ad793e5bb21000207c21f",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 3.8433065925250856
+            }
+          ],
+          "observation": "The E5 diagnostic retains the same distinction under another configuration.",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "loaded_motion",
+            "second_loaded_motion"
+          ],
+          "statement": "The archived patches have nonzero normal and friction-force aggregates together with nonzero relative tangential speed."
+        }
+      ],
+      "id": "shoelace_contact_force_with_sliding",
+      "name": "Friction force can coexist with tangential material motion",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "lace",
+                "run_id": "friction_E10_pad_pose_tracking_local_20261101"
+              },
+              {
+                "participant": "lace",
+                "run_id": "friction_E5_early_preload_hold_20261102"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "When checking retention, read relative material velocity with the patch forces; nonzero friction is not a sticking certificate and body-summed force cannot identify local dissipation.",
+          "purpose": "diagnose",
+          "when_insufficient": "Sparse samples do not separate all microslip mechanisms. Body force dotted with mean velocity is explicitly not per-contact work."
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Original E5 NH axial-EA1.5 settled-free-hold branch34.0–38.0s. This later experiment is not silently substituted into the older delivered E10 animation.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "Observed response also includes friction/contact/integration; textile viscosity remains unidentified."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "clearance",
+            "unequal_settling"
+          ],
+          "quantity": "Hand clearance, both-strand native velocity and energy over the same released interval",
+          "why_it_matters": "Separates removal of support from actual free material response"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "clearance",
+          "numeric_refs": [
+            {
+              "channel": "hand0_minimum_clearance_mm",
+              "end_index": 0,
+              "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 54.01974554232269
+            },
+            {
+              "channel": "hand1_minimum_clearance_mm",
+              "end_index": 0,
+              "event_id": "event_010c24fd11af04e364f13c50dbeebf361a000ead2c0afa4ef02ed1e4ea288ff6",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 66.25256176371506
+            }
+          ],
+          "observation": "The declared4s saved interval has positive separation lower bounds from both hands.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "unequal_settling",
+          "numeric_refs": [
+            {
+              "channel": "A_rms_speed_median_mm_s",
+              "end_index": 7,
+              "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0.23678593667698555
+            },
+            {
+              "channel": "B_rms_speed_median_mm_s",
+              "end_index": 7,
+              "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 4.269391908569265
+            },
+            {
+              "channel": "B_rms_speed_median_mm_s",
+              "end_index": 7,
+              "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 1.0707490599650074
+            },
+            {
+              "channel": "B_elastic_end_mJ",
+              "end_index": 7,
+              "event_id": "event_e8288497c900f41693fbd4198015ab77b501b14529cd062875a12445c214d591",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.1417697834781448
+            }
+          ],
+          "observation": "The second strand remains more active across these half-second windows despite both hands being clear.",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "clearance",
+            "unequal_settling"
+          ],
+          "statement": "A release interval has positive saved-frame hand separation while the two strands retain different motion levels and elastic-energy responses."
+        }
+      ],
+      "id": "shoelace_release_clearance_and_settling",
+      "name": "Hands-off clearance and strand settling answer different questions",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "lace",
+                "run_id": "release_E5_NH_axial_EA15_settled_free_hold_20261102"
+              },
+              {
+                "participant": "laceA",
+                "run_id": "settling_E5_NH_axial_EA15_settled_free_hold_20261102"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Verify actual hand clearance before evaluating free settling, then inspect both strands over a declared interval. Do not use empty contact pairs, a quiet strand or empirical decay as a knot or calibrated-damping certificate.",
+          "purpose": "diagnose",
+          "when_insufficient": "AABB separation certifies saved meshes only; windowed native velocities do not certify continuous-time clearance or central knot topology."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [
+    {
+      "event_id": "event_5001ebafcb60b895d7a88e92a85586e60c10c9d8f0d6ff1d4ffcf31914d3ef4e",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_dfc20347b2f0323f271578fa8704304b0d241cff77ce9bbf452abfc3bce9c6c2",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_27d4cd4517f19bb78387aafc1fd116107dd0e763c118c4e4386b45afdb6975ae",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_5edc29cf1200bb97b9e84591a52536dfec544b04db4e54eea05d01fd5f4fb465",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_3ef1286ddae27ffa9e5c9aecfc92dc535b71d16ce7cdf2af31a831920399f83e",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_9e76f8fb4511513f8ebe314f82e3029073bd3f12fd559461b8aa127c693ba658",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    }
+  ],
+  "updates": []
+}

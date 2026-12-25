@@ -1,0 +1,86 @@
+{
+  "scope": "Standalone source-only rendering snapshot for manual reuse; no harness integration",
+  "renderers": [
+    {
+      "case": "rope",
+      "look": "Lab",
+      "source_sha256": "725ea4bcb713fdfc1e5217873688a0da16a6b77d6ab8e2f4ad891654916dd486",
+      "source_file": "source/maui/lab_six_refine_20261114/rope/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_six_refine_20261114/rope/sources/render.py"
+    },
+    {
+      "case": "cloth",
+      "look": "Lab",
+      "source_sha256": "00f994b9b5b5f2bcf0bcf3c0b906b4971b6e5b23b5bd9f7556574d67dbae8d09",
+      "source_file": "source/maui/lab_logo_refine_20261115/cloth/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_logo_refine_20261115/cloth/sources/render.py"
+    },
+    {
+      "case": "shuffle",
+      "look": "Lab",
+      "source_sha256": "a2e91ef0cf5e39b727f0d65efd559b2a4afdd9095de125405bc01a1ad1f28817",
+      "source_file": "source/maui/lab_six_refine_20261114/shuffle/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_six_refine_20261114/shuffle/sources/render.py"
+    },
+    {
+      "case": "bread",
+      "look": "Lab",
+      "source_sha256": "f67dca690d1dfe8439bc8c59e731d0ec585d9ffad836c716b0f6cb301df16a64",
+      "source_file": "source/maui/lab_seven_20261115/bread_lab/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_seven_20261115/bread_lab/sources/render.py"
+    },
+    {
+      "case": "pipette",
+      "look": "Lab",
+      "source_sha256": "f5a3088219602361a4d810e5c3c45e439fab0722cc296bb0dccf0789c3ac40e6",
+      "source_file": "source/maui/pipette_cleanup_20261115/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/pipette_cleanup_20261115/render.py"
+    },
+    {
+      "case": "shoelace",
+      "look": "Lab",
+      "source_sha256": "5146ceaafcb0954fef82f37f611bfce73284667364d0828b938fa63bdaece7ff",
+      "source_file": "source/maui/lab_seven_20261115/shoelace_lab/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_seven_20261115/shoelace_lab/sources/render.py"
+    },
+    {
+      "case": "box",
+      "look": "Lab",
+      "source_sha256": "2755a00f57d20ee670041efd50bde3e0f3fd2b8c3f7b951b904e78f1a29dbfce",
+      "source_file": "source/maui/box_reference_correction_20261115/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/box_reference_correction_20261115/render.py"
+    },
+    {
+      "case": "box",
+      "look": "Pretty",
+      "source_sha256": "5a9cd48bc74505a82d1e212951196496fa01ffdac91e2df6b06f8a7a4adfc72c",
+      "source_file": "source/maui/lab_seven_20261115/box_pretty/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_seven_20261115/box_pretty/sources/render.py",
+      "studio_and_camera_module": "source/maui/lab_seven_20261115/box_pretty/sources/matched_camera.py"
+    },
+    {
+      "case": "bread",
+      "look": "Pretty",
+      "source_sha256": "f67dca690d1dfe8439bc8c59e731d0ec585d9ffad836c716b0f6cb301df16a64",
+      "source_file": "source/maui/lab_seven_20261115/bread_pretty/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_seven_20261115/bread_pretty/sources/render.py",
+      "studio_and_camera_module": "source/maui/lab_seven_20261115/bread_pretty/sources/matched_camera.py"
+    },
+    {
+      "case": "shoelace",
+      "look": "Pretty",
+      "source_sha256": "aa19d959e2e70a00c37802efcaa33eaeb9be30ed5c5bff1c9768710e2f3a8cc5",
+      "source_file": "source/maui/lab_seven_20261115/shoelace_pretty/sources/render.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/lab_seven_20261115/shoelace_pretty/sources/render.py",
+      "studio_and_camera_module": "source/maui/lab_seven_20261115/shoelace_pretty/sources/matched_camera.py"
+    },
+    {
+      "case": "paper_plane",
+      "look": "Pretty",
+      "source_sha256": "15c98907ffc495f0d11f326338ccf2d79532dff6b4ce94f39cea9dd4a9825865",
+      "source_file": "source/maui/air_neutral_hold_20261115/render_gpu.py",
+      "actual_maui_entry": "/data/hymanzzs/codex/air_neutral_hold_20261115/render_gpu.py",
+      "controller": "source/maui/air_neutral_hold_20261115/finish.py"
+    }
+  ]
+}

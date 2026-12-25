@@ -1,0 +1,1568 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "schemas": [
+    {
+      "boundaries": {
+        "observed_scope": "同一Rope的四个保持分支，分别覆盖各Event的完整所给窗口；初始状态和接触布局不同，控制器也并非全部相同，没有独立物体重复。",
+        "transfer_hypothesis": "其他柔性物体承托任务也可能需要用保持段检验实际稳定性；尚未验证跨物体或硬件迁移。",
+        "unknowns": [
+          "失稳来自接触几何、物体内部状态还是伺服响应的贡献尚未分离。",
+          "稳定分支在更长保持时间或后续扰动下的表现未知。"
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "hold_unstable",
+            "hold_stable",
+            "hold_under75",
+            "hold_oblique"
+          ],
+          "quantity": "保持计划、实际运动及初始检查点身份",
+          "why_it_matters": "区分保持目标与实际静止，并判断分支差异是否可归因于某项调整。"
+        },
+        {
+          "evidence_ids": [
+            "hold_unstable",
+            "hold_stable",
+            "hold_under75"
+          ],
+          "quantity": "按材料区域的接触数、载荷及绳体运动的持续时间序列",
+          "why_it_matters": "检验交接前承托是否持续；速度指相邻几何保存点的最大材料节点位移除以时间间隔，使用几何/力时钟，不是瞬时速度，单个初始载荷不足以判断稳定。"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream10_no_motion_control_r6"
+          ],
+          "id": "hold_unstable",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__on__rope_geom_051__count",
+              "end_index": 74,
+              "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+              "start_index": 74,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "left_robot__count",
+              "end_index": 91,
+              "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 5
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 81,
+              "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+              "start_index": 81,
+              "statistic": "first",
+              "value": 1.9934667891562856
+            }
+          ],
+          "observation": "参考抬升后的保持分支中，左手对材料区域051的接触在样本74归零，窗口末左手仍有其他接触；绳体有限差分速度出现较大峰值。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream10_centered_hold_r6",
+            "RUN_restart_robot_upstream10_thumb_recenter_r6",
+            "RUN_restart_robot_upstream10_centered_thumb_lift_r6"
+          ],
+          "id": "hold_stable",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 91,
+              "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 10
+            },
+            {
+              "channel": "left_robot__force_z_N",
+              "end_index": 91,
+              "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": -0.03712102325576083
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 1,
+              "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+              "start_index": 1,
+              "statistic": "first",
+              "value": 0.02694956577774793
+            }
+          ],
+          "observation": "重新居中并抬升后的保持分支，左手接触数全窗至少10，垂直力首末差较小，绳体速度峰值较低；此分支与失稳分支的起始检查点不同，不能隔离重新居中的效果。",
+          "role": "boundary"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_under75_after16_hold_oct7_r6"
+          ],
+          "id": "hold_under75",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__normal_N",
+              "end_index": 67,
+              "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 15.46592790470558
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 10,
+              "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+              "start_index": 10,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 36,
+              "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+              "start_index": 36,
+              "statistic": "first",
+              "value": 2
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 67,
+              "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0
+            }
+          ],
+          "observation": "另一个保持分支中，右手初始法向载荷较大，但样本10接触归零，随后存在短暂再接触，窗口末再次为零。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_oblique_matched_hold_r6"
+          ],
+          "id": "hold_oblique",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 55,
+              "event_id": "event_6f249f3bac702b79ea47e14a3d3471b20ef6fd506902ce3764cba7e9de080d9a",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 55,
+              "event_id": "event_6f249f3bac702b79ea47e14a3d3471b20ef6fd506902ce3764cba7e9de080d9a",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 2
+            }
+          ],
+          "observation": "斜向状态的保持分支中，右手接触数全窗保持2，说明保持期间失去接触并非所有已观察状态的必然结果。",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "hold_unstable",
+            "hold_stable",
+            "hold_under75",
+            "hold_oblique"
+          ],
+          "statement": "保持控制目标期间，已有承托接触仍可能衰减或消失，并伴随绳体明显运动；另一些初始接触状态在保持窗口内维持接触且运动较小。因此，保持指令本身不能作为承托稳定的判据。"
+        }
+      ],
+      "id": "schema_hold_requires_state_validation",
+      "name": "保持指令不能替代承托稳定性验证",
+      "physical_context": {
+        "interaction": "机械手承托绳体并保持控制目标，绳体同时可能接触桌面。",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream10_no_motion_control_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream10_centered_hold_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_under75_after16_hold_oct7_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_oblique_matched_hold_r6"
+              }
+            ],
+            "meaning": "承担绳体接触约束的机械手。",
+            "role": "承托手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream10_no_motion_control_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream10_centered_hold_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_under75_after16_hold_oct7_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_oblique_matched_hold_r6"
+              }
+            ],
+            "meaning": "受到承托和环境接触约束的绳体。",
+            "role": "柔性物体"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "在开始交接或继续送绳前，增加保持观察段，以材料区域接触是否持续及绳体运动是否收敛决定是否继续，而不是仅检查控制目标保持不变。",
+          "purpose": "observe",
+          "when_insufficient": "短窗口只能排查已出现的失稳；不能证明长期稳定，也不能由这些分支差异确定某个手指调整的独立效果。"
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "同一Rope的第二次斜向推进0—55和少旋转送绳0—127样本；只验证聚合接触与材料区域接触可以给出不同结论。",
+        "transfer_hypothesis": "对需要保持指定绳段的操作，按材料身份核验可能比总接触判据更可靠；跨物体应用未验证。",
+        "unknowns": [
+          "接触重分配的具体几何过程和摩擦机制未知。",
+          "第二次斜向运行的关节限位超出是否影响重接触过程未知。"
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "identity_recontact",
+            "identity_redistribution"
+          ],
+          "quantity": "任务目标材料区域、逐区域接触与手部位身份",
+          "why_it_matters": "判断重新接触的是原抓持绳段还是其他绳段；不能由总接触数替代。"
+        },
+        {
+          "evidence_ids": [
+            "identity_recontact",
+            "identity_redistribution"
+          ],
+          "quantity": "完整接触覆盖、材料点与手的相对几何",
+          "why_it_matters": "完整覆盖支持区域零接触判断；相对几何用于进一步区分抓持、偶然碰触和滑移，载荷加权世界质心不能替代。"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "RUN_restart_robot_oblique_second_prefix6_r6"
+          ],
+          "id": "identity_recontact",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 24,
+              "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+              "start_index": 24,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 34,
+              "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+              "start_index": 34,
+              "statistic": "first",
+              "value": 8
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 55,
+              "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 3
+            },
+            {
+              "channel": "right_robot__on__rope_geom_001__count",
+              "end_index": 55,
+              "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__on__rope_geom_044__count",
+              "end_index": 55,
+              "event_id": "event_766859f991c019ce989a8605881bd38e43cb424adb3655ff929bbf1c8a30f5d1",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 1
+            }
+          ],
+          "observation": "第二次斜向推进中，右手总接触在样本24归零、34恢复为8；末样本总接触为3，但原区域001接触为0，新区域044接触为1。该运行存在关节限位超出，限制其动作效果解释。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_under75_minrotation_feed_oct7_r6"
+          ],
+          "id": "identity_redistribution",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 127,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 10
+            },
+            {
+              "channel": "left_robot__normal_N",
+              "end_index": 127,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 31.305223867970334
+            },
+            {
+              "channel": "left_robot__on__rope_geom_012__count",
+              "end_index": 127,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0
+            },
+            {
+              "channel": "left_robot__on__rope_geom_011__count",
+              "end_index": 127,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 2
+            }
+          ],
+          "observation": "少旋转送绳分支中，左手总接触全窗至少10，末端总法向载荷仍较大，但区域012末端接触归零，区域011末端有2个接触。此处不把材料区域更替解释为已测得的表面滑移。",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "identity_recontact",
+            "identity_redistribution"
+          ],
+          "statement": "手的总接触数或总载荷持续存在、甚至在中断后恢复时，原先接触的材料区域仍可能已经失去接触；恢复的是其他绳段接触，不能据此宣告原抓持恢复。"
+        }
+      ],
+      "id": "schema_contact_identity",
+      "name": "总接触恢复不等于原材料区域恢复夹持",
+      "physical_context": {
+        "interaction": "双机械手操作绳体时，手与不同材料区域的接触发生重分配。",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_oblique_second_prefix6_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+              }
+            ],
+            "meaning": "与绳体接触并施加约束的机械手。",
+            "role": "操作手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_oblique_second_prefix6_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+              }
+            ],
+            "meaning": "具有可区分材料区域的绳体。",
+            "role": "柔性物体"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "当任务要求保持或重新取得指定材料区域时，先核对该区域与承载手部位，再判断抓持是否保留；总接触恢复仅触发进一步核验。若任务允许材料穿过手或有意换抓，区域更替不自动算失败。",
+          "purpose": "diagnose",
+          "when_insufficient": "材料区域接触不能单独证明防滑夹持、穿环成功或结拓扑；这些判断还需要相对几何与任务指标。"
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "同一Rope的预加载下降及最终左手释放窗口；两者接触布局和初始状态不同，不用于比较释放动作的独立效果。 新增同一检查点的原平移1.8s与重布置后平移/保持4.4s对照；控制器身份相同，均无记录的禁止碰撞或关节超限。",
+        "transfer_hypothesis": "有方向性支撑需求的多接触操作中，可使用相同诊断区分挤压与垂直承托；迁移效果未验证。",
+        "unknowns": [
+          "未给出足以解释力方向变化的完整接触向量与相对几何。",
+          "重布置同时改变手指几何、实际载荷与等待时间；缺少等时等待对照和载荷匹配对照。"
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "support_lower",
+            "support_release"
+          ],
+          "quantity": "同一坐标系下施加在物体上的有符号垂直力",
+          "why_it_matters": "判断向上或向下作用，受力对象须统一为物体，世界竖直向上为正，避免把作用于机器人的反力直接混用。"
+        },
+        {
+          "evidence_ids": [
+            "support_release"
+          ],
+          "quantity": "其他支撑体受力及物体运动",
+          "why_it_matters": "决定是否可以撤去某个支撑；单只手的载荷不能确定整体承托状态。"
+        },
+        {
+          "evidence_ids": [
+            "layout_original",
+            "layout_reseated"
+          ],
+          "quantity": "目标材料区域的接触身份、法向载荷和有符号垂直力，以及准备段和移动段时序",
+          "why_it_matters": "区分目标绳段仍被承托与其他绳段仍有接触，并检验重新布置后的运动保持。"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "RUN_restart_robot_preloaded_axis_lower_r6"
+          ],
+          "id": "support_lower",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 79,
+              "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 8
+            },
+            {
+              "channel": "left_robot__normal_N",
+              "end_index": 79,
+              "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 20.291094058575567
+            },
+            {
+              "channel": "left_robot__force_z_N",
+              "end_index": 79,
+              "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0.06853836445942951
+            },
+            {
+              "channel": "left_robot__force_z_N",
+              "end_index": 79,
+              "event_id": "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8",
+              "start_index": 0,
+              "statistic": "min",
+              "value": -0.2840382254872271
+            }
+          ],
+          "observation": "下降分支末样本，左手仍有8个接触及20.291094058575567 N法向载荷，但向上垂直力仅0.06853836445942951 N；全窗垂直力最小值为负。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_final_left_release_oct8_r6"
+          ],
+          "id": "support_release",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__normal_N",
+              "end_index": 55,
+              "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 8.241411233504873
+            },
+            {
+              "channel": "left_robot__force_z_N",
+              "end_index": 55,
+              "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+              "start_index": 0,
+              "statistic": "first",
+              "value": -2.3910789707840348
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 55,
+              "event_id": "event_b34f13ca1834998cac8e2c4105563a6119438871f9ff6223f18de3c4f7b24898",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 12.788952268946492
+            }
+          ],
+          "observation": "最终左手释放窗口开始时，左手法向载荷为正，却对绳体施加向下垂直力，桌面施加向上垂直力。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_half_loop_slack4_oct7_r6"
+          ],
+          "id": "layout_original",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__on__rope_geom_051__count",
+              "end_index": 29,
+              "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+              "start_index": 29,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "left_robot__on__rope_geom_052__count",
+              "end_index": 29,
+              "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+              "start_index": 29,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "left_robot__count",
+              "end_index": 71,
+              "event_id": "event_987c8ea1face74c47bad84c2e206d8ea9ab39dacef202bcb19a0bdc91d0080a0",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            }
+          ],
+          "observation": "同起点原4cm平移中，材料51/52在样本29同时失触，左手整体仍有接触。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_half_support_challenge_oct7_r6",
+            "PLAN_restart_half_left_support_cone_oct7_r6",
+            "PLAN_restart_half_support_reseat_challenge_oct7_r6"
+          ],
+          "id": "layout_reseated",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__on__rope_geom_051__count",
+              "end_index": 175,
+              "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 4
+            },
+            {
+              "channel": "left_robot__on__rope_geom_052__count",
+              "end_index": 175,
+              "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 3
+            },
+            {
+              "channel": "left_robot__on__rope_geom_052__force_z_N",
+              "end_index": 175,
+              "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 0.12504094223152817
+            },
+            {
+              "channel": "left_robot__on__rope_geom_052__normal_N",
+              "end_index": 175,
+              "event_id": "event_62110d7507d12d54d09f46802f93a97fd40af5531577ba85c08d50382aceab03",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 6.187115570132002
+            }
+          ],
+          "observation": "先重布置下方手指，再执行原平移并保持；材料51/52全窗接触持续，52所受垂直分力全窗向上。准备时间及法向载荷也改变，不能隔离方向的单独作用。",
+          "role": "support"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "support_lower",
+            "support_release",
+            "layout_original",
+            "layout_reseated"
+          ],
+          "statement": "挤压力大不等于有效向上承托；在已有承托随运动丢失的一个对照中，先调整下方接触布局的组合方案保留了原运动中的目标绳段接触。布局、载荷与准备时间的贡献尚未分离。"
+        }
+      ],
+      "id": "schema_vertical_support",
+      "name": "承托要看方向与接触布局，不只看挤压力",
+      "physical_context": {
+        "interaction": "机械手与绳体接触并施加方向不同的接触力。",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_preloaded_axis_lower_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_final_left_release_oct8_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_half_loop_slack4_oct7_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_half_support_challenge_oct7_r6"
+              }
+            ],
+            "meaning": "对绳体施加接触力的机械手。",
+            "role": "接触手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_preloaded_axis_lower_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_final_left_release_oct8_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_half_loop_slack4_oct7_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_half_support_challenge_oct7_r6"
+              }
+            ],
+            "meaning": "接受接触力的绳体。",
+            "role": "柔性物体"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "需要判断某只手能否承担垂直支撑时，使用施加在绳体上的有符号垂直力，并结合其他手、桌面及绳体运动，避免因挤压载荷较大而提前撤去其他支撑。",
+          "purpose": "diagnose",
+          "when_insufficient": "单个垂直分量不足以判断完整力平衡、防滑能力或可承受的后续扰动。"
+        },
+        {
+          "guidance": "若目标材料区域在小幅搬运中失持，可考虑先重布置承托接触再重复原运动，同时检查各区域的有符号支撑分力与接触持续性。",
+          "purpose": "consider_adjustment",
+          "when_insufficient": "不能只凭“更朝上”选姿态；本例同时改变预紧与准备时长，未确定通用接触角或力阈值。"
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "同一Rope的两组检查点内分支比较：under75原推进与少旋转方案、斜向原推进与预加载方案。引用各自完整保存窗口，未计算未提供的共同子窗口统计；不同计划、时长及环境响应仍构成混杂。 新增同起点尾端重分配的静止、5cm轴向目标、5cm横移、转腕横移及15cm轴向目标。这里只支持各自保存窗的方案对比。",
+        "transfer_hypothesis": "相近双手送绳状态可把姿态变化方式和建立接触的顺序作为候选方案变量；优势及任务进展需重新验证。",
+        "unknowns": [
+          "实际手姿态和旋转变化量未提供，不能由计划名称恢复。",
+          "保持接触的分支是否完成要求的穿环进展未知。",
+          "预加载分支的后续推进不能当作重复验证：其初始状态改变，且存在关节限位超出，见 schema_contact_identity 的 identity_recontact。",
+          "实际末端轨迹对局部绳切线的夹角及行程失持阈值未计算；横移原支另有右手关节超限，修正支改变了不止一个控制。"
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "feed_actual",
+            "feed_translation",
+            "feed_oblique_actual",
+            "feed_oblique_preload"
+          ],
+          "quantity": "检查点身份、实际姿态轨迹和动作时长",
+          "why_it_matters": "用于比较方案并区分整体方案效果与旋转、速度或预加载的单因素效果。"
+        },
+        {
+          "evidence_ids": [
+            "feed_actual",
+            "feed_translation",
+            "feed_oblique_actual",
+            "feed_oblique_preload"
+          ],
+          "quantity": "逐材料接触、绳体运动及穿环几何进展",
+          "why_it_matters": "同时判断接触保持和任务是否推进；接触质心及端点世界位置不能替代手相对位姿或有限端帽通行间隙。"
+        },
+        {
+          "evidence_ids": [
+            "direction_upstream_axial5_r6",
+            "direction_upstream_lateral5_r6",
+            "direction_upstream_lateral_turn5_r6",
+            "direction_upstream15_pull_r6"
+          ],
+          "quantity": "完整初态、指令方向与行程、实际材料轨迹、关节有效范围",
+          "why_it_matters": "区分方向试探的局部证据、较长行程边界与控制器无效状态。"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "RUN_restart_robot_under75_actual_feed16_oct7_r6"
+          ],
+          "id": "feed_actual",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 62,
+              "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+              "start_index": 62,
+              "statistic": "first",
+              "value": 5
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 63,
+              "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+              "start_index": 63,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 66,
+              "event_id": "event_b138fc1663a5ee341a58cdadb03991d3b33312c124258b95bdf657b87267cbc0",
+              "start_index": 66,
+              "statistic": "first",
+              "value": 1.0633911110864083
+            }
+          ],
+          "observation": "under75原推进分支中，右手样本62仍有5个接触，样本63归零，绳体速度在样本66出现峰值；仅记录样本顺序，不推断失去接触造成速度峰值。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_under75_actual_feed16_oct7_r6",
+            "RUN_restart_robot_under75_minrotation_feed_oct7_r6"
+          ],
+          "id": "feed_translation",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 127,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 6
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 57,
+              "event_id": "event_c02824277e946b0d4f9e04f46c3cadf48b9bd91c536e7894974855fb05dc15d7",
+              "start_index": 57,
+              "statistic": "first",
+              "value": 0.11689462054882632
+            }
+          ],
+          "observation": "同检查点的少旋转方案在更长窗口内右手接触数至少6，绳体有效速度样本峰值较低；时长和计划均改变，不能隔离旋转因素。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_oblique_actual_prefix6_r6",
+            "RUN_restart_robot_oblique_matched_hold_r6"
+          ],
+          "id": "feed_oblique_actual",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 15,
+              "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+              "start_index": 15,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 16,
+              "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+              "start_index": 16,
+              "statistic": "first",
+              "value": 1
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 55,
+              "event_id": "event_85725d60ed0e62282e6e30f6502699c68a3f81dba123c72b5259cc72c4a450be",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0
+            }
+          ],
+          "observation": "斜向原推进分支右手出现接触中断和再接触，末样本接触为零；匹配保持分支未出现同样中断，见 schema_hold_requires_state_validation 的 hold_oblique。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_oblique_actual_prefix6_r6",
+            "RUN_restart_robot_oblique_preload2_feed_r6"
+          ],
+          "id": "feed_oblique_preload",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 75,
+              "event_id": "event_7bd3c7a29ed835115690cb9240622518a1e04d4e8524b9563e0014babc327d11",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            },
+            {
+              "channel": "right_robot__normal_N",
+              "end_index": 75,
+              "event_id": "event_7bd3c7a29ed835115690cb9240622518a1e04d4e8524b9563e0014babc327d11",
+              "start_index": 0,
+              "statistic": "delta",
+              "value": 8.157956575987146
+            }
+          ],
+          "observation": "同检查点的预加载送绳方案右手接触数全窗至少2，末端法向载荷增大；其计划和窗口长度不同，尚不能认定预加载是差异的唯一原因。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream_hold_control_r6"
+          ],
+          "id": "direction_upstream_hold_control_r6",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 63,
+              "event_id": "event_f70c654ee52313f9f40bae5b4b3e406dbab465fc0eb9a4b76c1d52000c7b4445",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 8
+            }
+          ],
+          "observation": "同起点静止1.6s，左手接触全窗保持。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream_axial5_r6"
+          ],
+          "id": "direction_upstream_axial5_r6",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 63,
+              "event_id": "event_789c3e0670b2d29122422f4cdc4bf7ee8dc998729e2a10e94847b42dcd9c9dfe",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 6
+            }
+          ],
+          "observation": "名义5cm轴向目标与横移使用相同起点和时长；本支左右手接触全窗保持。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream_lateral5_r6"
+          ],
+          "id": "direction_upstream_lateral5_r6",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 33,
+              "event_id": "event_7237903a6128608f2754605b1346064fec525ae740f56212dd7982b627359dfd",
+              "start_index": 33,
+              "statistic": "first",
+              "value": 0
+            }
+          ],
+          "observation": "名义5cm世界-X横移在样本33左手失触；右手存在0.001864rad关节超限，限制单因素解释。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream_lateral_turn5_r6"
+          ],
+          "id": "direction_upstream_lateral_turn5_r6",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 53,
+              "event_id": "event_ee2465a8e3d6296bf5000074f2adb57b1472d0986b883699b66cdf3bb3d5f40b",
+              "start_index": 53,
+              "statistic": "first",
+              "value": 0
+            }
+          ],
+          "observation": "增加转腕、右手限位裕度并改变时长后，横移仍在样本53失去左手接触；本支无记录的关节超限。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_upstream15_pull_r6"
+          ],
+          "id": "direction_upstream15_pull_r6",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 116,
+              "event_id": "event_40312027b2e27acd096f229262c805320fac3acd94d994f3476406768ae41c56",
+              "start_index": 116,
+              "statistic": "first",
+              "value": 0
+            }
+          ],
+          "observation": "名义15cm轴向目标在样本116失去左手接触；比小幅方案更长，时序和右手限位控制也不同，不能据此拟合安全距离。",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "feed_actual",
+            "feed_translation",
+            "feed_oblique_actual",
+            "feed_oblique_preload",
+            "direction_upstream_hold_control_r6",
+            "direction_upstream_axial5_r6",
+            "direction_upstream_lateral5_r6",
+            "direction_upstream_lateral_turn5_r6",
+            "direction_upstream15_pull_r6"
+          ],
+          "statement": "同一初态的不同搬运或送绳方案可得到接触中断与保持两种结果；小幅方案保留接触，也不能推出沿同方向走得更远仍会保留。应比较完整动作方案，不把一次通过的方向、角度或行程当成通用处方。"
+        }
+      ],
+      "id": "schema_feed_strategy_boundary",
+      "name": "搬运方向和行程须在当前接触状态下验证",
+      "physical_context": {
+        "interaction": "双手接触柔性绳体，移动其中一端或一段，同时要求保留关键抓持。",
+        "physical_conditions": [
+          "动作要求指定材料区域在搬运或送绳中保持接触。"
+        ],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_under75_actual_feed16_oct7_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_oblique_actual_prefix6_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_oblique_preload2_feed_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream_hold_control_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream_axial5_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream_lateral5_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream_lateral_turn5_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_upstream15_pull_r6"
+              }
+            ],
+            "meaning": "移动被接触材料区域的机械手。",
+            "role": "搬运手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_under75_actual_feed16_oct7_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_under75_minrotation_feed_oct7_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_oblique_actual_prefix6_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_oblique_preload2_feed_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream_hold_control_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream_axial5_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream_lateral5_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream_lateral_turn5_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_upstream15_pull_r6"
+              }
+            ],
+            "meaning": "接受送绳操作的绳体。",
+            "role": "柔性物体"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "遇到搬运失持，优先从同一状态对比方向、姿态变化方式或准备接触的方案；找到可行小段后，再检查增加行程及后续保持，不直接放大原动作。",
+          "purpose": "consider_adjustment",
+          "when_insufficient": "现有对照有时长、姿态、手指限位控制等混杂；计划称“轴向”不等于实测全程沿局部切线，不能给出通用方向或最大行程。"
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "同一Rope、同一起点的三种3s下降方案，及碰撞修正支之后的已保存解钩、右手退出、左手释放和最终退出链。没有把失败分支末态接到成功分支。",
+        "transfer_hypothesis": "允许借助环境承托的柔性物体放置任务，可优先试验“建立环境支撑—逐步撤手”；跨物体有效性未验证。",
+        "unknowns": [
+          "较深下降与手臂姿态轨迹共同改变，未隔离深度的作用，也没有通用的55mm要求。",
+          "桌面和双手受力不是整套物体平衡方程；惯性、内力及接触力矩未在此闭合。",
+          "释放后的目标形状与承载能力需要任务专门指标，不能只由接触归零决定。",
+          "没有同状态下提前撤手的对照，无法证明该顺序是完成支撑交接的必要条件。"
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "shallow_placement",
+            "clear_placement",
+            "withdrawal",
+            "final_free"
+          ],
+          "quantity": "各手和环境作用于物体的有符号支撑分力、持续接触及实际物体状态",
+          "why_it_matters": "判断载荷是否转移并确认退出后状态，而不是把接触存在或挤压力当作承托完成。"
+        },
+        {
+          "evidence_ids": [
+            "deeper_placement_collision",
+            "clear_placement",
+            "withdrawal"
+          ],
+          "quantity": "逐步碰撞/关节边界以及真实检查点连接",
+          "why_it_matters": "区分抓持改善与动作可行，并确保后续退出确实来自被选择的放置分支。"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [
+            "RUN_restart_robot_intermediate_pitch_descent_oct8_r6"
+          ],
+          "id": "shallow_placement",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 81,
+              "event_id": "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5",
+              "start_index": 81,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "table__count",
+              "end_index": 119,
+              "event_id": "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 3
+            }
+          ],
+          "observation": "较浅左手下降/跟随俯仰方案在样本81左手失触；此时并非完全没有桌面接触。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_intermediate_table_descent_oct8_r6"
+          ],
+          "id": "deeper_placement_collision",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 119,
+              "event_id": "event_d589ce939e062bcf52ea19156cb05a0f7a1e70b7c148322fa9c90765cc0467ca",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 119,
+              "event_id": "event_d589ce939e062bcf52ea19156cb05a0f7a1e70b7c148322fa9c90765cc0467ca",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 10.853637449821978
+            }
+          ],
+          "observation": "更深的配合下降保持双手接触、桌面末值向上力约10.85N，但小指擦桌73个积分步，不能称全约束成功。",
+          "role": "boundary"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_balanced_pinky_descent_oct8_r6",
+            "PLAN_restart_balanced_pinky_descent_oct8_r6"
+          ],
+          "id": "clear_placement",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 119,
+              "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 119,
+              "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 5.296810991372054
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 119,
+              "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 10.851496679527813
+            },
+            {
+              "channel": "right_robot__force_z_N",
+              "end_index": 119,
+              "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+              "start_index": 0,
+              "statistic": "first",
+              "value": 4.234146940283234
+            },
+            {
+              "channel": "right_robot__force_z_N",
+              "end_index": 119,
+              "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 1.1313938984071616
+            }
+          ],
+          "observation": "仅针对非抓握小指作控制修正后，双手接触持续且禁止碰撞计数为0；桌面向上力增大、右手垂直承托减小。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_lowered_right_withdraw_oct8_r6",
+            "RUN_restart_robot_lowered_right_unhook_oct8_r6"
+          ],
+          "id": "withdrawal",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__count",
+              "end_index": 40,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 40,
+              "statistic": "first",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 105,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 40,
+              "statistic": "max",
+              "value": 2
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 105,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 66,
+              "statistic": "max",
+              "value": 0
+            },
+            {
+              "channel": "left_robot__count",
+              "end_index": 105,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 2
+            },
+            {
+              "channel": "left_robot__force_z_N",
+              "end_index": 105,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 0,
+              "statistic": "max",
+              "value": -1.58210838937705
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 105,
+              "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 9.07782016297287
+            }
+          ],
+          "observation": "经后续解钩段再退出，右手在样本40首次零接触，之后于样本56–57及65短暂重接触；样本66–105均为零接触。左手仍接触但垂直作用向下，桌面向上力持续。",
+          "role": "support"
+        },
+        {
+          "fact_refs": [
+            "RUN_restart_robot_intermediate_final_retreat_oct8_r6"
+          ],
+          "id": "final_free",
+          "numeric_refs": [
+            {
+              "channel": "left_robot__count",
+              "end_index": 187,
+              "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0
+            },
+            {
+              "channel": "right_robot__count",
+              "end_index": 187,
+              "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+              "start_index": 0,
+              "statistic": "max",
+              "value": 0
+            },
+            {
+              "channel": "table__force_z_N",
+              "end_index": 187,
+              "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+              "start_index": 0,
+              "statistic": "min",
+              "value": 10.353091299387055
+            }
+          ],
+          "observation": "后续左手释放之后，4.7s退出窗的全部保存点中双手都无接触，桌面仍有向上力；不证明拉紧绳结的承载能力。",
+          "role": "boundary"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "shallow_placement",
+            "deeper_placement_collision",
+            "clear_placement",
+            "withdrawal",
+            "final_free"
+          ],
+          "statement": "桌面已有接触仍可能在配合下降中丢失手部抓持；本例改用更充分的放置并消除非抓握手指干涉，随后实现逐步撤手、最终双手零接触的支撑交接。证据支持这个可行组合过程，不隔离下降距离的单独效果，也不证明该顺序是必要条件。"
+        }
+      ],
+      "id": "schema_environment_support_handoff",
+      "name": "先完成支撑转移，再撤去操作手",
+      "physical_context": {
+        "interaction": "双手支撑柔性物体，将其放置到环境支撑面后逐步释放。",
+        "physical_conditions": [
+          "任务允许物体与环境形成承托接触，且释放后应由剩余支撑维持目标状态。"
+        ],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+              },
+              {
+                "participant": "left_robot",
+                "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+              }
+            ],
+            "meaning": "改变物体支撑位置并逐步撤去接触的手。",
+            "role": "放置/释放手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+              },
+              {
+                "participant": "right_robot",
+                "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+              }
+            ],
+            "meaning": "与放置手共同承担初始载荷并退出。",
+            "role": "另一支撑手"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "table",
+                "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+              },
+              {
+                "participant": "table",
+                "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+              },
+              {
+                "participant": "table",
+                "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+              },
+              {
+                "participant": "table",
+                "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+              },
+              {
+                "participant": "table",
+                "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+              }
+            ],
+            "meaning": "接收物体载荷的接触表面。",
+            "role": "环境支撑"
+          },
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+              }
+            ],
+            "meaning": "载荷和形状随多点接触变化的柔性物体。",
+            "role": "被放置物体"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "放置/释放受阻时，先考虑调整物体落到支撑面的方式，核对载荷确实转移及空闲手指有退出空间，再分步释放并检查释放后的状态。",
+          "purpose": "consider_adjustment",
+          "when_insufficient": "桌面接触数、某一帧的向上力或手部失触都不足以证明任务完成；仍需核对形状、位置及释放后的持续性。"
+        }
+      ]
+    },
+    {
+      "boundaries": {
+        "observed_scope": "Two original finite-drive0.5s holds,23.4–23.9s, kp800 and hand gain4, declared same source checkpoint/model; kd25 versus8. No repeated trials or hardware study.",
+        "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+        "unknowns": [
+          "Native solver and servo interactions are not isolated from all discretization effects.",
+          "Endpoint/model gain metadata do not establish physical actuator calibration."
+        ]
+      },
+      "diagnostic_requirements": [
+        {
+          "evidence_ids": [
+            "higher_damping_response",
+            "lower_damping_response"
+          ],
+          "quantity": "Signed rope support and material motion after the gain transition",
+          "why_it_matters": "Detects a loaded failure hidden by a fixed position target"
+        }
+      ],
+      "evidence": [
+        {
+          "fact_refs": [],
+          "id": "higher_damping_response",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__force_z_N",
+              "end_index": 19,
+              "event_id": "event_76afd02048bcb741f020bfe8e2cdce970098cd3043c8bd7972d134fcdda050b3",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 0
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 19,
+              "event_id": "event_76afd02048bcb741f020bfe8e2cdce970098cd3043c8bd7972d134fcdda050b3",
+              "start_index": 1,
+              "statistic": "max",
+              "value": 1.3172706133827816
+            }
+          ],
+          "observation": "The kd25 branch ends with zero right vertical support and a larger peak centerline finite-difference speed; the first undefined finite-difference sample is excluded explicitly.",
+          "role": "support"
+        },
+        {
+          "fact_refs": [],
+          "id": "lower_damping_response",
+          "numeric_refs": [
+            {
+              "channel": "right_robot__force_z_N",
+              "end_index": 19,
+              "event_id": "event_31afb33aeb57318b1e12d3a205612c568a3733f16cd1070861b001a4c25fef16",
+              "start_index": 0,
+              "statistic": "last",
+              "value": 1.5155382867380807
+            },
+            {
+              "channel": "max_centerline_speed_m_s",
+              "end_index": 19,
+              "event_id": "event_31afb33aeb57318b1e12d3a205612c568a3733f16cd1070861b001a4c25fef16",
+              "start_index": 1,
+              "statistic": "max",
+              "value": 0.06918757354435526
+            }
+          ],
+          "observation": "The kd8 branch retains upward right support across the same half-second from the declared same checkpoint; speed citations begin at the first defined interval.",
+          "role": "counterexample"
+        }
+      ],
+      "experience": [
+        {
+          "epistemic": "observed_relation",
+          "evidence_ids": [
+            "higher_damping_response",
+            "lower_damping_response"
+          ],
+          "statement": "The same-checkpoint fixed-target hold loses recorded right support at the higher damping setting, while the lower-damping comparison retains upward support and much smaller material speed."
+        }
+      ],
+      "id": "rope_servo_gain_retention",
+      "name": "Servo damping changes require a loaded retention test",
+      "physical_context": {
+        "interaction": "Physical manipulation under recorded original Harness controls",
+        "physical_conditions": [],
+        "roles": [
+          {
+            "bindings": [
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_strong_servo_hold_r6"
+              },
+              {
+                "participant": "rope",
+                "run_id": "restart_robot_kp800_kd8_hold_r6"
+              }
+            ],
+            "meaning": "Manipulated physical object",
+            "role": "object"
+          }
+        ]
+      },
+      "status": "candidate_experience",
+      "use_guidance": [
+        {
+          "guidance": "Treat a servo-gain change as a new loaded interaction test. Compare actual rope motion and signed support before continuing a manipulation; a larger damping number alone is not evidence of a steadier grasp.",
+          "purpose": "diagnose",
+          "when_insufficient": "This single pair does not identify an optimal damping value or show that increasing damping generally destabilizes real hardware."
+        }
+      ]
+    }
+  ],
+  "unassigned_events": [
+    {
+      "event_id": "event_b2f9d48719f1965e97204eaf157acb716eda3e4bc5fb368cbb0e6196ff275ad0",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_f5c4b8cf17e7e680ce06934f67af6c5b66bf3f0a8a7f0a2f9ef7734ba66c570a",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    }
+  ],
+  "updates": [
+    {
+      "change": "补充支撑重布置后再移动的对照及使用建议；保留原有挤压与向上力的区别。",
+      "prior_schema_id": "schema_vertical_support",
+      "reason": "新证据可以指导一种具体调整，仍保留几何、载荷和等待时间混杂。"
+    },
+    {
+      "change": "从送绳方案扩充到尾端搬运方向与行程，并加入更长行程失持边界。",
+      "prior_schema_id": "schema_feed_strategy_boundary",
+      "reason": "新对照属于同一方案选择经验，不另建近义Schema。"
+    }
+  ]
+}

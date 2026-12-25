@@ -1,0 +1,63 @@
+{
+  "objects": [
+    {
+      "object": "rope",
+      "events": 27,
+      "schemas": 6,
+      "page": "rope/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "rope/experience/HISTORY.md"
+    },
+    {
+      "object": "cloth",
+      "events": 12,
+      "schemas": 4,
+      "page": "cloth/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "cloth/experience/HISTORY.md"
+    },
+    {
+      "object": "shuffle",
+      "events": 7,
+      "schemas": 3,
+      "page": "shuffle/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "shuffle/experience/HISTORY.md"
+    },
+    {
+      "object": "bread",
+      "events": 9,
+      "schemas": 5,
+      "page": "bread/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "bread/experience/HISTORY.md"
+    },
+    {
+      "object": "pipette",
+      "events": 18,
+      "schemas": 9,
+      "page": "pipette/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "pipette/experience/HISTORY.md"
+    },
+    {
+      "object": "shoelace",
+      "events": 16,
+      "schemas": 5,
+      "page": "shoelace/experience/index.html",
+      "review_status": "Full original history indexed; result/diagnostic summaries screened; evidence-led episode selection",
+      "history": "shoelace/experience/HISTORY.md"
+    },
+    {
+      "object": "box",
+      "events": 16,
+      "schemas": 9,
+      "page": "box/experience/index.html",
+      "review_status": "selected original Harness history reviewed; not exhaustive"
+    }
+  ],
+  "events": 105,
+  "schemas": 41,
+  "method": "Evidence-led primary-agent synthesis from saved physical logs; no count quota or new experiments",
+  "extra_review": "20261116: six original Harness histories rechecked,12187result/diagnostic files and1382additional decision-report files screened. See per-object HISTORY.md for exact counts, stage coverage, failures, selection and limits. Original box16Events/9Schemas retained."
+}

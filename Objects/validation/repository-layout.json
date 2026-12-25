@@ -1,0 +1,451 @@
+{
+  "passed": true,
+  "date": "2026-11-16",
+  "root_folders": [
+    "Cleave_Harness",
+    "Cleave_Solver",
+    "Rendering",
+    "Objects"
+  ],
+  "solver_repository": "https://github.com/ExcitedButter/Cleave",
+  "solver_commit": "7dd1aac672ec81b0f0a1e8e5fcbd46b194bf9827",
+  "solver_source_unchanged": true,
+  "harness_tests": 266,
+  "harness_failures": 0,
+  "payload_installer_tests": 5,
+  "github_download_install_test": "box:630 exact files installed and verified from private release asset API",
+  "all_payload_files": 40076,
+  "release_parts": 18,
+  "release_part_bytes": 9917747200,
+  "all_release_digests_matched": true,
+  "immutable_experience_files": 561,
+  "events": 105,
+  "candidate_schemas": 41,
+  "numeric_citations": 298,
+  "source_snapshot_checksums": 184,
+  "all_display_states_checked": [
+    {
+      "case": "box",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 169,
+      "validated_geometry_files": 275,
+      "total_unique_geometry_vertices": 151999,
+      "physics_steps": 0
+    },
+    {
+      "case": "rope",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 143,
+      "validated_geometry_files": 147,
+      "total_unique_geometry_vertices": 414890,
+      "physics_steps": 0
+    },
+    {
+      "case": "cloth",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 79,
+      "validated_geometry_files": 1371,
+      "total_unique_geometry_vertices": 10113205,
+      "physics_steps": 0
+    },
+    {
+      "case": "shuffle",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 239,
+      "validated_geometry_files": 31667,
+      "total_unique_geometry_vertices": 3375854,
+      "physics_steps": 0
+    },
+    {
+      "case": "pipette",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 123,
+      "validated_geometry_files": 1335,
+      "total_unique_geometry_vertices": 10224173,
+      "physics_steps": 0
+    },
+    {
+      "case": "shoelace",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 154,
+      "validated_geometry_files": 1774,
+      "total_unique_geometry_vertices": 6991432,
+      "physics_steps": 0
+    },
+    {
+      "case": "bread",
+      "passed": true,
+      "frames": 900,
+      "finite_pose_arrays": 210,
+      "validated_geometry_files": 1080,
+      "total_unique_geometry_vertices": 154928251,
+      "physics_steps": 0
+    }
+  ],
+  "isolated_blender_tests": [
+    {
+      "case": "rope",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "rope-original.log",
+      "receipt": {
+        "case": "rope",
+        "frame": 0,
+        "source_frame": 3,
+        "camera": "original",
+        "rig": "rig-0003.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 8,
+        "packed_images": 2,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "rope",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "rope-custom.log",
+      "receipt": {
+        "case": "rope",
+        "frame": 0,
+        "source_frame": 3,
+        "camera": "custom",
+        "rig": "rig-0003.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 8,
+        "packed_images": 2,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "cloth",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "cloth-original.log",
+      "receipt": {
+        "case": "cloth",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 7,
+        "packed_images": 3,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "cloth",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "cloth-custom.log",
+      "receipt": {
+        "case": "cloth",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 7,
+        "packed_images": 3,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shuffle",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shuffle-original.log",
+      "receipt": {
+        "case": "shuffle",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 61,
+        "packed_images": 5,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shuffle",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shuffle-custom.log",
+      "receipt": {
+        "case": "shuffle",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 61,
+        "packed_images": 5,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "bread",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "bread-original.log",
+      "receipt": {
+        "case": "bread",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 9,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "bread",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "bread-custom.log",
+      "receipt": {
+        "case": "bread",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 9,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "pipette",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "pipette-original.log",
+      "receipt": {
+        "case": "pipette",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 19,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "pipette",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "pipette-custom.log",
+      "receipt": {
+        "case": "pipette",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 19,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shoelace",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shoelace-original.log",
+      "receipt": {
+        "case": "shoelace",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 27,
+        "packed_images": 13,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "shoelace",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "shoelace-custom.log",
+      "receipt": {
+        "case": "shoelace",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Weak room fill",
+          "Observed broad overhead light"
+        ],
+        "material_count": 27,
+        "packed_images": 13,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "box",
+      "camera": "original",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "box-original.log",
+      "receipt": {
+        "case": "box",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "original",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Room fill",
+          "Overhead"
+        ],
+        "material_count": 6,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    },
+    {
+      "case": "box",
+      "camera": "custom",
+      "passed": true,
+      "original_sources_hidden": true,
+      "device": "CPU",
+      "returncode": 0,
+      "log": "box-custom.log",
+      "receipt": {
+        "case": "box",
+        "frame": 0,
+        "source_frame": 0,
+        "camera": "custom",
+        "rig": "rig-0000.blend",
+        "lights": [
+          "Room fill",
+          "Overhead"
+        ],
+        "material_count": 6,
+        "packed_images": 1,
+        "physics_steps": 0,
+        "width": 320,
+        "height": 180
+      }
+    }
+  ],
+  "new_physics_steps": 0,
+  "scope": "Pre-migration validation of unchanged seven-object payload and renderers. Full-source migration checks are recorded in full-repository-migration.json.",
+  "manual_visual_review": {
+    "image": "contact sheet of 14 first-frame original/custom CPU renders",
+    "observed": true,
+    "scope": "Per-object Lab background, materials, robot presence and alternate camera; no full manual frame-by-frame review."
+  },
+  "prior_validation_repository": "https://github.com/SenmiaoORZ/Cleave_Harness"
+}

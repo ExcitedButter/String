@@ -1,0 +1,336 @@
+{
+  "contrasts": [
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 359.2263195686023,
+        "ctrl": 0.005994932009796755,
+        "particle_mass": 2.4185423247577095e-07,
+        "particle_v": 0.04792409483343363,
+        "particle_vol": 2.422903565516399e-10,
+        "particle_x": 0.0049027204513549805,
+        "qpos": 0.005025163931261206,
+        "qvel": 0.05326414640184621
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_b_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_ref_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": 24.021394450035473,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": false
+      }
+    },
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 577.6281598869588,
+        "ctrl": 0.005646024428612395,
+        "particle_mass": 2.4185868301285066e-07,
+        "particle_v": 0.04159123916178942,
+        "particle_vol": 2.4229481511234275e-10,
+        "particle_x": 0.006512962281703949,
+        "qpos": 0.005133959822737455,
+        "qvel": 0.04244966753879714
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_b_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_matched_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": -7.079476221235382,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": false
+      }
+    },
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 263.4837269315978,
+        "ctrl": 0.004772256057115565,
+        "particle_mass": 2.4185490512000293e-07,
+        "particle_v": 0.05444266274571419,
+        "particle_vol": 2.422910304044659e-10,
+        "particle_x": 0.004874289035797119,
+        "qpos": 0.003083634634999527,
+        "qvel": 0.03892879599989191
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_b_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_repeat_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": -24.804814081881773,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": false
+      }
+    },
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 582.8265959852454,
+        "ctrl": 0.004286096502003178,
+        "particle_mass": 2.418587780359476e-07,
+        "particle_v": 0.03819653554819524,
+        "particle_vol": 2.422949103065177e-10,
+        "particle_x": 0.006360307335853577,
+        "qpos": 0.0016949832204560256,
+        "qvel": 0.09571381394064335
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_ref_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_matched_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": -31.100870671270854,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": false
+      }
+    },
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 374.93771563097346,
+        "ctrl": 0.008614581476100253,
+        "particle_mass": 2.418569045405973e-07,
+        "particle_v": 0.03171413717791438,
+        "particle_vol": 2.422930334302866e-10,
+        "particle_x": 0.0048483312129974365,
+        "qpos": 0.006939069309429946,
+        "qvel": 0.09219294240173811
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_ref_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_repeat_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": -48.826208531917246,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": false
+      }
+    },
+    {
+      "component_max_absolute_differences": {
+        "constitutive_J_fp64": 589.1781254473215,
+        "ctrl": 0.006095136769672105,
+        "particle_mass": 2.418587655601416e-07,
+        "particle_v": 0.0453180018812418,
+        "particle_vol": 2.422948978080503e-10,
+        "particle_x": 0.005735456943511963,
+        "qpos": 0.005429969739809776,
+        "qvel": 0.0035208715389052347
+      },
+      "exact_particle_mass_and_reference_volume": {
+        "particle_mass": false,
+        "particle_vol": false
+      },
+      "left": "source_recovery_plunger_matched_v1",
+      "original_component_tolerances": {
+        "constitutive_J_fp64": 0.0005,
+        "ctrl": 1e-05,
+        "particle_v": 0.005,
+        "particle_x": 5e-06,
+        "qpos": 1e-05,
+        "qvel": 0.005
+      },
+      "right": "source_recovery_plunger_repeat_v1",
+      "same_fluid_array_shapes": true,
+      "tip_difference_uL": -17.72533786064639,
+      "within_original_component_tolerances": {
+        "constitutive_J_fp64": false,
+        "ctrl": false,
+        "particle_v": false,
+        "particle_x": false,
+        "qpos": false,
+        "qvel": true
+      }
+    }
+  ],
+  "limitations": [
+    "A few trajectories are not a statistical uncertainty estimate.",
+    "A split/reference difference alone cannot identify state loss.",
+    "The matched-cadence reference writes at25.5s without restarting; ordinary references do not.",
+    "These are mid-aspiration26s endpoint volumes, not final delivered doses."
+  ],
+  "records": {
+    "source_recovery_plunger_b_v1": {
+      "checkpoint_at_split_exists": false,
+      "checkpoint_interval_s": 5.0,
+      "identity": {
+        "bytes": 3379,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_b_v1/execution_identity.json",
+        "role": "evidence",
+        "sha256": "747292e53ed822beb099916bed39bda9bd006f1840943528dff1c4e11564ad7e"
+      },
+      "lineage": {
+        "checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_a_v1/checkpoints/final",
+        "checkpoint_complete_sha256": "531e307221866a9c7cd64ec0f6a3220cdfe36675a337f215d840de954ebf495a",
+        "continuation_validation": "Required separately; serialization alone is not validation",
+        "inherited_fluid_frames": 766,
+        "inherited_native_rows": 408000,
+        "kind": "same-execution checkpoint continuation",
+        "no_independent_trajectory_splicing": true,
+        "schema": 1,
+        "source_attempt": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_a_v1",
+        "source_time_s": 25.499999999828997
+      },
+      "tip_uL": 806.9493504962097
+    },
+    "source_recovery_plunger_matched_v1": {
+      "checkpoint_at_split_exists": true,
+      "checkpoint_interval_s": 0.5,
+      "identity": {
+        "bytes": 3387,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_matched_v1/execution_identity.json",
+        "role": "evidence",
+        "sha256": "0b4422cb3963326e5620aae54807ae33c0ea6b23e94e46634f7edddd94ad7ff8"
+      },
+      "lineage": {
+        "checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1/checkpoints/t_0025.000",
+        "checkpoint_complete_sha256": "ff6808c43f2338e3d6ec93380fad3175030db73f72f1f92169547e639511c83f",
+        "checkpoint_schedule_probe": {
+          "kind": "matched_half_second_checkpoint_schedule",
+          "purpose": "Write an extra checkpoint at25.5s without process restart, matching the split run native cache refresh; no controller or physics changes.",
+          "source_runner_sha256": "aaa38bfb1da462afae53404e8fd792b9158b6a6b4ce8d6a16d892cece6335ef5"
+        },
+        "continuation_validation": "Required separately; serialization alone is not validation",
+        "controller_policy_and_physics_unchanged": true,
+        "current_checkpoint_interval_s": 0.5,
+        "inherited_fluid_frames": 751,
+        "inherited_native_rows": 400000,
+        "kind": "same-execution checkpoint continuation",
+        "no_independent_trajectory_splicing": true,
+        "schema": 1,
+        "source_attempt": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1",
+        "source_checkpoint_interval_s": 5.0,
+        "source_time_s": 24.99999999984082
+      },
+      "tip_uL": 814.0288267174451
+    },
+    "source_recovery_plunger_ref_v1": {
+      "checkpoint_at_split_exists": false,
+      "checkpoint_interval_s": 5.0,
+      "identity": {
+        "bytes": 3382,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_ref_v1/execution_identity.json",
+        "role": "evidence",
+        "sha256": "5f8f0295d0089b379f3e2b3a5abaaef5ddd4d2539b9fe34756a1ebca7dacef9b"
+      },
+      "lineage": {
+        "checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1/checkpoints/t_0025.000",
+        "checkpoint_complete_sha256": "ff6808c43f2338e3d6ec93380fad3175030db73f72f1f92169547e639511c83f",
+        "continuation_validation": "Required separately; serialization alone is not validation",
+        "inherited_fluid_frames": 751,
+        "inherited_native_rows": 400000,
+        "kind": "same-execution checkpoint continuation",
+        "no_independent_trajectory_splicing": true,
+        "schema": 1,
+        "source_attempt": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1",
+        "source_time_s": 24.99999999984082
+      },
+      "tip_uL": 782.9279560461742
+    },
+    "source_recovery_plunger_repeat_v1": {
+      "checkpoint_at_split_exists": false,
+      "checkpoint_interval_s": 5.0,
+      "identity": {
+        "bytes": 3385,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_recovery_plunger_repeat_v1/execution_identity.json",
+        "role": "evidence",
+        "sha256": "e8e36b135f4b24dfb5c26096849a437fb8bb041d186079859819988e5d7d4e21"
+      },
+      "lineage": {
+        "checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1/checkpoints/t_0025.000",
+        "checkpoint_complete_sha256": "ff6808c43f2338e3d6ec93380fad3175030db73f72f1f92169547e639511c83f",
+        "continuation_validation": "Required separately; serialization alone is not validation",
+        "inherited_fluid_frames": 751,
+        "inherited_native_rows": 400000,
+        "kind": "same-execution checkpoint continuation",
+        "no_independent_trajectory_splicing": true,
+        "schema": 1,
+        "source_attempt": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1",
+        "source_time_s": 24.99999999984082
+      },
+      "tip_uL": 831.7541645780915
+    }
+  },
+  "scope": "Compare closed same-checkpoint continuations without attributing causation.\n\nIncludes split recovery, matched-save-cadence reference, and ordinary repeats.\nThe original component tolerances are retained. No dynamics are executed.\n",
+  "status": "DESCRIPTIVE_REPEATABILITY_COMPARISON",
+  "verifier": {
+    "bytes": 4183,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/describe_source_plunger_repeatability_v1.py",
+    "role": "evidence",
+    "sha256": "01cb1d0644c5dabca76727997e3bbd015945575ddee460293243dc53ba485239"
+  }
+}

@@ -1,0 +1,43 @@
+import argparse,hashlib,importlib.util,io,json,tarfile,tempfile,unittest
+from pathlib import Path
+SPEC=importlib.util.spec_from_file_location('fetch_assets',Path(__file__).resolve().parents[1]/'fetch_assets.py')
+m=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(m)
+h=lambda b:hashlib.sha256(b).hexdigest()
+class PayloadInstallTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.old=m.ROOT;m.ROOT=Path(self.tmp.name);self.root=m.ROOT
+  (self.root/'box').mkdir();(self.root/'payload_manifests').mkdir();self.off=self.root/'offline';self.off.mkdir()
+  self.args=argparse.Namespace(verify=False,from_dir=self.off,keep_downloads=False)
+ def tearDown(self):m.ROOT=self.old;self.tmp.cleanup()
+ def fixture(self,members=None):
+  files={'manifest.json':b'{"case":"box"}','geometry/a.bin':bytes(range(256))*10}
+  raw=json.dumps({'files':[{'path':p,'bytes':len(b),'sha256':h(b)}for p,b in files.items()]}).encode()
+  (self.root/'payload_manifests/box-files.json').write_bytes(raw)
+  out=io.BytesIO()
+  with tarfile.open(fileobj=out,mode='w')as tf:
+   for name,b in (members or files).items():
+    item=tarfile.TarInfo(name);item.size=len(b);tf.addfile(item,io.BytesIO(b))
+  blob=out.getvalue();parts=[]
+  for i,start in enumerate(range(0,len(blob),701)):
+   b=blob[start:start+701];name=f'box.part{i:03}';(self.off/name).write_bytes(b);parts.append({'name':name,'bytes':len(b),'sha256':h(b)})
+  return {'files_manifest':'box-files.json','files_manifest_sha256':h(raw),'parts':parts},files
+ def test_split_tar_install_and_idempotent_verification(self):
+  row,files=self.fixture();m.install('box',row,self.args,None,None)
+  for p,b in files.items():self.assertEqual((self.root/'box/replay'/p).read_bytes(),b)
+  self.args.verify=True;m.install('box',row,self.args,None,None)
+ def test_modified_destination_is_preserved(self):
+  row,_=self.fixture();p=self.root/'box/replay/manifest.json';p.parent.mkdir();p.write_bytes(b'user edit')
+  with self.assertRaisesRegex(ValueError,'conflicts'):m.install('box',row,self.args,None,None)
+  self.assertEqual(p.read_bytes(),b'user edit');self.assertFalse((p.parent/'geometry').exists())
+ def test_archive_traversal_is_rejected(self):
+  row,_=self.fixture({'../escape':b'bad'})
+  with self.assertRaisesRegex(ValueError,'Unsafe'):m.install('box',row,self.args,None,None)
+  self.assertFalse((self.root/'escape').exists())
+ def test_corrupt_part_is_rejected(self):
+  row,_=self.fixture();(self.off/row['parts'][0]['name']).write_bytes(b'bad')
+  with self.assertRaisesRegex(ValueError,'invalid offline'):m.install('box',row,self.args,None,None)
+ def test_symlink_destination_is_rejected(self):
+  row,_=self.fixture();outside=self.root/'elsewhere';outside.mkdir();(self.root/'box/replay').symlink_to(outside,target_is_directory=True)
+  with self.assertRaisesRegex(ValueError,'Symlink'):m.install('box',row,self.args,None,None)
+  self.assertEqual(list(outside.iterdir()),[])
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,135 @@
+"""Install exact replay payloads beside their object records, with SHA checks.
+
+No simulation, shell commands, or automatic environment installation.
+Uses a preexisting GH_TOKEN/GITHUB_TOKEN for private-repository downloads.
+Offline input: --from-dir /directory/containing/release-assets.
+"""
+from pathlib import Path,PurePosixPath
+import argparse,hashlib,json,os,shutil,ssl,tarfile,tempfile,urllib.request,urllib.error,urllib.parse
+
+ROOT=Path(__file__).resolve().parent
+API='https://api.github.com'
+try:
+ import certifi
+ TLS=ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+ TLS=ssl.create_default_context()
+
+def relative_path(name):
+ p=PurePosixPath(name)
+ if p.is_absolute()or '..'in p.parts or not p.parts:raise ValueError('Unsafe payload path: '+name)
+ return str(p)
+
+def no_symlink_parents(path,root):
+ for p in [path,*path.parents]:
+  if p.is_symlink():raise ValueError('Symlink in destination: '+str(p))
+  if p==root:break
+
+def sha(path):
+ h=hashlib.sha256()
+ with Path(path).open('rb')as f:
+  for chunk in iter(lambda:f.read(8*1024*1024),b''):h.update(chunk)
+ return h.hexdigest()
+
+def valid(folder,files):
+ for r in files:
+  p=folder/r['path']
+  if p.is_symlink()or not p.is_file()or p.stat().st_size!=r['bytes']or sha(p)!=r['sha256']:return False
+ return True
+
+class PartsReader:
+ def __init__(self,paths):self.paths=iter(paths);self.stream=None
+ def read(self,size=-1):
+  if size<0:raise ValueError('Bounded stream reads required')
+  result=bytearray()
+  while len(result)<size:
+   if self.stream is None:
+    try:self.stream=next(self.paths).open('rb')
+    except StopIteration:break
+   chunk=self.stream.read(size-len(result))
+   if chunk:result.extend(chunk)
+   else:self.stream.close();self.stream=None
+  return bytes(result)
+ def close(self):
+  if self.stream:self.stream.close()
+
+def remote_assets(meta,token):
+ req=urllib.request.Request(API+'/repos/'+meta['repository']+'/releases/tags/'+meta['release_tag'],headers={'User-Agent':'Cleave-object-assets','Accept':'application/vnd.github+json',**({'Authorization':'Bearer '+token}if token else {})})
+ with urllib.request.urlopen(req,context=TLS,timeout=120)as r:release=json.load(r)
+ return {x['name']:x for x in release['assets']}
+
+def get_part(part,cache,offline,assets,token):
+ target=cache/part['name']
+ if target.exists()and target.stat().st_size==part['bytes']and sha(target)==part['sha256']:return target
+ if offline:
+  candidate=offline/part['name']
+  if not candidate.is_file()or candidate.stat().st_size!=part['bytes']or sha(candidate)!=part['sha256']:raise ValueError('Missing or invalid offline part: '+str(candidate))
+  return candidate
+ if callable(assets):assets=assets()
+ asset=assets.get(part['name'])
+ if not asset:raise ValueError('Release does not contain '+part['name'])
+ req=urllib.request.Request(asset['url'],headers={'User-Agent':'Cleave-object-assets','Accept':'application/octet-stream',**({'Authorization':'Bearer '+token}if token else {})})
+ temporary=target.with_suffix(target.suffix+'.partial')
+ # Standard-library redirect handling may carry Authorization to the signed
+ # asset host. Strip it for cross-host redirects.
+ class SafeRedirect(urllib.request.HTTPRedirectHandler):
+  def redirect_request(self,req,fp,code,msg,headers,newurl):
+   nxt=super().redirect_request(req,fp,code,msg,headers,newurl)
+   if nxt and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:nxt.remove_header('Authorization')
+   return nxt
+ with urllib.request.build_opener(SafeRedirect,urllib.request.HTTPSHandler(context=TLS)).open(req,timeout=300)as r,temporary.open('wb')as out:shutil.copyfileobj(r,out,8*1024*1024)
+ if temporary.stat().st_size!=part['bytes']or sha(temporary)!=part['sha256']:raise ValueError('Downloaded part failed SHA: '+part['name'])
+ temporary.replace(target);return target
+
+def install(case,row,args,assets,token):
+ manifest=ROOT/'payload_manifests'/row['files_manifest']
+ if sha(manifest)!=row['files_manifest_sha256']:raise ValueError('File manifest changed: '+case)
+ files=json.loads(manifest.read_text())['files'];dest=ROOT/case/'replay'
+ expected={relative_path(r['path'])for r in files}
+ if len(expected)!=len(files):raise ValueError('Duplicate file in manifest: '+case)
+ for r in files:no_symlink_parents(dest/r['path'],ROOT)
+ if valid(dest,files):print(case+': already verified');return
+ if args.verify:raise ValueError(case+': payload missing or changed; run fetch_assets.py first')
+ cache=ROOT/'.downloads';cache.mkdir(exist_ok=True)
+ parts=[get_part(p,cache,args.from_dir,assets,token)for p in row['parts']]
+ with tempfile.TemporaryDirectory(prefix='.replay-install-',dir=ROOT/case)as temp:
+  stage=Path(temp);reader=PartsReader(parts)
+  try:
+   seen=set()
+   with tarfile.open(fileobj=reader,mode='r|')as archive:
+    for member in archive:
+     rel=relative_path(member.name)
+     if not member.isfile()or rel not in expected or rel in seen:raise ValueError('Unexpected archive member: '+member.name)
+     seen.add(rel);target=stage/rel;target.parent.mkdir(parents=True,exist_ok=True)
+     with archive.extractfile(member)as source,target.open('wb')as out:shutil.copyfileobj(source,out,8*1024*1024)
+  finally:reader.close()
+  if seen!=expected or not valid(stage,files):raise ValueError('Unpacked files failed SHA: '+case)
+  dest.mkdir(exist_ok=True)
+  # Existing files must be exact parts of the versioned payload; don't silently
+  # replace a user's customized model or state.
+  for r in files:
+   target=dest/r['path']
+   if target.exists()and (not target.is_file()or target.is_symlink()or sha(target)!=r['sha256']):raise ValueError('Existing customized file conflicts: '+str(target))
+  for r in files:
+   target=dest/r['path'];target.parent.mkdir(parents=True,exist_ok=True)
+   if not target.exists():shutil.move(stage/r['path'],target)
+ if not valid(dest,files):raise ValueError('Installed files failed verification: '+case)
+ if not args.keep_downloads and not args.from_dir:
+  for p in parts:p.unlink()
+ print(case+': installed and verified '+str(len(files))+' files')
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('cases',nargs='*');p.add_argument('--all',action='store_true');p.add_argument('--verify',action='store_true');p.add_argument('--from-dir',type=Path);p.add_argument('--keep-downloads',action='store_true');a=p.parse_args()
+ meta=json.loads((ROOT/'payloads.json').read_text());selected=list(meta['cases'])if a.all else a.cases
+ if not selected:p.error('Select one or more cases, or --all')
+ if any(c not in meta['cases']for c in selected):p.error('Unknown object')
+ token=os.environ.get('GH_TOKEN')or os.environ.get('GITHUB_TOKEN');catalog=None
+ def assets():
+  nonlocal catalog
+  if catalog is None:catalog=remote_assets(meta,token)
+  return catalog
+ try:
+  for c in selected:install(c,meta['cases'][c],a,assets,token)
+ except urllib.error.HTTPError as e:
+  raise SystemExit('GitHub download failed ('+str(e.code)+'). This repository is private; use an existing GH_TOKEN/GITHUB_TOKEN with read access or --from-dir.')
+if __name__=='__main__':main()

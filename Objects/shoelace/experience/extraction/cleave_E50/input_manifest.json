@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 295559,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/cleave_E50/observation.json",
+      "role": "observation",
+      "sha256": "bc9222b943fb15654a1a6c89ac1a3a22274d09ed45c9bc5842b1403d2a2d1f10"
+    },
+    {
+      "bytes": 249422,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shoelace/cleave_E50/model_input.json",
+      "role": "model_input",
+      "sha256": "c9d8a30d11f4248e19f1c8fe69a21dcf8fba9d0d2a8b5689a59f090f63f0aaa5"
+    }
+  ],
+  "object_id": "shoelace",
+  "observation_sha256": "12bb1aec997d95e6505f109913bb5ae036e3b3e31cc39228a425c489c6a4b9e9",
+  "run_id": "cleave_E50",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 16,
+    "observation_sha256": "12bb1aec997d95e6505f109913bb5ae036e3b3e31cc39228a425c489c6a4b9e9",
+    "sample_count": 545,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

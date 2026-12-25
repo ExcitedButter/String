@@ -1,0 +1,103 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 105,
+      "evidence": [
+        {
+          "channel": "left_handgeom_14_x_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_y_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_z_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_14_drift_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_x_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_y_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_z_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "left_handgeom_24_drift_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_x_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_y_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_z_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_14_drift_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_x_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_y_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_z_m",
+          "end_index": 105,
+          "start_index": 0
+        },
+        {
+          "channel": "right_handgeom_24_drift_m",
+          "end_index": 105,
+          "start_index": 0
+        }
+      ],
+      "observation": "The original right-side material region rises and translates while remaining close in the moving pad frames; the other held side remains near its start.",
+      "participants": [
+        "cloth",
+        "left_handgeom_14",
+        "left_handgeom_24",
+        "right_handgeom_14",
+        "right_handgeom_24"
+      ],
+      "start_index": 0,
+      "title": "Material follows pads during the complete lift",
+      "why_record": "Distinguish actual grasped-material transport from robot-only motion or nominal corner targeting.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bread",
+  "format_version": 1,
+  "replay": "replay/manifest.json",
+  "experience": "experience/schemas.json",
+  "event_index": "experience/event-index.json",
+  "replay_status": "full_original_and_custom_camera_validated",
+  "source": "Accepted final Lab version20261115",
+  "calibration": "Estimated from recorded robot Head1 imagery; not measured hand-eye calibration",
+  "rendering": "replay/rendering",
+  "replay_bundle_layout": "Objects/bread",
+  "bundle_status": "final_co_located_asset_package",
+  "quality": "Original Lab Blender shader/light rig included; MuJoCo raster is quick-preview only",
+  "experience_view": "experience/index.html",
+  "validation": {
+    "display_frames": 900,
+    "original_and_custom_full_playback": true,
+    "original_source_paths_hidden": true,
+    "original_lab_rig_load": true,
+    "new_physics_steps": 0
+  },
+  "asset_payloads": "../payloads.json",
+  "renderer": "../../Rendering/replay",
+  "solver": "../../Cleave_Solver"
+}

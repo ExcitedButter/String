@@ -1,0 +1,74 @@
+{
+ "launch_us": 8.9,
+ "pcg_us_per_iter": 21.8935,
+ "air_ms_per_step": 57.5152,
+ "repeats": [
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.8589,
+   "air_ms_per_step": 58.062
+  },
+  {
+   "launch_us": 9.0,
+   "pcg_us_per_iter": 21.9137,
+   "air_ms_per_step": 58.867
+  },
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.9345,
+   "air_ms_per_step": 57.0231
+  },
+  {
+   "launch_us": 9.0,
+   "pcg_us_per_iter": 21.8905,
+   "air_ms_per_step": 56.7074
+  },
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.8935,
+   "air_ms_per_step": 57.5152
+  }
+ ],
+ "spread": {
+  "launch_us": 0.011235955056179735,
+  "pcg_us_per_iter": 0.003453079681183979,
+  "air_ms_per_step": 0.03754833504882183
+ },
+ "tried": [
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.8589,
+   "air_ms_per_step": 58.062
+  },
+  {
+   "launch_us": 9.0,
+   "pcg_us_per_iter": 21.9137,
+   "air_ms_per_step": 58.867
+  },
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.9345,
+   "air_ms_per_step": 57.0231
+  },
+  {
+   "launch_us": 9.0,
+   "pcg_us_per_iter": 21.8905,
+   "air_ms_per_step": 56.7074
+  },
+  {
+   "launch_us": 8.9,
+   "pcg_us_per_iter": 21.8935,
+   "air_ms_per_step": 57.5152
+  }
+ ],
+ "time": "2026-10-15T22:18:24",
+ "head": "7aaa72f9acf0008c164ecc5a79e334d008912ea8",
+ "canary": "E:\\Github\\aero_solver\\.worktrees\\s7-perf\\output\\s7\\baseline\\bin\\aero_canary.exe",
+ "gpu": "2 %, 1307 MiB of 23028",
+ "gpu_driver": "NVIDIA GeForce RTX 4090, driver 610.88",
+ "affinity": {
+  "mask": 4294901760,
+  "cpus": "16-31",
+  "ccd": "CCD1"
+ }
+}

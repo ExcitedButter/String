@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "release_tag": "objects-20261116",
+  "repository": "ExcitedButter/Cleave",
+  "cases": {
+    "box": {
+      "parts": [
+        {
+          "name": "box-replay.tar.part001",
+          "bytes": 58941440,
+          "sha256": "24c080216777cbcd63c89e812e970c2d3d56c2584c66386a0ad72c426b285b8e"
+        }
+      ],
+      "files_manifest": "box-files.json",
+      "files_manifest_sha256": "4316e42d5fb2c248131bfdb82647fa153bb8fc5dc6ed1875353f14f416e84678",
+      "files": 630,
+      "bytes": 57857529,
+      "install_path": "box/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "rope": {
+      "parts": [
+        {
+          "name": "rope-replay.tar.part001",
+          "bytes": 118917120,
+          "sha256": "1534a4b932ba15606061964cfc8512b097bf4148ff8188b76610efe90c965160"
+        }
+      ],
+      "files_manifest": "rope-files.json",
+      "files_manifest_sha256": "b28ffde98ca382d6e76c0d8d4e8f9d06d4844096c9ca6c8b45e53d8193c88bdb",
+      "files": 450,
+      "bytes": 118097623,
+      "install_path": "rope/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "cloth": {
+      "parts": [
+        {
+          "name": "cloth-replay.tar.part001",
+          "bytes": 700000000,
+          "sha256": "1efbb901287ebb70fa3fde3a12912efcd0c2ded66311c471c787230c0f75a1db"
+        },
+        {
+          "name": "cloth-replay.tar.part002",
+          "bytes": 442241280,
+          "sha256": "b41822a80f9b7ca6cd7ec44fbd3a8f6cd29af225c509fa9d7f871a6e348c6f1e"
+        }
+      ],
+      "files_manifest": "cloth-files.json",
+      "files_manifest_sha256": "527d1e960095e3771506a4a59e4f341e638d7e9a58e6ee672a117bafa9a93e2c",
+      "files": 1549,
+      "bytes": 1139450861,
+      "install_path": "cloth/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "shuffle": {
+      "parts": [
+        {
+          "name": "shuffle-replay.tar.part001",
+          "bytes": 689029120,
+          "sha256": "8bc67547dea107055d1951efa47efaf439724fb2bcf3f4c52fd0aeaa3063da72"
+        }
+      ],
+      "files_manifest": "shuffle-files.json",
+      "files_manifest_sha256": "421e000148ee8071706cfa1a7f8a6a9bc2c08df8b312761e82d5ea0db658f7ce",
+      "files": 32217,
+      "bytes": 629431414,
+      "install_path": "shuffle/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "pipette": {
+      "parts": [
+        {
+          "name": "pipette-replay.tar.part001",
+          "bytes": 327905280,
+          "sha256": "efb56fda22cb69d821677089d8af0cd883271b30be6c60519b420050a7ea61ef"
+        }
+      ],
+      "files_manifest": "pipette-files.json",
+      "files_manifest_sha256": "5ed2f1609e6b9b370af6e4d028ed88da9cacb1e2aaf8315444093c8b697a2e83",
+      "files": 1598,
+      "bytes": 325053056,
+      "install_path": "pipette/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "shoelace": {
+      "parts": [
+        {
+          "name": "shoelace-replay.tar.part001",
+          "bytes": 518789120,
+          "sha256": "983f4d40cdecf8f3df29b8708069b5b790c8300c7b9f6de46faffd64b3978b16"
+        }
+      ],
+      "files_manifest": "shoelace-files.json",
+      "files_manifest_sha256": "bec71616434db4b4408a2e76c36de965f1e9ffef62261d355c3159f5788005d4",
+      "files": 2114,
+      "bytes": 514959455,
+      "install_path": "shoelace/replay",
+      "display_frames": 900,
+      "fps": 30
+    },
+    "bread": {
+      "parts": [
+        {
+          "name": "bread-replay.tar.part001",
+          "bytes": 700000000,
+          "sha256": "2474a35e972b4e7e1e9bd51dfd73204d9d17b49219bfc92398e8fbcf7ab16a1f"
+        },
+        {
+          "name": "bread-replay.tar.part002",
+          "bytes": 700000000,
+          "sha256": "2119f586ef30344e899a880f1d8489771ee43a4e8efd9606b5eeab554e6887eb"
+        },
+        {
+          "name": "bread-replay.tar.part003",
+          "bytes": 700000000,
+          "sha256": "5f1419cbc5a67688b4e44279f01def403f2bf9ae6238529988edd9767eb2f6b7"
+        },
+        {
+          "name": "bread-replay.tar.part004",
+          "bytes": 700000000,
+          "sha256": "867ab0f377760e69784c7c5846255c26e1674c9ae4f55e99962707ad648149a4"
+        },
+        {
+          "name": "bread-replay.tar.part005",
+          "bytes": 700000000,
+          "sha256": "c1843d793a0bae2edc589927753543203f6379d32cd04da640a1f090ca5c83e2"
+        },
+        {
+          "name": "bread-replay.tar.part006",
+          "bytes": 700000000,
+          "sha256": "c3d7d32c8f811e7a198bf335db9de863ec098b3c66c3e1414ad8d1fce9100480"
+        },
+        {
+          "name": "bread-replay.tar.part007",
+          "bytes": 700000000,
+          "sha256": "7b9762d599c516722e19ffd7570337ccd78983bc8a81d4e1d75768d4faf2fc36"
+        },
+        {
+          "name": "bread-replay.tar.part008",
+          "bytes": 700000000,
+          "sha256": "98041bfbd930297ced0cbea12f864645f56d319281242aa0aabb90ce215d6834"
+        },
+        {
+          "name": "bread-replay.tar.part009",
+          "bytes": 700000000,
+          "sha256": "2d6ae21f6ee8a35716054ee48efc7c47d5b85777444ebad5d3e6ef3cbd8f9780"
+        },
+        {
+          "name": "bread-replay.tar.part010",
+          "bytes": 700000000,
+          "sha256": "8e026d1b45e5f7c91018dfbbcd08d6d0c283e3b89a62ad2cde590aaa1ae90eaf"
+        },
+        {
+          "name": "bread-replay.tar.part011",
+          "bytes": 61923840,
+          "sha256": "451b039502576625ce3417e9dac617de1326b49241c03910a0c3f6cfc211a8a9"
+        }
+      ],
+      "files_manifest": "bread-files.json",
+      "files_manifest_sha256": "b9e5a1caeca13957b505389a87914ec991988291c17c553afcc50ccee5e22955",
+      "files": 1518,
+      "bytes": 7059281031,
+      "install_path": "bread/replay",
+      "display_frames": 900,
+      "fps": 30
+    }
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "action": {
+    "cut_interval_s": [
+      100.0,
+      114.0
+    ],
+    "kind": "pinch",
+    "source_run": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/centered_motion_full_maui_v1974",
+    "terminal_status": "failed"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Single aggregate of all native cut intervals; not continuous sample series.",
+    "Source terminal failure after prefix remains preserved; executed cutting does not establish complete serving or hardware force capacity."
+  ],
+  "object_id": "bread",
+  "participants": [
+    "bread",
+    "hand",
+    "knife"
+  ],
+  "physics": {
+    "channels": {
+      "bread_RMS_force_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full cut interval bread reaction statistic",
+          "participants": [
+            "bread",
+            "knife"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          1.1816457509994507
+        ]
+      },
+      "bread_maximum_force_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full cut interval bread reaction statistic",
+          "participants": [
+            "bread",
+            "knife"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          4.134129047393799
+        ]
+      },
+      "bread_maximum_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full cut interval bread reaction statistic",
+          "participants": [
+            "bread",
+            "knife"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.24670185148715973
+        ]
+      },
+      "index_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          1.0
+        ]
+      },
+      "index_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          40.93134067995653
+        ]
+      },
+      "index_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.4314575564174895
+        ]
+      },
+      "index_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          36.10742223417408
+        ]
+      },
+      "index_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          505.50391127843716
+        ]
+      },
+      "left_hand_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_hand_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_hand_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_hand_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "left_hand_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "little_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "little_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "little_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "little_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "little_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "middle_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "middle_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "middle_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "middle_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "middle_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_palm_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_palm_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_palm_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_palm_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_palm_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "ring_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "ring_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "ring_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "ring_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "ring_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "thumb_active_fraction_above_original10mN": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: active_fraction_above_original10mN",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          1.0
+        ]
+      },
+      "thumb_maximum_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          48.08555088596017
+        ]
+      },
+      "thumb_maximum_net_contact_moment_about_knife_COM_Nm": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: maximum_net_contact_moment_about_knife_COM_Nm",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N m"
+        },
+        "values": [
+          0.45012443610596603
+        ]
+      },
+      "thumb_mean_contact_normal_sum_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: mean_contact_normal_sum_N",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          41.906572925700125
+        ]
+      },
+      "thumb_normal_impulse_Ns": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Full declared cut interval statistic: normal_impulse_Ns",
+          "participants": [
+            "knife",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N s"
+        },
+        "values": [
+          586.6920209598018
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      114.0
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "bread": {
+        "description": "MPM bread",
+        "native_name": "bread"
+      },
+      "hand": {
+        "description": "Finite-drive knife hand",
+        "native_name": "hand"
+      },
+      "knife": {
+        "description": "Free knife",
+        "native_name": "knife"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "8972d7c4930537a33453d035ecb572d1fe6b763b9c8c5fe346af2108ed079a00",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "6e0ce7d7f4a34ca05514d2fe7a5d7bd5e0ee2c4ce8c4d8ee72c13099c0931303"
+    },
+    "sources": [
+      {
+        "bytes": 12397,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/bread/00048-result.json",
+        "role": "saved original Harness evidence",
+        "sha256": "5f401e4af316b706019eb7d88b30c379cab7679e79b11153ab5f40d8f6faa1e5"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_cut_centered_motion_full_maui_v1974",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "observed": {
+    "blade_normal_absolute_z": 0.9839551362903148,
+    "hand_normal_N": 0.0,
+    "knife_angular_speed_rad_s": 0.025670622982486086,
+    "knife_speed_m_s": 0.00042270351492180677,
+    "table_normal_N": 0.5731262195415486,
+    "time_s": 216.5
+  },
+  "passed": true,
+  "scope": "Same originalfinalpassiveknife force/flatness/speed thresholds, applied to localfullpostcutwindow too. Not fresh/whole task acceptance."
+}

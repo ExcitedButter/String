@@ -1,0 +1,97 @@
+diff --git a/src/contact/contact_system.cu b/src/contact/contact_system.cu
+index 6c75a97..bcb7538 100644
+--- a/src/contact/contact_system.cu
++++ b/src/contact/contact_system.cu
+@@ -25,6 +25,10 @@
+ #include <thrust/execution_policy.h>
+ #endif
+ #include <algorithm>
++#include <nlohmann/json.hpp>
++#include <fstream>
++#include <limits>
++#include <cstdlib>
+ #include <cmath>
+ #include <stdexcept>
+ #include <string>
+@@ -888,6 +892,8 @@ struct ContactSystem::Impl {
+     ContactParams params;
+     int n_free = 0;
+ 
++    #include "telemetry.inc"
++
+     // active set, always sorted by key
+     int n_pairs = 0;
+     int n_pt = 0, n_ee = 0, n_ph = 0;
+@@ -1465,6 +1471,7 @@ struct ContactSystem::Impl {
+         fr_h2.resize(size_t(3) * n_fr);
+         fr_scalar.resize(n_fr);
+         build_incidence(fr_idx.data(), n_fr, fr_ptr, fr_count, fr_fill, fr_pair, fr_slot, n_fr_inc);
++        observe_friction_types();
+         log().debug("friction: {} pairs from {} active constraints", n_fr, n_pairs);
+     }
+ 
+@@ -1537,6 +1544,9 @@ CcdResult ContactSystem::ccd_and_update(const real3* x_anchor, const real3* x_ha
+ }
+ void ContactSystem::set_d_hat(real d_hat) { impl_->params.d_hat = d_hat; }
+ void ContactSystem::set_mu(real mu) { impl_->params.mu = mu; }
++void ContactSystem::capture_observation(const real3* xh, const real3* xa) { impl_->capture_observation(xh,xa); }
++void ContactSystem::observe_step(bool enabled) { impl_->observation_enabled = enabled; }
++void ContactSystem::write_observation(const std::string& filename, const real3* accepted, double dt) { impl_->write_observation(filename, accepted, dt); }
+ int ContactSystem::n_pairs() const { return impl_->n_pairs; }
+ int ContactSystem::n_free() const { return impl_->n_free; }
+ bool ContactSystem::has_friction_pairs() const { return impl_->n_fr > 0; }
+diff --git a/src/contact/contact_system.cuh b/src/contact/contact_system.cuh
+index 9209748..851bac4 100644
+--- a/src/contact/contact_system.cuh
++++ b/src/contact/contact_system.cuh
+@@ -108,6 +108,10 @@ public:
+     void set_d_hat(real d_hat);
+     void set_mu(real mu);
+ 
++    void capture_observation(const real3* xh, const real3* xa);
++    void observe_step(bool enabled);
++    void write_observation(const std::string& filename, const real3* accepted, double dt);
++
+     int n_pairs() const;
+     int n_free() const;
+     bool has_friction_pairs() const;
+diff --git a/src/solver/stepper.cu b/src/solver/stepper.cu
+index ec238de..3e86947 100644
+--- a/src/solver/stepper.cu
++++ b/src/solver/stepper.cu
+@@ -15,6 +15,7 @@
+ #include "contact/contact_system.cuh"
+ #include "fem/bending.cuh"
+ #include <algorithm>
++#include "telemetry_config.h"
+ #include <chrono>
+ #include <cmath>
+ #include <memory>
+@@ -681,6 +682,7 @@ struct Stepper::Impl {
+         // 4. contact: trees from the first (largest) sweep, friction snapshot from C^t
+         if (contact) {
+             contact->set_d_hat(d_hat);
++            contact->observe_step(h4d_observe_frame(frame+1));
+             contact->begin_step(sb.x_anchor.data(), sb.x_hat.data(), mu);
+         }
+ 
+@@ -698,6 +700,7 @@ struct Stepper::Impl {
+                 if (bc_partial) ++stats.bc_partial_iters;
+             }
+             solve_subproblem();                                     // §6.2
++            if (contact && h4d_observe_frame(frame+1)) contact->capture_observation(sb.x_hat.data(), sb.x_anchor.data());
+             if (contact) contact->update_multipliers(sb.x_hat.data(), sb.x_anchor.data());  // §6.3
+ 
+             double alpha = 1.0;
+@@ -849,6 +852,11 @@ struct Stepper::Impl {
+         }
+         stats.energy = model_energy_at_x_hat();
+ 
++        if (contact && h4d_observe_frame(frame+1)) {
++            const std::string filename = std::string(std::getenv("H4D_AL_CONTACT_DIR")) + "/contact_" + std::to_string(frame+1) + ".json";
++            contact->write_observation(filename, sb.x_anchor.data(), double(h));
++        }
++
+         // 7. close the step (MS §14)
+         k_finish<<<grid_for(n), kBlock>>>(n, real(1) / h, sb.x_anchor.data(), sb.x_prev.data(), sb.v.data());
+         CS_CUDA_KERNEL_CHECK();

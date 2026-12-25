@@ -1,0 +1,110 @@
+{
+  "events": 7,
+  "input_sha256": "1db1094b58d13f28fb670943457d57594c38f097b3b550aa7c58d3ecb9e3fc1f",
+  "numeric_checks": [
+    {
+      "computed": 7.426513626285214e-09,
+      "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": 0.003063569776713848,
+      "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": 0.0001096696505555883,
+      "event_id": "event_3e72447be9ec24622433a5285ef42c62e4d20af4cb8f7877eefcd4f3c21cdf34",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": 3.073777406825684e-05,
+      "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": 0.00701819674577564,
+      "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": -0.001368194818496704,
+      "event_id": "event_87f4f896967b9f4c03a9ff76751dd2708d5ab36a0c34c591090ce9e3130defbc",
+      "schema_id": "shuffle_shape_pose_separation"
+    },
+    {
+      "computed": 18.816566735770916,
+      "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 0.7308362905404868,
+      "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 3.955579400625007,
+      "event_id": "event_74d6872798c65d50cb53b860038405d24d5838af7c419f39f0777ded4fc8a233",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 0.22279838280025066,
+      "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": -0.06577658532128229,
+      "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 0.07660224541271961,
+      "event_id": "event_467cafefd7ea00c38ab908b91d82e9c4ccf1521712fbb75e22f6d9faf71b9dd9",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 27.0,
+      "event_id": "event_23c89b2eae86563eb920a104bc8d2ec7fa59424e45f1642966b4071a6fe863cd",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 4.0,
+      "event_id": "event_23c89b2eae86563eb920a104bc8d2ec7fa59424e45f1642966b4071a6fe863cd",
+      "schema_id": "shuffle_layerwise_support"
+    },
+    {
+      "computed": 0.2822406290949099,
+      "event_id": "event_762164bebafdcbb0f1c246c5c76af3d83cd97f080c83761f7c2828f5d5040df5",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    },
+    {
+      "computed": 3.259318368944934,
+      "event_id": "event_762164bebafdcbb0f1c246c5c76af3d83cd97f080c83761f7c2828f5d5040df5",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    },
+    {
+      "computed": 4.543997893618607,
+      "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    },
+    {
+      "computed": 0.8311042379808153,
+      "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    },
+    {
+      "computed": 13.0,
+      "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    },
+    {
+      "computed": -0.0034511212570659255,
+      "event_id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+      "schema_id": "shuffle_opposing_surface_coverage"
+    }
+  ],
+  "physics_steps": 0,
+  "schemas": 3,
+  "semantic_adoption": false,
+  "status": "saved_candidate_experience"
+}
