@@ -1,0 +1,215 @@
+{
+  "events": 18,
+  "input_sha256": "f164b2a56274bc2e00ae87292c43ffcb066e8d2b53d3847b808bbcc2d8ee5c4e",
+  "numeric_checks": [
+    {
+      "computed": 0.010509175995614618,
+      "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+      "schema_id": "pipette_mechanical_fluid_response"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+      "schema_id": "pipette_mechanical_fluid_response"
+    },
+    {
+      "computed": 1.0558847332943077e-06,
+      "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+      "schema_id": "pipette_mechanical_fluid_response"
+    },
+    {
+      "computed": 1.0321549308873573e-06,
+      "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+      "schema_id": "pipette_mechanical_fluid_response"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0",
+      "schema_id": "pipette_mechanical_fluid_response"
+    },
+    {
+      "computed": 0.002220520234195909,
+      "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+      "schema_id": "pipette_ejection_response"
+    },
+    {
+      "computed": 32.0,
+      "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+      "schema_id": "pipette_ejection_response"
+    },
+    {
+      "computed": 0.012465533057183757,
+      "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+      "schema_id": "pipette_ejection_response"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+      "schema_id": "pipette_ejection_response"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_6a036f31d983403a711e1e57321282d32ec3f020321276c90652bdaaca824281",
+      "schema_id": "pipette_ejection_response"
+    },
+    {
+      "computed": 1.832812993923267,
+      "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+      "schema_id": "pipette_pour_capture_accounting"
+    },
+    {
+      "computed": 2.5495782059003167,
+      "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+      "schema_id": "pipette_pour_capture_accounting"
+    },
+    {
+      "computed": 2.6162044049542246,
+      "event_id": "event_6bfceb6ead26183cee129c422d860f09574498cbabfc9c575f69e7b2f0917fa2",
+      "schema_id": "pipette_pour_capture_accounting"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_e8b289fffa69707fe8c1cfd03b8503476f78e1b73ac3ca59d27ab1eb661fe05e",
+      "schema_id": "pipette_pour_capture_accounting"
+    },
+    {
+      "computed": 38.46262188744731,
+      "event_id": "event_e8b289fffa69707fe8c1cfd03b8503476f78e1b73ac3ca59d27ab1eb661fe05e",
+      "schema_id": "pipette_pour_capture_accounting"
+    },
+    {
+      "computed": -0.08300624192926354,
+      "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+      "schema_id": "pipette_mounting_and_tool_hold"
+    },
+    {
+      "computed": -0.006504442037643898,
+      "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+      "schema_id": "pipette_mounting_and_tool_hold"
+    },
+    {
+      "computed": 8.592575909313773,
+      "event_id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+      "schema_id": "pipette_mounting_and_tool_hold"
+    },
+    {
+      "computed": 0.0739252297825103,
+      "event_id": "event_7f2e919569c69a875d7b98240b694a7bf64044faf81fc53ab15842811c1daa0b",
+      "schema_id": "pipette_mounting_and_tool_hold"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+      "schema_id": "pipette_thumb_access"
+    },
+    {
+      "computed": 0.0005721932570350596,
+      "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+      "schema_id": "pipette_thumb_access"
+    },
+    {
+      "computed": 2.1037785498888235,
+      "event_id": "event_98f9c107fcfba1e902b6b46846a13f5f2940bacfb54c1f53460b9475f5534090",
+      "schema_id": "pipette_thumb_access"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_5308c886d1210da0d05d75a5188c0dbe8a69b577bbff11d4ca2b219be3d0d24a",
+      "schema_id": "pipette_thumb_access"
+    },
+    {
+      "computed": 0.0002933327396569002,
+      "event_id": "event_5308c886d1210da0d05d75a5188c0dbe8a69b577bbff11d4ca2b219be3d0d24a",
+      "schema_id": "pipette_thumb_access"
+    },
+    {
+      "computed": 2.5941882605481723,
+      "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+      "schema_id": "pipette_large_tube_bilateral_grip"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+      "schema_id": "pipette_large_tube_bilateral_grip"
+    },
+    {
+      "computed": 0.0006854565132591566,
+      "event_id": "event_20358909e69c169c658906ad133270f10fa643fe130407cdd6b02991e119fcdc",
+      "schema_id": "pipette_large_tube_bilateral_grip"
+    },
+    {
+      "computed": 0.013186044185067499,
+      "event_id": "event_eeec3053066b034ca1b514122d57aee23a4ecb67e19b9f55e9a8064f74e0ec97",
+      "schema_id": "pipette_rack_return_and_withdrawal"
+    },
+    {
+      "computed": 0.007606685858043063,
+      "event_id": "event_eeec3053066b034ca1b514122d57aee23a4ecb67e19b9f55e9a8064f74e0ec97",
+      "schema_id": "pipette_rack_return_and_withdrawal"
+    },
+    {
+      "computed": 0.01198269422008993,
+      "event_id": "event_747c9e24a067db719e0c33d03b5728fc1be52cd981ddea86124ba3f0e5262167",
+      "schema_id": "pipette_rack_return_and_withdrawal"
+    },
+    {
+      "computed": 0.005112646572271905,
+      "event_id": "event_747c9e24a067db719e0c33d03b5728fc1be52cd981ddea86124ba3f0e5262167",
+      "schema_id": "pipette_rack_return_and_withdrawal"
+    },
+    {
+      "computed": 29.107078094202166,
+      "event_id": "event_dfbc5f09aa257fdde7ee60802e7fcd570605fbb5dfc7e1623802e2b060721c45",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": 29.034324748909285,
+      "event_id": "event_dfbc5f09aa257fdde7ee60802e7fcd570605fbb5dfc7e1623802e2b060721c45",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": 0.9691800695327402,
+      "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": 0.001271069049835205,
+      "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": 2.7269491198383704e-08,
+      "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+      "schema_id": "pipette_dose_and_numerical_equivalence"
+    },
+    {
+      "computed": -0.0005989655831556348,
+      "event_id": "event_4b36febeb0ee4cf521e107de6c847e431c3e2c9c19d72a72e9ec479d88bdb7b3",
+      "schema_id": "pipette_static_test_horizon"
+    },
+    {
+      "computed": -0.0013591510188642533,
+      "event_id": "event_4b36febeb0ee4cf521e107de6c847e431c3e2c9c19d72a72e9ec479d88bdb7b3",
+      "schema_id": "pipette_static_test_horizon"
+    },
+    {
+      "computed": -0.0005788949938333732,
+      "event_id": "event_df41e5b399051cf1cf7f1c289d437529f7e651189e748ef4fca6adabd9d608e8",
+      "schema_id": "pipette_static_test_horizon"
+    },
+    {
+      "computed": -0.0014529483521610945,
+      "event_id": "event_df41e5b399051cf1cf7f1c289d437529f7e651189e748ef4fca6adabd9d608e8",
+      "schema_id": "pipette_static_test_horizon"
+    }
+  ],
+  "physics_steps": 0,
+  "schemas": 9,
+  "semantic_adoption": false,
+  "status": "saved_candidate_experience"
+}

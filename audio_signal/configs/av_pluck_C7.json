@@ -1,0 +1,98 @@
+{
+ "simulation": {
+  "dt": 0.002,
+  "frames": 1654,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/av_pluck_C7",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 10,
+  "checkpoint_every": 250
+ },
+ "contact": {
+  "enable": false
+ },
+ "colliders": [
+  {
+   "name": "harp_frame",
+   "type": "tri",
+   "file": "harp/harp_frame.obj",
+   "thickness": 0.0,
+   "friction": 0.5
+  },
+  {
+   "name": "plectrum",
+   "type": "tri",
+   "file": "harp/plectrum.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    -0.025,
+    0.20680846866616187,
+    0.47247115594033806
+   ],
+   "motion": {
+    "type": "translation",
+    "velocity": [
+     0.24,
+     -0.1751224246812806,
+     0.04161894248715612
+    ],
+    "start_frame": 50,
+    "end_frame": 154
+   }
+  }
+ ],
+ "strings": {
+  "file": "harp/harp_strings.json",
+  "colliders": [
+   "plectrum"
+  ],
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "contact": {
+   "stiffness": 20000.0,
+   "damping_ratio": 0.3,
+   "friction": 0.3,
+   "offset": 0.0005,
+   "eps_v": 0.001,
+   "every": 4
+  },
+  "audio": {
+   "rate": 48000,
+   "file": "audio.f32"
+  },
+  "margin": 0.02,
+  "group_nodes": 6,
+  "candidate_cap": 2048
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": true
+ },
+ "_pluck": {
+  "string": "C7",
+  "material": "nylon monofilament",
+  "f0": 2093.004522404789,
+  "point_m": [
+   0.0,
+   0.1885665494285285,
+   0.4768064624494168
+  ],
+  "start_frame": 50,
+  "end_frame": 154,
+  "t_contact_nominal_s": 0.20400000000000001,
+  "plectrum_radius": 0.008,
+  "direction": [
+   0.8,
+   -0.5837414156042686,
+   0.1387298082905204
+  ],
+  "speed": 0.3
+ }
+}

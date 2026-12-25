@@ -1,0 +1,13 @@
+{
+ "camera": [
+  -0.01752999983727931,
+  0.06101513155422164,
+  1.237384784011083
+ ],
+ "ears": [
+  7.056122457537563e-18,
+  0.015235224759503077,
+  1.2702275794341507
+ ],
+ "note": "the robot's head while it works over the tray (the waist is held): head camera = the G1's d435, ears = centre of the head"
+}

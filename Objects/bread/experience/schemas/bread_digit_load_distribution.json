@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Complete declared cut-interval statistics100–114s and160–172s from two original finite-drive branches; different controls and states, not an isolated finger-count trial.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No force threshold or hardware torque safety margin is inferred."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "pinch_load",
+        "four_digit_load"
+      ],
+      "quantity": "Digit-resolved force, moment and active-time fractions",
+      "why_it_matters": "Determines which fingers actually carry the tool"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "pinch_load",
+      "numeric_refs": [
+        {
+          "channel": "thumb_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 41.906572925700125
+        },
+        {
+          "channel": "index_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 36.10742223417408
+        }
+      ],
+      "observation": "Original pinch branch thumb and index mean loads are explicitly measured.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "four_digit_load",
+      "numeric_refs": [
+        {
+          "channel": "thumb_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 17.536121893435276
+        },
+        {
+          "channel": "middle_mean_contact_normal_sum_N",
+          "end_index": 0,
+          "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 5.208207516978707
+        },
+        {
+          "channel": "ring_active_fraction_above_original10mN",
+          "end_index": 0,
+          "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.97625
+        }
+      ],
+      "observation": "The four-digit branch has distinct mean loads and less-than-continuous ring activity under the original10mN criterion.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "pinch_load",
+        "four_digit_load"
+      ],
+      "statement": "The declared pinch and four-digit cut branches distribute contact loads differently, and a declared four-digit configuration does not load every finger continuously."
+    }
+  ],
+  "id": "bread_digit_load_distribution",
+  "name": "Finger count does not describe how a knife is supported",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "bread",
+            "run_id": "historical_cut_centered_motion_full_maui_v1974"
+          },
+          {
+            "participant": "bread",
+            "run_id": "historical_cut_fresh_robust_four_early156_v2705"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Evaluate the achieved digit-wise forces and moments through cutting before accepting a nominal multi-finger grasp or adjusting a particular finger.",
+      "purpose": "diagnose",
+      "when_insufficient": "Cut-window aggregates do not provide simultaneous force peaks or hardware capacity. Both source runs later fail and are not full-task successes."
+    }
+  ]
+}

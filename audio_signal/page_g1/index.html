@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String_World Audio Scenes: G1, Sharpa Hands, Dice</title>
+<meta name="claude:search" content="Demo page of simulated robot scenes in which the camera cannot tell what happened and only the binaural sound can: dice falling on a cluttered table, dice shaken in a closed box, footsteps on the floor above, a gunfight out of view, a die dropped at the robot's feet, and telling the number a die shows by its sound. A humanoid robot with five-fingered hands holds the objects. Each scene has test videos, outside check views and buttons that mute, mono-mix or swap the audio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--fg:#1c1d21;--mut:#5f636b;--line:#e2dfd7;--acc:#b4531f;--acc2:#1f5fb4;--chip:#f0ece2}
+@media (prefers-color-scheme:dark){:root{--bg:#141518;--card:#1c1e22;--fg:#ecebe7;--mut:#a2a6ad;--line:#2d3036;--acc:#f0935c;--acc2:#7fb0f5;--chip:#26292e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);margin:0 0 14px}
+h2{font-size:26px;margin:0 0 6px}
+h3{font-size:17px;margin:26px 0 8px}
+.lead{font-size:19px;color:var(--mut);max-width:62ch;margin:0}
+.note{margin:22px 0 0;padding:12px 16px;border-left:3px solid var(--acc);background:var(--card);max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+nav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px;background:var(--card)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+p{max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+video{display:block;width:100%;background:#000}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
+figcaption b{color:var(--fg);font-weight:600}
+.ans{color:var(--acc2);font-weight:600}
+.same{display:inline-block;margin:4px 0;padding:3px 10px;border-radius:999px;background:var(--chip);font-size:13px;font-weight:500}
+.abl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px;font-size:14px}
+.abl button{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.abl button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.exp{font-size:14px;color:var(--mut);min-height:1.6em;margin:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500}
+.open{color:var(--mut);font-size:15px}
+.open b{color:var(--fg)}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Scenes Where Only the Sound Has the Answer</h1>
+  <p class="lead">Scenes simulated with the String_World FEM solver, now with a Unitree G1 body, String_World's own Sharpa Wave hands wrapped round the object, and dice as the objects. In each one the camera cannot tell what happened; the audio can.</p>
+  <p class="note">Use headphones. The audio is binaural at the robot's head: channel 1 is the left ear. The test videos are the robot's head camera. Bearings are measured clockwise from straight ahead of the robot (90° right, 180° behind, 270° left).</p>
+  <nav>
+    <a href="#multi">1 · Several sounding objects</a>
+    <a href="#deform">2 · Deformable objects</a>
+    <a href="#spatial">3 · Spatial audio: footsteps upstairs, a gunfight</a>
+    <a href="#action">4 · Vision and action</a>
+    <a href="#listen">5 · Listen to the die</a>
+  </nav>
+</header>
+
+<section id="multi">
+  <div class="kicker">Gap 1</div>
+  <h2>Several Sounding Objects</h2>
+  <p>A table holds twelve boxes. Three dice sit on tall boxes at the robot's left, its right and the far side, and slide off one after another. While they fall, the robot holds a fourth die over the tray and its head camera shows only the tray: none of the three places is in view. <b>Which place had the latest accident?</b></p>
+  <span class="same">The two test videos below are the same frames. Only the audio differs.</span>
+  <div class="abl" data-scene="diceclutter">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="diceclutter"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="diceclutter" data-base="acc_LFR_front" src="diceclutter/acc_LFR_front.mp4"></video><figcaption><b>Test A.</b> Order: left, far, right. <span class="ans">Latest: right</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceclutter" data-base="acc_RFL_front" src="diceclutter/acc_RFL_front.mp4"></video><figcaption><b>Test B.</b> Order: right, far, left. <span class="ans">Latest: left</span></figcaption></figure>
+    <figure><video controls preload="metadata" src="diceclutter/acc_LFR_verify.mp4"></video><figcaption><b>Check view for A.</b> The whole table from above, with the order and time printed.</figcaption></figure>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Place</th><th>Bearing</th><th>Distance</th><th>Right ear leads by</th><th>First lands at</th></tr>
+    <tr><td>Left</td><td>323°</td><td>0.62 m</td><td>−0.25 ms</td><td rowspan="3">1.4, 2.1, 2.8 s<br>in the order played</td></tr>
+    <tr><td>Far</td><td>12°</td><td>0.73 m</td><td>+0.09 ms</td></tr>
+    <tr><td>Right</td><td>53°</td><td>0.54 m</td><td>+0.28 ms</td></tr>
+  </table></div>
+  <p>The test videos stop at 3.3 s, when the head camera would widen to the whole table again; the check view runs to 4 s.</p>
+
+  <h3>A second example: what is inside the box?</h3>
+  <p>The robot holds a closed box in its right hand and shakes it. In one clip three 16 mm dice are loose inside and hit the walls and each other 475 times; in the other the same dice are fixed to the box and nothing hits anything. The closed-box videos are the same frames.</p>
+  <div class="abl" data-scene="diceshake">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="diceshake"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="diceshake" data-base="shake_loose_opaque" src="diceshake/shake_loose_opaque.mp4"></video><figcaption><b>Test A.</b> <span class="ans">Loose dice</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceshake" data-base="shake_fixed_opaque" src="diceshake/shake_fixed_opaque.mp4"></video><figcaption><b>Test B.</b> <span class="ans">Fixed dice</span></figcaption></figure>
+    <figure><video controls preload="metadata" src="diceshake/shake_loose_cut.mp4"></video><figcaption><b>Check view for A.</b> Near wall removed.</figcaption></figure>
+  </div>
+  <p class="open"><b>Not done yet:</b> the three accidents do not overlap in time, and the far and right places are about 40° apart. In the fixed clip the audio is only the room-noise floor.</p>
+</section>
+
+<section id="deform">
+  <div class="kicker">Gap 2</div>
+  <h2>Deformable Objects</h2>
+  <p>The dice and the boot soles are elastic finite-element bodies, not rigid shapes with a bounce coefficient. How a die bounces and tumbles, and how long a boot presses on the floor, come out of the simulated deformation; the impulses that drive the sound are read from that motion. The die's ringing uses the vibration modes of its own mesh.</p>
+  <div class="grid">
+    <figure><video controls preload="metadata" src="dicedrop/drop_under_s0_verify.mp4"></video><figcaption>A 6 cm die dropped at the robot's feet, tumbling forward under the table.</figcaption></figure>
+    <figure><video controls preload="metadata" src="footsteps/steps_ahead_s0_verify.mp4"></video><figcaption>Boots landing heel first on the upper floor. Each footfall is a simulated boot (peak force about 575 N).</figcaption></figure>
+  </div>
+  <p class="open"><b>Not done yet:</b> every footfall is the same boot dropped the same way, so the eight steps of a clip differ only by place. The floor is one plate with assumed size and damping.</p>
+</section>
+
+<section id="spatial">
+  <div class="kicker">Gap 3</div>
+  <h2>Spatial Audio: Footsteps Upstairs, a Gunfight</h2>
+  <p>The robot stands on the ground floor of a two-storey building. Somebody walks eight steps on the timber floor above it. <b>Which way did they go: to the robot's left, to its right, or straight ahead?</b> The head camera shows the same still room in every clip. Each footfall drives the floor, and the sound comes down from the ceiling point under the foot into the room (10 × 8 × 2.6 m) and to the two ears.</p>
+  <span class="same">The three test videos below are the same frames. Only the audio differs.</span>
+  <div class="abl" data-scene="footsteps">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="footsteps"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="footsteps" data-base="steps_left_s0_front" src="footsteps/steps_left_s0_front.mp4"></video><figcaption><b>Test A.</b> <span class="ans">Went left</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="footsteps" data-base="steps_right_s0_front" src="footsteps/steps_right_s0_front.mp4"></video><figcaption><b>Test B.</b> <span class="ans">Went right</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="footsteps" data-base="steps_ahead_s0_front" src="footsteps/steps_ahead_s0_front.mp4"></video><figcaption><b>Test C.</b> <span class="ans">Went straight ahead</span></figcaption></figure>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Path</th><th>Bearing, first to last step</th><th>Right ear leads by, first to last</th><th>Elevation</th></tr>
+    <tr><td>Left</td><td>31° to 298°</td><td>+0.22 to −0.47 ms</td><td>34° to 18°</td></tr>
+    <tr><td>Right</td><td>315° to 64°</td><td>−0.28 to +0.48 ms</td><td>40° to 19°</td></tr>
+    <tr><td>Ahead</td><td>195° to 349°</td><td>−0.07 to −0.09 ms</td><td>60° to 18°</td></tr>
+  </table></div>
+  <h3>Check views</h3>
+  <p>The building cut open. The upper floor is drawn as spaced boards so that the robot shows through; the simulated floor is closed. The orange figure is a drawing over the simulated boots. <b>Then the robot acts on what it heard:</b> once the steps stop (the sound ends there), it turns and walks to the place under the last footfall, to go and find her.</p>
+  <div class="grid">
+    <figure><video controls preload="metadata" src="footsteps/steps_left_s0_verify.mp4"></video><figcaption>A: left</figcaption></figure>
+    <figure><video controls preload="metadata" src="footsteps/steps_right_s0_verify.mp4"></video><figcaption>B: right</figcaption></figure>
+    <figure><video controls preload="metadata" src="footsteps/steps_ahead_s0_verify.mp4"></video><figcaption>C: ahead</figcaption></figure>
+  </div>
+  <h3>A gunfight: where are the shots coming from?</h3>
+  <p>The same room. Shooters stand to the robot's sides and behind it, all outside the head camera's picture, so the picture is again one still room. A single shooter fires three shots; in a duel two shooters fire at each other in turn. <b>Where did the shots come from, and in a duel, where did the last one come from?</b> Each shot is a muzzle blast (a short pressure pulse from the muzzle) and a spent case that is thrown from the gun and rings on the concrete floor; the cases are simulated bodies.</p>
+  <span class="same">The four test videos below are the same frames. Only the audio differs.</span>
+  <div class="abl" data-scene="gunfight">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="gunfight"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="gunfight" data-base="shots_right_front" src="gunfight/shots_right_front.mp4"></video><figcaption><b>Test A.</b> <span class="ans">One shooter, to the right</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="gunfight" data-base="shots_behind_front" src="gunfight/shots_behind_front.mp4"></video><figcaption><b>Test B.</b> <span class="ans">One shooter, directly behind</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="gunfight" data-base="shots_back_left_front" src="gunfight/shots_back_left_front.mp4"></video><figcaption><b>Test C.</b> <span class="ans">One shooter, behind to the left</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="gunfight" data-base="duel_right_backleft_front" src="gunfight/duel_right_backleft_front.mp4"></video><figcaption><b>Test D.</b> <span class="ans">Duel: right against behind-left; last shot from behind-left</span></figcaption></figure>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Shooter</th><th>Bearing of the muzzle</th><th>Distance</th><th>Right ear leads by</th></tr>
+    <tr><td>Right</td><td>77°</td><td>3.0 m</td><td>+0.59 ms</td></tr>
+    <tr><td>Behind</td><td>180°</td><td>1.6 m</td><td>+0.00 ms</td></tr>
+    <tr><td>Behind, left</td><td>239°</td><td>2.5 m</td><td>-0.48 ms</td></tr>
+  </table></div>
+  <h3>Check views</h3>
+  <p>The room from above with the ceiling removed. The figures are drawings; the yellow flash marks each shot, and the cases are drawn four times their size. <b>The robot acts:</b> after the last shot it turns to face where that shot came from.</p>
+  <div class="grid">
+    <figure><video controls preload="metadata" src="gunfight/shots_right_verify.mp4"></video><figcaption>A: right</figcaption></figure>
+    <figure><video controls preload="metadata" src="gunfight/shots_behind_verify.mp4"></video><figcaption>B: behind</figcaption></figure>
+    <figure><video controls preload="metadata" src="gunfight/shots_back_left_verify.mp4"></video><figcaption>C: behind, left</figcaption></figure>
+    <figure><video controls preload="metadata" src="gunfight/duel_right_backleft_verify.mp4"></video><figcaption>D: duel</figcaption></figure>
+  </div>
+  <p class="open"><b>Not done yet:</b> in both scenes the robot's action is drawn from the true place of the source, not from a model that listened. Its walk is a drawn gait, not a simulated one. The muzzle blast is the same in every direction and no bullet is modelled; a spent case is in fact some 100 dB quieter than the blast and is raised here to 30 dB below it; its ring frequencies are assumed.</p>
+  <p class="open"><b>Not done yet:</b> the head is a rigid sphere without outer ears, so the two ears carry left and right but not height: that the steps are above is heard only through the timbre and the room's reflections. Straight ahead and straight behind differ only through those reflections. Sound through the stairwell or walls is not modelled.</p>
+</section>
+
+<section id="action">
+  <div class="kicker">Gap 4</div>
+  <h2>Vision and Action Together</h2>
+  <p>The robot holds a die in its right hand and draws it back over the near edge of the table. The die slips out and drops to the floor at the robot's feet, below the head camera's picture (last seen at 1.24 s, first impact at 1.49 s). Out of view, a low sloping board sends it to the robot's left, its right, or forward under the table. The camera tells you that it fell and when; the sound tells you where it went. <b>Which way should the robot reach to pick it up?</b></p>
+  <span class="same">The three test videos below are the same frames. Only the audio differs.</span>
+  <div class="abl" data-scene="dicedrop">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="dicedrop"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="dicedrop" data-base="drop_left_s0_front" src="dicedrop/drop_left_s0_front.mp4"></video><figcaption><b>Test A.</b> <span class="ans">Went left</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="dicedrop" data-base="drop_right_s0_front" src="dicedrop/drop_right_s0_front.mp4"></video><figcaption><b>Test B.</b> <span class="ans">Went right</span></figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="dicedrop" data-base="drop_under_s0_front" src="dicedrop/drop_under_s0_front.mp4"></video><figcaption><b>Test C.</b> <span class="ans">Went forward under the table</span></figcaption></figure>
+  </div>
+  <h3>Check views</h3>
+  <p>From outside, with the hidden board in red.</p>
+  <div class="grid">
+    <figure><video controls preload="metadata" src="dicedrop/drop_left_s0_verify.mp4"></video><figcaption>A: left</figcaption></figure>
+    <figure><video controls preload="metadata" src="dicedrop/drop_right_s0_verify.mp4"></video><figcaption>B: right</figcaption></figure>
+    <figure><video controls preload="metadata" src="dicedrop/drop_under_s0_verify.mp4"></video><figcaption>C: under the table</figcaption></figure>
+  </div>
+  <p class="open"><b>Not done yet:</b> the scene poses the decision but no robot acts on the sound. The die is still rolling when most clips end (3.2 s).</p>
+</section>
+
+<section id="listen">
+  <div class="kicker">Gap 5</div>
+  <h2>Listen to the Die</h2>
+  <p>The robot shakes a closed tin with one die in it, holds it still, and then gives it two short upward jolts so that the die hops and lands flat on the face it rests on. <b>Which number does the die show?</b> An ordinary die sounds the same on all six faces, so this die has a cap of a different material on each face, from hard to soft. A cap sounds only when the die lands flat on it: a hard cap gives a short, bright tap on the tin and a soft one a long, dull thud. The last flat landings are on the face that is down, and the number shown is seven minus that face.</p>
+  <h3>Reference taps</h3>
+  <p>Three flat landings of each face on the floor of the tin, at 0.3 m/s, with the same loudness scale as the test clips.</p>
+  <div class="grid">
+    <figure><audio controls preload="metadata" src="diceroll/ref_face1.wav" style="display:block;width:100%"></audio><figcaption><b>Face 1:</b> steel. If this face is down, the die shows <b>6</b>.</figcaption></figure>
+    <figure><audio controls preload="metadata" src="diceroll/ref_face2.wav" style="display:block;width:100%"></audio><figcaption><b>Face 2:</b> wood. If this face is down, the die shows <b>5</b>.</figcaption></figure>
+    <figure><audio controls preload="metadata" src="diceroll/ref_face3.wav" style="display:block;width:100%"></audio><figcaption><b>Face 3:</b> hard plastic. If this face is down, the die shows <b>4</b>.</figcaption></figure>
+    <figure><audio controls preload="metadata" src="diceroll/ref_face4.wav" style="display:block;width:100%"></audio><figcaption><b>Face 4:</b> soft plastic. If this face is down, the die shows <b>3</b>.</figcaption></figure>
+    <figure><audio controls preload="metadata" src="diceroll/ref_face5.wav" style="display:block;width:100%"></audio><figcaption><b>Face 5:</b> rubber. If this face is down, the die shows <b>2</b>.</figcaption></figure>
+    <figure><audio controls preload="metadata" src="diceroll/ref_face6.wav" style="display:block;width:100%"></audio><figcaption><b>Face 6:</b> foam. If this face is down, the die shows <b>1</b>.</figcaption></figure>
+  </div>
+  <h3>Test clips</h3>
+  <span class="same">The six test videos below are the same frames. Only the audio differs.</span>
+  <div class="abl" data-scene="diceroll">Audio:
+    <button data-v="" aria-pressed="true">Original</button><button data-v="_mute">Muted</button><button data-v="_mono">Mono</button><button data-v="_swap">Left and right swapped</button></div>
+  <p class="exp" data-exp="diceroll"></p>
+  <div class="grid">
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s1_opaque" src="diceroll/roll_s1_opaque.mp4"></video><figcaption><b>Test A.</b> <span class="ans">Shows 4</span> (face 3 down: hard plastic)</figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s0_opaque" src="diceroll/roll_s0_opaque.mp4"></video><figcaption><b>Test B.</b> <span class="ans">Shows 1</span> (face 6 down: foam)</figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s2_opaque" src="diceroll/roll_s2_opaque.mp4"></video><figcaption><b>Test C.</b> <span class="ans">Shows 6</span> (face 1 down: steel)</figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s18_opaque" src="diceroll/roll_s18_opaque.mp4"></video><figcaption><b>Test D.</b> <span class="ans">Shows 2</span> (face 5 down: rubber)</figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s4_opaque" src="diceroll/roll_s4_opaque.mp4"></video><figcaption><b>Test E.</b> <span class="ans">Shows 5</span> (face 2 down: wood)</figcaption></figure>
+    <figure><video controls preload="metadata" data-scene="diceroll" data-base="roll_s3_opaque" src="diceroll/roll_s3_opaque.mp4"></video><figcaption><b>Test F.</b> <span class="ans">Shows 3</span> (face 4 down: soft plastic)</figcaption></figure>
+  </div>
+  <h3>Check views</h3>
+  <p>The near wall of the tin removed. Each face has its cap's colour, and the number shown is printed.</p>
+  <div class="grid">
+    <figure><video controls preload="metadata" src="diceroll/roll_s18_cut.mp4"></video><figcaption>Shows 2: the rubber cap of face 5 is down.</figcaption></figure>
+    <figure><video controls preload="metadata" src="diceroll/roll_s2_cut.mp4"></video><figcaption>Shows 6: the steel cap of face 1 is down.</figcaption></figure>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Face (cap)</th><th>Contact time of a flat landing at 0.3 m/s</th></tr>
+    <tr><td>1 (steel)</td><td>0.04 ms</td></tr><tr><td>2 (wood)</td><td>0.11 ms</td></tr><tr><td>3 (hard plastic)</td><td>0.24 ms</td></tr>
+    <tr><td>4 (soft plastic)</td><td>0.46 ms</td></tr><tr><td>5 (rubber)</td><td>1.0 ms</td></tr><tr><td>6 (foam)</td><td>2.8 ms</td></tr>
+  </table></div>
+  <p>In each of the six clips, every flat landing after the first jolt (18 to 21 of them) is on the face that is down.</p>
+  <p class="open"><b>Not done yet:</b> the caps change only the sound. The solver moves a uniform die, so a cap's weight and bounce do not affect the roll. A cap is heard through the contact time alone (Hertz contact of a slightly domed cap on steel); the caps' own ringing and the tin's local dent are not modelled. Neighbouring caps may be hard to tell apart by ear, and nobody has tried. The hardest hits of the shake pass through a soft limiter so that the quiet landings at the end stay audible.</p>
+</section>
+
+<footer>
+  <p>The robot is drawn, not simulated: it is not a collision body in the solver. Its hand is posed so that the palm and all five fingers touch the object, and then moves with the object; the die leaves the hand because the solver releases it, and the drawn grip loosens at that moment. The Sharpa hands are fixed to the G1's wrists by a mount chosen for these renders.</p>
+  <p>Nobody has yet tested a model or a listener on these clips, and the levels and timbres are unchecked by ear. That the picture cannot answer is guaranteed by identical frames; that the sound can answer is still to be shown.</p>
+  <p>Simulation: String_World FEM solver. Sound: contact impulses read from the simulated motion, modal synthesis, a shoebox room, spherical-head binaural rendering. Robot model: Unitree G1 (unitree_ros, BSD 3-Clause) with the Sharpa Wave hands from String_World.</p>
+</footer>
+</div>
+<script>
+var EXP = {
+  diceclutter: {"": "", "_mute": "Expected: no way to tell the order.", "_mono": "Expected: three accidents are heard but not where.", "_swap": "Expected: left and right exchange; the far one stays near the middle."},
+  diceshake:   {"": "", "_mute": "Expected: no way to tell.", "_mono": "Expected: unchanged. This scene does not need two ears.", "_swap": "Expected: unchanged."},
+  footsteps:   {"": "", "_mute": "Expected: no way to tell.", "_mono": "Expected: steps are heard, moving away, but not to which side.", "_swap": "Expected: left and right exchange; ahead stays."},
+  gunfight:    {"": "", "_mute": "Expected: no way to tell.", "_mono": "Expected: the shots are heard and counted but not placed.", "_swap": "Expected: left and right exchange; directly behind stays."},
+  diceroll:    {"": "", "_mute": "Expected: no way to tell.", "_mono": "Expected: unchanged. This scene does not need two ears.", "_swap": "Expected: unchanged."},
+  dicedrop:    {"": "", "_mute": "Expected: no way to tell.", "_mono": "Expected: bounces are heard but not their side.", "_swap": "Expected: left and right exchange; under the table stays."}
+};
+document.querySelectorAll(".abl").forEach(function (bar) {
+  var scene = bar.getAttribute("data-scene");
+  bar.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.getAttribute("data-v");
+      bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      document.querySelectorAll('video[data-scene="' + scene + '"]').forEach(function (vid) {
+        var base = vid.getAttribute("data-base");
+        vid.src = v ? "ablation/" + scene + "/" + base + v + ".mp4" : scene + "/" + base + ".mp4";
+      });
+      document.querySelector('[data-exp="' + scene + '"]').textContent = EXP[scene][v];
+    });
+  });
+});
+</script>
+</body>
+</html>

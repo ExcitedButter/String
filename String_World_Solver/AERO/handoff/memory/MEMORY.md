@@ -1,0 +1,3 @@
+- [Commit and branch rules](aero-commit-branch-rules.md) — trailer, ignored dirs, dev/master, C++17/C++20 header separation
+- [SDD streams S2/S3/S4](aero-sdd-streams.md) — worktrees, ledgers, GPU sharing, merge order
+- [User profile](user-profile.md) — author of aero_solver; subagent-driven, specs first, faithful measurements

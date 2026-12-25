@@ -1,0 +1,36 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 479,
+      "evidence": [
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 479,
+          "start_index": 0
+        },
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 479,
+          "start_index": 0
+        },
+        {
+          "channel": "hinge_backwall_rad",
+          "end_index": 479,
+          "start_index": 0
+        }
+      ],
+      "observation": "The native free-base tilt increases while the native lid coordinate remains nearly unchanged during the complete saved ingress segment.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Whole carton turns while the lid joint changes little",
+      "why_record": "Separate apparent image-space folding caused by whole-object motion from relative rotation about the intended crease.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

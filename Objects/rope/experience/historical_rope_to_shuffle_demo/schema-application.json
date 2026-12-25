@@ -1,0 +1,101 @@
+{
+  "context_id": "rope_to_shuffle_presentation_v6_slow_loading_phase",
+  "schema_assessments": [
+    {
+      "schema_id": "schema_environment_support_handoff",
+      "applicability": "applicable",
+      "role_bindings": [
+        {
+          "role": "被放置物体",
+          "entity": "54 saved thin-shell cards"
+        },
+        {
+          "role": "放置手 / 另一支撑手",
+          "entity": "recorded left and right Sharpa hands"
+        },
+        {
+          "role": "环境支撑",
+          "entity": "virtual tabletop"
+        }
+      ],
+      "matched_conditions": [
+        "The task allows the object to rest on the environment after the hands withdraw."
+      ],
+      "unresolved_conditions": [],
+      "schema_evidence_ids": [
+        "shallow_placement",
+        "deeper_placement_collision",
+        "clear_placement",
+        "withdrawal",
+        "final_free"
+      ],
+      "current_fact_ids": [
+        "F_CARDS_SAVED_GEOMETRY",
+        "F_RECORDED_HAND_MOTION",
+        "F_TABLE_Z"
+      ],
+      "scope_comparison": {
+        "status": "transfer_hypothesis",
+        "reason": "Rope evidence concerns a segmented rope and its saved handoff chain. Layered thin-shell cards and their initialized constrained grasp are outside that observed scope."
+      }
+    }
+  ],
+  "observations_to_check": [
+    {
+      "quantity": "Card shape and position through hand retreat",
+      "why": "Check whether the packet remains at the support surface.",
+      "source": "geometry-check.json and synchronized saved video",
+      "availability": "available_saved"
+    },
+    {
+      "quantity": "Wrist-camera distance to card centroid",
+      "why": "A pose proxy for hand retreat; cannot establish fingertip contact.",
+      "source": "geometry-check.json",
+      "availability": "available_saved"
+    },
+    {
+      "quantity": "Hand/card/table contact identities and signed support forces",
+      "why": "Required to confirm actual load redistribution; geometry alone is insufficient.",
+      "source": "Not supplied by the selected saved render export.",
+      "availability": "unavailable"
+    }
+  ],
+  "next_step": {
+    "kind": "proposed_experiment",
+    "objective": "Test whether inspecting remaining support before retreat improves a new card task.",
+    "procedure": [
+      "Use the existing Harness to compare the same starting state with and without Schema guidance.",
+      "Record contact identities, signed forces, final packet pose and task acceptance before judging a transfer benefit."
+    ],
+    "parameters": [],
+    "controls": [
+      "Same saved starting state, geometry and controller."
+    ],
+    "watch": [
+      "Support contacts before hand withdrawal.",
+      "Packet state after withdrawal."
+    ],
+    "stop_conditions": [
+      "Use the existing task safety and acceptance conditions."
+    ],
+    "expected_information": "A controlled run could test benefit; this replay demo cannot.",
+    "remaining_uncertainty": [
+      "No measured load transfer is available for cards.",
+      "Recorded robot motion and initialized card grasp are not a closed-loop Schema-guided policy."
+    ],
+    "schema_ids": [
+      "schema_environment_support_handoff"
+    ],
+    "current_fact_ids": [
+      "F_CARDS_SAVED_GEOMETRY"
+    ],
+    "execution_status": "proposed_not_executed"
+  },
+  "alternatives": [
+    {
+      "option": "Invent a new card Schema from one attractive replay.",
+      "not_selected_because": "No independent comparison or new mechanism is established."
+    }
+  ],
+  "method_note": "The full Rope demo plays first. Its six displayed Event groups and all three Schemas remain visible for cards. At task start and before withdrawal, S5 recalls the past Rope Load transfer and Hand release evidence. The card replay is continuous at 0.75x source speed. Bending builds and Bending relaxes are two presentation phases of the same existing complete deformation Event, not two independent logged experiments. Phase cues appear once evidence of the phase is available, before the complete Event window closes; Hand release appears after its window. There is no card force measurement. Recall is illustrative, not a historical agent decision or a controlled transfer validation. The earlier JSON logs and their derivation sources are unchanged."
+}

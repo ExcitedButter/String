@@ -1,0 +1,13 @@
+{
+ "camera": [
+  -0.01752999983727931,
+  -0.040787031966036946,
+  1.2245917697212445
+ ],
+ "ears": [
+  8.933368379594342e-18,
+  -0.08410702276257775,
+  1.2606171423733383
+ ],
+ "note": "the robot's head once it has leaned to its farthest reach (the waist is then held): head camera = the G1's d435, ears = centre of the head"
+}

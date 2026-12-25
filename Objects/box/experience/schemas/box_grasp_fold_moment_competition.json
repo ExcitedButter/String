@@ -1,0 +1,205 @@
+{
+  "boundaries": {
+    "observed_scope": "Original30g carton lift audit:190 native samples over0.7–0.89s and a separate5-sample branch over0.7–0.705s. Durations and controls differ; neither branch is a matched causal test.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "Crease resistance, inertia and omitted forces contribute to motion; neither a general optimal grip nor a numerical force threshold is established."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "opposed_sidewall_moments",
+        "short_branch_boundary"
+      ],
+      "quantity": "Contact moment contributions about the actual hinge axis, by digit and component",
+      "why_it_matters": "Detects opposing grasp/fold effects hidden by scalar load"
+    },
+    {
+      "evidence_ids": [
+        "fold_response"
+      ],
+      "quantity": "Actual hinge-angle response and interval duration",
+      "why_it_matters": "Checks which panel moved without attributing total motion to contact contributions alone"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "opposed_sidewall_moments",
+      "numeric_refs": [
+        {
+          "channel": "left_thumb_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 12.831802720057864
+        },
+        {
+          "channel": "left_index_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -9.708911216612124
+        },
+        {
+          "channel": "right_thumb_right_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 10.310068560518515
+        },
+        {
+          "channel": "right_index_right_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -6.185293681225507
+        }
+      ],
+      "observation": "Left thumb and index mean contributions have opposite signs about the left-wall hinge; the right pair has the same antagonistic pattern.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "fold_response",
+      "numeric_refs": [
+        {
+          "channel": "left_rollover_initial_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 62.62013061599856
+        },
+        {
+          "channel": "left_rollover_final_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 30.48976525365054
+        },
+        {
+          "channel": "right_rollover_initial_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 40.65871750949778
+        },
+        {
+          "channel": "right_rollover_final_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 2.6108726217121667
+        },
+        {
+          "channel": "left_wall_initial_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 27.476100190423285
+        },
+        {
+          "channel": "left_wall_final_deg",
+          "end_index": 0,
+          "event_id": "event_6e158679873e9dd1f03ed6f64ce64c5863cb92fbd2c69081b5cc260c59def082",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 35.6497379865081
+        }
+      ],
+      "observation": "The rollover coordinates decrease in this interval while the sidewalls increase.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "short_branch_boundary",
+      "numeric_refs": [
+        {
+          "channel": "left_thumb_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 14.690159153416921
+        },
+        {
+          "channel": "left_index_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -11.973971890713772
+        },
+        {
+          "channel": "left_index_left_rollover_normal_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 2.244578281547139
+        },
+        {
+          "channel": "left_index_left_rollover_tangent_moment_Nmm",
+          "end_index": 0,
+          "event_id": "event_a73739c88825095f1db3fbffa68477286440c77b8aa07294b26200e265239b84",
+          "start_index": 0,
+          "statistic": "last",
+          "value": -2.5257257136288214
+        }
+      ],
+      "observation": "The short alternative branch also has opposing wall moments; the left-index normal and tangential contributions to rollover oppose one another.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "opposed_sidewall_moments",
+        "fold_response",
+        "short_branch_boundary"
+      ],
+      "statement": "The recorded grasp contacts contribute opposing moments about a sidewall hinge, and a rollover contact can have opposing normal and tangential moment components; loading a grasp is not equivalent to producing the intended fold moment."
+    }
+  ],
+  "id": "box_grasp_fold_moment_competition",
+  "name": "Grasp contact moments can compete with folding",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "moment_mass30_early_lift2126_native"
+          },
+          {
+            "participant": "box",
+            "run_id": "moment_mass30_semantic_balanced2183_native"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "When a panel fold stalls or reverses under a loaded grasp, inspect each contact contribution about the intended crease and consider its location and direction before simply increasing normal force.",
+      "purpose": "diagnose",
+      "when_insufficient": "These are contact-wrench contributions, not total dynamics. They cannot by themselves predict acceleration or determine which force adjustment will succeed."
+    }
+  ]
+}

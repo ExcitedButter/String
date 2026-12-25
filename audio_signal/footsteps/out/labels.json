@@ -1,0 +1,1462 @@
+{
+ "synthesis": "simulated footfall forces on a timber plate floor radiating from the ceiling (physaudio.Plate), shoebox room [10.0, 8.0, 2.6] m, RT60 0.7 s",
+ "convention": "azimuth clockwise from straight ahead (+y) seen from above, measured at the robot's head (90 = right, 270 = left); elevation above the ears' plane; wav channel 0 = left ear",
+ "head": [
+  6.34673328789173e-20,
+  0.0010365002043545247,
+  1.2862728996985524
+ ],
+ "ceiling_z": 2.6,
+ "floor_plate": {
+  "material": "wood",
+  "h": 0.022,
+  "damp": 40.0,
+  "size": [
+   3.6,
+   2.4
+  ]
+ },
+ "gain": 0.16798324930905326,
+ "clips": [
+  {
+   "file": "steps_left_s0.wav",
+   "front_video": "steps_left_s0_front.mp4",
+   "verify_video": "steps_left_s0_verify.mp4",
+   "condition": "left",
+   "seed": 0,
+   "walk": "walk_s0",
+   "answer": "they ran off to the robot's left",
+   "floor": "upstairs",
+   "path_start_xy": [
+    1.31,
+    1.57
+   ],
+   "heading_deg": 174.3,
+   "cadence_hz": 2.5,
+   "step_m": 0.66,
+   "itd_ms_first_last": [
+    0.22,
+    -0.467
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      1.0,
+      1.68,
+      2.6
+     ],
+     "azimuth_deg": 30.7,
+     "elevation_deg": 33.9,
+     "distance_m": 2.35,
+     "itd_ms_right_ear_leads": 0.22,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.891,
+     "p": [
+      0.32,
+      1.6,
+      2.6
+     ],
+     "azimuth_deg": 11.2,
+     "elevation_deg": 38.9,
+     "distance_m": 2.09,
+     "itd_ms_right_ear_leads": 0.077,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.282,
+     "p": [
+      -0.32,
+      1.84,
+      2.6
+     ],
+     "azimuth_deg": 350.0,
+     "elevation_deg": 35.1,
+     "distance_m": 2.28,
+     "itd_ms_right_ear_leads": -0.073,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.681,
+     "p": [
+      -0.99,
+      1.72,
+      2.6
+     ],
+     "azimuth_deg": 330.0,
+     "elevation_deg": 33.5,
+     "distance_m": 2.38,
+     "itd_ms_right_ear_leads": -0.216,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.113,
+     "p": [
+      -1.64,
+      1.96,
+      2.6
+     ],
+     "azimuth_deg": 320.0,
+     "elevation_deg": 27.2,
+     "distance_m": 2.87,
+     "itd_ms_right_ear_leads": -0.301,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.517,
+     "p": [
+      -2.29,
+      1.84,
+      2.6
+     ],
+     "azimuth_deg": 308.8,
+     "elevation_deg": 24.1,
+     "distance_m": 3.22,
+     "itd_ms_right_ear_leads": -0.384,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.904,
+     "p": [
+      -2.92,
+      2.1,
+      2.6
+     ],
+     "azimuth_deg": 305.7,
+     "elevation_deg": 20.1,
+     "distance_m": 3.83,
+     "itd_ms_right_ear_leads": -0.416,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.309,
+     "p": [
+      -3.62,
+      1.97,
+      2.6
+     ],
+     "azimuth_deg": 298.5,
+     "elevation_deg": 17.7,
+     "distance_m": 4.32,
+     "itd_ms_right_ear_leads": -0.467,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_right_s0.wav",
+   "front_video": "steps_right_s0_front.mp4",
+   "verify_video": "steps_right_s0_verify.mp4",
+   "condition": "right",
+   "seed": 0,
+   "walk": "walk_s0",
+   "answer": "they ran off to the robot's right",
+   "floor": "upstairs",
+   "path_start_xy": [
+    -1.44,
+    1.18
+   ],
+   "heading_deg": 5.0,
+   "cadence_hz": 2.5,
+   "step_m": 0.66,
+   "itd_ms_first_last": [
+    -0.285,
+    0.476
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      -1.12,
+      1.13,
+      2.6
+     ],
+     "azimuth_deg": 315.2,
+     "elevation_deg": 39.6,
+     "distance_m": 2.06,
+     "itd_ms_right_ear_leads": -0.285,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.891,
+     "p": [
+      -0.46,
+      1.34,
+      2.6
+     ],
+     "azimuth_deg": 340.8,
+     "elevation_deg": 42.9,
+     "distance_m": 1.93,
+     "itd_ms_right_ear_leads": -0.123,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.282,
+     "p": [
+      0.21,
+      1.22,
+      2.6
+     ],
+     "azimuth_deg": 9.8,
+     "elevation_deg": 46.8,
+     "distance_m": 1.8,
+     "itd_ms_right_ear_leads": 0.06,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.681,
+     "p": [
+      0.85,
+      1.46,
+      2.6
+     ],
+     "azimuth_deg": 30.1,
+     "elevation_deg": 37.9,
+     "distance_m": 2.14,
+     "itd_ms_right_ear_leads": 0.205,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.113,
+     "p": [
+      1.52,
+      1.35,
+      2.6
+     ],
+     "azimuth_deg": 48.5,
+     "elevation_deg": 32.9,
+     "distance_m": 2.42,
+     "itd_ms_right_ear_leads": 0.334,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.517,
+     "p": [
+      2.14,
+      1.58,
+      2.6
+     ],
+     "azimuth_deg": 53.6,
+     "elevation_deg": 26.3,
+     "distance_m": 2.97,
+     "itd_ms_right_ear_leads": 0.39,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.904,
+     "p": [
+      2.81,
+      1.45,
+      2.6
+     ],
+     "azimuth_deg": 62.7,
+     "elevation_deg": 22.6,
+     "distance_m": 3.42,
+     "itd_ms_right_ear_leads": 0.455,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.309,
+     "p": [
+      3.47,
+      1.7,
+      2.6
+     ],
+     "azimuth_deg": 63.9,
+     "elevation_deg": 18.8,
+     "distance_m": 4.08,
+     "itd_ms_right_ear_leads": 0.476,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_ahead_s0.wav",
+   "front_video": "steps_ahead_s0_front.mp4",
+   "verify_video": "steps_ahead_s0_verify.mp4",
+   "condition": "ahead",
+   "seed": 0,
+   "walk": "walk_s0",
+   "answer": "they ran straight ahead, away from the robot",
+   "floor": "upstairs",
+   "path_start_xy": [
+    -0.25,
+    -1.06
+   ],
+   "heading_deg": 94.8,
+   "cadence_hz": 2.5,
+   "step_m": 0.66,
+   "itd_ms_first_last": [
+    -0.066,
+    -0.093
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      -0.2,
+      -0.73,
+      2.6
+     ],
+     "azimuth_deg": 195.0,
+     "elevation_deg": 59.9,
+     "distance_m": 1.52,
+     "itd_ms_right_ear_leads": -0.066,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.891,
+     "p": [
+      -0.4,
+      -0.08,
+      2.6
+     ],
+     "azimuth_deg": 258.8,
+     "elevation_deg": 72.6,
+     "distance_m": 1.38,
+     "itd_ms_right_ear_leads": -0.151,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.282,
+     "p": [
+      -0.28,
+      0.6,
+      2.6
+     ],
+     "azimuth_deg": 334.6,
+     "elevation_deg": 63.4,
+     "distance_m": 1.47,
+     "itd_ms_right_ear_leads": -0.098,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.681,
+     "p": [
+      -0.52,
+      1.23,
+      2.6
+     ],
+     "azimuth_deg": 337.1,
+     "elevation_deg": 44.5,
+     "distance_m": 1.87,
+     "itd_ms_right_ear_leads": -0.143,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.113,
+     "p": [
+      -0.41,
+      1.91,
+      2.6
+     ],
+     "azimuth_deg": 347.9,
+     "elevation_deg": 33.9,
+     "distance_m": 2.35,
+     "itd_ms_right_ear_leads": -0.089,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.517,
+     "p": [
+      -0.64,
+      2.53,
+      2.6
+     ],
+     "azimuth_deg": 345.9,
+     "elevation_deg": 26.7,
+     "distance_m": 2.92,
+     "itd_ms_right_ear_leads": -0.112,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.904,
+     "p": [
+      -0.5,
+      3.19,
+      2.6
+     ],
+     "azimuth_deg": 351.0,
+     "elevation_deg": 22.1,
+     "distance_m": 3.49,
+     "itd_ms_right_ear_leads": -0.074,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.309,
+     "p": [
+      -0.76,
+      3.86,
+      2.6
+     ],
+     "azimuth_deg": 348.9,
+     "elevation_deg": 18.5,
+     "distance_m": 4.15,
+     "itd_ms_right_ear_leads": -0.093,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_left_s1.wav",
+   "front_video": "steps_left_s1_front.mp4",
+   "verify_video": "steps_left_s1_verify.mp4",
+   "condition": "left",
+   "seed": 1,
+   "walk": "walk_s1",
+   "answer": "they ran off to the robot's left",
+   "floor": "upstairs",
+   "path_start_xy": [
+    1.57,
+    1.22
+   ],
+   "heading_deg": 184.6,
+   "cadence_hz": 2.8,
+   "step_m": 0.62,
+   "itd_ms_first_last": [
+    0.293,
+    -0.513
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      1.24,
+      1.3,
+      2.6
+     ],
+     "azimuth_deg": 43.8,
+     "elevation_deg": 36.2,
+     "distance_m": 2.22,
+     "itd_ms_right_ear_leads": 0.293,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.875,
+     "p": [
+      0.63,
+      1.05,
+      2.6
+     ],
+     "azimuth_deg": 31.0,
+     "elevation_deg": 47.0,
+     "distance_m": 1.8,
+     "itd_ms_right_ear_leads": 0.181,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.2,
+     "p": [
+      0.02,
+      1.18,
+      2.6
+     ],
+     "azimuth_deg": 0.7,
+     "elevation_deg": 48.2,
+     "distance_m": 1.76,
+     "itd_ms_right_ear_leads": 0.004,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.589,
+     "p": [
+      -0.59,
+      0.96,
+      2.6
+     ],
+     "azimuth_deg": 328.4,
+     "elevation_deg": 49.5,
+     "distance_m": 1.73,
+     "itd_ms_right_ear_leads": -0.175,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 1.921,
+     "p": [
+      -1.21,
+      1.09,
+      2.6
+     ],
+     "azimuth_deg": 311.9,
+     "elevation_deg": 38.9,
+     "distance_m": 2.09,
+     "itd_ms_right_ear_leads": -0.306,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.283,
+     "p": [
+      -1.82,
+      0.86,
+      2.6
+     ],
+     "azimuth_deg": 295.4,
+     "elevation_deg": 33.1,
+     "distance_m": 2.41,
+     "itd_ms_right_ear_leads": -0.412,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.656,
+     "p": [
+      -2.47,
+      0.99,
+      2.6
+     ],
+     "azimuth_deg": 291.8,
+     "elevation_deg": 26.2,
+     "distance_m": 2.97,
+     "itd_ms_right_ear_leads": -0.463,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 2.996,
+     "p": [
+      -3.07,
+      0.74,
+      2.6
+     ],
+     "azimuth_deg": 283.6,
+     "elevation_deg": 22.6,
+     "distance_m": 3.42,
+     "itd_ms_right_ear_leads": -0.513,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_right_s1.wav",
+   "front_video": "steps_right_s1_front.mp4",
+   "verify_video": "steps_right_s1_verify.mp4",
+   "condition": "right",
+   "seed": 1,
+   "walk": "walk_s1",
+   "answer": "they ran off to the robot's right",
+   "floor": "upstairs",
+   "path_start_xy": [
+    -1.5,
+    1.35
+   ],
+   "heading_deg": 5.2,
+   "cadence_hz": 2.8,
+   "step_m": 0.62,
+   "itd_ms_first_last": [
+    -0.284,
+    0.445
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      -1.18,
+      1.27,
+      2.6
+     ],
+     "azimuth_deg": 317.2,
+     "elevation_deg": 37.1,
+     "distance_m": 2.18,
+     "itd_ms_right_ear_leads": -0.284,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.875,
+     "p": [
+      -0.57,
+      1.53,
+      2.6
+     ],
+     "azimuth_deg": 339.5,
+     "elevation_deg": 38.9,
+     "distance_m": 2.09,
+     "itd_ms_right_ear_leads": -0.14,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.2,
+     "p": [
+      0.05,
+      1.41,
+      2.6
+     ],
+     "azimuth_deg": 1.9,
+     "elevation_deg": 43.0,
+     "distance_m": 1.93,
+     "itd_ms_right_ear_leads": 0.012,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.589,
+     "p": [
+      0.65,
+      1.63,
+      2.6
+     ],
+     "azimuth_deg": 21.6,
+     "elevation_deg": 36.8,
+     "distance_m": 2.19,
+     "itd_ms_right_ear_leads": 0.152,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 1.921,
+     "p": [
+      1.27,
+      1.51,
+      2.6
+     ],
+     "azimuth_deg": 40.2,
+     "elevation_deg": 33.6,
+     "distance_m": 2.37,
+     "itd_ms_right_ear_leads": 0.282,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.283,
+     "p": [
+      1.88,
+      1.74,
+      2.6
+     ],
+     "azimuth_deg": 47.2,
+     "elevation_deg": 27.2,
+     "distance_m": 2.88,
+     "itd_ms_right_ear_leads": 0.348,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.656,
+     "p": [
+      2.53,
+      1.62,
+      2.6
+     ],
+     "azimuth_deg": 57.4,
+     "elevation_deg": 23.6,
+     "distance_m": 3.28,
+     "itd_ms_right_ear_leads": 0.422,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 2.996,
+     "p": [
+      3.12,
+      1.87,
+      2.6
+     ],
+     "azimuth_deg": 59.0,
+     "elevation_deg": 19.8,
+     "distance_m": 3.87,
+     "itd_ms_right_ear_leads": 0.445,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_ahead_s1.wav",
+   "front_video": "steps_ahead_s1_front.mp4",
+   "verify_video": "steps_ahead_s1_verify.mp4",
+   "condition": "ahead",
+   "seed": 1,
+   "walk": "walk_s1",
+   "answer": "they ran straight ahead, away from the robot",
+   "floor": "upstairs",
+   "path_start_xy": [
+    -0.11,
+    -1.07
+   ],
+   "heading_deg": 84.9,
+   "cadence_hz": 2.8,
+   "step_m": 0.62,
+   "itd_ms_first_last": [
+    0.007,
+    0.027
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      0.02,
+      -0.76,
+      2.6
+     ],
+     "azimuth_deg": 178.4,
+     "elevation_deg": 60.0,
+     "distance_m": 1.52,
+     "itd_ms_right_ear_leads": 0.007,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.875,
+     "p": [
+      -0.12,
+      -0.12,
+      2.6
+     ],
+     "azimuth_deg": 225.3,
+     "elevation_deg": 82.8,
+     "distance_m": 1.32,
+     "itd_ms_right_ear_leads": -0.045,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.2,
+     "p": [
+      0.11,
+      0.47,
+      2.6
+     ],
+     "azimuth_deg": 13.0,
+     "elevation_deg": 69.9,
+     "distance_m": 1.4,
+     "itd_ms_right_ear_leads": 0.039,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.589,
+     "p": [
+      -0.01,
+      1.1,
+      2.6
+     ],
+     "azimuth_deg": 359.7,
+     "elevation_deg": 50.0,
+     "distance_m": 1.71,
+     "itd_ms_right_ear_leads": -0.002,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 1.921,
+     "p": [
+      0.23,
+      1.7,
+      2.6
+     ],
+     "azimuth_deg": 7.7,
+     "elevation_deg": 37.5,
+     "distance_m": 2.16,
+     "itd_ms_right_ear_leads": 0.054,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.283,
+     "p": [
+      0.11,
+      2.33,
+      2.6
+     ],
+     "azimuth_deg": 2.7,
+     "elevation_deg": 29.4,
+     "distance_m": 2.68,
+     "itd_ms_right_ear_leads": 0.021,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 2.656,
+     "p": [
+      0.34,
+      2.96,
+      2.6
+     ],
+     "azimuth_deg": 6.7,
+     "elevation_deg": 23.8,
+     "distance_m": 3.25,
+     "itd_ms_right_ear_leads": 0.054,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 2.996,
+     "p": [
+      0.2,
+      3.58,
+      2.6
+     ],
+     "azimuth_deg": 3.2,
+     "elevation_deg": 20.1,
+     "distance_m": 3.82,
+     "itd_ms_right_ear_leads": 0.027,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_left_s2.wav",
+   "front_video": "steps_left_s2_front.mp4",
+   "verify_video": "steps_left_s2_verify.mp4",
+   "condition": "left",
+   "seed": 2,
+   "walk": "walk_s2",
+   "answer": "they ran off to the robot's left",
+   "floor": "upstairs",
+   "path_start_xy": [
+    1.59,
+    1.32
+   ],
+   "heading_deg": 179.8,
+   "cadence_hz": 2.2,
+   "step_m": 0.7,
+   "itd_ms_first_last": [
+    0.292,
+    -0.511
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      1.29,
+      1.41,
+      2.6
+     ],
+     "azimuth_deg": 42.4,
+     "elevation_deg": 34.5,
+     "distance_m": 2.32,
+     "itd_ms_right_ear_leads": 0.292,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.946,
+     "p": [
+      0.58,
+      1.25,
+      2.6
+     ],
+     "azimuth_deg": 24.8,
+     "elevation_deg": 43.7,
+     "distance_m": 1.9,
+     "itd_ms_right_ear_leads": 0.156,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.422,
+     "p": [
+      -0.12,
+      1.41,
+      2.6
+     ],
+     "azimuth_deg": 355.2,
+     "elevation_deg": 42.8,
+     "distance_m": 1.93,
+     "itd_ms_right_ear_leads": -0.031,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.847,
+     "p": [
+      -0.82,
+      1.24,
+      2.6
+     ],
+     "azimuth_deg": 326.5,
+     "elevation_deg": 41.5,
+     "distance_m": 1.98,
+     "itd_ms_right_ear_leads": -0.214,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.322,
+     "p": [
+      -1.54,
+      1.42,
+      2.6
+     ],
+     "azimuth_deg": 312.6,
+     "elevation_deg": 32.1,
+     "distance_m": 2.47,
+     "itd_ms_right_ear_leads": -0.331,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.782,
+     "p": [
+      -2.22,
+      1.26,
+      2.6
+     ],
+     "azimuth_deg": 299.5,
+     "elevation_deg": 27.3,
+     "distance_m": 2.87,
+     "itd_ms_right_ear_leads": -0.423,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 3.215,
+     "p": [
+      -2.91,
+      1.43,
+      2.6
+     ],
+     "azimuth_deg": 296.1,
+     "elevation_deg": 22.0,
+     "distance_m": 3.5,
+     "itd_ms_right_ear_leads": -0.463,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.664,
+     "p": [
+      -3.64,
+      1.24,
+      2.6
+     ],
+     "azimuth_deg": 288.8,
+     "elevation_deg": 18.9,
+     "distance_m": 4.06,
+     "itd_ms_right_ear_leads": -0.511,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_right_s2.wav",
+   "front_video": "steps_right_s2_front.mp4",
+   "verify_video": "steps_right_s2_verify.mp4",
+   "condition": "right",
+   "seed": 2,
+   "walk": "walk_s2",
+   "answer": "they ran off to the robot's right",
+   "floor": "upstairs",
+   "path_start_xy": [
+    -1.39,
+    1.27
+   ],
+   "heading_deg": 5.1,
+   "cadence_hz": 2.2,
+   "step_m": 0.7,
+   "itd_ms_first_last": [
+    -0.271,
+    0.485
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      -1.08,
+      1.21,
+      2.6
+     ],
+     "azimuth_deg": 318.2,
+     "elevation_deg": 39.1,
+     "distance_m": 2.08,
+     "itd_ms_right_ear_leads": -0.271,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.946,
+     "p": [
+      -0.38,
+      1.43,
+      2.6
+     ],
+     "azimuth_deg": 345.0,
+     "elevation_deg": 41.5,
+     "distance_m": 1.98,
+     "itd_ms_right_ear_leads": -0.099,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.422,
+     "p": [
+      0.32,
+      1.33,
+      2.6
+     ],
+     "azimuth_deg": 13.6,
+     "elevation_deg": 43.8,
+     "distance_m": 1.9,
+     "itd_ms_right_ear_leads": 0.087,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.847,
+     "p": [
+      1.0,
+      1.57,
+      2.6
+     ],
+     "azimuth_deg": 32.6,
+     "elevation_deg": 35.2,
+     "distance_m": 2.28,
+     "itd_ms_right_ear_leads": 0.229,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.322,
+     "p": [
+      1.74,
+      1.46,
+      2.6
+     ],
+     "azimuth_deg": 50.1,
+     "elevation_deg": 30.1,
+     "distance_m": 2.62,
+     "itd_ms_right_ear_leads": 0.354,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.782,
+     "p": [
+      2.4,
+      1.68,
+      2.6
+     ],
+     "azimuth_deg": 55.0,
+     "elevation_deg": 24.2,
+     "distance_m": 3.21,
+     "itd_ms_right_ear_leads": 0.406,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 3.215,
+     "p": [
+      3.11,
+      1.57,
+      2.6
+     ],
+     "azimuth_deg": 63.2,
+     "elevation_deg": 20.7,
+     "distance_m": 3.72,
+     "itd_ms_right_ear_leads": 0.465,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.664,
+     "p": [
+      3.81,
+      1.82,
+      2.6
+     ],
+     "azimuth_deg": 64.4,
+     "elevation_deg": 17.3,
+     "distance_m": 4.42,
+     "itd_ms_right_ear_leads": 0.485,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  },
+  {
+   "file": "steps_ahead_s2.wav",
+   "front_video": "steps_ahead_s2_front.mp4",
+   "verify_video": "steps_ahead_s2_verify.mp4",
+   "condition": "ahead",
+   "seed": 2,
+   "walk": "walk_s2",
+   "answer": "they ran straight ahead, away from the robot",
+   "floor": "upstairs",
+   "path_start_xy": [
+    0.17,
+    -0.99
+   ],
+   "heading_deg": 83.4,
+   "cadence_hz": 2.2,
+   "step_m": 0.7,
+   "itd_ms_first_last": [
+    0.098,
+    0.077
+   ],
+   "n_footfalls": 8,
+   "footfalls": [
+    {
+     "k": 0,
+     "foot": "right",
+     "t": 0.5,
+     "p": [
+      0.29,
+      -0.7,
+      2.6
+     ],
+     "azimuth_deg": 157.4,
+     "elevation_deg": 60.0,
+     "distance_m": 1.52,
+     "itd_ms_right_ear_leads": 0.098,
+     "impulse_Ns": 2.867,
+     "peak_force_N": 574.9,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 1,
+     "foot": "left",
+     "t": 0.946,
+     "p": [
+      0.21,
+      0.03,
+      2.6
+     ],
+     "azimuth_deg": 82.9,
+     "elevation_deg": 80.9,
+     "distance_m": 1.33,
+     "itd_ms_right_ear_leads": 0.08,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 2,
+     "foot": "right",
+     "t": 1.422,
+     "p": [
+      0.45,
+      0.7,
+      2.6
+     ],
+     "azimuth_deg": 32.9,
+     "elevation_deg": 57.7,
+     "distance_m": 1.55,
+     "itd_ms_right_ear_leads": 0.149,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 3,
+     "foot": "left",
+     "t": 1.847,
+     "p": [
+      0.35,
+      1.41,
+      2.6
+     ],
+     "azimuth_deg": 14.1,
+     "elevation_deg": 42.0,
+     "distance_m": 1.96,
+     "itd_ms_right_ear_leads": 0.092,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 4,
+     "foot": "right",
+     "t": 2.322,
+     "p": [
+      0.61,
+      2.11,
+      2.6
+     ],
+     "azimuth_deg": 16.3,
+     "elevation_deg": 30.9,
+     "distance_m": 2.56,
+     "itd_ms_right_ear_leads": 0.123,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 5,
+     "foot": "left",
+     "t": 2.782,
+     "p": [
+      0.53,
+      2.8,
+      2.6
+     ],
+     "azimuth_deg": 10.7,
+     "elevation_deg": 24.7,
+     "distance_m": 3.14,
+     "itd_ms_right_ear_leads": 0.086,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 6,
+     "foot": "right",
+     "t": 3.215,
+     "p": [
+      0.78,
+      3.48,
+      2.6
+     ],
+     "azimuth_deg": 12.6,
+     "elevation_deg": 20.3,
+     "distance_m": 3.8,
+     "itd_ms_right_ear_leads": 0.105,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    },
+    {
+     "k": 7,
+     "foot": "left",
+     "t": 3.664,
+     "p": [
+      0.67,
+      4.21,
+      2.6
+     ],
+     "azimuth_deg": 9.1,
+     "elevation_deg": 17.1,
+     "distance_m": 4.46,
+     "itd_ms_right_ear_leads": 0.077,
+     "impulse_Ns": 2.858,
+     "peak_force_N": 572.3,
+     "landing_speed_mps": 0.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 3,
+      "evidence": [
+        {
+          "channel": "hand0_index_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_index_friction_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_index_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_index_body_friction_dot_mean_relative_velocity_W",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_thumb_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_thumb_friction_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_thumb_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_thumb_body_friction_dot_mean_relative_velocity_W",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_index_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_index_friction_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_index_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_index_body_friction_dot_mean_relative_velocity_W",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_thumb_normal_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_thumb_friction_vertex_magnitude_sum_N",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_thumb_weighted_relative_tangent_speed_mm_s",
+          "end_index": 3,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_thumb_body_friction_dot_mean_relative_velocity_W",
+          "end_index": 3,
+          "start_index": 0
+        }
+      ],
+      "observation": "Recorded contact-force aggregates and relative tangential speeds coexist over the supplied diagnostic window.",
+      "participants": [
+        "lace",
+        "hand0_index",
+        "hand0_thumb",
+        "hand1_index",
+        "hand1_thumb"
+      ],
+      "start_index": 0,
+      "title": "Loaded finger patches with recorded relative tangential motion",
+      "why_record": "Distinguish contact/friction force from actual retention when testing a held fold.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

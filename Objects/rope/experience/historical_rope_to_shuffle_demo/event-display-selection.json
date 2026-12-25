@@ -1,0 +1,158 @@
+{
+  "kind": "curated_demo_physical_event_review_not_registered_harness_log",
+  "skill_reference": "/Users/zhaozesen/.codex/skills/propose-physical-events/SKILL.md",
+  "rope_reference_examples": [
+    {
+      "label": "Load transfer",
+      "source": "rope_history_followup_v1/analysis/restart_robot_balanced_pinky_descent_oct8_r6/events/event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f.json"
+    },
+    {
+      "label": "Hand release",
+      "source": "rope_history_v1/analysis/restart_robot_intermediate_final_retreat_oct8_r6/events/event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b.json"
+    }
+  ],
+  "naming_principle": "Name the observed physical process at the same level as the Rope demo, not a generic success or persistence outcome.",
+  "display_phase_nodes": [
+    {
+      "display_id": "c_build",
+      "title": "Bending builds",
+      "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+      "source_event_file": "../rope_demo_json/records/event_01_bending_relaxes.json",
+      "source_display_frames_inclusive": [
+        0,
+        32
+      ],
+      "initial_evidence_available_at_frame": 24,
+      "appear_demo_time_s": 63.06666666666667,
+      "evidence_channels": [
+        "packet_vertex_centroid_x_m",
+        "packet_vertex_centroid_y_m",
+        "median_card_plane_rms_mm"
+      ],
+      "observation": "During recorded hand manipulation, saved card shapes show increasing departure from their best-fit planes.",
+      "interpretation_limit": "This is a geometric loading-phase label, not a measured hand force or inferred force increase.",
+      "why_show": "Expose the hand-manipulation and bending build-up phase before the later relaxation; useful for comparing how a deformable object responds during manipulation.",
+      "not_a_separate_logged_episode": true
+    },
+    {
+      "display_id": "c_relax",
+      "title": "Bending relaxes",
+      "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+      "source_event_file": "../rope_demo_json/records/event_01_bending_relaxes.json",
+      "source_display_frames_inclusive": [
+        32,
+        105
+      ],
+      "initial_evidence_available_at_frame": 50,
+      "appear_demo_time_s": 64.22222222222223,
+      "evidence_channels": [
+        "median_card_plane_rms_mm",
+        "max_vertex_fd_speed_m_s"
+      ],
+      "observation": "The saved shapes subsequently return closer to their own best-fit planes.",
+      "not_a_separate_logged_episode": true
+    },
+    {
+      "display_id": "c_release",
+      "title": "Hand release",
+      "source_event_id": "demo_event_29d13966433b97c865e5781563b5f37089b49e619b6804194b97d9fb917e10c0",
+      "source_event_file": "../rope_demo_json/records/event_02_hand_release.json",
+      "source_display_frames_inclusive": [
+        105,
+        209
+      ],
+      "appear_demo_time_s": 71.33333333333333,
+      "not_a_separate_logged_episode": false
+    }
+  ],
+  "phase_display_note": "The two bending nodes are phase views of one complete existing Event. They are not independent evidence or new Event logs. The peak separates display phases for explanation, not a generic Event segmentation rule. Source clocks and old JSON files are unchanged.",
+  "selected": [
+    {
+      "display_ids": [
+        "c_build",
+        "c_relax"
+      ],
+      "source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+      "title": "Complete bending and relaxation episode",
+      "window_display_frames_inclusive": [
+        0,
+        105
+      ],
+      "window_display_time_s": [
+        0,
+        3.5
+      ],
+      "native_saved_indices_at_boundaries": [
+        15,
+        190
+      ],
+      "complete_window_demo_time_s": 66.66666666666667,
+      "observation": "Saved card shapes depart from and return closer to their own best-fit planes during the recorded manipulation.",
+      "why_record": "Preserves a deformational response that can inform later comparisons of bending/release demand on flexible objects.",
+      "why_separate": "This describes a change in material shape, which precedes the later hand withdrawal. Combining it with withdrawal would obscure the deformation response.",
+      "physical_evidence": {
+        "row_refs": "geometry-check.json rows 0–105",
+        "initial_median_plane_rms_mm": 0.15724613331258297,
+        "peak_display_frame": 32,
+        "peak_median_plane_rms_mm": 3.055369248613715,
+        "end_median_plane_rms_mm": 0.13160119124222547
+      },
+      "limitations": [
+        "Best-fit-plane deviation is a geometric bending proxy. It does not measure strain, released energy or elastic force.",
+        "No new Schema is inferred from this single deformational episode."
+      ]
+    },
+    {
+      "display_id": "c_release",
+      "source_event_id": "demo_event_29d13966433b97c865e5781563b5f37089b49e619b6804194b97d9fb917e10c0",
+      "title": "Hand release",
+      "window_display_frames_inclusive": [
+        105,
+        209
+      ],
+      "window_display_time_s": [
+        3.5,
+        6.966666666666667
+      ],
+      "native_saved_indices_at_boundaries": [
+        190,
+        363
+      ],
+      "appear_demo_time_s": 71.33333333333333,
+      "observation": "Following low placement, the recorded hands retreat while the packet remains in the placement area with a small pose change.",
+      "why_record": "Preserves the post-placement hand-withdrawal response for comparison with future releases or disturbances.",
+      "why_separate": "This concerns hand/object relative motion after placement, rather than the earlier bending response. Placement and the post-withdrawal state stay inside this one Event.",
+      "physical_evidence": {
+        "row_refs": "geometry-check.json rows 105–209",
+        "pre_withdrawal_display_frame": 180,
+        "post_withdrawal_display_frame": 209,
+        "vertex_centroid_displacement_m": 0.005328645384924669,
+        "wrist_distance_before_m": [
+          0.20041919884544013,
+          0.19727880433143485
+        ],
+        "wrist_distance_after_m": [
+          0.2655130902470111,
+          0.258277157065749
+        ],
+        "card_z_before_mm": [
+          5.018011201173067,
+          20.956089720129967
+        ],
+        "card_z_after_mm": [
+          5.057202652096748,
+          21.030457690358162
+        ]
+      },
+      "limitations": [
+        "Hand release is the demo process label for visible/recorded withdrawal. No zero-contact or load-transfer measurement is asserted.",
+        "Wrist-camera origins are pose proxies. The vertex centroid moves about 5.3 mm, so the object is not described as exactly motionless."
+      ]
+    }
+  ],
+  "shared_boundary": "Frame 105 is shared only as end/baseline context. The two windows are not independent statistical replications.",
+  "not_separate_events": [
+    "Individual card motions, a low packet pose, and the final object state are evidence inside these two physical episodes, not separate captions-as-Events."
+  ],
+  "no_count_rule": "Two events are used for this reviewed demo because deformation and hand withdrawal are distinct processes. No universal count is added to the skill."
+}

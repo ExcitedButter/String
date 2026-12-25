@@ -1,0 +1,110 @@
+{
+  "boundaries": {
+    "observed_scope": "Two original finite-drive0.5s holds,23.4–23.9s, kp800 and hand gain4, declared same source checkpoint/model; kd25 versus8. No repeated trials or hardware study.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Native solver and servo interactions are not isolated from all discretization effects.",
+      "Endpoint/model gain metadata do not establish physical actuator calibration."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "higher_damping_response",
+        "lower_damping_response"
+      ],
+      "quantity": "Signed rope support and material motion after the gain transition",
+      "why_it_matters": "Detects a loaded failure hidden by a fixed position target"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "higher_damping_response",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__force_z_N",
+          "end_index": 19,
+          "event_id": "event_76afd02048bcb741f020bfe8e2cdce970098cd3043c8bd7972d134fcdda050b3",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 19,
+          "event_id": "event_76afd02048bcb741f020bfe8e2cdce970098cd3043c8bd7972d134fcdda050b3",
+          "start_index": 1,
+          "statistic": "max",
+          "value": 1.3172706133827816
+        }
+      ],
+      "observation": "The kd25 branch ends with zero right vertical support and a larger peak centerline finite-difference speed; the first undefined finite-difference sample is excluded explicitly.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "lower_damping_response",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__force_z_N",
+          "end_index": 19,
+          "event_id": "event_31afb33aeb57318b1e12d3a205612c568a3733f16cd1070861b001a4c25fef16",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 1.5155382867380807
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 19,
+          "event_id": "event_31afb33aeb57318b1e12d3a205612c568a3733f16cd1070861b001a4c25fef16",
+          "start_index": 1,
+          "statistic": "max",
+          "value": 0.06918757354435526
+        }
+      ],
+      "observation": "The kd8 branch retains upward right support across the same half-second from the declared same checkpoint; speed citations begin at the first defined interval.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "higher_damping_response",
+        "lower_damping_response"
+      ],
+      "statement": "The same-checkpoint fixed-target hold loses recorded right support at the higher damping setting, while the lower-damping comparison retains upward support and much smaller material speed."
+    }
+  ],
+  "id": "rope_servo_gain_retention",
+  "name": "Servo damping changes require a loaded retention test",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_strong_servo_hold_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_kp800_kd8_hold_r6"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Treat a servo-gain change as a new loaded interaction test. Compare actual rope motion and signed support before continuing a manipulation; a larger damping number alone is not evidence of a steadier grasp.",
+      "purpose": "diagnose",
+      "when_insufficient": "This single pair does not identify an optimal damping value or show that increasing damping generally destabilizes real hardware."
+    }
+  ]
+}

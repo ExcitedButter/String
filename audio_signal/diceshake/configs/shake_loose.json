@@ -1,0 +1,255 @@
+{
+ "_shake": {
+  "mode": "loose",
+  "parts": 3,
+  "side": 0.016,
+  "radius": 0.0096,
+  "contact_radius": 0.0015,
+  "part_mass_kg": 0.0034761236866765223,
+  "box_inner_m": [
+   0.1,
+   0.07,
+   0.05
+  ],
+  "centre": [
+   0.0,
+   0.06,
+   0.93
+  ],
+  "rest_s": 0.4,
+  "shake_s": 2.0,
+  "tail_s": 0.6,
+  "freq_hz": 4.0,
+  "amp_m": 0.03,
+  "dir": [
+   0.8944271909999159,
+   0.0,
+   0.4472135954999579
+  ],
+  "wobble_deg": 8.0,
+  "n_part_vertices": 27,
+  "n_box_vertices": 150,
+  "seed": 0,
+  "yaw_deg": [
+   54.59721981904619,
+   65.65469048855985,
+   48.92624923188806
+  ],
+  "pose": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_pose.npz",
+  "die_rest_file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_die_rest.npz",
+  "robot": [
+   0.0,
+   -0.23,
+   0.0
+  ],
+  "head": [
+   0.0,
+   -0.3,
+   1.25
+  ],
+  "camera": {
+   "pos": [
+    0.0,
+    -0.24,
+    1.27
+   ],
+   "target": [
+    0.0,
+    0.06,
+    0.93
+   ],
+   "fov_deg": 40.0
+  }
+ },
+ "simulation": {
+  "dt": 0.001,
+  "frames": 3000,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/shake_loose",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "abort_after_capped_steps": 20
+ },
+ "contact": {
+  "enable": true,
+  "d_hat": 0.0003,
+  "epsilon": 0.001,
+  "K_min": 2,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 0
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "off",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  }
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12
+  }
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 1e-05,
+  "max_iters": 5000,
+  "check_interval": 8,
+  "rigid_coarse": true
+ },
+ "materials": {
+  "die": {
+   "model": "SNH",
+   "E": 50000000.0,
+   "nu": 0.35,
+   "density": 1070.0
+  }
+ },
+ "bodies": [
+  {
+   "name": "die0",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_die.mesh",
+   "material": "die",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    0,
+    0,
+    54.59721981904619
+   ],
+   "translation": [
+    0.009488705697630356,
+    0.05095722211664482,
+    0.9136000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.3,
+   "self_collision": false
+  },
+  {
+   "name": "die1",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_die.mesh",
+   "material": "die",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    0,
+    0,
+    65.65469048855985
+   ],
+   "translation": [
+    -0.031801354261700436,
+    0.04100920552356062,
+    0.9136000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.3,
+   "self_collision": false
+  },
+  {
+   "name": "die2",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_die.mesh",
+   "material": "die",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    0,
+    0,
+    48.92624923188806
+   ],
+   "translation": [
+    0.021703362171794874,
+    0.0762130390754689,
+    0.9136000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.3,
+   "self_collision": false
+  }
+ ],
+ "colliders": [
+  {
+   "name": "box",
+   "type": "tri",
+   "file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_box.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    0.0,
+    0.06,
+    0.93
+   ],
+   "motion": {
+    "type": "keyframes",
+    "file": "/mnt/work_new/String_World/audio_signal/diceshake/assets/shake_loose_box_kf.npy",
+    "substeps": 1
+   }
+  }
+ ],
+ "planes": [],
+ "spheres": [],
+ "contact_table": {
+  "exclude": [],
+  "friction": []
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": false
+ }
+}

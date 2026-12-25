@@ -1,0 +1,25 @@
+{
+  "method_note": "Primary-agent synthesis after full-history inventory and all saved result/diagnostic screening; selected physical episodes, failures and model boundaries reviewed, not a summary of the final video alone. Historical reports and full supplied sequences remain independently available. No new physics; rejected and unconverged steps are not observations of accepted states. These are candidate experiences, not automatically adopted scientific or hardware results. Empty physical_conditions does not imply universal validity.",
+  "unassigned_events": [
+    {
+      "event_id": "event_b2f9d48719f1965e97204eaf157acb716eda3e4bc5fb368cbb0e6196ff275ad0",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    },
+    {
+      "event_id": "event_f5c4b8cf17e7e680ce06934f67af6c5b66bf3f0a8a7f0a2f9ef7734ba66c570a",
+      "reason": "Retained for historical comparison or model/release boundary; not independent evidence for an additional distinct transferable lesson."
+    }
+  ],
+  "updates": [
+    {
+      "change": "补充支撑重布置后再移动的对照及使用建议；保留原有挤压与向上力的区别。",
+      "prior_schema_id": "schema_vertical_support",
+      "reason": "新证据可以指导一种具体调整，仍保留几何、载荷和等待时间混杂。"
+    },
+    {
+      "change": "从送绳方案扩充到尾端搬运方向与行程，并加入更长行程失持边界。",
+      "prior_schema_id": "schema_feed_strategy_boundary",
+      "reason": "新对照属于同一方案选择经验，不另建近义Schema。"
+    }
+  ]
+}

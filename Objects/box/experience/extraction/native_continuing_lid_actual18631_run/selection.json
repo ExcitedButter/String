@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 450,
+      "evidence": [
+        {
+          "channel": "base_z_m",
+          "end_index": 450,
+          "start_index": 0
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 450,
+          "start_index": 0
+        },
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 450,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_lid_normal_N",
+          "end_index": 450,
+          "start_index": 0
+        }
+      ],
+      "observation": "The saved lid joint increases substantially while the base remains near level and near its table-height position.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Lid rotation with a nearly level carton base",
+      "why_record": "Provide a distinct supported configuration for the whole-object versus crease-motion diagnostic; not a controlled intervention against the earlier branch.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

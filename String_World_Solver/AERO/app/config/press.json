@@ -1,0 +1,71 @@
+{
+  "_comment": "M5 moving-boundary test (math spec §12, §17): a kinematic plate is driven down onto a soft cube resting on a plane. The plate's vertices are prescribed, so it penetrates nothing and its position error is bounded by eps*h*v_boundary; the cube must stay penetration-free while being squashed.",
+  "simulation": {
+    "dt": 0.01,
+    "frames": 60,
+    "gravity": [0, -9.81, 0],
+    "output_dir": "output/press",
+    "save_bgeo": false,
+    "save_every": 10
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 1e-3,
+    "epsilon": 1e-3,
+    "K_min": 2,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-6,
+    "toi_tie_tolerance": 1e-6,
+    "stall": { "iters": 50, "alpha": 1e-4, "mu_factor": 2.0, "d_hat_factor": 0.5, "max_adaptations": 10 },
+    "ccd": { "s": 0.1, "max_iter": 100, "float_screen": false, "rebuild_quality_ratio": 1.5 },
+    "inversion_free": "auto",
+    "self_collision_default": false,
+    "friction": { "enable": false, "eps_v": 1e-3, "normal_force": "paper" }
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": { "max_halvings": 30, "energy_tolerance": 1e-12 },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": { "type": "pcg", "preconditioner": "block_jacobi", "rel_tol": 1e-6, "max_iters": 2000, "check_interval": 8 },
+  "materials": {
+    "soft": { "model": "SNH", "E": 200000.0, "nu": 0.3, "density": 1000.0, "snh_lambda_reparam": true }
+  },
+  "bodies": [
+    {
+      "name": "block",
+      "type": "tet",
+      "file": "basic/cube_tet.bgeo",
+      "material": "soft",
+      "move_to_origin": true,
+      "scale": [0.2, 0.2, 0.2],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0.101, 0],
+      "initial_velocity": [0, 0, 0],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": false
+    }
+  ],
+  "colliders": [
+    {
+      "name": "plate",
+      "type": "tri",
+      "file": "basic/cube.bgeo",
+      "thickness": 0.0,
+      "friction": 0.0,
+      "move_to_origin": true,
+      "scale": [0.4, 0.1, 0.4],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0.30, 0],
+      "motion": { "type": "translation", "velocity": [0, -0.25, 0], "start_frame": 0, "end_frame": -1 }
+    }
+  ],
+  "planes": [ { "point": [0, 0, 0], "normal": [0, 1, 0], "friction": 0.0 } ],
+  "contact_table": { "exclude": [], "friction": [] },
+  "logging": { "level": "warn", "stats_csv": "stats.csv", "timing": false, "debug_check_penetration": false }
+}

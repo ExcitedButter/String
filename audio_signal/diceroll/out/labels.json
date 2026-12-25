@@ -1,0 +1,166 @@
+{
+ "question": "which number does the die show?",
+ "rule": "the last flat landings are on the face that is down; the number shown is 7 minus that face",
+ "caps": {
+  "1": "steel",
+  "2": "wood",
+  "3": "plastic",
+  "4": "soft_plastic",
+  "5": "rubber",
+  "6": "foam"
+ },
+ "references": [
+  "ref_face1.wav",
+  "ref_face2.wav",
+  "ref_face3.wav",
+  "ref_face4.wav",
+  "ref_face5.wav",
+  "ref_face6.wav"
+ ],
+ "clips": [
+  {
+   "file": "roll_s0.wav",
+   "video": "roll_s0_opaque.mp4",
+   "verify_video": "roll_s0_cut.mp4",
+   "number_shown": 1,
+   "face_down": 6,
+   "cap_down": "foam",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 20,
+   "faces_landed_on_after_first_jolt": [
+    6
+   ],
+   "contact_ms_after_first_jolt": [
+    4.484,
+    3.097,
+    2.978,
+    4.154,
+    3.04,
+    4.389
+   ]
+  },
+  {
+   "file": "roll_s1.wav",
+   "video": "roll_s1_opaque.mp4",
+   "verify_video": "roll_s1_cut.mp4",
+   "number_shown": 4,
+   "face_down": 3,
+   "cap_down": "plastic",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 18,
+   "faces_landed_on_after_first_jolt": [
+    3
+   ],
+   "contact_ms_after_first_jolt": [
+    0.502,
+    0.499,
+    0.236,
+    0.617,
+    0.734,
+    0.734
+   ]
+  },
+  {
+   "file": "roll_s2.wav",
+   "video": "roll_s2_opaque.mp4",
+   "verify_video": "roll_s2_cut.mp4",
+   "number_shown": 6,
+   "face_down": 1,
+   "cap_down": "steel",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 20,
+   "faces_landed_on_after_first_jolt": [
+    1
+   ],
+   "contact_ms_after_first_jolt": [
+    0.044,
+    0.097,
+    0.051,
+    0.07,
+    0.082,
+    0.079
+   ]
+  },
+  {
+   "file": "roll_s3.wav",
+   "video": "roll_s3_opaque.mp4",
+   "verify_video": "roll_s3_cut.mp4",
+   "number_shown": 3,
+   "face_down": 4,
+   "cap_down": "soft_plastic",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 21,
+   "faces_landed_on_after_first_jolt": [
+    4
+   ],
+   "contact_ms_after_first_jolt": [
+    0.496,
+    0.933,
+    0.665,
+    1.434,
+    0.899,
+    0.651
+   ]
+  },
+  {
+   "file": "roll_s4.wav",
+   "video": "roll_s4_opaque.mp4",
+   "verify_video": "roll_s4_cut.mp4",
+   "number_shown": 5,
+   "face_down": 2,
+   "cap_down": "wood",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 20,
+   "faces_landed_on_after_first_jolt": [
+    2
+   ],
+   "contact_ms_after_first_jolt": [
+    0.118,
+    0.114,
+    0.116,
+    0.186,
+    0.198,
+    0.118
+   ]
+  },
+  {
+   "file": "roll_s18.wav",
+   "video": "roll_s18_opaque.mp4",
+   "verify_video": "roll_s18_cut.mp4",
+   "number_shown": 2,
+   "face_down": 5,
+   "cap_down": "rubber",
+   "jolts_s": [
+    2.95,
+    3.4
+   ],
+   "flat_landings_after_first_jolt": 19,
+   "faces_landed_on_after_first_jolt": [
+    5
+   ],
+   "contact_ms_after_first_jolt": [
+    1.185,
+    1.169,
+    1.694,
+    1.593,
+    1.669,
+    1.485
+   ]
+  }
+ ]
+}

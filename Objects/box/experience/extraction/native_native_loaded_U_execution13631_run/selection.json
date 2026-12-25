@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 259,
+      "evidence": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 259,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_base_normal_N",
+          "end_index": 259,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_left_wall_normal_N",
+          "end_index": 259,
+          "start_index": 0
+        },
+        {
+          "channel": "base_z_m",
+          "end_index": 259,
+          "start_index": 0
+        }
+      ],
+      "observation": "The left hand begins with logged sidewall load and zero logged base load; later logged load is on the base, with intervening unloaded snapshots.",
+      "participants": [
+        "box",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Loaded hand contact migrates between carton panels",
+      "why_record": "Distinguish contact on the required supporting panel from aggregate hand force before releasing another support.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

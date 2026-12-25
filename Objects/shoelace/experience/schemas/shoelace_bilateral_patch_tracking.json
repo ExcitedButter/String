@@ -1,0 +1,147 @@
+{
+  "boundaries": {
+    "observed_scope": "Full original adjustment diagnostics12.04–13.76s,E50 13.02–14.5s,and delivered E10 10.92–18.8s; branches and intended actions differ.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No causal conclusion about E10 versus E50."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "one_side_then_loss",
+        "retained_bilateral",
+        "delivered_release_boundary"
+      ],
+      "quantity": "Both hands patch identity and evolution, with intended release context",
+      "why_it_matters": "Separates incomplete acquisition from intentional final release"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "one_side_then_loss",
+      "numeric_refs": [
+        {
+          "channel": "1_index_patch_count",
+          "end_index": 86,
+          "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "0_opposed",
+          "end_index": 86,
+          "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "1_opposed",
+          "end_index": 86,
+          "event_id": "event_4834be05fd351929e4c15f03c093da82b3cf45000d690dab194edcb503723d76",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "The failed adjustment has no right index patch at its start and no opposed patches on either hand at its end.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "retained_bilateral",
+      "numeric_refs": [
+        {
+          "channel": "0_opposed",
+          "end_index": 74,
+          "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 0.0
+        },
+        {
+          "channel": "1_opposed",
+          "end_index": 74,
+          "event_id": "event_503bc81153ab9f2665025eb0f3b9dbc0e66e75cfc3e1cfb6252743810a7a5c92",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 0.0
+        }
+      ],
+      "observation": "The E50 adjustment retains both opposed predicates through the supplied interval.",
+      "role": "counterexample"
+    },
+    {
+      "fact_refs": [],
+      "id": "delivered_release_boundary",
+      "numeric_refs": [
+        {
+          "channel": "0_thumb_patch_count",
+          "end_index": 394,
+          "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "1_thumb_patch_count",
+          "end_index": 394,
+          "event_id": "event_b63edf5db204e1c13ec719e60c087cc2c422fa60eff679252f6c90e9f3a2035e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "The delivered E10 suffix ends with both patch counts empty; opening/release context must be distinguished from an acquisition failure.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "one_side_then_loss",
+        "retained_bilateral",
+        "delivered_release_boundary"
+      ],
+      "statement": "The balanced-refresh branch begins with opposed contact on one hand but no opposed index contact on the other and later loses both; another branch retains bilateral opposed patches through its saved adjustment."
+    }
+  ],
+  "id": "shoelace_bilateral_patch_tracking",
+  "name": "A contact patch on one hand is not a bilateral held fold",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "lace",
+            "run_id": "history_main_E10_refresh_balanced_12p02_14p5_20261031"
+          },
+          {
+            "participant": "lace",
+            "run_id": "history_held_green_deepen3_E50_gpu2_13p0_14p5_20261031"
+          },
+          {
+            "participant": "lace",
+            "run_id": "history_rebound_warm_E10_20261030"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before a two-hand draw, check each hand and the material intervals shared by opposing patches. Recheck through motion; a deeper individual pad margin is not enough.",
+      "purpose": "diagnose",
+      "when_insufficient": "The opposed predicate and patch count do not prove adequate force or no slip. E10 and E50 branches have different material/init histories, so this is not a controlled stiffness comparison."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "event": "Authorized simplified opening24429: F front ends recessed 2mm; U, C, connected planar E and all joint state retained. Model migration, not autonomous material cutting.",
+    "inherited_before_segment": true,
+    "native_s": 133.47,
+    "no_new_E_angle_reset": true,
+    "video_s": -12.700000000706382
+  },
+  {
+    "event": "Single-piece E21965: six artificial internal hinges removed, real root creases retained. Maximum material displacement0.257mm; velocity change40.42mm/s. Earlier authorized connected four-small-ear initialization, U reset and ideal side locks inherited.",
+    "inherited_before_segment": true,
+    "native_s": 87.475,
+    "no_new_E_angle_reset": true,
+    "video_s": -58.695000000706386
+  },
+  {
+    "event": "Observation-derived one-piece E outline22037: original named joint pose/velocity and plastic state retained; material outline displacement<=3.760mm. No E pose reset, binding, detachment, or continuous U lock.",
+    "inherited_before_segment": true,
+    "native_s": 88.475,
+    "no_continuing_U_hold": true,
+    "no_new_E_angle_reset": true,
+    "video_s": -57.695000000706386
+  }
+]

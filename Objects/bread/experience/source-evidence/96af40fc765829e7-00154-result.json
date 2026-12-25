@@ -1,0 +1,2859 @@
+{
+  "status": "FAIL_SAMPLED_CARRY_OR_INCOMPLETE_SOURCE",
+  "checks": {
+    "terminal_complete": false,
+    "carry_window_complete": false,
+    "all_expected_carry_frames": false,
+    "original_hold_criteria_throughout_sampled_carry": false,
+    "recomputed_all_material_cuts": true
+  },
+  "source_run": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/observed_placing_full_pro_v1757",
+  "source_status": "failed",
+  "actual_saved_window_s": [
+    82.0,
+    139.45
+  ],
+  "kind": "pinch",
+  "phase_times_s": {
+    "cut": 114.0,
+    "park": 124.0,
+    "held": 135.5,
+    "carry_end": 139.5,
+    "lower_end": 142.0,
+    "support_start": 142.0,
+    "open": 143.0,
+    "end": 147.0
+  },
+  "cut_summaries": {
+    "114.0": {
+      "all_material_mass_fractions": [
+        0.521291915244169,
+        0.4785435095662534,
+        4.114379757251594e-05,
+        2.7429198381677294e-05,
+        2.7429198381677294e-05
+      ],
+      "intact_core_mass_fractions": [
+        0.5173421106772008,
+        0.47595145031918057,
+        4.114379757251594e-05,
+        2.7429198381677294e-05,
+        2.7429198381677294e-05
+      ],
+      "bulk_gap_m": 0.008942234224628006,
+      "original_all_material_cut_pass": true
+    },
+    "124.0": {
+      "all_material_mass_fractions": [
+        0.521291915244169,
+        0.4785160803678717,
+        4.114379757251594e-05,
+        2.7429198381677294e-05,
+        2.7429198381677294e-05
+      ],
+      "intact_core_mass_fractions": [
+        0.5173558252763917,
+        0.47595145031918057,
+        4.114379757251594e-05,
+        2.7429198381677294e-05,
+        2.7429198381677294e-05
+      ],
+      "bulk_gap_m": 0.00928025914437997,
+      "original_all_material_cut_pass": true
+    }
+  },
+  "expected_carry_frames": 81,
+  "observed_carry_frames": 80,
+  "failed_carry_samples": [
+    {
+      "time_s": 137.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07923935353755951,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.634288709006434,
+          "palm_local_core_center_drift_m": 0.007939483235522292,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02986777573823929,
+          "core_above40mm_fraction": 0.7872915727805317,
+          "sampled_mean_hand_force_N": 0.4096401454457636,
+          "palm_local_core_center_drift_m": 0.05411266331488717,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07917413115501404,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6329014925866683,
+          "palm_local_core_center_drift_m": 0.008099823060760954,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02886168286204338,
+          "core_above40mm_fraction": 0.7710415396442488,
+          "sampled_mean_hand_force_N": 0.2766510622862802,
+          "palm_local_core_center_drift_m": 0.055133085951467174,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0790722519159317,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6330916879843159,
+          "palm_local_core_center_drift_m": 0.008272114125888548,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02779049426317215,
+          "core_above40mm_fraction": 0.7583702250616335,
+          "sampled_mean_hand_force_N": 0.14802535392061156,
+          "palm_local_core_center_drift_m": 0.055789077668534935,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07897000014781952,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6336350493856708,
+          "palm_local_core_center_drift_m": 0.00844237216232473,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02721453830599785,
+          "core_above40mm_fraction": 0.752273149007237,
+          "sampled_mean_hand_force_N": 0.03448822766917237,
+          "palm_local_core_center_drift_m": 0.056039775555931017,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07886965572834015,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6341657549037196,
+          "palm_local_core_center_drift_m": 0.00860375216214785,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026801303029060364,
+          "core_above40mm_fraction": 0.7486944304535694,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05613872378029327,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07877708971500397,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6342463292024587,
+          "palm_local_core_center_drift_m": 0.008766279119010335,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026430871337652206,
+          "core_above40mm_fraction": 0.7458314556106355,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05615434731225446,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07868218421936035,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6354549007002408,
+          "palm_local_core_center_drift_m": 0.008928466046042433,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026143770664930344,
+          "core_above40mm_fraction": 0.7434721522678472,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056145762646238814,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0785766988992691,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6367684471355209,
+          "palm_local_core_center_drift_m": 0.009090285147127206,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02593144029378891,
+          "core_above40mm_fraction": 0.7422262280306444,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056166368840561025,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07847398519515991,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6381879526281105,
+          "palm_local_core_center_drift_m": 0.009247855472489465,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02577200159430504,
+          "core_above40mm_fraction": 0.7419876467937333,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05621189549656492,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07836773991584778,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6374559069103075,
+          "palm_local_core_center_drift_m": 0.00940998694674571,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02560841664671898,
+          "core_above40mm_fraction": 0.7421732099779975,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056346242397629184,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07827645540237427,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.6380784185773398,
+          "palm_local_core_center_drift_m": 0.009561479576877373,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.025406446307897568,
+          "core_above40mm_fraction": 0.7421201919253506,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05662757152472365,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07821923494338989,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.639760717013418,
+          "palm_local_core_center_drift_m": 0.009687954686295259,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02514725923538208,
+          "core_above40mm_fraction": 0.7405826683985898,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05705325765388336,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07816191017627716,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.6374752231179652,
+          "palm_local_core_center_drift_m": 0.009815620363211316,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.024803679436445236,
+          "core_above40mm_fraction": 0.7390716538981523,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05761771618691036,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07809004187583923,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6363418807507433,
+          "palm_local_core_center_drift_m": 0.00994716510270323,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.024341311305761337,
+          "core_above40mm_fraction": 0.7357580256077194,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05834567910669955,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07801230251789093,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6358550025163804,
+          "palm_local_core_center_drift_m": 0.010090285844170767,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.023632261902093887,
+          "core_above40mm_fraction": 0.7280969170002386,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05934045538892092,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07793836295604706,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6351789451613218,
+          "palm_local_core_center_drift_m": 0.010211293772755927,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.022630229592323303,
+          "core_above40mm_fraction": 0.7140471330488031,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06063542092793864,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07786649465560913,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6351885423615007,
+          "palm_local_core_center_drift_m": 0.010316572026074082,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.021174684166908264,
+          "core_above40mm_fraction": 0.6888105399888662,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06241627155834103,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07781107723712921,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.636828738548005,
+          "palm_local_core_center_drift_m": 0.010427529371274169,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.019067957997322083,
+          "core_above40mm_fraction": 0.6445404660286828,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06492699166381462,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07772667706012726,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6374009561653435,
+          "palm_local_core_center_drift_m": 0.010547910342873721,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.016100376844406128,
+          "core_above40mm_fraction": 0.5783474272989954,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06839721303179541,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07763306796550751,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6387937432817019,
+          "palm_local_core_center_drift_m": 0.010679806295588819,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.01225472241640091,
+          "core_above40mm_fraction": 0.49473795827479256,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07289396686155425,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07757142186164856,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6397396150759379,
+          "palm_local_core_center_drift_m": 0.010790850642195739,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010458100587129593,
+          "core_above40mm_fraction": 0.4552925271054794,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0754844100716418,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07751615345478058,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6393722004433677,
+          "palm_local_core_center_drift_m": 0.01089606663645001,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010442696511745453,
+          "core_above40mm_fraction": 0.45484187365798057,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07590776813229957,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07746434211730957,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6391557306683812,
+          "palm_local_core_center_drift_m": 0.010994034890992072,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010428812354803085,
+          "core_above40mm_fraction": 0.45513347294753864,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07626293896562432,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07740868628025055,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6397399885612383,
+          "palm_local_core_center_drift_m": 0.011103310115796983,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010397564619779587,
+          "core_above40mm_fraction": 0.45433820215783477,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07687323655594427,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07734020054340363,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6381826477509891,
+          "palm_local_core_center_drift_m": 0.011221242776369947,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010389000177383423,
+          "core_above40mm_fraction": 0.4542056570262174,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07747895892909967,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07726132869720459,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6362480477834003,
+          "palm_local_core_center_drift_m": 0.011338124544956755,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0103830024600029,
+          "core_above40mm_fraction": 0.4540996209209236,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07813611214555101,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07719160616397858,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6353634021597615,
+          "palm_local_core_center_drift_m": 0.011451064119348526,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010378140956163406,
+          "core_above40mm_fraction": 0.45399358481562974,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07884399616809619,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0771312564611435,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6359377322098986,
+          "palm_local_core_center_drift_m": 0.011554744765576662,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010375827550888062,
+          "core_above40mm_fraction": 0.4539140577366593,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07958323103479152,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0770825445652008,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6350036147969387,
+          "palm_local_core_center_drift_m": 0.011648729064335383,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010374251753091812,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08035088548850548,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0770270973443985,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6350138455021492,
+          "palm_local_core_center_drift_m": 0.01174938345895646,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.01037336140871048,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08113592473524017,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07696887850761414,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6363305899234046,
+          "palm_local_core_center_drift_m": 0.011851360925114672,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0103728286921978,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08193255307870877,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0769202709197998,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6369668442696785,
+          "palm_local_core_center_drift_m": 0.011948715807645793,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010372437536716461,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08272972714043256,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07687176764011383,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6363844928842834,
+          "palm_local_core_center_drift_m": 0.01204476434913508,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010372079908847809,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08352277733134691,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07681913673877716,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6363859580507993,
+          "palm_local_core_center_drift_m": 0.012143179546910918,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010371729731559753,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08430001089300776,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07675905525684357,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364688453015084,
+          "palm_local_core_center_drift_m": 0.01224810187605287,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010371360927820206,
+          "core_above40mm_fraction": 0.45380802163136547,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08505835673211486,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07669174671173096,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360933250812766,
+          "palm_local_core_center_drift_m": 0.012360099162532737,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370958596467972,
+          "core_above40mm_fraction": 0.45380802163136547,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0857855717470028,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07664486765861511,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6357629318708138,
+          "palm_local_core_center_drift_m": 0.012457905584483328,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370627045631409,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08648055282095952,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07661250233650208,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6359709885302182,
+          "palm_local_core_center_drift_m": 0.012545125081370404,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370336472988129,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08713007579785652,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07658804953098297,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6362661250135896,
+          "palm_local_core_center_drift_m": 0.012627113930453208,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370060801506042,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08773588802523431,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07656863331794739,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364691378164087,
+          "palm_local_core_center_drift_m": 0.012705306737561383,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369796305894852,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08828300461276299,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07655887305736542,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360198211866014,
+          "palm_local_core_center_drift_m": 0.012772239746823419,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369587689638138,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08877696117359397,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07655642926692963,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6353695810155922,
+          "palm_local_core_center_drift_m": 0.012841055478050272,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369386523962021,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0891996031959808,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0765456110239029,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6355748794796844,
+          "palm_local_core_center_drift_m": 0.012910612063394689,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369189083576202,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08956265963469551,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07653619349002838,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6359194526172848,
+          "palm_local_core_center_drift_m": 0.012979736363896191,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368984192609787,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08984201384580177,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0765274167060852,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360413512944871,
+          "palm_local_core_center_drift_m": 0.013049146106485377,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368801653385162,
+          "core_above40mm_fraction": 0.4537019855260716,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.09006104824150328,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07652543485164642,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364893192738637,
+          "palm_local_core_center_drift_m": 0.013108946654661977,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368667542934418,
+          "core_above40mm_fraction": 0.4537019855260716,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.09016695048869987,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "time_s": 135.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08272340893745422,
+          "core_above40mm_fraction": 0.9997118487782388,
+          "sampled_mean_hand_force_N": 1.0044134233832842,
+          "palm_local_core_center_drift_m": 0.0,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08135242760181427,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 1.134023802250768,
+          "palm_local_core_center_drift_m": 0.0,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08277687430381775,
+          "core_above40mm_fraction": 0.9997118487782388,
+          "sampled_mean_hand_force_N": 1.0134636674435504,
+          "palm_local_core_center_drift_m": 0.0001821012872513036,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08130881190299988,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 1.1444063419871349,
+          "palm_local_core_center_drift_m": 0.0002021353078818374,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08278529345989227,
+          "core_above40mm_fraction": 0.9996830336560627,
+          "sampled_mean_hand_force_N": 1.0001758052167813,
+          "palm_local_core_center_drift_m": 0.00039012065653352973,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08144062757492065,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 1.1383563238285885,
+          "palm_local_core_center_drift_m": 0.0003889271201157465,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08281232416629791,
+          "core_above40mm_fraction": 0.9996830336560627,
+          "sampled_mean_hand_force_N": 0.9595877698758993,
+          "palm_local_core_center_drift_m": 0.0006126658770315495,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0815652459859848,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 1.110192645352727,
+          "palm_local_core_center_drift_m": 0.0005924838464910937,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08272333443164825,
+          "core_above40mm_fraction": 0.9996830336560627,
+          "sampled_mean_hand_force_N": 0.8906378523589552,
+          "palm_local_core_center_drift_m": 0.0008891153903906333,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08141949772834778,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 1.0584985554004542,
+          "palm_local_core_center_drift_m": 0.0008138634542733701,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08256702125072479,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.8034945765170164,
+          "palm_local_core_center_drift_m": 0.001206581280026714,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08129118382930756,
+          "core_above40mm_fraction": 0.9998409458420592,
+          "sampled_mean_hand_force_N": 0.9934914644285389,
+          "palm_local_core_center_drift_m": 0.0010613464424933956,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08232730627059937,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.7145996776224599,
+          "palm_local_core_center_drift_m": 0.0015865508735460184,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08113881945610046,
+          "core_above40mm_fraction": 0.9997879277894123,
+          "sampled_mean_hand_force_N": 0.9276991612418106,
+          "palm_local_core_center_drift_m": 0.0013159682514065105,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08202329277992249,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6502512102722886,
+          "palm_local_core_center_drift_m": 0.002025095612978307,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08084861934185028,
+          "core_above40mm_fraction": 0.9997614187630889,
+          "sampled_mean_hand_force_N": 0.8776895520146862,
+          "palm_local_core_center_drift_m": 0.0016264722242669968,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08162893354892731,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6238696687282178,
+          "palm_local_core_center_drift_m": 0.002520677553759013,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.08047632873058319,
+          "core_above40mm_fraction": 0.9997614187630889,
+          "sampled_mean_hand_force_N": 0.855104508873201,
+          "palm_local_core_center_drift_m": 0.0019833501650726435,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 135.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08113083243370056,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6325837461374801,
+          "palm_local_core_center_drift_m": 0.0030973024199206158,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0799683928489685,
+          "core_above40mm_fraction": 0.9997614187630889,
+          "sampled_mean_hand_force_N": 0.8498820443059716,
+          "palm_local_core_center_drift_m": 0.0024679667269534183,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08052241802215576,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6561461217469546,
+          "palm_local_core_center_drift_m": 0.003761166537493472,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07943166792392731,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.8532030610926308,
+          "palm_local_core_center_drift_m": 0.0029973012107982182,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08013904094696045,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6746890337900598,
+          "palm_local_core_center_drift_m": 0.004183468427749883,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07910014688968658,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.8349389234273993,
+          "palm_local_core_center_drift_m": 0.0033872931828586167,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08017607033252716,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6820244410868878,
+          "palm_local_core_center_drift_m": 0.00424754219287458,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07906390726566315,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.8068811210239858,
+          "palm_local_core_center_drift_m": 0.003553831647921414,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08024466037750244,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6754487639231195,
+          "palm_local_core_center_drift_m": 0.004343915303624689,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0790407657623291,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.7687739441405401,
+          "palm_local_core_center_drift_m": 0.0037132741939899885,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08025632798671722,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6581559290023521,
+          "palm_local_core_center_drift_m": 0.004504467289404588,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07891486585140228,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.7318400549888062,
+          "palm_local_core_center_drift_m": 0.003932830205549876,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08023324608802795,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6420734676612987,
+          "palm_local_core_center_drift_m": 0.004675962017334386,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07876333594322205,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.69914968364452,
+          "palm_local_core_center_drift_m": 0.00417406907476655,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08022001385688782,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6377545115088233,
+          "palm_local_core_center_drift_m": 0.0048414655596760725,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07859230041503906,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6910018628816591,
+          "palm_local_core_center_drift_m": 0.004424301285463327,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08020247519016266,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.638847376171717,
+          "palm_local_core_center_drift_m": 0.0050128530380950985,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0784078985452652,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6897809179633135,
+          "palm_local_core_center_drift_m": 0.004686486165210901,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08017043769359589,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6386072317392005,
+          "palm_local_core_center_drift_m": 0.005190715218978224,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07820890843868256,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6903395614035118,
+          "palm_local_core_center_drift_m": 0.004950840088875311,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08012750744819641,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6410471340053115,
+          "palm_local_core_center_drift_m": 0.005369200563789573,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07796591520309448,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6920334026700714,
+          "palm_local_core_center_drift_m": 0.005241812378863171,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08008541166782379,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6393123722551739,
+          "palm_local_core_center_drift_m": 0.005555082282818346,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07763990759849548,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6893185126192167,
+          "palm_local_core_center_drift_m": 0.005611383900177364,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.08003650605678558,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6359998183026276,
+          "palm_local_core_center_drift_m": 0.005736706304945312,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07715928554534912,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6893280836055665,
+          "palm_local_core_center_drift_m": 0.00613074884965887,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07997886836528778,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6356593919976868,
+          "palm_local_core_center_drift_m": 0.005920657610329373,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07662466168403625,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6868879887188886,
+          "palm_local_core_center_drift_m": 0.006714772784412665,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07993382215499878,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6355002237944835,
+          "palm_local_core_center_drift_m": 0.006097259623566549,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07595564424991608,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6874679725696845,
+          "palm_local_core_center_drift_m": 0.007440866056306347,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0798872858285904,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6348543698629483,
+          "palm_local_core_center_drift_m": 0.006266229657919822,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07515312731266022,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6868990570397697,
+          "palm_local_core_center_drift_m": 0.008305199465888202,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07982970774173737,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6375307944017823,
+          "palm_local_core_center_drift_m": 0.006438285403748457,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07424266636371613,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6886541135412141,
+          "palm_local_core_center_drift_m": 0.009257147179167913,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07977303862571716,
+          "core_above40mm_fraction": 0.9996542185338866,
+          "sampled_mean_hand_force_N": 0.6373106313271657,
+          "palm_local_core_center_drift_m": 0.006604838423048361,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07315210998058319,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6861528740947949,
+          "palm_local_core_center_drift_m": 0.010435344498847313,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07971616089344025,
+          "core_above40mm_fraction": 0.9996254034117105,
+          "sampled_mean_hand_force_N": 0.6365248955640678,
+          "palm_local_core_center_drift_m": 0.0067735234992450976,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07196412980556488,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.684180290530458,
+          "palm_local_core_center_drift_m": 0.01172931345279564,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07967442274093628,
+          "core_above40mm_fraction": 0.9996254034117105,
+          "sampled_mean_hand_force_N": 0.6373509041568515,
+          "palm_local_core_center_drift_m": 0.006926627980405304,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.07054868340492249,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6850585565572851,
+          "palm_local_core_center_drift_m": 0.013318435820504558,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 136.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07961598038673401,
+          "core_above40mm_fraction": 0.9996254034117105,
+          "sampled_mean_hand_force_N": 0.6360472551058194,
+          "palm_local_core_center_drift_m": 0.007088732319956436,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.06882642209529877,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6851331333975115,
+          "palm_local_core_center_drift_m": 0.015242918610585807,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 137.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0795242041349411,
+          "core_above40mm_fraction": 0.9996254034117105,
+          "sampled_mean_hand_force_N": 0.6342577712579232,
+          "palm_local_core_center_drift_m": 0.0072676901625551805,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.06684687733650208,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6815529236691883,
+          "palm_local_core_center_drift_m": 0.017522850532440036,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 137.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07946509122848511,
+          "core_above40mm_fraction": 0.9996254034117105,
+          "sampled_mean_hand_force_N": 0.6346272229954547,
+          "palm_local_core_center_drift_m": 0.007430068719382809,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.06427986919879913,
+          "core_above40mm_fraction": 0.9997349097367654,
+          "sampled_mean_hand_force_N": 0.6736461927720722,
+          "palm_local_core_center_drift_m": 0.02037764997139596,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 137.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07939860224723816,
+          "core_above40mm_fraction": 0.9995965882895343,
+          "sampled_mean_hand_force_N": 0.6334665091647652,
+          "palm_local_core_center_drift_m": 0.007587773859166974,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.060609739273786545,
+          "core_above40mm_fraction": 0.9997084007104419,
+          "sampled_mean_hand_force_N": 0.6524934007499328,
+          "palm_local_core_center_drift_m": 0.024163286894722594,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 137.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07930786907672882,
+          "core_above40mm_fraction": 0.9995965882895343,
+          "sampled_mean_hand_force_N": 0.6335326468034198,
+          "palm_local_core_center_drift_m": 0.007770039607190154,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.052302706986665726,
+          "core_above40mm_fraction": 0.9927630358136945,
+          "sampled_mean_hand_force_N": 0.5475129129003192,
+          "palm_local_core_center_drift_m": 0.03228543558163127,
+          "original_hold_criteria_pass": true
+        }
+      ]
+    },
+    {
+      "time_s": 137.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07923935353755951,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.634288709006434,
+          "palm_local_core_center_drift_m": 0.007939483235522292,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02986777573823929,
+          "core_above40mm_fraction": 0.7872915727805317,
+          "sampled_mean_hand_force_N": 0.4096401454457636,
+          "palm_local_core_center_drift_m": 0.05411266331488717,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07917413115501404,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6329014925866683,
+          "palm_local_core_center_drift_m": 0.008099823060760954,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02886168286204338,
+          "core_above40mm_fraction": 0.7710415396442488,
+          "sampled_mean_hand_force_N": 0.2766510622862802,
+          "palm_local_core_center_drift_m": 0.055133085951467174,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0790722519159317,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6330916879843159,
+          "palm_local_core_center_drift_m": 0.008272114125888548,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02779049426317215,
+          "core_above40mm_fraction": 0.7583702250616335,
+          "sampled_mean_hand_force_N": 0.14802535392061156,
+          "palm_local_core_center_drift_m": 0.055789077668534935,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07897000014781952,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6336350493856708,
+          "palm_local_core_center_drift_m": 0.00844237216232473,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02721453830599785,
+          "core_above40mm_fraction": 0.752273149007237,
+          "sampled_mean_hand_force_N": 0.03448822766917237,
+          "palm_local_core_center_drift_m": 0.056039775555931017,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07886965572834015,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6341657549037196,
+          "palm_local_core_center_drift_m": 0.00860375216214785,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026801303029060364,
+          "core_above40mm_fraction": 0.7486944304535694,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05613872378029327,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07877708971500397,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6342463292024587,
+          "palm_local_core_center_drift_m": 0.008766279119010335,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026430871337652206,
+          "core_above40mm_fraction": 0.7458314556106355,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05615434731225446,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07868218421936035,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6354549007002408,
+          "palm_local_core_center_drift_m": 0.008928466046042433,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.026143770664930344,
+          "core_above40mm_fraction": 0.7434721522678472,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056145762646238814,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0785766988992691,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6367684471355209,
+          "palm_local_core_center_drift_m": 0.009090285147127206,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02593144029378891,
+          "core_above40mm_fraction": 0.7422262280306444,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056166368840561025,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07847398519515991,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6381879526281105,
+          "palm_local_core_center_drift_m": 0.009247855472489465,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02577200159430504,
+          "core_above40mm_fraction": 0.7419876467937333,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05621189549656492,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07836773991584778,
+          "core_above40mm_fraction": 0.9994525126786538,
+          "sampled_mean_hand_force_N": 0.6374559069103075,
+          "palm_local_core_center_drift_m": 0.00940998694674571,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02560841664671898,
+          "core_above40mm_fraction": 0.7421732099779975,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.056346242397629184,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07827645540237427,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.6380784185773398,
+          "palm_local_core_center_drift_m": 0.009561479576877373,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.025406446307897568,
+          "core_above40mm_fraction": 0.7421201919253506,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05662757152472365,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07821923494338989,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.639760717013418,
+          "palm_local_core_center_drift_m": 0.009687954686295259,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.02514725923538208,
+          "core_above40mm_fraction": 0.7405826683985898,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05705325765388336,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07816191017627716,
+          "core_above40mm_fraction": 0.9994813278008299,
+          "sampled_mean_hand_force_N": 0.6374752231179652,
+          "palm_local_core_center_drift_m": 0.009815620363211316,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.024803679436445236,
+          "core_above40mm_fraction": 0.7390716538981523,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05761771618691036,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07809004187583923,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6363418807507433,
+          "palm_local_core_center_drift_m": 0.00994716510270323,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.024341311305761337,
+          "core_above40mm_fraction": 0.7357580256077194,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05834567910669955,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07801230251789093,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6358550025163804,
+          "palm_local_core_center_drift_m": 0.010090285844170767,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.023632261902093887,
+          "core_above40mm_fraction": 0.7280969170002386,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.05934045538892092,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 137.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07793836295604706,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6351789451613218,
+          "palm_local_core_center_drift_m": 0.010211293772755927,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.022630229592323303,
+          "core_above40mm_fraction": 0.7140471330488031,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06063542092793864,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07786649465560913,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6351885423615007,
+          "palm_local_core_center_drift_m": 0.010316572026074082,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.021174684166908264,
+          "core_above40mm_fraction": 0.6888105399888662,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06241627155834103,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07781107723712921,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.636828738548005,
+          "palm_local_core_center_drift_m": 0.010427529371274169,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.019067957997322083,
+          "core_above40mm_fraction": 0.6445404660286828,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06492699166381462,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07772667706012726,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6374009561653435,
+          "palm_local_core_center_drift_m": 0.010547910342873721,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.016100376844406128,
+          "core_above40mm_fraction": 0.5783474272989954,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.06839721303179541,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07763306796550751,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6387937432817019,
+          "palm_local_core_center_drift_m": 0.010679806295588819,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.01225472241640091,
+          "core_above40mm_fraction": 0.49473795827479256,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07289396686155425,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07757142186164856,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6397396150759379,
+          "palm_local_core_center_drift_m": 0.010790850642195739,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010458100587129593,
+          "core_above40mm_fraction": 0.4552925271054794,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0754844100716418,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07751615345478058,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6393722004433677,
+          "palm_local_core_center_drift_m": 0.01089606663645001,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010442696511745453,
+          "core_above40mm_fraction": 0.45484187365798057,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07590776813229957,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07746434211730957,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6391557306683812,
+          "palm_local_core_center_drift_m": 0.010994034890992072,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010428812354803085,
+          "core_above40mm_fraction": 0.45513347294753864,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07626293896562432,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07740868628025055,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6397399885612383,
+          "palm_local_core_center_drift_m": 0.011103310115796983,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010397564619779587,
+          "core_above40mm_fraction": 0.45433820215783477,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07687323655594427,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07734020054340363,
+          "core_above40mm_fraction": 0.999510142923006,
+          "sampled_mean_hand_force_N": 0.6381826477509891,
+          "palm_local_core_center_drift_m": 0.011221242776369947,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010389000177383423,
+          "core_above40mm_fraction": 0.4542056570262174,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07747895892909967,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07726132869720459,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6362480477834003,
+          "palm_local_core_center_drift_m": 0.011338124544956755,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0103830024600029,
+          "core_above40mm_fraction": 0.4540996209209236,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07813611214555101,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.5,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07719160616397858,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6353634021597615,
+          "palm_local_core_center_drift_m": 0.011451064119348526,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010378140956163406,
+          "core_above40mm_fraction": 0.45399358481562974,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07884399616809619,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.55,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0771312564611435,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6359377322098986,
+          "palm_local_core_center_drift_m": 0.011554744765576662,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010375827550888062,
+          "core_above40mm_fraction": 0.4539140577366593,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.07958323103479152,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.6,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0770825445652008,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6350036147969387,
+          "palm_local_core_center_drift_m": 0.011648729064335383,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010374251753091812,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08035088548850548,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.65,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0770270973443985,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6350138455021492,
+          "palm_local_core_center_drift_m": 0.01174938345895646,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.01037336140871048,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08113592473524017,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.7,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07696887850761414,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6363305899234046,
+          "palm_local_core_center_drift_m": 0.011851360925114672,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.0103728286921978,
+          "core_above40mm_fraction": 0.4538610396840124,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08193255307870877,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.75,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0769202709197998,
+          "core_above40mm_fraction": 0.9994236975564776,
+          "sampled_mean_hand_force_N": 0.6369668442696785,
+          "palm_local_core_center_drift_m": 0.011948715807645793,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010372437536716461,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08272972714043256,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.8,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07687176764011383,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6363844928842834,
+          "palm_local_core_center_drift_m": 0.01204476434913508,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010372079908847809,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08352277733134691,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.85,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07681913673877716,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6363859580507993,
+          "palm_local_core_center_drift_m": 0.012143179546910918,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010371729731559753,
+          "core_above40mm_fraction": 0.4538345306576889,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08430001089300776,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.9,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07675905525684357,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364688453015084,
+          "palm_local_core_center_drift_m": 0.01224810187605287,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010371360927820206,
+          "core_above40mm_fraction": 0.45380802163136547,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08505835673211486,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 138.95,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07669174671173096,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360933250812766,
+          "palm_local_core_center_drift_m": 0.012360099162532737,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370958596467972,
+          "core_above40mm_fraction": 0.45380802163136547,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0857855717470028,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.0,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07664486765861511,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6357629318708138,
+          "palm_local_core_center_drift_m": 0.012457905584483328,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370627045631409,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08648055282095952,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.05,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07661250233650208,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6359709885302182,
+          "palm_local_core_center_drift_m": 0.012545125081370404,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370336472988129,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08713007579785652,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.1,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07658804953098297,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6362661250135896,
+          "palm_local_core_center_drift_m": 0.012627113930453208,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010370060801506042,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08773588802523431,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.15,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07656863331794739,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364691378164087,
+          "palm_local_core_center_drift_m": 0.012705306737561383,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369796305894852,
+          "core_above40mm_fraction": 0.45375500357871856,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08828300461276299,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.2,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07655887305736542,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360198211866014,
+          "palm_local_core_center_drift_m": 0.012772239746823419,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369587689638138,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08877696117359397,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.25,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07655642926692963,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6353695810155922,
+          "palm_local_core_center_drift_m": 0.012841055478050272,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369386523962021,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.0891996031959808,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.3,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0765456110239029,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6355748794796844,
+          "palm_local_core_center_drift_m": 0.012910612063394689,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010369189083576202,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08956265963469551,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.35,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07653619349002838,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6359194526172848,
+          "palm_local_core_center_drift_m": 0.012979736363896191,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368984192609787,
+          "core_above40mm_fraction": 0.4537284945523951,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.08984201384580177,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.4,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.0765274167060852,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6360413512944871,
+          "palm_local_core_center_drift_m": 0.013049146106485377,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368801653385162,
+          "core_above40mm_fraction": 0.4537019855260716,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.09006104824150328,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    },
+    {
+      "time_s": 139.45,
+      "phase": "airborne_carry",
+      "hands": [
+        {
+          "hand": "left",
+          "core_rise_m": 0.07652543485164642,
+          "core_above40mm_fraction": 0.9993948824343015,
+          "sampled_mean_hand_force_N": 0.6364893192738637,
+          "palm_local_core_center_drift_m": 0.013108946654661977,
+          "original_hold_criteria_pass": true
+        },
+        {
+          "hand": "right",
+          "core_rise_m": 0.010368667542934418,
+          "core_above40mm_fraction": 0.4537019855260716,
+          "sampled_mean_hand_force_N": 0.0,
+          "palm_local_core_center_drift_m": 0.09016695048869987,
+          "original_hold_criteria_pass": false
+        }
+      ]
+    }
+  ],
+  "plate_support": {},
+  "native_hand_wrench_scope": "NOT_AVAILABLE",
+  "source_manifest": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/runtime/native_watch_v1759/observed_placing_full_pro_v1757_raw_copy_manifest.json",
+  "critical_source_sha256": {
+    "contact_geometry.json": "204c5229ec7974240f8bb51f0c355c5135276ee1bd0308cea489fb288eac197e",
+    "damage.npy": "d4d1d604eafb3d38e5eb5e5b983ed14318c10cc032738f06f124c1c617bb8eec",
+    "material_readback.json": "346515470d3625b9c2af8c6898f1cb9d8db5d5844219cf1f82181b5095a51682",
+    "numeric_metrics.json": "6b4a4750cdfeca1d33781ba7e7826619c59345c20a61352d72a77134ee9f6764",
+    "partial_robot_trajectory.npz": "94e23a240c07083c4ccbc623b7135292bc6035b91aec455a5a857fced0f1e319",
+    "particles_world.npy": "a2d1448cca74744bdc2c718733770137ba743629ea6c17c1af82e562d1a6b71a",
+    "run.json": "3397b3ec8d1fd0ecf7a0ec3be5adcb5da9ba7f6208d37d35749b97d4f5bd8609",
+    "spec.json": "37e3aeba305dcdfdbdc098973bfc4595c8bb9ec3026623c2d204e9f070a8121b"
+  },
+  "task_completion": "NOT_INFERRED",
+  "full_visual_review": "PENDING_MAIN",
+  "scope": "Repeat unchanged original >25mm rise/95% core above40mm/>0.1N sampled mean contact through declared airborne carry. 20Hz material/force snapshots retain up to50ms observational gaps; five force samples are last1ms each, not a continuous200ms mean. Lowering/palm-relative drift/plate-support loads are diagnostic timelines for Main. Cannot waive any original gate, missing full run, clean-cut/core/damage/plate/release criterion, or full-video review; no hardware/material-identification/convergence claim."
+}

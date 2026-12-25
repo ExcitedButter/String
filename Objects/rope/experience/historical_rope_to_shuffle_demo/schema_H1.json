@@ -1,0 +1,454 @@
+{
+  "id": "schema_contact_partner_identity",
+  "name": "Contact identity",
+  "summary": "双指接触及载荷消失后，末端总接触可由绳索区段继续提供或重新建立；总接触存在或总载荷非零，都不足以判定夹持保持。",
+  "status": "candidate_only",
+  "physical_roles": [
+    "被夹持末端",
+    "夹持接触面",
+    "替代接触区段"
+  ],
+  "conditions": {
+    "observed": [
+      "同一Rope对象的A组R001两窗口、R002后期窗口及B组R003、PB窗口。接触转移发生于不同动作设置，支持诊断区分，不构成某项控制参数的孤立因果效应。"
+    ],
+    "required_for_transfer_but_unvalidated": [
+      "被夹持物体可接触夹持面之外的物体或自身其他区段。"
+    ]
+  },
+  "states": [
+    "两侧夹持面分别对应的接触数、法向载荷及完整接触覆盖定义",
+    "总接触及各替代接触对象的同一力时钟记录，覆盖消失与重新接触前后"
+  ],
+  "interventions": {
+    "representation": "Experience guides observations, diagnosis or a class of adjustment; no memorized command or state-transition function.",
+    "use_guidance": [
+      {
+        "purpose": "diagnose",
+        "guidance": "判定夹持是否保持时，先核对两侧夹持面的接触与载荷，再解释末端总接触。若完整覆盖的记录显示双指接触数为零，而总接触仍在，应识别替代接触对象；对应对象有正载荷时，才能记录其提供了接触载荷。",
+        "when_insufficient": "只能确认保存采样点上的接触身份；这不足以判断采样间短暂脱离、材料点滑动或替代接触能否长期承载。"
+      }
+    ]
+  },
+  "event_transitions": [],
+  "falsifiable_predictions": [],
+  "evidence": {
+    "source_schema": {
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_schema_selective_v1/schemas.json",
+      "bytes": 32947,
+      "sha256": "629f36aa0cc9cd6981073278af009683bb897d905a607d0a4f52b710e324ceae",
+      "role": "source_experience_collection",
+      "schema_id": "schema_contact_partner_identity"
+    },
+    "experience_support": [
+      {
+        "epistemic": "observed_relation",
+        "evidence_ids": [
+          "e_contact_r001",
+          "e_contact_r002",
+          "e_contact_r003",
+          "e_contact_pb"
+        ]
+      }
+    ],
+    "role_bindings": [
+      {
+        "role": "被夹持末端",
+        "meaning": "接受手指及绳索区段接触的刚性物体。",
+        "bindings": [
+          {
+            "run_id": "R001",
+            "participant": "cap"
+          },
+          {
+            "run_id": "R002",
+            "participant": "cap"
+          },
+          {
+            "run_id": "R003",
+            "participant": "cap"
+          },
+          {
+            "run_id": "PB",
+            "participant": "cap"
+          }
+        ]
+      },
+      {
+        "role": "夹持接触面",
+        "meaning": "提供双侧夹持的两块手指接触面。",
+        "bindings": [
+          {
+            "run_id": "R001",
+            "participant": "index"
+          },
+          {
+            "run_id": "R001",
+            "participant": "thumb"
+          },
+          {
+            "run_id": "R002",
+            "participant": "index"
+          },
+          {
+            "run_id": "R002",
+            "participant": "thumb"
+          },
+          {
+            "run_id": "R003",
+            "participant": "index"
+          },
+          {
+            "run_id": "R003",
+            "participant": "thumb"
+          },
+          {
+            "run_id": "PB",
+            "participant": "index"
+          },
+          {
+            "run_id": "PB",
+            "participant": "thumb"
+          }
+        ]
+      },
+      {
+        "role": "替代接触区段",
+        "meaning": "夹持接触消失后仍可与末端接触的柔性绳索区段。",
+        "bindings": [
+          {
+            "run_id": "R001",
+            "participant": "rope_region_040"
+          },
+          {
+            "run_id": "R002",
+            "participant": "rope_region_036"
+          },
+          {
+            "run_id": "R002",
+            "participant": "rope_region_037"
+          },
+          {
+            "run_id": "R003",
+            "participant": "rope_region_034"
+          },
+          {
+            "run_id": "R003",
+            "participant": "rope_region_035"
+          }
+        ]
+      }
+    ],
+    "diagnostic_requirements": [
+      {
+        "quantity": "两侧夹持面分别对应的接触数、法向载荷及完整接触覆盖定义",
+        "why_it_matters": "用于确认夹持接触是否仍在；仅在完整覆盖的空接触列表下，零载荷才可解释为该接触不存在。",
+        "evidence_ids": [
+          "e_contact_r001",
+          "e_contact_r002",
+          "e_contact_r003"
+        ]
+      },
+      {
+        "quantity": "总接触及各替代接触对象的同一力时钟记录，覆盖消失与重新接触前后",
+        "why_it_matters": "用于区分夹持保持、完全无接触和接触对象转移；零载荷时的接触几何null值不能当成零间隙。",
+        "evidence_ids": [
+          "e_contact_r002",
+          "e_contact_r003",
+          "e_contact_pb"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "e_contact_r001",
+        "role": "support",
+        "observation": "R001早期窗口的样本18上，两指载荷均为零，末端仍有一个接触，绳索040区段载荷为1.1370270947272387 N；后期窗口全部保存采样点上两指载荷为零、末端接触数为1。 对应引用时窗的保存采样点上，双指接触数也均为零。",
+        "numeric_refs": [
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "index_load_N",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "first",
+            "value": 0
+          },
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "thumb_load_N",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "first",
+            "value": 0
+          },
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "cap_all_contacts_contact_count",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "first",
+            "value": 1
+          },
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "rope_region_040_load_N",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "first",
+            "value": 1.1370270947272387
+          },
+          {
+            "event_id": "event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1",
+            "channel": "index_load_N",
+            "start_index": 29,
+            "end_index": 64,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1",
+            "channel": "thumb_load_N",
+            "start_index": 29,
+            "end_index": 64,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1",
+            "channel": "cap_all_contacts_contact_count",
+            "start_index": 29,
+            "end_index": 64,
+            "statistic": "min",
+            "value": 1
+          },
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "cap_from_left_hand_left_index_elastomer_contact_count",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "max",
+            "value": 0.0
+          },
+          {
+            "event_id": "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+            "channel": "cap_from_left_hand_left_thumb_elastomer_contact_count",
+            "start_index": 18,
+            "end_index": 18,
+            "statistic": "max",
+            "value": 0.0
+          },
+          {
+            "event_id": "event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1",
+            "channel": "cap_from_left_hand_left_index_elastomer_contact_count",
+            "start_index": 29,
+            "end_index": 64,
+            "statistic": "max",
+            "value": 0.0
+          },
+          {
+            "event_id": "event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1",
+            "channel": "cap_from_left_hand_left_thumb_elastomer_contact_count",
+            "start_index": 29,
+            "end_index": 64,
+            "statistic": "max",
+            "value": 0.0
+          }
+        ],
+        "fact_refs": [
+          "ACTION_R001"
+        ]
+      },
+      {
+        "id": "e_contact_r002",
+        "role": "support",
+        "observation": "R002样本39总接触数为零；样本40末端重新接触绳索036区段，两指仍无载荷。样本45替代接触转至037区段。 对应引用时窗的保存采样点上，双指接触数也均为零。",
+        "numeric_refs": [
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "cap_all_contacts_contact_count",
+            "start_index": 39,
+            "end_index": 39,
+            "statistic": "first",
+            "value": 0
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "rope_region_036_load_N",
+            "start_index": 40,
+            "end_index": 40,
+            "statistic": "first",
+            "value": 1.3140130368477052
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "index_load_N",
+            "start_index": 39,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "thumb_load_N",
+            "start_index": 39,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "rope_region_037_load_N",
+            "start_index": 45,
+            "end_index": 45,
+            "statistic": "first",
+            "value": 1.659000315456091
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "cap_from_left_hand_left_index_elastomer_contact_count",
+            "start_index": 39,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0.0
+          },
+          {
+            "event_id": "event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493",
+            "channel": "cap_from_left_hand_left_thumb_elastomer_contact_count",
+            "start_index": 39,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0.0
+          }
+        ],
+        "fact_refs": [
+          "ACTION_R002"
+        ]
+      },
+      {
+        "id": "e_contact_r003",
+        "role": "support",
+        "observation": "R003后段两指载荷均为零，但样本54绳索034区段有载荷，样本59绳索035区段有载荷。重新出现的总接触不能解释为重新夹持。 样本51–71的保存采样点上，双指接触数均为零。",
+        "numeric_refs": [
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "index_load_N",
+            "start_index": 51,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "thumb_load_N",
+            "start_index": 50,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0
+          },
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "rope_region_034_load_N",
+            "start_index": 54,
+            "end_index": 54,
+            "statistic": "first",
+            "value": 3.8718080701940174
+          },
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "rope_region_035_load_N",
+            "start_index": 59,
+            "end_index": 59,
+            "statistic": "first",
+            "value": 1.6744281166768173
+          },
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "cap_from_left_hand_left_index_elastomer_contact_count",
+            "start_index": 51,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0.0
+          },
+          {
+            "event_id": "event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf",
+            "channel": "cap_from_left_hand_left_thumb_elastomer_contact_count",
+            "start_index": 51,
+            "end_index": 71,
+            "statistic": "max",
+            "value": 0.0
+          }
+        ],
+        "fact_refs": [
+          "ACTION_R003"
+        ]
+      },
+      {
+        "id": "e_contact_pb",
+        "role": "boundary",
+        "observation": "PB末段两侧手指仍有正载荷，说明接触转移并非所有试次必然发生；必须逐次识别接触对象。",
+        "numeric_refs": [
+          {
+            "event_id": "event_0f0ba69192cea481af4e33ca2c15bf1638c8c4f342cedf99d05f321d9a7ed0a9",
+            "channel": "index_load_N",
+            "start_index": 71,
+            "end_index": 71,
+            "statistic": "first",
+            "value": 4.6183480962792824
+          },
+          {
+            "event_id": "event_0f0ba69192cea481af4e33ca2c15bf1638c8c4f342cedf99d05f321d9a7ed0a9",
+            "channel": "thumb_load_N",
+            "start_index": 71,
+            "end_index": 71,
+            "statistic": "first",
+            "value": 3.5469946914147434
+          }
+        ],
+        "fact_refs": [
+          "ACTION_PB"
+        ]
+      }
+    ],
+    "event_sources": [
+      {
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_event_proposal_v2/analysis/PB/events/event_0f0ba69192cea481af4e33ca2c15bf1638c8c4f342cedf99d05f321d9a7ed0a9.json",
+        "bytes": 384448,
+        "sha256": "2ddce29722148e13207f6508e7714aade3e1a4b72d569a7454e9babfa04091d1",
+        "role": "original_rope_pure_event"
+      },
+      {
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_event_proposal_v2/analysis/R003/events/event_196087e78464cefa5d5c87aa55447b61ee2170695cb93beb4f469f8285c6fddf.json",
+        "bytes": 450175,
+        "sha256": "908d5b63f76dbdd1bc9860ad49cdbc7bb14df69596554406c54fd563dc3e68a0",
+        "role": "original_rope_pure_event"
+      },
+      {
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_event_proposal_v2/analysis/R001/events/event_a5437beb7c2e596f5f4daccbcac2f3b5410f46bd0842eb4e9c7f105e9d0c3bd1.json",
+        "bytes": 234018,
+        "sha256": "855266b80e138543470579e1cac2ab80ba351b6f1370f637cd983d5b151e66a9",
+        "role": "original_rope_pure_event"
+      },
+      {
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_event_proposal_v2/analysis/R001/events/event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46.json",
+        "bytes": 214494,
+        "sha256": "70b9b6c759b740f7c56b5b8b0507cec76fe17d37e45ed7b2c7de4b8bc3fa2123",
+        "role": "original_rope_pure_event"
+      },
+      {
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/rope_event_proposal_v2/analysis/R002/events/event_cfa028d787af956472b722a49ed44d12b14c4a7c16c6137288031c61eec2e493.json",
+        "bytes": 327076,
+        "sha256": "d73291ff6d9ac0bfeeab3b67bda4eef04c3f3434c6b53a85bc1b67557ae63f25",
+        "role": "original_rope_pure_event"
+      }
+    ],
+    "transfer_hypothesis": "在夹持物可获得其他接触支持的操作中，按接触对象区分载荷来源可能同样必要；尚未经其他对象或硬件验证。"
+  },
+  "excluded_as_clean_evidence": {},
+  "limitations": [
+    "替代接触是否足以长期保持末端，及其承载稳定性尚未建立。",
+    "手指接触丢失的具体机制，以及滑动、转动和脱离的贡献尚未分离。",
+    "conditions.observed is the tested evidence scope. required_for_transfer_but_unvalidated contains candidate physical restrictions, not proven necessary/sufficient conditions.",
+    "An empty physical-condition list does not establish universal applicability.",
+    "Format conversion of existing Rope experience; not a new blind induction. Presentation formation/reuse timing is illustrative."
+  ]
+}

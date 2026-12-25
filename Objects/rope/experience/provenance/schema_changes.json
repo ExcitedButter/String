@@ -1,0 +1,22 @@
+{
+  "method": "primary-agent evidence synthesis using unchanged skill",
+  "before": 4,
+  "after": 5,
+  "added": [
+    "schema_environment_support_handoff"
+  ],
+  "updated": [
+    "schema_vertical_support",
+    "schema_feed_strategy_boundary"
+  ],
+  "unchanged": [
+    "schema_hold_requires_state_validation",
+    "schema_contact_identity"
+  ],
+  "new_events": 11,
+  "total_events": 25,
+  "notes": [
+    "Horizontal translation followed by delayed loss was checked but not separately logged: already represented by hold-validation experience.",
+    "Direction/stride evidence enriches existing plan-selection experience, not a new universal axial-motion law."
+  ]
+}

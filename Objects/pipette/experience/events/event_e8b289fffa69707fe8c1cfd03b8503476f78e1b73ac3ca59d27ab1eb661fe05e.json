@@ -1,0 +1,111 @@
+{
+  "action": {
+    "query": "Read-only geometric region partition of reference particle volumes",
+    "source": "Same bomex250_guided_release_v6 saved run",
+    "total_spatial_reference_ml": 38.96784983226098
+  },
+  "coverage": {
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 11
+  },
+  "id": "event_e8b289fffa69707fe8c1cfd03b8503476f78e1b73ac3ca59d27ab1eb661fe05e",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Sparse selected particle snapshots only. Reference volume is not actual deformed occupied volume. Residual particles outside receiver include spill; final fraction below100%.",
+    "Not an independent run or complete hydrodynamic validation. Source particle fields not embedded in this observation."
+  ],
+  "object_id": "pipette",
+  "participants": [
+    "beaker",
+    "water"
+  ],
+  "physics": {
+    "channels": {
+      "receiver_reference_ml": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world-space region",
+          "meaning": "Saved particle reference volume geometrically inside receiver partition; not direct measured fill volume",
+          "participants": [
+            "water",
+            "beaker"
+          ],
+          "scope": "Exact saved samples or explicitly described derived series; no new integration",
+          "unit": "mL"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.909590759576531,
+          38.463869714178145,
+          38.463869714178145,
+          38.46262188744731,
+          38.46262188744731,
+          38.46262188744731
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      10
+    ],
+    "state_time_s": [
+      60.00006249901318,
+      65.00006249889495,
+      69.00006249880036,
+      70.00006249877671,
+      71.00006249875307,
+      72.00006249872942,
+      73.00006249870577,
+      75.00006249865848,
+      80.00006249854025,
+      85.00006249842201,
+      95.00006249818554
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "beaker": {
+        "description": "BOMEX250mL receiver",
+        "native_name": "beaker"
+      },
+      "water": {
+        "description": "Saved spatial MPM particles",
+        "native_name": "water"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      10
+    ],
+    "observation_sha256": "c4a1c8973feefc8ebee0aaafa83e88829346f81c89d949a21e54734fbe89910c",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "17c61e69b8460b76c7a62d565122dff91018c2e6f36a4f2e6743e3b2ee8ec913"
+    },
+    "sources": [
+      {
+        "bytes": 3035,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/pipette_bomex_update_20261114/water-partition-query.json",
+        "role": "saved observation source",
+        "sha256": "8758959e38c7444b069d7480f4271ce6b99227f665858d584cbcab07506fe525"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "bomex250_guided_release_v6_spatial_partition",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

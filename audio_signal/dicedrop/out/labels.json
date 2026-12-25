@@ -1,0 +1,2282 @@
+{
+ "synthesis": "physaudio: FEM modes of the die, Rayleigh damping, Hertz contact, plate floor and board, shoebox room",
+ "convention": "azimuth clockwise from straight ahead (+y) seen from above, measured at the robot's head (90 = right, 270 = left); wav channel 0 = left ear",
+ "head": [
+  8.933368379594342e-18,
+  -0.08410702276257775,
+  1.2606171423733383
+ ],
+ "head_camera": [
+  -0.01752999983727931,
+  -0.040787031966036946,
+  1.2245917697212445
+ ],
+ "gain": 0.0062006736355792085,
+ "clips": [
+  {
+   "file": "drop_left_s0.wav",
+   "front_video": "drop_left_s0_front.mp4",
+   "verify_video": "drop_left_s0_verify.mp4",
+   "condition": "left",
+   "answer": "it tumbled away to the robot's left, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 17,
+   "end_xy": [
+    -1.13,
+    -0.3
+   ],
+   "end_azimuth_deg": 259.2,
+   "end_distance_m": 1.15,
+   "die_shows": 6,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.236,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      -0.007,
+      0.05
+     ],
+     "contact_ms": 0.71,
+     "azimuth_deg": 360.0,
+     "distance_m": 0.077,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1215.12
+    },
+    {
+     "t": 1.6728,
+     "kind": "floor",
+     "p": [
+      -0.347,
+      -0.0,
+      0.0
+     ],
+     "contact_ms": 0.846,
+     "azimuth_deg": 283.6,
+     "distance_m": 0.357,
+     "itd_ms_right_ear_leads": -0.136,
+     "impulse_mNs": 505.66
+    },
+    {
+     "t": 1.8628,
+     "kind": "floor",
+     "p": [
+      -0.544,
+      -0.182,
+      0.0
+     ],
+     "contact_ms": 0.899,
+     "azimuth_deg": 259.9,
+     "distance_m": 0.553,
+     "itd_ms_right_ear_leads": -0.205,
+     "impulse_mNs": 374.38
+    },
+    {
+     "t": 2.0293,
+     "kind": "floor",
+     "p": [
+      -0.664,
+      -0.372,
+      0.0
+     ],
+     "contact_ms": 0.928,
+     "azimuth_deg": 246.6,
+     "distance_m": 0.723,
+     "itd_ms_right_ear_leads": -0.238,
+     "impulse_mNs": 318.97
+    },
+    {
+     "t": 2.1812,
+     "kind": "floor",
+     "p": [
+      -0.824,
+      -0.488,
+      0.0
+     ],
+     "contact_ms": 0.87,
+     "azimuth_deg": 243.9,
+     "distance_m": 0.918,
+     "itd_ms_right_ear_leads": -0.277,
+     "impulse_mNs": 440.12
+    },
+    {
+     "t": 2.4022,
+     "kind": "floor",
+     "p": [
+      -0.939,
+      -0.487,
+      0.0
+     ],
+     "contact_ms": 0.889,
+     "azimuth_deg": 246.7,
+     "distance_m": 1.022,
+     "itd_ms_right_ear_leads": -0.305,
+     "impulse_mNs": 395.59
+    },
+    {
+     "t": 2.5468,
+     "kind": "floor",
+     "p": [
+      -0.939,
+      -0.43,
+      0.0
+     ],
+     "contact_ms": 1.071,
+     "azimuth_deg": 249.7,
+     "distance_m": 1.0,
+     "itd_ms_right_ear_leads": -0.308,
+     "impulse_mNs": 155.8
+    },
+    {
+     "t": 2.5678,
+     "kind": "floor",
+     "p": [
+      -0.966,
+      -0.399,
+      0.0
+     ],
+     "contact_ms": 1.098,
+     "azimuth_deg": 252.0,
+     "distance_m": 1.016,
+     "itd_ms_right_ear_leads": -0.315,
+     "impulse_mNs": 137.7
+    },
+    {
+     "t": 2.6568,
+     "kind": "floor",
+     "p": [
+      -1.03,
+      -0.405,
+      0.001
+     ],
+     "contact_ms": 1.039,
+     "azimuth_deg": 252.7,
+     "distance_m": 1.079,
+     "itd_ms_right_ear_leads": -0.329,
+     "impulse_mNs": 180.91
+    },
+    {
+     "t": 2.6892,
+     "kind": "floor",
+     "p": [
+      -1.032,
+      -0.376,
+      0.0
+     ],
+     "contact_ms": 1.177,
+     "azimuth_deg": 254.2,
+     "distance_m": 1.073,
+     "itd_ms_right_ear_leads": -0.331,
+     "impulse_mNs": 96.94
+    },
+    {
+     "t": 2.7802,
+     "kind": "floor",
+     "p": [
+      -1.059,
+      -0.33,
+      0.0
+     ],
+     "contact_ms": 1.012,
+     "azimuth_deg": 256.9,
+     "distance_m": 1.087,
+     "itd_ms_right_ear_leads": -0.338,
+     "impulse_mNs": 206.22
+    },
+    {
+     "t": 2.8452,
+     "kind": "floor",
+     "p": [
+      -1.087,
+      -0.34,
+      0.0
+     ],
+     "contact_ms": 1.108,
+     "azimuth_deg": 256.8,
+     "distance_m": 1.117,
+     "itd_ms_right_ear_leads": -0.344,
+     "impulse_mNs": 131.26
+    },
+    {
+     "t": 2.9243,
+     "kind": "floor",
+     "p": [
+      -1.093,
+      -0.356,
+      0.0
+     ],
+     "contact_ms": 1.092,
+     "azimuth_deg": 256.0,
+     "distance_m": 1.126,
+     "itd_ms_right_ear_leads": -0.344,
+     "impulse_mNs": 141.46
+    },
+    {
+     "t": 2.9952,
+     "kind": "floor",
+     "p": [
+      -1.081,
+      -0.328,
+      0.0
+     ],
+     "contact_ms": 1.153,
+     "azimuth_deg": 257.3,
+     "distance_m": 1.108,
+     "itd_ms_right_ear_leads": -0.343,
+     "impulse_mNs": 107.54
+    },
+    {
+     "t": 3.0308,
+     "kind": "floor",
+     "p": [
+      -1.106,
+      -0.293,
+      0.0
+     ],
+     "contact_ms": 1.081,
+     "azimuth_deg": 259.3,
+     "distance_m": 1.125,
+     "itd_ms_right_ear_leads": -0.349,
+     "impulse_mNs": 148.56
+    },
+    {
+     "t": 3.0893,
+     "kind": "floor",
+     "p": [
+      -1.115,
+      -0.289,
+      0.0
+     ],
+     "contact_ms": 1.192,
+     "azimuth_deg": 259.6,
+     "distance_m": 1.134,
+     "itd_ms_right_ear_leads": -0.351,
+     "impulse_mNs": 91.26
+    },
+    {
+     "t": 3.1448,
+     "kind": "floor",
+     "p": [
+      -1.118,
+      -0.287,
+      0.001
+     ],
+     "contact_ms": 1.143,
+     "azimuth_deg": 259.7,
+     "distance_m": 1.136,
+     "itd_ms_right_ear_leads": -0.352,
+     "impulse_mNs": 112.3
+    }
+   ]
+  },
+  {
+   "file": "drop_left_s1.wav",
+   "front_video": "drop_left_s1_front.mp4",
+   "verify_video": "drop_left_s1_verify.mp4",
+   "condition": "left",
+   "answer": "it tumbled away to the robot's left, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 16,
+   "end_xy": [
+    -0.97,
+    -0.82
+   ],
+   "end_azimuth_deg": 232.9,
+   "end_distance_m": 1.22,
+   "die_shows": 5,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.237,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      -0.007,
+      0.05
+     ],
+     "contact_ms": 0.71,
+     "azimuth_deg": 360.0,
+     "distance_m": 0.077,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1215.44
+    },
+    {
+     "t": 1.6738,
+     "kind": "floor",
+     "p": [
+      -0.34,
+      0.002,
+      0.0
+     ],
+     "contact_ms": 0.843,
+     "azimuth_deg": 284.3,
+     "distance_m": 0.351,
+     "itd_ms_right_ear_leads": -0.133,
+     "impulse_mNs": 515.02
+    },
+    {
+     "t": 1.8698,
+     "kind": "floor",
+     "p": [
+      -0.547,
+      -0.159,
+      0.0
+     ],
+     "contact_ms": 0.905,
+     "azimuth_deg": 262.2,
+     "distance_m": 0.552,
+     "itd_ms_right_ear_leads": -0.206,
+     "impulse_mNs": 361.05
+    },
+    {
+     "t": 2.0322,
+     "kind": "floor",
+     "p": [
+      -0.682,
+      -0.345,
+      0.0
+     ],
+     "contact_ms": 0.964,
+     "azimuth_deg": 249.1,
+     "distance_m": 0.731,
+     "itd_ms_right_ear_leads": -0.244,
+     "impulse_mNs": 263.62
+    },
+    {
+     "t": 2.1098,
+     "kind": "floor",
+     "p": [
+      -0.774,
+      -0.392,
+      0.0
+     ],
+     "contact_ms": 0.997,
+     "azimuth_deg": 248.3,
+     "distance_m": 0.833,
+     "itd_ms_right_ear_leads": -0.268,
+     "impulse_mNs": 222.47
+    },
+    {
+     "t": 2.2478,
+     "kind": "floor",
+     "p": [
+      -0.867,
+      -0.528,
+      0.0
+     ],
+     "contact_ms": 0.897,
+     "azimuth_deg": 242.9,
+     "distance_m": 0.974,
+     "itd_ms_right_ear_leads": -0.286,
+     "impulse_mNs": 377.45
+    },
+    {
+     "t": 2.4548,
+     "kind": "floor",
+     "p": [
+      -0.997,
+      -0.606,
+      0.0
+     ],
+     "contact_ms": 0.928,
+     "azimuth_deg": 242.4,
+     "distance_m": 1.125,
+     "itd_ms_right_ear_leads": -0.311,
+     "impulse_mNs": 318.77
+    },
+    {
+     "t": 2.5422,
+     "kind": "floor",
+     "p": [
+      -1.023,
+      -0.708,
+      0.0
+     ],
+     "contact_ms": 1.012,
+     "azimuth_deg": 238.6,
+     "distance_m": 1.198,
+     "itd_ms_right_ear_leads": -0.311,
+     "impulse_mNs": 206.58
+    },
+    {
+     "t": 2.6218,
+     "kind": "floor",
+     "p": [
+      -0.987,
+      -0.774,
+      0.0
+     ],
+     "contact_ms": 1.014,
+     "azimuth_deg": 235.0,
+     "distance_m": 1.205,
+     "itd_ms_right_ear_leads": -0.298,
+     "impulse_mNs": 204.98
+    },
+    {
+     "t": 2.7598,
+     "kind": "floor",
+     "p": [
+      -0.982,
+      -0.851,
+      0.0
+     ],
+     "contact_ms": 0.93,
+     "azimuth_deg": 232.0,
+     "distance_m": 1.246,
+     "itd_ms_right_ear_leads": -0.291,
+     "impulse_mNs": 315.06
+    },
+    {
+     "t": 2.8938,
+     "kind": "floor",
+     "p": [
+      -1.004,
+      -0.833,
+      0.0
+     ],
+     "contact_ms": 0.992,
+     "azimuth_deg": 233.3,
+     "distance_m": 1.253,
+     "itd_ms_right_ear_leads": -0.297,
+     "impulse_mNs": 228.87
+    },
+    {
+     "t": 2.9448,
+     "kind": "floor",
+     "p": [
+      -0.945,
+      -0.806,
+      0.0
+     ],
+     "contact_ms": 1.169,
+     "azimuth_deg": 232.6,
+     "distance_m": 1.189,
+     "itd_ms_right_ear_leads": -0.286,
+     "impulse_mNs": 100.55
+    },
+    {
+     "t": 3.0098,
+     "kind": "floor",
+     "p": [
+      -0.938,
+      -0.805,
+      0.0
+     ],
+     "contact_ms": 1.169,
+     "azimuth_deg": 232.5,
+     "distance_m": 1.183,
+     "itd_ms_right_ear_leads": -0.285,
+     "impulse_mNs": 100.65
+    },
+    {
+     "t": 3.0662,
+     "kind": "floor",
+     "p": [
+      -0.948,
+      -0.808,
+      0.0
+     ],
+     "contact_ms": 1.138,
+     "azimuth_deg": 232.6,
+     "distance_m": 1.193,
+     "itd_ms_right_ear_leads": -0.287,
+     "impulse_mNs": 114.83
+    },
+    {
+     "t": 3.0933,
+     "kind": "floor",
+     "p": [
+      -0.981,
+      -0.807,
+      0.0
+     ],
+     "contact_ms": 1.156,
+     "azimuth_deg": 233.6,
+     "distance_m": 1.218,
+     "itd_ms_right_ear_leads": -0.294,
+     "impulse_mNs": 106.46
+    },
+    {
+     "t": 3.1562,
+     "kind": "floor",
+     "p": [
+      -0.996,
+      -0.834,
+      0.0
+     ],
+     "contact_ms": 1.135,
+     "azimuth_deg": 233.0,
+     "distance_m": 1.246,
+     "itd_ms_right_ear_leads": -0.295,
+     "impulse_mNs": 116.52
+    }
+   ]
+  },
+  {
+   "file": "drop_left_s2.wav",
+   "front_video": "drop_left_s2_front.mp4",
+   "verify_video": "drop_left_s2_verify.mp4",
+   "condition": "left",
+   "answer": "it tumbled away to the robot's left, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 15,
+   "end_xy": [
+    -1.38,
+    -0.58
+   ],
+   "end_azimuth_deg": 250.4,
+   "end_distance_m": 1.46,
+   "die_shows": 2,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.238,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      0.008,
+      0.05
+     ],
+     "contact_ms": 0.71,
+     "azimuth_deg": 360.0,
+     "distance_m": 0.092,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1213.43
+    },
+    {
+     "t": 1.6762,
+     "kind": "floor",
+     "p": [
+      -0.352,
+      0.033,
+      0.0
+     ],
+     "contact_ms": 0.831,
+     "azimuth_deg": 288.4,
+     "distance_m": 0.371,
+     "itd_ms_right_ear_leads": -0.138,
+     "impulse_mNs": 553.77
+    },
+    {
+     "t": 1.8908,
+     "kind": "floor",
+     "p": [
+      -0.553,
+      -0.129,
+      0.0
+     ],
+     "contact_ms": 0.891,
+     "azimuth_deg": 265.4,
+     "distance_m": 0.555,
+     "itd_ms_right_ear_leads": -0.208,
+     "impulse_mNs": 391.55
+    },
+    {
+     "t": 2.0613,
+     "kind": "floor",
+     "p": [
+      -0.698,
+      -0.313,
+      0.0
+     ],
+     "contact_ms": 0.934,
+     "azimuth_deg": 251.8,
+     "distance_m": 0.735,
+     "itd_ms_right_ear_leads": -0.249,
+     "impulse_mNs": 308.66
+    },
+    {
+     "t": 2.1512,
+     "kind": "floor",
+     "p": [
+      -0.801,
+      -0.343,
+      0.0
+     ],
+     "contact_ms": 1.051,
+     "azimuth_deg": 252.1,
+     "distance_m": 0.842,
+     "itd_ms_right_ear_leads": -0.277,
+     "impulse_mNs": 171.19
+    },
+    {
+     "t": 2.2382,
+     "kind": "floor",
+     "p": [
+      -0.89,
+      -0.393,
+      0.0
+     ],
+     "contact_ms": 1.079,
+     "azimuth_deg": 250.9,
+     "distance_m": 0.942,
+     "itd_ms_right_ear_leads": -0.298,
+     "impulse_mNs": 150.09
+    },
+    {
+     "t": 2.2993,
+     "kind": "floor",
+     "p": [
+      -0.957,
+      -0.445,
+      0.001
+     ],
+     "contact_ms": 0.994,
+     "azimuth_deg": 249.4,
+     "distance_m": 1.022,
+     "itd_ms_right_ear_leads": -0.311,
+     "impulse_mNs": 226.34
+    },
+    {
+     "t": 2.4492,
+     "kind": "floor",
+     "p": [
+      -1.03,
+      -0.554,
+      0.001
+     ],
+     "contact_ms": 1.059,
+     "azimuth_deg": 245.4,
+     "distance_m": 1.132,
+     "itd_ms_right_ear_leads": -0.322,
+     "impulse_mNs": 164.47
+    },
+    {
+     "t": 2.4662,
+     "kind": "floor",
+     "p": [
+      -1.077,
+      -0.577,
+      0.0
+     ],
+     "contact_ms": 1.005,
+     "azimuth_deg": 245.4,
+     "distance_m": 1.185,
+     "itd_ms_right_ear_leads": -0.33,
+     "impulse_mNs": 213.49
+    },
+    {
+     "t": 2.6212,
+     "kind": "floor",
+     "p": [
+      -1.194,
+      -0.586,
+      0.0
+     ],
+     "contact_ms": 0.907,
+     "azimuth_deg": 247.2,
+     "distance_m": 1.295,
+     "itd_ms_right_ear_leads": -0.353,
+     "impulse_mNs": 356.65
+    },
+    {
+     "t": 2.8042,
+     "kind": "floor",
+     "p": [
+      -1.253,
+      -0.646,
+      0.0
+     ],
+     "contact_ms": 0.92,
+     "azimuth_deg": 245.8,
+     "distance_m": 1.374,
+     "itd_ms_right_ear_leads": -0.36,
+     "impulse_mNs": 333.59
+    },
+    {
+     "t": 2.9648,
+     "kind": "floor",
+     "p": [
+      -1.306,
+      -0.639,
+      0.0
+     ],
+     "contact_ms": 0.953,
+     "azimuth_deg": 247.0,
+     "distance_m": 1.418,
+     "itd_ms_right_ear_leads": -0.369,
+     "impulse_mNs": 278.43
+    },
+    {
+     "t": 3.0053,
+     "kind": "floor",
+     "p": [
+      -1.323,
+      -0.599,
+      0.0
+     ],
+     "contact_ms": 1.256,
+     "azimuth_deg": 248.7,
+     "distance_m": 1.42,
+     "itd_ms_right_ear_leads": -0.375,
+     "impulse_mNs": 70.2
+    },
+    {
+     "t": 3.0838,
+     "kind": "floor",
+     "p": [
+      -1.34,
+      -0.567,
+      0.0
+     ],
+     "contact_ms": 1.002,
+     "azimuth_deg": 250.2,
+     "distance_m": 1.425,
+     "itd_ms_right_ear_leads": -0.379,
+     "impulse_mNs": 217.66
+    },
+    {
+     "t": 3.1848,
+     "kind": "floor",
+     "p": [
+      -1.37,
+      -0.6,
+      0.0
+     ],
+     "contact_ms": 1.064,
+     "azimuth_deg": 249.4,
+     "distance_m": 1.464,
+     "itd_ms_right_ear_leads": -0.382,
+     "impulse_mNs": 161.0
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s0.wav",
+   "front_video": "drop_right_s0_front.mp4",
+   "verify_video": "drop_right_s0_verify.mp4",
+   "condition": "right",
+   "answer": "it tumbled away to the robot's right, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 16,
+   "end_xy": [
+    1.05,
+    -0.58
+   ],
+   "end_azimuth_deg": 115.4,
+   "end_distance_m": 1.16,
+   "die_shows": 5,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.237,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      -0.007,
+      0.05
+     ],
+     "contact_ms": 0.713,
+     "azimuth_deg": 359.7,
+     "distance_m": 0.077,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1193.04
+    },
+    {
+     "t": 1.6552,
+     "kind": "floor",
+     "p": [
+      0.331,
+      0.014,
+      0.0
+     ],
+     "contact_ms": 0.864,
+     "azimuth_deg": 73.5,
+     "distance_m": 0.345,
+     "itd_ms_right_ear_leads": 0.13,
+     "impulse_mNs": 456.83
+    },
+    {
+     "t": 1.8212,
+     "kind": "floor",
+     "p": [
+      0.517,
+      -0.101,
+      0.0
+     ],
+     "contact_ms": 1.008,
+     "azimuth_deg": 91.9,
+     "distance_m": 0.518,
+     "itd_ms_right_ear_leads": 0.196,
+     "impulse_mNs": 210.46
+    },
+    {
+     "t": 1.8392,
+     "kind": "floor",
+     "p": [
+      0.542,
+      -0.15,
+      0.0
+     ],
+     "contact_ms": 1.004,
+     "azimuth_deg": 96.9,
+     "distance_m": 0.546,
+     "itd_ms_right_ear_leads": 0.204,
+     "impulse_mNs": 215.28
+    },
+    {
+     "t": 2.0348,
+     "kind": "floor",
+     "p": [
+      0.71,
+      -0.31,
+      0.0
+     ],
+     "contact_ms": 0.858,
+     "azimuth_deg": 107.7,
+     "distance_m": 0.746,
+     "itd_ms_right_ear_leads": 0.253,
+     "impulse_mNs": 472.82
+    },
+    {
+     "t": 2.2793,
+     "kind": "floor",
+     "p": [
+      0.81,
+      -0.397,
+      0.0
+     ],
+     "contact_ms": 0.877,
+     "azimuth_deg": 111.1,
+     "distance_m": 0.868,
+     "itd_ms_right_ear_leads": 0.277,
+     "impulse_mNs": 422.74
+    },
+    {
+     "t": 2.4418,
+     "kind": "floor",
+     "p": [
+      0.827,
+      -0.54,
+      0.0
+     ],
+     "contact_ms": 0.901,
+     "azimuth_deg": 118.8,
+     "distance_m": 0.944,
+     "itd_ms_right_ear_leads": 0.275,
+     "impulse_mNs": 369.11
+    },
+    {
+     "t": 2.5778,
+     "kind": "floor",
+     "p": [
+      0.877,
+      -0.567,
+      0.0
+     ],
+     "contact_ms": 1.003,
+     "azimuth_deg": 118.9,
+     "distance_m": 1.001,
+     "itd_ms_right_ear_leads": 0.286,
+     "impulse_mNs": 215.92
+    },
+    {
+     "t": 2.6722,
+     "kind": "floor",
+     "p": [
+      0.936,
+      -0.579,
+      0.0
+     ],
+     "contact_ms": 1.03,
+     "azimuth_deg": 117.9,
+     "distance_m": 1.059,
+     "itd_ms_right_ear_leads": 0.299,
+     "impulse_mNs": 189.14
+    },
+    {
+     "t": 2.7698,
+     "kind": "floor",
+     "p": [
+      0.953,
+      -0.52,
+      0.001
+     ],
+     "contact_ms": 1.073,
+     "azimuth_deg": 114.6,
+     "distance_m": 1.048,
+     "itd_ms_right_ear_leads": 0.307,
+     "impulse_mNs": 154.53
+    },
+    {
+     "t": 2.8042,
+     "kind": "floor",
+     "p": [
+      1.0,
+      -0.538,
+      0.0
+     ],
+     "contact_ms": 1.101,
+     "azimuth_deg": 114.4,
+     "distance_m": 1.098,
+     "itd_ms_right_ear_leads": 0.316,
+     "impulse_mNs": 135.46
+    },
+    {
+     "t": 2.8878,
+     "kind": "floor",
+     "p": [
+      1.003,
+      -0.543,
+      0.0
+     ],
+     "contact_ms": 1.101,
+     "azimuth_deg": 114.6,
+     "distance_m": 1.103,
+     "itd_ms_right_ear_leads": 0.317,
+     "impulse_mNs": 135.53
+    },
+    {
+     "t": 2.9648,
+     "kind": "floor",
+     "p": [
+      1.003,
+      -0.542,
+      0.0
+     ],
+     "contact_ms": 1.13,
+     "azimuth_deg": 114.5,
+     "distance_m": 1.102,
+     "itd_ms_right_ear_leads": 0.317,
+     "impulse_mNs": 119.04
+    },
+    {
+     "t": 3.0053,
+     "kind": "floor",
+     "p": [
+      1.023,
+      -0.598,
+      0.0
+     ],
+     "contact_ms": 1.048,
+     "azimuth_deg": 116.7,
+     "distance_m": 1.145,
+     "itd_ms_right_ear_leads": 0.318,
+     "impulse_mNs": 173.22
+    },
+    {
+     "t": 3.0868,
+     "kind": "floor",
+     "p": [
+      1.029,
+      -0.614,
+      0.0
+     ],
+     "contact_ms": 1.102,
+     "azimuth_deg": 117.3,
+     "distance_m": 1.157,
+     "itd_ms_right_ear_leads": 0.318,
+     "impulse_mNs": 135.31
+    },
+    {
+     "t": 3.1468,
+     "kind": "floor",
+     "p": [
+      1.053,
+      -0.576,
+      0.0
+     ],
+     "contact_ms": 1.112,
+     "azimuth_deg": 115.0,
+     "distance_m": 1.162,
+     "itd_ms_right_ear_leads": 0.325,
+     "impulse_mNs": 129.03
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s1.wav",
+   "front_video": "drop_right_s1_front.mp4",
+   "verify_video": "drop_right_s1_verify.mp4",
+   "condition": "right",
+   "answer": "it tumbled away to the robot's right, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 17,
+   "end_xy": [
+    1.42,
+    -0.62
+   ],
+   "end_azimuth_deg": 110.7,
+   "end_distance_m": 1.51,
+   "die_shows": 1,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.238,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.001,
+      0.023,
+      0.05
+     ],
+     "contact_ms": 0.712,
+     "azimuth_deg": 359.7,
+     "distance_m": 0.107,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1200.24
+    },
+    {
+     "t": 1.6568,
+     "kind": "floor",
+     "p": [
+      0.337,
+      0.028,
+      0.0
+     ],
+     "contact_ms": 0.879,
+     "azimuth_deg": 71.6,
+     "distance_m": 0.355,
+     "itd_ms_right_ear_leads": 0.132,
+     "impulse_mNs": 417.49
+    },
+    {
+     "t": 1.7808,
+     "kind": "floor",
+     "p": [
+      0.492,
+      -0.082,
+      0.0
+     ],
+     "contact_ms": 0.929,
+     "azimuth_deg": 89.7,
+     "distance_m": 0.492,
+     "itd_ms_right_ear_leads": 0.188,
+     "impulse_mNs": 316.7
+    },
+    {
+     "t": 1.9802,
+     "kind": "floor",
+     "p": [
+      0.762,
+      -0.166,
+      0.0
+     ],
+     "contact_ms": 0.857,
+     "azimuth_deg": 96.1,
+     "distance_m": 0.767,
+     "itd_ms_right_ear_leads": 0.27,
+     "impulse_mNs": 473.6
+    },
+    {
+     "t": 2.1888,
+     "kind": "floor",
+     "p": [
+      0.841,
+      -0.292,
+      0.0
+     ],
+     "contact_ms": 0.994,
+     "azimuth_deg": 103.9,
+     "distance_m": 0.867,
+     "itd_ms_right_ear_leads": 0.289,
+     "impulse_mNs": 226.15
+    },
+    {
+     "t": 2.2202,
+     "kind": "floor",
+     "p": [
+      0.887,
+      -0.35,
+      0.0
+     ],
+     "contact_ms": 0.952,
+     "azimuth_deg": 106.7,
+     "distance_m": 0.926,
+     "itd_ms_right_ear_leads": 0.299,
+     "impulse_mNs": 280.25
+    },
+    {
+     "t": 2.4032,
+     "kind": "floor",
+     "p": [
+      0.959,
+      -0.415,
+      0.0
+     ],
+     "contact_ms": 0.985,
+     "azimuth_deg": 109.1,
+     "distance_m": 1.014,
+     "itd_ms_right_ear_leads": 0.313,
+     "impulse_mNs": 236.85
+    },
+    {
+     "t": 2.4408,
+     "kind": "floor",
+     "p": [
+      1.006,
+      -0.419,
+      0.0
+     ],
+     "contact_ms": 1.211,
+     "azimuth_deg": 108.4,
+     "distance_m": 1.06,
+     "itd_ms_right_ear_leads": 0.323,
+     "impulse_mNs": 84.12
+    },
+    {
+     "t": 2.4772,
+     "kind": "floor",
+     "p": [
+      1.02,
+      -0.466,
+      0.0
+     ],
+     "contact_ms": 1.18,
+     "azimuth_deg": 110.5,
+     "distance_m": 1.089,
+     "itd_ms_right_ear_leads": 0.324,
+     "impulse_mNs": 95.9
+    },
+    {
+     "t": 2.5358,
+     "kind": "floor",
+     "p": [
+      1.075,
+      -0.476,
+      0.0
+     ],
+     "contact_ms": 1.143,
+     "azimuth_deg": 110.0,
+     "distance_m": 1.144,
+     "itd_ms_right_ear_leads": 0.335,
+     "impulse_mNs": 112.35
+    },
+    {
+     "t": 2.6072,
+     "kind": "floor",
+     "p": [
+      1.107,
+      -0.521,
+      0.0
+     ],
+     "contact_ms": 1.135,
+     "azimuth_deg": 111.5,
+     "distance_m": 1.19,
+     "itd_ms_right_ear_leads": 0.34,
+     "impulse_mNs": 116.31
+    },
+    {
+     "t": 2.6562,
+     "kind": "floor",
+     "p": [
+      1.185,
+      -0.551,
+      0.0
+     ],
+     "contact_ms": 1.03,
+     "azimuth_deg": 111.5,
+     "distance_m": 1.273,
+     "itd_ms_right_ear_leads": 0.353,
+     "impulse_mNs": 189.49
+    },
+    {
+     "t": 2.7982,
+     "kind": "floor",
+     "p": [
+      1.237,
+      -0.607,
+      0.001
+     ],
+     "contact_ms": 1.045,
+     "azimuth_deg": 112.9,
+     "distance_m": 1.343,
+     "itd_ms_right_ear_leads": 0.359,
+     "impulse_mNs": 176.28
+    },
+    {
+     "t": 2.8218,
+     "kind": "floor",
+     "p": [
+      1.288,
+      -0.614,
+      0.0
+     ],
+     "contact_ms": 1.049,
+     "azimuth_deg": 112.3,
+     "distance_m": 1.393,
+     "itd_ms_right_ear_leads": 0.368,
+     "impulse_mNs": 172.89
+    },
+    {
+     "t": 2.9523,
+     "kind": "floor",
+     "p": [
+      1.358,
+      -0.591,
+      0.0
+     ],
+     "contact_ms": 0.972,
+     "azimuth_deg": 110.5,
+     "distance_m": 1.449,
+     "itd_ms_right_ear_leads": 0.381,
+     "impulse_mNs": 253.08
+    },
+    {
+     "t": 3.0733,
+     "kind": "floor",
+     "p": [
+      1.424,
+      -0.633,
+      0.0
+     ],
+     "contact_ms": 0.968,
+     "azimuth_deg": 111.1,
+     "distance_m": 1.526,
+     "itd_ms_right_ear_leads": 0.388,
+     "impulse_mNs": 258.15
+    },
+    {
+     "t": 3.1663,
+     "kind": "floor",
+     "p": [
+      1.432,
+      -0.607,
+      0.0
+     ],
+     "contact_ms": 1.069,
+     "azimuth_deg": 110.0,
+     "distance_m": 1.524,
+     "itd_ms_right_ear_leads": 0.391,
+     "impulse_mNs": 156.84
+    }
+   ]
+  },
+  {
+   "file": "drop_right_s2.wav",
+   "front_video": "drop_right_s2_front.mp4",
+   "verify_video": "drop_right_s2_verify.mp4",
+   "condition": "right",
+   "answer": "it tumbled away to the robot's right, on its side of the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 15,
+   "end_xy": [
+    0.81,
+    -1.1
+   ],
+   "end_azimuth_deg": 141.5,
+   "end_distance_m": 1.3,
+   "die_shows": 3,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.237,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      -0.0,
+      0.023,
+      0.05
+     ],
+     "contact_ms": 0.713,
+     "azimuth_deg": 359.8,
+     "distance_m": 0.107,
+     "itd_ms_right_ear_leads": -0.0,
+     "impulse_mNs": 1191.95
+    },
+    {
+     "t": 1.6558,
+     "kind": "floor",
+     "p": [
+      0.328,
+      -0.003,
+      0.0
+     ],
+     "contact_ms": 0.844,
+     "azimuth_deg": 76.1,
+     "distance_m": 0.338,
+     "itd_ms_right_ear_leads": 0.129,
+     "impulse_mNs": 511.82
+    },
+    {
+     "t": 1.8828,
+     "kind": "floor",
+     "p": [
+      0.563,
+      -0.18,
+      0.0
+     ],
+     "contact_ms": 0.972,
+     "azimuth_deg": 99.7,
+     "distance_m": 0.571,
+     "itd_ms_right_ear_leads": 0.211,
+     "impulse_mNs": 253.15
+    },
+    {
+     "t": 1.9958,
+     "kind": "floor",
+     "p": [
+      0.648,
+      -0.339,
+      0.0
+     ],
+     "contact_ms": 1.122,
+     "azimuth_deg": 111.5,
+     "distance_m": 0.696,
+     "itd_ms_right_ear_leads": 0.234,
+     "impulse_mNs": 123.28
+    },
+    {
+     "t": 2.0318,
+     "kind": "floor",
+     "p": [
+      0.708,
+      -0.379,
+      0.0
+     ],
+     "contact_ms": 0.926,
+     "azimuth_deg": 112.6,
+     "distance_m": 0.767,
+     "itd_ms_right_ear_leads": 0.25,
+     "impulse_mNs": 323.14
+    },
+    {
+     "t": 2.2633,
+     "kind": "floor",
+     "p": [
+      0.802,
+      -0.593,
+      0.0
+     ],
+     "contact_ms": 0.875,
+     "azimuth_deg": 122.4,
+     "distance_m": 0.95,
+     "itd_ms_right_ear_leads": 0.266,
+     "impulse_mNs": 427.08
+    },
+    {
+     "t": 2.4258,
+     "kind": "floor",
+     "p": [
+      0.763,
+      -0.727,
+      0.0
+     ],
+     "contact_ms": 0.927,
+     "azimuth_deg": 130.1,
+     "distance_m": 0.998,
+     "itd_ms_right_ear_leads": 0.247,
+     "impulse_mNs": 320.23
+    },
+    {
+     "t": 2.5862,
+     "kind": "floor",
+     "p": [
+      0.807,
+      -0.809,
+      0.0
+     ],
+     "contact_ms": 0.916,
+     "azimuth_deg": 131.9,
+     "distance_m": 1.085,
+     "itd_ms_right_ear_leads": 0.253,
+     "impulse_mNs": 340.75
+    },
+    {
+     "t": 2.7422,
+     "kind": "floor",
+     "p": [
+      0.824,
+      -0.875,
+      0.0
+     ],
+     "contact_ms": 0.988,
+     "azimuth_deg": 133.8,
+     "distance_m": 1.142,
+     "itd_ms_right_ear_leads": 0.253,
+     "impulse_mNs": 232.62
+    },
+    {
+     "t": 2.8378,
+     "kind": "floor",
+     "p": [
+      0.872,
+      -0.941,
+      0.0
+     ],
+     "contact_ms": 1.02,
+     "azimuth_deg": 134.5,
+     "distance_m": 1.223,
+     "itd_ms_right_ear_leads": 0.259,
+     "impulse_mNs": 198.75
+    },
+    {
+     "t": 2.8678,
+     "kind": "floor",
+     "p": [
+      0.858,
+      -0.963,
+      0.0
+     ],
+     "contact_ms": 1.345,
+     "azimuth_deg": 135.7,
+     "distance_m": 1.228,
+     "itd_ms_right_ear_leads": 0.254,
+     "impulse_mNs": 49.83
+    },
+    {
+     "t": 2.9523,
+     "kind": "floor",
+     "p": [
+      0.893,
+      -1.008,
+      0.0
+     ],
+     "contact_ms": 1.096,
+     "azimuth_deg": 136.0,
+     "distance_m": 1.284,
+     "itd_ms_right_ear_leads": 0.259,
+     "impulse_mNs": 138.79
+    },
+    {
+     "t": 2.9812,
+     "kind": "floor",
+     "p": [
+      0.862,
+      -1.048,
+      0.0
+     ],
+     "contact_ms": 1.089,
+     "azimuth_deg": 138.2,
+     "distance_m": 1.293,
+     "itd_ms_right_ear_leads": 0.249,
+     "impulse_mNs": 143.23
+    },
+    {
+     "t": 3.0748,
+     "kind": "floor",
+     "p": [
+      0.844,
+      -1.051,
+      0.0
+     ],
+     "contact_ms": 1.137,
+     "azimuth_deg": 138.9,
+     "distance_m": 1.283,
+     "itd_ms_right_ear_leads": 0.244,
+     "impulse_mNs": 115.63
+    },
+    {
+     "t": 3.1208,
+     "kind": "floor",
+     "p": [
+      0.796,
+      -1.086,
+      0.0
+     ],
+     "contact_ms": 1.036,
+     "azimuth_deg": 141.5,
+     "distance_m": 1.279,
+     "itd_ms_right_ear_leads": 0.23,
+     "impulse_mNs": 183.46
+    }
+   ]
+  },
+  {
+   "file": "drop_under_s0.wav",
+   "front_video": "drop_under_s0_front.mp4",
+   "verify_video": "drop_under_s0_verify.mp4",
+   "condition": "under",
+   "answer": "it tumbled forward, under the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 17,
+   "end_xy": [
+    -0.65,
+    1.36
+   ],
+   "end_azimuth_deg": 335.8,
+   "end_distance_m": 1.58,
+   "die_shows": 2,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.238,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      0.015,
+      0.007,
+      0.05
+     ],
+     "contact_ms": 0.709,
+     "azimuth_deg": 9.4,
+     "distance_m": 0.093,
+     "itd_ms_right_ear_leads": 0.006,
+     "impulse_mNs": 1221.13
+    },
+    {
+     "t": 1.6738,
+     "kind": "floor",
+     "p": [
+      0.013,
+      0.355,
+      0.0
+     ],
+     "contact_ms": 0.93,
+     "azimuth_deg": 1.7,
+     "distance_m": 0.439,
+     "itd_ms_right_ear_leads": 0.005,
+     "impulse_mNs": 316.18
+    },
+    {
+     "t": 1.6908,
+     "kind": "floor",
+     "p": [
+      -0.037,
+      0.384,
+      0.0
+     ],
+     "contact_ms": 1.229,
+     "azimuth_deg": 355.5,
+     "distance_m": 0.469,
+     "itd_ms_right_ear_leads": -0.014,
+     "impulse_mNs": 78.32
+    },
+    {
+     "t": 1.8262,
+     "kind": "floor",
+     "p": [
+      -0.081,
+      0.595,
+      0.0
+     ],
+     "contact_ms": 0.972,
+     "azimuth_deg": 353.2,
+     "distance_m": 0.684,
+     "itd_ms_right_ear_leads": -0.029,
+     "impulse_mNs": 252.43
+    },
+    {
+     "t": 1.8512,
+     "kind": "floor",
+     "p": [
+      -0.129,
+      0.616,
+      0.0
+     ],
+     "contact_ms": 1.296,
+     "azimuth_deg": 349.6,
+     "distance_m": 0.711,
+     "itd_ms_right_ear_leads": -0.045,
+     "impulse_mNs": 60.11
+    },
+    {
+     "t": 1.9518,
+     "kind": "floor",
+     "p": [
+      -0.204,
+      0.746,
+      0.0
+     ],
+     "contact_ms": 1.102,
+     "azimuth_deg": 346.2,
+     "distance_m": 0.855,
+     "itd_ms_right_ear_leads": -0.069,
+     "impulse_mNs": 135.04
+    },
+    {
+     "t": 1.9732,
+     "kind": "floor",
+     "p": [
+      -0.254,
+      0.769,
+      0.0
+     ],
+     "contact_ms": 1.05,
+     "azimuth_deg": 343.4,
+     "distance_m": 0.89,
+     "itd_ms_right_ear_leads": -0.084,
+     "impulse_mNs": 171.7
+    },
+    {
+     "t": 2.1228,
+     "kind": "floor",
+     "p": [
+      -0.368,
+      0.962,
+      0.0
+     ],
+     "contact_ms": 0.91,
+     "azimuth_deg": 340.6,
+     "distance_m": 1.109,
+     "itd_ms_right_ear_leads": -0.112,
+     "impulse_mNs": 350.89
+    },
+    {
+     "t": 2.2868,
+     "kind": "floor",
+     "p": [
+      -0.564,
+      1.072,
+      0.0
+     ],
+     "contact_ms": 0.885,
+     "azimuth_deg": 334.0,
+     "distance_m": 1.287,
+     "itd_ms_right_ear_leads": -0.161,
+     "impulse_mNs": 404.81
+    },
+    {
+     "t": 2.4968,
+     "kind": "floor",
+     "p": [
+      -0.708,
+      1.12,
+      0.0
+     ],
+     "contact_ms": 0.921,
+     "azimuth_deg": 329.5,
+     "distance_m": 1.396,
+     "itd_ms_right_ear_leads": -0.194,
+     "impulse_mNs": 331.54
+    },
+    {
+     "t": 2.6708,
+     "kind": "floor",
+     "p": [
+      -0.768,
+      1.257,
+      0.0
+     ],
+     "contact_ms": 0.89,
+     "azimuth_deg": 330.2,
+     "distance_m": 1.545,
+     "itd_ms_right_ear_leads": -0.199,
+     "impulse_mNs": 392.51
+    },
+    {
+     "t": 2.8292,
+     "kind": "floor",
+     "p": [
+      -0.736,
+      1.272,
+      0.0
+     ],
+     "contact_ms": 0.993,
+     "azimuth_deg": 331.5,
+     "distance_m": 1.543,
+     "itd_ms_right_ear_leads": -0.191,
+     "impulse_mNs": 227.37
+    },
+    {
+     "t": 2.9588,
+     "kind": "floor",
+     "p": [
+      -0.685,
+      1.271,
+      0.0
+     ],
+     "contact_ms": 1.042,
+     "azimuth_deg": 333.2,
+     "distance_m": 1.518,
+     "itd_ms_right_ear_leads": -0.179,
+     "impulse_mNs": 178.69
+    },
+    {
+     "t": 2.9778,
+     "kind": "floor",
+     "p": [
+      -0.668,
+      1.304,
+      0.0
+     ],
+     "contact_ms": 1.104,
+     "azimuth_deg": 334.3,
+     "distance_m": 1.54,
+     "itd_ms_right_ear_leads": -0.173,
+     "impulse_mNs": 133.61
+    },
+    {
+     "t": 3.0328,
+     "kind": "floor",
+     "p": [
+      -0.676,
+      1.329,
+      0.0
+     ],
+     "contact_ms": 1.284,
+     "azimuth_deg": 334.4,
+     "distance_m": 1.566,
+     "itd_ms_right_ear_leads": -0.173,
+     "impulse_mNs": 62.79
+    },
+    {
+     "t": 3.0868,
+     "kind": "floor",
+     "p": [
+      -0.675,
+      1.33,
+      0.0
+     ],
+     "contact_ms": 1.213,
+     "azimuth_deg": 334.5,
+     "distance_m": 1.567,
+     "itd_ms_right_ear_leads": -0.173,
+     "impulse_mNs": 83.48
+    },
+    {
+     "t": 3.1452,
+     "kind": "floor",
+     "p": [
+      -0.667,
+      1.355,
+      0.0
+     ],
+     "contact_ms": 1.039,
+     "azimuth_deg": 335.1,
+     "distance_m": 1.586,
+     "itd_ms_right_ear_leads": -0.17,
+     "impulse_mNs": 181.54
+    }
+   ]
+  },
+  {
+   "file": "drop_under_s1.wav",
+   "front_video": "drop_under_s1_front.mp4",
+   "verify_video": "drop_under_s1_verify.mp4",
+   "condition": "under",
+   "answer": "it tumbled forward, under the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 20,
+   "end_xy": [
+    -0.46,
+    0.82
+   ],
+   "end_azimuth_deg": 333.2,
+   "end_distance_m": 1.02,
+   "die_shows": 5,
+   "still_moving_at_end": false,
+   "closest_to_robot_feet_m": 0.238,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      0.015,
+      0.007,
+      0.05
+     ],
+     "contact_ms": 0.71,
+     "azimuth_deg": 9.4,
+     "distance_m": 0.093,
+     "itd_ms_right_ear_leads": 0.006,
+     "impulse_mNs": 1219.72
+    },
+    {
+     "t": 1.6758,
+     "kind": "floor",
+     "p": [
+      0.023,
+      0.36,
+      0.0
+     ],
+     "contact_ms": 0.866,
+     "azimuth_deg": 3.0,
+     "distance_m": 0.445,
+     "itd_ms_right_ear_leads": 0.009,
+     "impulse_mNs": 449.6
+    },
+    {
+     "t": 1.8372,
+     "kind": "floor",
+     "p": [
+      -0.046,
+      0.598,
+      0.0
+     ],
+     "contact_ms": 0.992,
+     "azimuth_deg": 356.1,
+     "distance_m": 0.684,
+     "itd_ms_right_ear_leads": -0.016,
+     "impulse_mNs": 228.22
+    },
+    {
+     "t": 1.8502,
+     "kind": "floor",
+     "p": [
+      -0.093,
+      0.62,
+      0.0
+     ],
+     "contact_ms": 1.001,
+     "azimuth_deg": 352.5,
+     "distance_m": 0.71,
+     "itd_ms_right_ear_leads": -0.033,
+     "impulse_mNs": 218.42
+    },
+    {
+     "t": 2.0712,
+     "kind": "floor",
+     "p": [
+      -0.261,
+      0.832,
+      0.0
+     ],
+     "contact_ms": 0.848,
+     "azimuth_deg": 344.1,
+     "distance_m": 0.953,
+     "itd_ms_right_ear_leads": -0.085,
+     "impulse_mNs": 501.53
+    },
+    {
+     "t": 2.2808,
+     "kind": "floor",
+     "p": [
+      -0.37,
+      0.825,
+      0.0
+     ],
+     "contact_ms": 0.921,
+     "azimuth_deg": 337.9,
+     "distance_m": 0.981,
+     "itd_ms_right_ear_leads": -0.119,
+     "impulse_mNs": 331.33
+    },
+    {
+     "t": 2.4552,
+     "kind": "floor",
+     "p": [
+      -0.405,
+      0.772,
+      0.0
+     ],
+     "contact_ms": 0.971,
+     "azimuth_deg": 334.7,
+     "distance_m": 0.947,
+     "itd_ms_right_ear_leads": -0.132,
+     "impulse_mNs": 253.75
+    },
+    {
+     "t": 2.4842,
+     "kind": "floor",
+     "p": [
+      -0.437,
+      0.748,
+      0.001
+     ],
+     "contact_ms": 1.069,
+     "azimuth_deg": 332.3,
+     "distance_m": 0.939,
+     "itd_ms_right_ear_leads": -0.143,
+     "impulse_mNs": 157.32
+    },
+    {
+     "t": 2.5613,
+     "kind": "floor",
+     "p": [
+      -0.46,
+      0.794,
+      0.0
+     ],
+     "contact_ms": 0.95,
+     "azimuth_deg": 332.3,
+     "distance_m": 0.992,
+     "itd_ms_right_ear_leads": -0.148,
+     "impulse_mNs": 283.04
+    },
+    {
+     "t": 2.6452,
+     "kind": "floor",
+     "p": [
+      -0.488,
+      0.81,
+      0.0
+     ],
+     "contact_ms": 1.115,
+     "azimuth_deg": 331.4,
+     "distance_m": 1.018,
+     "itd_ms_right_ear_leads": -0.155,
+     "impulse_mNs": 127.35
+    },
+    {
+     "t": 2.6988,
+     "kind": "floor",
+     "p": [
+      -0.477,
+      0.848,
+      0.0
+     ],
+     "contact_ms": 1.127,
+     "azimuth_deg": 332.9,
+     "distance_m": 1.047,
+     "itd_ms_right_ear_leads": -0.15,
+     "impulse_mNs": 120.73
+    },
+    {
+     "t": 2.7728,
+     "kind": "floor",
+     "p": [
+      -0.511,
+      0.861,
+      0.0
+     ],
+     "contact_ms": 1.032,
+     "azimuth_deg": 331.6,
+     "distance_m": 1.074,
+     "itd_ms_right_ear_leads": -0.159,
+     "impulse_mNs": 187.63
+    },
+    {
+     "t": 2.8508,
+     "kind": "floor",
+     "p": [
+      -0.518,
+      0.856,
+      0.0
+     ],
+     "contact_ms": 1.119,
+     "azimuth_deg": 331.2,
+     "distance_m": 1.073,
+     "itd_ms_right_ear_leads": -0.161,
+     "impulse_mNs": 124.89
+    },
+    {
+     "t": 2.9132,
+     "kind": "floor",
+     "p": [
+      -0.517,
+      0.855,
+      0.001
+     ],
+     "contact_ms": 1.148,
+     "azimuth_deg": 331.2,
+     "distance_m": 1.072,
+     "itd_ms_right_ear_leads": -0.161,
+     "impulse_mNs": 110.21
+    },
+    {
+     "t": 2.9662,
+     "kind": "floor",
+     "p": [
+      -0.51,
+      0.84,
+      0.0
+     ],
+     "contact_ms": 1.17,
+     "azimuth_deg": 331.1,
+     "distance_m": 1.056,
+     "itd_ms_right_ear_leads": -0.16,
+     "impulse_mNs": 99.93
+    },
+    {
+     "t": 2.9973,
+     "kind": "floor",
+     "p": [
+      -0.489,
+      0.806,
+      0.0
+     ],
+     "contact_ms": 1.21,
+     "azimuth_deg": 331.2,
+     "distance_m": 1.015,
+     "itd_ms_right_ear_leads": -0.155,
+     "impulse_mNs": 84.7
+    },
+    {
+     "t": 3.0522,
+     "kind": "floor",
+     "p": [
+      -0.48,
+      0.81,
+      0.0
+     ],
+     "contact_ms": 1.256,
+     "azimuth_deg": 331.8,
+     "distance_m": 1.015,
+     "itd_ms_right_ear_leads": -0.152,
+     "impulse_mNs": 70.29
+    },
+    {
+     "t": 3.0778,
+     "kind": "floor",
+     "p": [
+      -0.469,
+      0.817,
+      0.0
+     ],
+     "contact_ms": 1.151,
+     "azimuth_deg": 332.5,
+     "distance_m": 1.015,
+     "itd_ms_right_ear_leads": -0.149,
+     "impulse_mNs": 108.59
+    },
+    {
+     "t": 3.1348,
+     "kind": "floor",
+     "p": [
+      -0.446,
+      0.829,
+      0.0
+     ],
+     "contact_ms": 1.164,
+     "azimuth_deg": 334.0,
+     "distance_m": 1.016,
+     "itd_ms_right_ear_leads": -0.141,
+     "impulse_mNs": 102.79
+    },
+    {
+     "t": 3.1872,
+     "kind": "floor",
+     "p": [
+      -0.444,
+      0.83,
+      0.0
+     ],
+     "contact_ms": 1.17,
+     "azimuth_deg": 334.1,
+     "distance_m": 1.017,
+     "itd_ms_right_ear_leads": -0.141,
+     "impulse_mNs": 100.03
+    }
+   ]
+  },
+  {
+   "file": "drop_under_s2.wav",
+   "front_video": "drop_under_s2_front.mp4",
+   "verify_video": "drop_under_s2_verify.mp4",
+   "condition": "under",
+   "answer": "it tumbled forward, under the table",
+   "release_s": 1.085,
+   "die_last_in_camera_view_s": 1.236,
+   "first_impact_s": 1.4942,
+   "hidden_from_first_impact_on": true,
+   "n_impacts": 14,
+   "end_xy": [
+    0.1,
+    1.65
+   ],
+   "end_azimuth_deg": 3.2,
+   "end_distance_m": 1.73,
+   "die_shows": 3,
+   "still_moving_at_end": true,
+   "closest_to_robot_feet_m": 0.238,
+   "impacts": [
+    {
+     "t": 1.4942,
+     "kind": "ramp",
+     "p": [
+      0.0,
+      0.007,
+      0.05
+     ],
+     "contact_ms": 0.71,
+     "azimuth_deg": 0.0,
+     "distance_m": 0.091,
+     "itd_ms_right_ear_leads": 0.0,
+     "impulse_mNs": 1217.24
+    },
+    {
+     "t": 1.6688,
+     "kind": "floor",
+     "p": [
+      -0.032,
+      0.349,
+      0.0
+     ],
+     "contact_ms": 0.883,
+     "azimuth_deg": 355.8,
+     "distance_m": 0.435,
+     "itd_ms_right_ear_leads": -0.012,
+     "impulse_mNs": 408.13
+    },
+    {
+     "t": 1.8138,
+     "kind": "floor",
+     "p": [
+      -0.152,
+      0.568,
+      0.0
+     ],
+     "contact_ms": 0.902,
+     "azimuth_deg": 346.9,
+     "distance_m": 0.67,
+     "itd_ms_right_ear_leads": -0.054,
+     "impulse_mNs": 366.61
+    },
+    {
+     "t": 2.0293,
+     "kind": "floor",
+     "p": [
+      -0.234,
+      0.872,
+      0.0
+     ],
+     "contact_ms": 0.894,
+     "azimuth_deg": 346.2,
+     "distance_m": 0.984,
+     "itd_ms_right_ear_leads": -0.075,
+     "impulse_mNs": 384.18
+    },
+    {
+     "t": 2.1802,
+     "kind": "floor",
+     "p": [
+      -0.221,
+      1.102,
+      0.0
+     ],
+     "contact_ms": 0.863,
+     "azimuth_deg": 349.4,
+     "distance_m": 1.207,
+     "itd_ms_right_ear_leads": -0.065,
+     "impulse_mNs": 459.21
+    },
+    {
+     "t": 2.4172,
+     "kind": "floor",
+     "p": [
+      -0.144,
+      1.22,
+      0.0
+     ],
+     "contact_ms": 0.906,
+     "azimuth_deg": 353.7,
+     "distance_m": 1.312,
+     "itd_ms_right_ear_leads": -0.04,
+     "impulse_mNs": 359.28
+    },
+    {
+     "t": 2.5232,
+     "kind": "floor",
+     "p": [
+      -0.04,
+      1.311,
+      0.0
+     ],
+     "contact_ms": 0.96,
+     "azimuth_deg": 358.4,
+     "distance_m": 1.396,
+     "itd_ms_right_ear_leads": -0.011,
+     "impulse_mNs": 269.13
+    },
+    {
+     "t": 2.6672,
+     "kind": "floor",
+     "p": [
+      -0.002,
+      1.406,
+      0.0
+     ],
+     "contact_ms": 0.921,
+     "azimuth_deg": 359.9,
+     "distance_m": 1.49,
+     "itd_ms_right_ear_leads": -0.001,
+     "impulse_mNs": 331.74
+    },
+    {
+     "t": 2.8402,
+     "kind": "floor",
+     "p": [
+      0.062,
+      1.459,
+      0.0
+     ],
+     "contact_ms": 0.945,
+     "azimuth_deg": 2.3,
+     "distance_m": 1.545,
+     "itd_ms_right_ear_leads": 0.016,
+     "impulse_mNs": 291.72
+    },
+    {
+     "t": 2.9443,
+     "kind": "floor",
+     "p": [
+      0.074,
+      1.503,
+      0.0
+     ],
+     "contact_ms": 1.076,
+     "azimuth_deg": 2.7,
+     "distance_m": 1.589,
+     "itd_ms_right_ear_leads": 0.019,
+     "impulse_mNs": 151.8
+    },
+    {
+     "t": 2.9798,
+     "kind": "floor",
+     "p": [
+      0.098,
+      1.564,
+      0.0
+     ],
+     "contact_ms": 1.078,
+     "azimuth_deg": 3.4,
+     "distance_m": 1.65,
+     "itd_ms_right_ear_leads": 0.024,
+     "impulse_mNs": 150.6
+    },
+    {
+     "t": 3.0622,
+     "kind": "floor",
+     "p": [
+      0.069,
+      1.582,
+      0.0
+     ],
+     "contact_ms": 1.188,
+     "azimuth_deg": 2.4,
+     "distance_m": 1.668,
+     "itd_ms_right_ear_leads": 0.017,
+     "impulse_mNs": 92.79
+    },
+    {
+     "t": 3.1168,
+     "kind": "floor",
+     "p": [
+      0.06,
+      1.635,
+      0.0
+     ],
+     "contact_ms": 1.051,
+     "azimuth_deg": 2.0,
+     "distance_m": 1.72,
+     "itd_ms_right_ear_leads": 0.014,
+     "impulse_mNs": 171.45
+    },
+    {
+     "t": 3.1718,
+     "kind": "floor",
+     "p": [
+      0.105,
+      1.646,
+      0.0
+     ],
+     "contact_ms": 1.155,
+     "azimuth_deg": 3.5,
+     "distance_m": 1.733,
+     "itd_ms_right_ear_leads": 0.025,
+     "impulse_mNs": 106.73
+    }
+   ]
+  }
+ ]
+}

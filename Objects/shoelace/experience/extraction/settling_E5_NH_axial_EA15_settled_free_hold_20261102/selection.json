@@ -1,0 +1,60 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 7,
+      "evidence": [
+        {
+          "channel": "A_rms_speed_median_mm_s",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "A_rms_speed_max_mm_s",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "A_p95_material_excursion_mm",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "A_elastic_end_mJ",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "B_rms_speed_median_mm_s",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "B_rms_speed_max_mm_s",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "B_p95_material_excursion_mm",
+          "end_index": 7,
+          "start_index": 0
+        },
+        {
+          "channel": "B_elastic_end_mJ",
+          "end_index": 7,
+          "start_index": 0
+        }
+      ],
+      "observation": "The saved half-second windows show unequal strand velocities and changing elastic energy after hand unloading.",
+      "participants": [
+        "laceA",
+        "laceB"
+      ],
+      "start_index": 0,
+      "title": "Two strands settle differently during the same hands-off hold",
+      "why_record": "Avoid judging all-strand settling from a single quiet strand or interpreting empirical decay as an identified damping coefficient.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

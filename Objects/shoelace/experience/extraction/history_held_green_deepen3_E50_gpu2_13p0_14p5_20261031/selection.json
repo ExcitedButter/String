@@ -1,0 +1,51 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 74,
+      "evidence": [
+        {
+          "channel": "0_opposed",
+          "end_index": 74,
+          "start_index": 0
+        },
+        {
+          "channel": "0_thumb_patch_count",
+          "end_index": 74,
+          "start_index": 0
+        },
+        {
+          "channel": "0_index_patch_count",
+          "end_index": 74,
+          "start_index": 0
+        },
+        {
+          "channel": "1_opposed",
+          "end_index": 74,
+          "start_index": 0
+        },
+        {
+          "channel": "1_thumb_patch_count",
+          "end_index": 74,
+          "start_index": 0
+        },
+        {
+          "channel": "1_index_patch_count",
+          "end_index": 74,
+          "start_index": 0
+        }
+      ],
+      "observation": "The complete recorded adjustment tracks each hand and each thumb/index patch, including patch loss where present.",
+      "participants": [
+        "lace",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Bilateral contact evolution during the full saved adjustment",
+      "why_record": "Do not accept one deep contact or one successful hand as evidence of a bilateral held draw.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

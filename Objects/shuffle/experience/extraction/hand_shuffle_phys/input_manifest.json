@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 60019,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shuffle/hand_shuffle_phys/observation.json",
+      "role": "observation",
+      "sha256": "ad1968517a38594c8c8fdc9c010b37f56a687f0c0665329816c9e2154211e9ac"
+    },
+    {
+      "bytes": 57921,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/shuffle/hand_shuffle_phys/model_input.json",
+      "role": "model_input",
+      "sha256": "b2631cb56200ff4baa982e02369eaabe6737a26e3a4b3d52545e87a6bfe4392b"
+    }
+  ],
+  "object_id": "shuffle",
+  "observation_sha256": "c16e86303c941a105993789f93c39a5c1d697123b553b65dcd1417c1689145e8",
+  "run_id": "hand_shuffle_phys",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 4,
+    "observation_sha256": "c16e86303c941a105993789f93c39a5c1d697123b553b65dcd1417c1689145e8",
+    "sample_count": 364,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

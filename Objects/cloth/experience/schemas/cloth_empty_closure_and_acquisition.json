@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Original bunched33 checkpoint diagnosis and bunched08 terminal failed-lift observation. Full interval reports retained; unavailable intermediate forces remain absent.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No causal attribution to one finger or universal acquisition threshold."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "empty_close",
+        "lost_lift"
+      ],
+      "quantity": "Actual material location and per-pad load when a closing limit is reached",
+      "why_it_matters": "Distinguishes empty closure from a held object"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "empty_close",
+      "numeric_refs": [
+        {
+          "channel": "target_motion_m",
+          "end_index": 0,
+          "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.019968945648387533
+        },
+        {
+          "channel": "pad0_N",
+          "end_index": 0,
+          "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "pad1_N",
+          "end_index": 0,
+          "event_id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "The entry target moves about2cm while both right main pads read zero.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "lost_lift",
+      "numeric_refs": [
+        {
+          "channel": "cloth_to_jaw_m",
+          "end_index": 0,
+          "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.061132550657017476
+        },
+        {
+          "channel": "main_pad0_N",
+          "end_index": 0,
+          "event_id": "event_be74ed2b713385450d9663a03f3068e4f6888356914c11f01ce6a7e4e57d5b60",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "The early lift diagnosis records cloth far from the jaw with zero compression.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "empty_close",
+        "lost_lift"
+      ],
+      "statement": "A closing hand can reach a collision guard with both main pads unloaded after the target material moves; another early lift ends with the cloth separated and no pad load."
+    }
+  ],
+  "id": "cloth_empty_closure_and_acquisition",
+  "name": "A finger collision stop is not material acquisition",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "cloth",
+            "run_id": "historical_empty_closure33"
+          },
+          {
+            "participant": "cloth",
+            "run_id": "historical_bunched08_loss"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Reobserve the actual cloth location and pad coverage when closure reaches a limit. Do not increase closure or certify acquisition from the finger-pair stop alone.",
+      "purpose": "diagnose",
+      "when_insufficient": "The aggregate entry movement does not isolate which part of the hand displaced the cloth; numerical convergence is a separate question."
+    }
+  ]
+}

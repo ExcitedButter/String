@@ -1,0 +1,405 @@
+{
+ "_casings": {
+  "n": 6,
+  "thrown": [
+   {
+    "lane_x": 0.0,
+    "start": [
+     0.25,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.2815191563392728,
+     -1.9841706289889038,
+     0.8327788191489558
+    ],
+    "rotation_deg": [
+     5.949948790270474,
+     292.77728611209807,
+     328.5920078199798
+    ]
+   },
+   {
+    "lane_x": 0.5,
+    "start": [
+     0.75,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.29668211211641005,
+     -1.6164027512128012,
+     1.2348999931723383
+    ],
+    "rotation_deg": [
+     336.62607256359655,
+     293.70727948375156,
+     0.9858600612533142
+    ]
+   },
+   {
+    "lane_x": 1.0,
+    "start": [
+     1.25,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.1712978617062153,
+     -2.173131539755629,
+     1.3837243571439553
+    ],
+    "rotation_deg": [
+     63.23602341692124,
+     310.74441204595917,
+     194.926039289673
+    ]
+   },
+   {
+    "lane_x": 1.5,
+    "start": [
+     1.75,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.4501440547313076,
+     -1.8618502230418734,
+     0.8226557369163704
+    ],
+    "rotation_deg": [
+     44.74197953984302,
+     241.42478928970692,
+     232.98822416673002
+    ]
+   },
+   {
+    "lane_x": 2.0,
+    "start": [
+     2.25,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.29230744425937305,
+     -1.8930579565904933,
+     1.597767948631369
+    ],
+    "rotation_deg": [
+     353.1007219594428,
+     246.7951144130501,
+     234.16533945641388
+    ]
+   },
+   {
+    "lane_x": 2.5,
+    "start": [
+     2.75,
+     0.0,
+     1.38
+    ],
+    "velocity": [
+     -0.25577663471452994,
+     -1.888862860816717,
+     0.908077204017929
+    ],
+    "rotation_deg": [
+     259.73580246986944,
+     189.1275560912613,
+     111.68707520122403
+    ]
+   }
+  ],
+  "n_case_vertices": 27,
+  "case_mass_kg": 0.004,
+  "radius_m": 0.005,
+  "length_m": 0.019,
+  "port": [
+   0.25,
+   0.0,
+   1.38
+  ],
+  "lane_m": 0.5,
+  "case_mass_file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case_mass.npy",
+  "case_rest_file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case_rest.npz",
+  "seed": 0
+ },
+ "simulation": {
+  "dt": 0.0005,
+  "frames": 3600,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/casings",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "abort_after_capped_steps": 20
+ },
+ "contact": {
+  "enable": true,
+  "d_hat": 0.0003,
+  "epsilon": 0.001,
+  "K_min": 2,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 0
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "off",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  }
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12
+  }
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 1e-05,
+  "max_iters": 5000,
+  "check_interval": 8,
+  "rigid_coarse": true
+ },
+ "materials": {
+  "case": {
+   "model": "SNH",
+   "E": 50000000.0,
+   "nu": 0.35,
+   "density": 3416.954379122517
+  }
+ },
+ "bodies": [
+  {
+   "name": "case0",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    5.949948790270474,
+    292.77728611209807,
+    328.5920078199798
+   ],
+   "translation": [
+    0.25,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.2815191563392728,
+    -1.9841706289889038,
+    0.8327788191489558
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  },
+  {
+   "name": "case1",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    336.62607256359655,
+    293.70727948375156,
+    0.9858600612533142
+   ],
+   "translation": [
+    0.75,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.29668211211641005,
+    -1.6164027512128012,
+    1.2348999931723383
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  },
+  {
+   "name": "case2",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    63.23602341692124,
+    310.74441204595917,
+    194.926039289673
+   ],
+   "translation": [
+    1.25,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.1712978617062153,
+    -2.173131539755629,
+    1.3837243571439553
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  },
+  {
+   "name": "case3",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    44.74197953984302,
+    241.42478928970692,
+    232.98822416673002
+   ],
+   "translation": [
+    1.75,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.4501440547313076,
+    -1.8618502230418734,
+    0.8226557369163704
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  },
+  {
+   "name": "case4",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    353.1007219594428,
+    246.7951144130501,
+    234.16533945641388
+   ],
+   "translation": [
+    2.25,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.29230744425937305,
+    -1.8930579565904933,
+    1.597767948631369
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  },
+  {
+   "name": "case5",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/gunfight/assets/case.mesh",
+   "material": "case",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    259.73580246986944,
+    189.1275560912613,
+    111.68707520122403
+   ],
+   "translation": [
+    2.75,
+    0.0,
+    1.38
+   ],
+   "initial_velocity": [
+    -0.25577663471452994,
+    -1.888862860816717,
+    0.908077204017929
+   ],
+   "thickness": 0.0,
+   "friction": 0.35,
+   "self_collision": false
+  }
+ ],
+ "colliders": [],
+ "planes": [
+  {
+   "point": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "friction": 0.35
+  }
+ ],
+ "spheres": [],
+ "contact_table": {
+  "exclude": [],
+  "friction": []
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": false
+ }
+}

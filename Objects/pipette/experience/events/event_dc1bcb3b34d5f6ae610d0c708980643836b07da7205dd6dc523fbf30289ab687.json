@@ -1,0 +1,193 @@
+{
+  "action": {
+    "scope": "Actual-phase split continuation compared with a locally uninterrupted continuation from the same complete checkpoint. Original strict thresholds retained; no full-task or real-water validity follows.",
+    "window": {
+      "common_start_checkpoint": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_full_continuous_v1/checkpoints/t_0070.000",
+      "end_time_s": 72.00006249872942,
+      "split_time_s": 71.00006249875307
+    }
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "A/B and reference used different physical V100 cards/nodes.",
+    "Region classification is based on reference particle volumes; spatial material-volume errors remain separate.",
+    "Macroscopic inventory similarity cannot override failed microscopic recovery gates."
+  ],
+  "object_id": "pipette",
+  "participants": [
+    "fluid",
+    "robot"
+  ],
+  "physics": {
+    "channels": {
+      "beaker_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Difference in classified reference-volume inventory; not density convergence",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          0.9691800695327402
+        ]
+      },
+      "fluid_particle_x": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original paired recovery component maximum: fluid_particle_x",
+          "participants": [
+            "fluid",
+            "robot"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.001271069049835205
+        ]
+      },
+      "large_tube_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Difference in classified reference-volume inventory; not density convergence",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          -0.24229501738591352
+        ]
+      },
+      "native_qpos": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original paired recovery component maximum: native_qpos; native qpos mixes free-body translations/quaternions and joint angles, so it has no single physical unit",
+          "participants": [
+            "fluid",
+            "robot"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": null
+        },
+        "values": [
+          2.7269491198383704e-08
+        ]
+      },
+      "outside_near_table_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Difference in classified reference-volume inventory; not density convergence",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "outside_vessels_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Difference in classified reference-volume inventory; not density convergence",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          -0.7268850521491004
+        ]
+      },
+      "total_spatial_difference_uL": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Difference in classified reference-volume inventory; not density convergence",
+          "participants": [
+            "fluid"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "uL"
+        },
+        "values": [
+          0.0
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      72.00006249872942
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "fluid": {
+        "description": "Source/receiver fluid",
+        "native_name": "fluid"
+      },
+      "robot": {
+        "description": "Finite-drive robot",
+        "native_name": "robot"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "adedb9a5e2b917b5ab0766d5c7c1f9605704f8846d6b6dd6ef9fd58949eab4af",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "762851d60ea02565c8896113f88bcba3ece027f6cbc9e24b3a70a415de891a21"
+    },
+    "sources": [
+      {
+        "bytes": 5043,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/pipette-repeatability/3-actual_phase_recovery_pour_v1.json",
+        "role": "saved original Harness evidence",
+        "sha256": "b1cf1cd28c0146db3d9956d2a4530868ba5773d19c47820f353fb9012bbdfb79"
+      },
+      {
+        "bytes": 4046,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/pipette-repeatability/4-actual_phase_recovery_pour_observables_v1.json",
+        "role": "saved original Harness evidence",
+        "sha256": "096065719d35ff878695adb661088b9dcef67f047a63c797a0a1740d7f649173"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "history_pour_recovery_comparison_units2",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

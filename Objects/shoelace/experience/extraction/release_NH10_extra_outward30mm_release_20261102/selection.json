@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "hand0_minimum_clearance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand0_final_clearance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_minimum_clearance_mm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "hand1_final_clearance_mm",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "All declared saved frames have the reported positive mesh-separation lower bounds.",
+      "participants": [
+        "lace",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Verified saved-frame hand separation after release",
+      "why_record": "Separate a hands-off test from a pose still supported by a hand, while retaining the lack of continuous-time and knot proof.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

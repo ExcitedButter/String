@@ -1,0 +1,38 @@
+{
+    "driver": {
+        "cfl": 0.5,
+        "first_frame": 0,
+        "fps": 200,
+        "last_frame": 4,
+        "min_step_frame_fraction": 0.0,
+        "output_base_dir": "output/s2/task14/folded_v60",
+        "queue_size": 10,
+        "snapshot_stride": 0
+    },
+    "scene": {
+        "coarse_level": 1,
+        "fine_level": 6,
+        "flowmap_stride": 5,
+        "refine_threshold": 0.1,
+        "gravity": 0.0,
+        "particle_life": 0.5,
+        "test": "box",
+        "sdf_isovalue": 0.025,
+        "reserve_particles_m": 1,
+        "dump_stride": 0,
+        "box": {
+            "domain_tiles": [1, 1, 1],
+            "boundary": {"x-": "neumann", "x+": "neumann", "y-": "neumann", "y+": "neumann", "z-": "neumann", "z+": "neumann"},
+            "inflow_velocity": [0.0, 0.0, 0.0],
+            "rho": 1.2,
+            "band_cells": 2,
+            "probe_stride": 0,
+            "ledger": true,
+            "sheets": [
+                {"mesh": "asset/air/plate_10x10.obj", "sigma_s": 0.08, "motion": {"type": "impulsive", "velocity": [0.0, 0.0, 0.2]}},
+                {"mesh": "asset/air/plate_10x10_fold60.obj", "sigma_s": 0.08, "motion": {"type": "impulsive", "velocity": [0.0, 0.0, 0.2]}}
+            ]
+        }
+    },
+    "simulator": "euler"
+}

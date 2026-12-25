@@ -1,0 +1,189 @@
+{
+  "boundaries": {
+    "observed_scope": "Original knife-cut Harness: observed_placing_full_pro_v1757 cut checks114/124s and full saved135.5–139.45s carry failure; latest local v2776 held snapshot204.5s.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Different source branches and controls; no isolated repair-effect or general success rate."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "cut_state",
+        "carry_loss",
+        "other_side_boundary",
+        "later_held_snapshot"
+      ],
+      "quantity": "Both halves material height and palm-relative motion with actual load throughout carry",
+      "why_it_matters": "Prevents cut success masking later one-sided loss"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "cut_state",
+      "numeric_refs": [
+        {
+          "channel": "component0_mass_fraction",
+          "end_index": 1,
+          "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.521291915244169
+        },
+        {
+          "channel": "component1_mass_fraction",
+          "end_index": 1,
+          "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.4785160803678717
+        },
+        {
+          "channel": "bulk_gap_m",
+          "end_index": 1,
+          "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.00928025914437997
+        }
+      ],
+      "observation": "Two dominant material components and a gap precede carrying in this source.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "carry_loss",
+      "numeric_refs": [
+        {
+          "channel": "right_core_rise_m",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.08135242760181427
+        },
+        {
+          "channel": "right_core_rise_m",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.010368667542934418
+        },
+        {
+          "channel": "right_sampled_mean_hand_force_N",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "right_palm_local_core_center_drift_m",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.09016695048869987
+        }
+      ],
+      "observation": "Right-half height and sampled hand load fall while its palm-relative drift rises.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "other_side_boundary",
+      "numeric_refs": [
+        {
+          "channel": "left_core_rise_m",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.07652543485164642
+        },
+        {
+          "channel": "left_sampled_mean_hand_force_N",
+          "end_index": 79,
+          "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.6364893192738637
+        }
+      ],
+      "observation": "The other half remains elevated and loaded at the same final saved time.",
+      "role": "counterexample"
+    },
+    {
+      "fact_refs": [],
+      "id": "later_held_snapshot",
+      "numeric_refs": [
+        {
+          "channel": "right_core_rise_m",
+          "end_index": 0,
+          "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.07465116679668427
+        },
+        {
+          "channel": "right_mean_actual_hand_force_N",
+          "end_index": 0,
+          "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.6861460208892822
+        }
+      ],
+      "observation": "The later local branch has a successful sampled bilateral held check, not a fresh full-run replication.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "cut_state",
+        "carry_loss",
+        "other_side_boundary",
+        "later_held_snapshot"
+      ],
+      "statement": "The source with two dominant cut components later loses right-hand contact and right-half height during carrying, while the left half remains raised."
+    }
+  ],
+  "id": "bread_cut_not_sustained_carry",
+  "name": "A severed pair still needs sustained bilateral retention",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "bread",
+            "run_id": "historical_carry_loss1757"
+          },
+          {
+            "participant": "bread",
+            "run_id": "historical_cut_before_carry_loss1757"
+          },
+          {
+            "participant": "bread",
+            "run_id": "latest_bilateral_carry"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "After accepting the cut, recheck each half through the carry interval using material height, motion relative to the palm and achieved contact. A successful initial lift is insufficient.",
+      "purpose": "diagnose",
+      "when_insufficient": "The20Hz saved history has gaps; the later held snapshot is a separate local continuation and cannot erase the earlier failure or establish full carry continuity."
+    }
+  ]
+}

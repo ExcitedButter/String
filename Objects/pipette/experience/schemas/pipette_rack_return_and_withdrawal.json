@@ -1,0 +1,109 @@
+{
+  "boundaries": {
+    "observed_scope": "Coarse original source_return_v1 and v2 full0–8.75s and0–12.89s controller histories, respectively. Their result metadata retain unstable versus sequence-complete stop reasons.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "No intermediate support-wrench history or hardware reproduction."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "failed_return_trajectory",
+        "revised_return_trajectory"
+      ],
+      "quantity": "Actual tool pose through release/withdrawal and terminal stability diagnosis",
+      "why_it_matters": "Avoids accepting a placed pose while the withdrawing hand disturbs it"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "failed_return_trajectory",
+      "numeric_refs": [
+        {
+          "channel": "pipette_origin_z",
+          "end_index": 875,
+          "event_id": "event_eeec3053066b034ca1b514122d57aee23a4ecb67e19b9f55e9a8064f74e0ec97",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.013186044185067499
+        },
+        {
+          "channel": "tracking_error_m",
+          "end_index": 875,
+          "event_id": "event_eeec3053066b034ca1b514122d57aee23a4ecb67e19b9f55e9a8064f74e0ec97",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.007606685858043063
+        }
+      ],
+      "observation": "The complete failed-return trace ends low while preserving its larger tracking deviation.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "revised_return_trajectory",
+      "numeric_refs": [
+        {
+          "channel": "pipette_origin_z",
+          "end_index": 1289,
+          "event_id": "event_747c9e24a067db719e0c33d03b5728fc1be52cd981ddea86124ba3f0e5262167",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.01198269422008993
+        },
+        {
+          "channel": "tracking_error_m",
+          "end_index": 1289,
+          "event_id": "event_747c9e24a067db719e0c33d03b5728fc1be52cd981ddea86124ba3f0e5262167",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.005112646572271905
+        }
+      ],
+      "observation": "The revised trace includes the longer withdrawal sequence and a different terminal tool position.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "failed_return_trajectory",
+        "revised_return_trajectory"
+      ],
+      "statement": "The first return branch is marked unstable after release despite reaching a low rack-area pose; the revised branch continues through hand clearance and return to pregrasp."
+    }
+  ],
+  "id": "pipette_rack_return_and_withdrawal",
+  "name": "Placement must remain stable through hand withdrawal",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "pipette",
+            "run_id": "historical_source_return_v1"
+          },
+          {
+            "participant": "pipette",
+            "run_id": "historical_source_return_v2"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Observe the pipette after release and clearance, rather than accepting arrival at the rack target. Compare the achieved tool trajectory and terminal stability diagnosis when revising the return.",
+      "purpose": "diagnose",
+      "when_insufficient": "The revision changes timing/path and does not isolate a single repair. Position-only traces and stop labels do not establish contact retention or repeated robustness."
+    }
+  ]
+}

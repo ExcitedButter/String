@@ -1,0 +1,125 @@
+{
+  "action": {
+    "rejected_pair": [
+      "right_handgeom_14",
+      "right_handgeom_24"
+    ],
+    "source_state": "bunched33_run/checkpoints/step_00007010"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_c32ab865f6535f258fdda7ab28394ee2e07d46c7067b437c31ad0086d27d46b2",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Single saved checkpoint plus whole-entry displacement statistic. Collision-guard rejection is not an accepted interpenetrating state or native convergence failure."
+  ],
+  "object_id": "cloth",
+  "participants": [
+    "cloth",
+    "right"
+  ],
+  "physics": {
+    "channels": {
+      "pad0_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual right main pad load",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "pad1_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual right main pad load",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "target_motion_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original material-target movement during entry",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.019968945648387533
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      23.366666666666667
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cloth": {
+        "description": "Garment",
+        "native_name": "cloth"
+      },
+      "right": {
+        "description": "Right hand",
+        "native_name": "right"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "1ee2f18996f07cc21aa43fff60e491e0c97d72999d7d3bc42ca5e169ae152cee",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "521010baa562ddb5720fa0c4688892112b50edee4b82d5ac49ce83ffc27b20cb"
+    },
+    "sources": [
+      {
+        "bytes": 989,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/cloth/00326-failure_review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "fe10b43e27a05bce5cc2c0bb20d7239b3446b2165242f9aa0efbdd07c786e236"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_empty_closure33",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

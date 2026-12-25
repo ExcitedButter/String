@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "production_objects_validated": [],
+  "measured_token_savings": null,
+  "capabilities": [
+    {
+      "id": "al_contact_offline_evaluation",
+      "class": "D_independent_prescribed_motion_experiment",
+      "implementation": "h4d.backends.al_contact",
+      "status": "implemented_protocol_and_native_contact_probe_tested",
+      "validation": {
+        "solver_revision": "442f7efb9c946c6c4d825b9fd9963e5efe6d71a8",
+        "native_scene": "one free cloth triangle on a moving triangle support and static plane",
+        "device": "NVIDIA H200",
+        "precision": "double",
+        "dt_s": 0.005,
+        "steps": 100,
+        "max_hit_cap": 0,
+        "max_prescribed_hits": 0,
+        "contact_telemetry": {
+          "solver_revision": "442f7efb9c946c6c4d825b9fd9963e5efe6d71a8",
+          "native_scene": "synthetic free cloth triangle on moving triangle support and plane",
+          "device": "RTX PRO 6000 Blackwell Server Edition",
+          "precision": "double",
+          "dt_s": 0.005,
+          "steps": 100,
+          "contact_stride": 10,
+          "saved_trajectory_parity": true,
+          "nontiming_statistics_parity": true,
+          "scope": "Native last-solve contact gradient and lagged friction; unit/moment fixtures and saved-trajectory parity, not production objects or measured force",
+          "evaluation_stage": "last_subproblem_before_multiplier_update; accepted-state parity checked",
+          "zero_friction_transition": "native tight-tolerance on/off probe passed; saved-state parity",
+          "load_unit_check": "10 sampled force/momentum comparisons; max error 1.93e-8 N with float32 saved positions"
+        }
+      },
+      "limits": "One cloth/tet object; CUDA required. Frozen model or explicit joint_robot candidate per rollout. Optional bounded contact sampling exports native incremental-model gradient loads, not raw lambda as force; analytic sphere load positions unsupported. No pressure/stress without their hooks, robot force feedback, task-success claim or exact warm restart."
+    },
+    {
+      "id": "offline_surface_replay",
+      "class": "A_imported_trajectory_visualization",
+      "implementation": "h4d.offline_replay.OfflineReplay",
+      "status": "implemented_mujoco_skin_and_native_trajectory_render_tested",
+      "limits": "Visual skin only, nq=nv=nflex=0; no dynamics/collision response or cross-engine continuation. Default cameras are presentation views."
+    },
+    {
+      "id": "contact_distribution",
+      "class": "A_existing_data_summary",
+      "implementation": "h4d.mechanics.loads.contact_distribution",
+      "status": "implemented_fixture_tested",
+      "limits": "Complete time-aligned point forces and independent couples; not a continuous pressure field"
+    },
+    {
+      "id": "area_pressure",
+      "class": "A_if_area_already_represented",
+      "implementation": "contact_distribution.pressure",
+      "status": "implemented_analytic_fixture_tested",
+      "limits": "Requires supplied nonoverlapping current surface quadrature; no native MuJoCo area provider"
+    },
+    {
+      "id": "material_kinematics",
+      "class": "A_existing_material_geometry",
+      "implementation": "h4d.mechanics.material",
+      "status": "implemented_fixture_tested",
+      "limits": "Needs true material mapping/reference geometry; no stress from geometry alone"
+    },
+    {
+      "id": "exact_mesh_sections",
+      "class": "A_existing_geometry",
+      "implementation": "h4d.mechanics.geometry",
+      "status": "implemented_fixture_tested",
+      "limits": "Instantaneous mesh-plane intersections; coplanar/degenerate faces flagged; no continuous collision certification"
+    },
+    {
+      "id": "native_mujoco_observer",
+      "class": "B_existing_internal_cache",
+      "implementation": "h4d.backends.mujoco.capture_after_step",
+      "status": "implemented_native_fixture_tested",
+      "limits": "MuJoCo 3.3.7 Euler/implicit/implicitfast cache timing; caller attests immediate post-step capture; box load/moment/parity and Euler 1D flex fixtures. RK4 rejected; plugin internal stress/energy not exposed."
+    },
+    {
+      "id": "native_dynamic_response",
+      "class": "D_new_isolated_experiments",
+      "implementation": "h4d.backends.mujoco.isolated_body_response",
+      "status": "implemented_native_fixture_tested",
+      "limits": "No custom callbacks/plugins; open-loop native actuators; translational generalized force; not static compliance"
+    },
+    {
+      "id": "constitutive_reference",
+      "class": "explicit_named_model_evaluator",
+      "implementation": "h4d.mechanics.material.neo_hookean",
+      "status": "implemented_derivative_fixture_tested",
+      "limits": "Named compressible isotropic logJ law; not hooked into old rope/cloth solver"
+    },
+    {
+      "id": "constitutive_internal_telemetry",
+      "class": "B_solver_hook_needed",
+      "implementation": null,
+      "status": "backend_hook_required",
+      "limits": "Unit/identity contract in docs/SIMULATOR.md; no runtime placeholder validator. Implement alongside an actual solver hook."
+    },
+    {
+      "id": "energy_balance",
+      "class": "A_if_terms_available",
+      "implementation": "h4d.mechanics.energy.energy_balance",
+      "status": "implemented_fixture_tested",
+      "limits": "Supplied simultaneous terms with boundary/definitions; no automatic complete energy ledger for old solvers"
+    },
+    {
+      "id": "represented_thickness",
+      "class": "A_if_thickness_already_represented",
+      "implementation": "h4d.mechanics.material.thickness_compression",
+      "status": "implemented_fixture_tested",
+      "limits": "Unavailable for fixed-radius centerlines or midsurface-only cloth"
+    },
+    {
+      "id": "resolved_pressure_field",
+      "class": "C_new_model_representation",
+      "implementation": null,
+      "status": "model_extension_required",
+      "limits": "Needs contact surface/area/traction representation and convergence validation"
+    },
+    {
+      "id": "compressible_thickness_and_cross_section",
+      "class": "C_new_model_representation",
+      "implementation": null,
+      "status": "model_extension_required",
+      "limits": "Needs genuine thickness/cross-section deformation DOFs"
+    },
+    {
+      "id": "viscoelastic_history",
+      "class": "C_if_not_already_in_model",
+      "implementation": null,
+      "status": "model_extension_or_hook_required",
+      "limits": "Cannot infer internal history uniquely from one shape"
+    },
+    {
+      "id": "custom_controller_plugin_checkpoint",
+      "class": "D_backend_adapter_extension",
+      "implementation": null,
+      "status": "backend_adapter_required",
+      "limits": "Must capture controller, RNG, plugin/external state before allowing isolated replay"
+    }
+  ],
+  "validation_scope": "Inherited generic fixture claims; no production-object result supplied."
+}

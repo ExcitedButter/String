@@ -1,0 +1,45 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 395,
+      "evidence": [
+        {
+          "channel": "lace0_end0_z_m",
+          "end_index": 395,
+          "start_index": 0
+        },
+        {
+          "channel": "lace1_end0_z_m",
+          "end_index": 395,
+          "start_index": 0
+        },
+        {
+          "channel": "lace1_end1_z_m",
+          "end_index": 395,
+          "start_index": 0
+        },
+        {
+          "channel": "lace1_centroid_z_m",
+          "end_index": 395,
+          "start_index": 0
+        },
+        {
+          "channel": "lace1_mean_vertex_delta_m",
+          "end_index": 395,
+          "start_index": 0
+        }
+      ],
+      "observation": "One sampled strand vertex stays fixed while another sampled vertex and the strand centroid descend during the final saved E10 block.",
+      "participants": [
+        "lace",
+        "shoe"
+      ],
+      "start_index": 0,
+      "title": "Strand settling with stationary sampled material points",
+      "why_record": "Keep whole-strand settling evidence when assessing a knot or release; a stationary material point cannot describe the rest of the strand.",
+      "why_window": "Keep baseline, response and subsequent state together: One sampled strand vertex stays fixed while another sampled vertex and the strand centroid descend during the final saved E10 block."
+    }
+  ],
+  "omitted": []
+}

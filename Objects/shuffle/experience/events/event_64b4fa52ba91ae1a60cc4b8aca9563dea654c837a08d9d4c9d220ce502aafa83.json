@@ -1,0 +1,143 @@
+{
+  "action": {
+    "max_joint_change_deg": 2.0,
+    "optimizer_iterations": 21
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_64b4fa52ba91ae1a60cc4b8aca9563dea654c837a08d9d4c9d220ce502aafa83",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Static proposed geometry only; not physically executed or adopted. Solver optimization success does not establish admissibility."
+  ],
+  "object_id": "shuffle",
+  "participants": [
+    "cards",
+    "hand1"
+  ],
+  "physics": {
+    "channels": {
+      "gap_objective_after": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original static optimizer squared-gap objective; arbitrary native units",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": null
+        },
+        "values": [
+          0.8311042379808153
+        ]
+      },
+      "gap_objective_before": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original static optimizer squared-gap objective; arbitrary native units",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": null
+        },
+        "values": [
+          4.543997893618607
+        ]
+      },
+      "orientation_margin": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original scaled orientation guard margin; negative fails",
+          "participants": [
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": null
+        },
+        "values": [
+          -0.0034511212570659255
+        ]
+      },
+      "violating_features": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Original native geometric clearance violation count",
+          "participants": [
+            "cards",
+            "hand1"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "1"
+        },
+        "values": [
+          13.0
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      0.02
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cards": {
+        "description": "54card packet",
+        "native_name": "cards"
+      },
+      "hand1": {
+        "description": "Right hand",
+        "native_name": "hand1"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "3426a1d0f5afad65742ce8287990a5d7766e85729d48161e393fedf6f004d7d9",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "780378ecbd9beeb570c52465979f416cd455355182745de10e75bd1be1afd7c9"
+    },
+    "sources": [
+      {
+        "bytes": 15008,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shuffle-late/6-construction.json",
+        "role": "saved original Harness evidence",
+        "sha256": "45b0392381da402d32a52ae5654ba581f7a614991d6261349016b0dc01908a3f"
+      },
+      {
+        "bytes": 11949,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/shuffle-late/7-audit_a2.json",
+        "role": "saved original Harness evidence",
+        "sha256": "40261cea67aa5cc75da7025e68f2c8222e683a5e24f7912dca73e02adf57eaa7"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "late_static_candidate232",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

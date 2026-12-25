@@ -1,0 +1,391 @@
+{
+ "_drop": {
+  "dir": "right",
+  "seed": 0,
+  "ramp_dir": [
+   0.999972136786877,
+   0.007464961479295636,
+   0.0
+  ],
+  "ramp_azimuth_world_deg": 0.4277147595012547,
+  "ramp_centre": [
+   0.0,
+   0.007781988297502956,
+   0.0
+  ],
+  "slope_deg": 10.0,
+  "ramp_plane": {
+   "point": [
+    0.0,
+    0.007781988297502956,
+    0.05
+   ],
+   "normal": [
+    0.17364333927074757,
+    0.0012962769572335197,
+    0.984807753012208
+   ]
+  },
+  "side": 0.06,
+  "die_mass": 0.20491293862559887,
+  "n_die_vertices": 125,
+  "die_mass_file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/die_mass.npy",
+  "die_rest_file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/die_rest.npz",
+  "hand_path_file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/hand_s.npy",
+  "push": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "start": [
+   0.0,
+   0.3,
+   0.9
+  ],
+  "release_point": [
+   0.0,
+   0.11,
+   0.9
+  ],
+  "release_s": 1.085,
+  "carry_speed": 0.25,
+  "table": {
+   "top": 0.75,
+   "x": [
+    -0.5,
+    0.5
+   ],
+   "y": [
+    0.15000000000000002,
+    0.75
+   ],
+   "apron_bottom": 0.615
+  },
+  "robot": [
+   0.0,
+   -0.23,
+   0.0
+  ],
+  "head": [
+   0.0,
+   -0.11,
+   1.22
+  ],
+  "camera": {
+   "pos": [
+    -0.018,
+    -0.07,
+    1.23
+   ],
+   "target": [
+    0.0,
+    0.38,
+    0.75
+   ],
+   "fov_deg": 44.0,
+   "aspect": 1.3333333333333333
+  },
+  "colliders": [
+   "table",
+   "ramp"
+  ]
+ },
+ "simulation": {
+  "dt": 0.0005,
+  "frames": 6400,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/drop_right_s0",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "abort_after_capped_steps": 20
+ },
+ "contact": {
+  "enable": true,
+  "d_hat": 0.0005,
+  "epsilon": 0.001,
+  "K_min": 2,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 0
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "auto",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  }
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12
+  }
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 1e-06,
+  "max_iters": 5000,
+  "check_interval": 8,
+  "rigid_coarse": true
+ },
+ "materials": {
+  "die": {
+   "model": "SNH",
+   "E": 3000000.0,
+   "nu": 0.4,
+   "density": 1070.0
+  }
+ },
+ "bodies": [
+  {
+   "name": "die",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/die.mesh",
+   "material": "die",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    0.3,
+    0.9
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.3,
+   "self_collision": false,
+   "dirichlet": [
+    {
+     "select": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+     ],
+     "release_frame": 2170,
+     "motion": {
+      "type": "translation",
+      "velocity": [
+       0.0,
+       -0.25,
+       0.0
+      ],
+      "start_frame": 600,
+      "end_frame": -1,
+      "ramp_time": 0.05
+     }
+    }
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "name": "table",
+   "type": "tri",
+   "file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/table.obj",
+   "thickness": 0.0,
+   "friction": 0.3
+  },
+  {
+   "name": "ramp",
+   "type": "tri",
+   "file": "/mnt/work_new/String_World/audio_signal/dicedrop/assets/drop_right_s0_ramp.obj",
+   "thickness": 0.0,
+   "friction": 0.3
+  }
+ ],
+ "planes": [
+  {
+   "point": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "friction": 0.3
+  },
+  {
+   "point": [
+    0.0,
+    0.007781988297502956,
+    0.05
+   ],
+   "normal": [
+    0.17364333927074757,
+    0.0012962769572335197,
+    0.984807753012208
+   ],
+   "friction": 0.3
+  }
+ ],
+ "spheres": [],
+ "contact_table": {
+  "exclude": [],
+  "friction": []
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": false
+ }
+}

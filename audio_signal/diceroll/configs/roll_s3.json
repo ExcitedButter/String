@@ -1,0 +1,239 @@
+{
+ "_shake": {
+  "mode": "loose",
+  "parts": 1,
+  "side": 0.024,
+  "radius": 0.0144,
+  "contact_radius": 0.0015,
+  "part_mass_kg": 0.011731917442533261,
+  "box_inner_m": [
+   0.1,
+   0.07,
+   0.05
+  ],
+  "centre": [
+   0.0,
+   0.06,
+   0.93
+  ],
+  "jolts_s": [
+   2.95,
+   3.4
+  ],
+  "jolt_amp_m": 0.006,
+  "jolt_time_s": 0.09,
+  "caps": {
+   "1": "steel",
+   "2": "wood",
+   "3": "plastic",
+   "4": "soft_plastic",
+   "5": "rubber",
+   "6": "foam"
+  },
+  "cap_colours": {
+   "1": [
+    0.75,
+    0.77,
+    0.8
+   ],
+   "2": [
+    0.62,
+    0.42,
+    0.22
+   ],
+   "3": [
+    0.95,
+    0.95,
+    0.9
+   ],
+   "4": [
+    0.25,
+    0.55,
+    0.85
+   ],
+   "5": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "6": [
+    0.95,
+    0.8,
+    0.2
+   ]
+  },
+  "rest_s": 0.4,
+  "shake_s": 2.0,
+  "tail_s": 1.5,
+  "freq_hz": 4.0,
+  "amp_m": 0.04,
+  "dir": [
+   0.7808688094430303,
+   0.0,
+   0.6246950475544243
+  ],
+  "wobble_deg": 8.0,
+  "n_part_vertices": 27,
+  "n_box_vertices": 150,
+  "seed": 3,
+  "yaw_deg": [
+   72.11470186857572
+  ],
+  "pose": "/mnt/work_new/String_World/audio_signal/diceroll/assets/roll_s3_pose.npz",
+  "die_rest_file": "/mnt/work_new/String_World/audio_signal/diceroll/assets/roll_s3_die_rest.npz",
+  "robot": [
+   0.0,
+   -0.23,
+   0.0
+  ],
+  "head": [
+   0.0,
+   -0.2,
+   1.27
+  ],
+  "camera": {
+   "pos": [
+    -0.018,
+    -0.17,
+    1.26
+   ],
+   "target": [
+    0.0,
+    0.06,
+    0.93
+   ],
+   "fov_deg": 40.0
+  }
+ },
+ "simulation": {
+  "dt": 0.001,
+  "frames": 3900,
+  "gravity": [
+   0,
+   0,
+   -9.81
+  ],
+  "output_dir": "output/roll_s3",
+  "save_bgeo": false,
+  "save_npy": true,
+  "save_every": 1,
+  "abort_after_capped_steps": 20
+ },
+ "contact": {
+  "enable": true,
+  "d_hat": 0.0003,
+  "epsilon": 0.001,
+  "K_min": 2,
+  "max_outer_iters": 500,
+  "decay_factor": 0.9,
+  "decay_remove_threshold": 0.01,
+  "mu_mode": "diag_max",
+  "mu_scale": 0.1,
+  "alpha_lower_bound": 1e-06,
+  "stall": {
+   "iters": 50,
+   "alpha": 0.0001,
+   "mu_factor": 2.0,
+   "d_hat_factor": 0.5,
+   "max_adaptations": 0
+  },
+  "ccd": {
+   "s": 0.1,
+   "max_iter": 100,
+   "float_screen": false,
+   "rebuild_quality_ratio": 1.5
+  },
+  "inversion_free": "off",
+  "self_collision_default": false,
+  "friction": {
+   "enable": true,
+   "eps_v": 0.001,
+   "normal_force": "paper"
+  }
+ },
+ "newton": {
+  "inner_max_iters": 8,
+  "line_search": {
+   "max_halvings": 30,
+   "energy_tolerance": 1e-12
+  }
+ },
+ "linear_solver": {
+  "type": "pcg",
+  "preconditioner": "block_jacobi",
+  "rel_tol": 1e-05,
+  "max_iters": 5000,
+  "check_interval": 8,
+  "rigid_coarse": true
+ },
+ "materials": {
+  "die": {
+   "model": "SNH",
+   "E": 50000000.0,
+   "nu": 0.35,
+   "density": 1070.0
+  }
+ },
+ "bodies": [
+  {
+   "name": "die0",
+   "type": "tet",
+   "file": "/mnt/work_new/String_World/audio_signal/diceroll/assets/roll_s3_die.mesh",
+   "material": "die",
+   "move_to_origin": false,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "rotation": [
+    0,
+    270,
+    72.11470186857572
+   ],
+   "translation": [
+    -0.023999200239041278,
+    0.0526517493441631,
+    0.9176000000000001
+   ],
+   "initial_velocity": [
+    0,
+    0,
+    0
+   ],
+   "thickness": 0.0,
+   "friction": 0.3,
+   "self_collision": false
+  }
+ ],
+ "colliders": [
+  {
+   "name": "box",
+   "type": "tri",
+   "file": "/mnt/work_new/String_World/audio_signal/diceroll/assets/roll_s3_box.obj",
+   "thickness": 0.0,
+   "friction": 0.3,
+   "translation": [
+    0.0,
+    0.06,
+    0.93
+   ],
+   "motion": {
+    "type": "keyframes",
+    "file": "/mnt/work_new/String_World/audio_signal/diceroll/assets/roll_s3_box_kf.npy",
+    "substeps": 1
+   }
+  }
+ ],
+ "planes": [],
+ "spheres": [],
+ "contact_table": {
+  "exclude": [],
+  "friction": []
+ },
+ "logging": {
+  "level": "info",
+  "stats_csv": "stats.csv",
+  "timing": false
+ }
+}

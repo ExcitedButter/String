@@ -1,0 +1,89 @@
+{
+  "previous_unselected_packet_runs": 545,
+  "current_remaining": 388,
+  "archive_remaining": 157,
+  "full_saved_projections_reviewed": 28,
+  "new_events": 11,
+  "current_events": 25,
+  "schemas_before": 4,
+  "schemas_after": 5,
+  "new_schemas": 1,
+  "updated_schemas": 2,
+  "new_simulation_steps": 0,
+  "old_event_hashes_unchanged": true,
+  "selected_raw_packet_hashes_unchanged": true,
+  "skill_hashes_unchanged": true,
+  "remote_research_state_hash": "f8755b672edbb731a622b93e21125ff64015890178179f2a911d292143a48d8a",
+  "errors": [],
+  "review_limits": "All remaining records re-screened by metadata and saved-contact summaries; 28 selected branches audited at full saved-sample level. Other trajectories were not given equally deep physical interpretation. Missing geometry, loop topology, and isolated controls are not synthesized as evidence.",
+  "omitted_deep_reviews": [
+    {
+      "run_id": "restart_robot_bearing_right_down_first_oct8_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_loaded_bearing_refine_oct8_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_lowered_right_unhook_oct8_r6",
+      "reason": "作为被选最终撤手链的中间检查点和动作元数据保留；右手此时尚未完全零接触，没有另拆一个Event。"
+    },
+    {
+      "run_id": "restart_robot_right_down_escape_left_cap_oct7_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_right_finger_unhook_oct8_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_right_half_route8_oct7_r6",
+      "reason": "清开空闲手指并增加准备时间后仍失触，不能据此断言空闲指干涉就是唯一机制；缺少分离后的正向对照，不新建机制经验。"
+    },
+    {
+      "run_id": "restart_robot_right_half_spare_sweep_oct7_r6",
+      "reason": "清开空闲手指并增加准备时间后仍失触，不能据此断言空闲指干涉就是唯一机制；缺少分离后的正向对照，不新建机制经验。"
+    },
+    {
+      "run_id": "restart_robot_right_normal_only_oct8_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_right_release_left_cap_oct7_r6",
+      "reason": "多种局部解钩/退出尝试并未同时实现撤离和保留目标支撑；已选后期有真实接续与完整退出观察的放置链，不为每次局部尝试重复记一条经验。"
+    },
+    {
+      "run_id": "restart_robot_three_pad_over_rim_oct8_r6",
+      "reason": "两支都出现失持，且分别有关节超限/禁止碰撞；投影缺少有限端帽通行间隙和拓扑验证，不能据此提炼过圈成功机制。"
+    },
+    {
+      "run_id": "restart_robot_unloaded_over_rim_oct8_r6",
+      "reason": "两支都出现失持，且分别有关节超限/禁止碰撞；投影缺少有限端帽通行间隙和拓扑验证，不能据此提炼过圈成功机制。"
+    },
+    {
+      "run_id": "restart_robot_upstream10_after_horizontal_hold_r6",
+      "reason": "水平搬运在原窗保持，但后续静止0.35s目标支路再失触；两种移动都出现过桌面零接触，不能归结为“有桌面接触就稳定”。与现有保持验证经验重复，保留对照，不另增Event/Schema。"
+    },
+    {
+      "run_id": "restart_robot_upstream10_dual_translation_r6",
+      "reason": "水平搬运在原窗保持，但后续静止0.35s目标支路再失触；两种移动都出现过桌面零接触，不能归结为“有桌面接触就稳定”。与现有保持验证经验重复，保留对照，不另增Event/Schema。"
+    },
+    {
+      "run_id": "restart_robot_upstream10_horizontal_translation_r6",
+      "reason": "水平搬运在原窗保持，但后续静止0.35s目标支路再失触；两种移动都出现过桌面零接触，不能归结为“有桌面接触就稳定”。与现有保持验证经验重复，保留对照，不另增Event/Schema。"
+    },
+    {
+      "run_id": "restart_robot_upstream10_postarc_hold_r6",
+      "reason": "水平搬运在原窗保持，但后续静止0.35s目标支路再失触；两种移动都出现过桌面零接触，不能归结为“有桌面接触就稳定”。与现有保持验证经验重复，保留对照，不另增Event/Schema。"
+    },
+    {
+      "run_id": "restart_robot_upstream_axial10_r6",
+      "reason": "中等行程存在小幅关节超限；更长行程有效前缀是已审失败轨迹的一部分，不当作独立成功复制。已保留短程、方向对照和长程失触边界。"
+    },
+    {
+      "run_id": "restart_robot_upstream_early_release_prefix_oct7_r6",
+      "reason": "中等行程存在小幅关节超限；更长行程有效前缀是已审失败轨迹的一部分，不当作独立成功复制。已保留短程、方向对照和长程失触边界。"
+    }
+  ]
+}

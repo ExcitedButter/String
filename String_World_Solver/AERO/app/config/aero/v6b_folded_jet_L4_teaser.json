@@ -1,0 +1,182 @@
+{
+  "_comment": "S3 Task 10, V7 (doc/aero-s3-measurements.md section 5): hand-derived from v6b_folded_jet.json (tool/gen_aero_scenes.py v6: S3 Task 9's V6(b), S4's paper plane free at the teaser's hold pose in the teaser's air with the dryer, flowmap_stride 1, the teaser's contact, S3 section 5's coupling, the debug penetration sweep on; its _comment has the details), with air.scene.fine_level 4 (L_b 4, dx_b = 1/128 m = 7.8125 mm), the teaser's settings as run (the user's ruling of 2026-10-07): contact.K_min 2, linear_solver.rel_tol 1e-4 and coupling.h0 1.95e-4 s (the cap rule 0.5 dx_b / 20 m/s at L_b 4), and the output directories s3/v7/L4_teaser; every other key identical. V7 times the first 40 frames (0.2 s): aero_run --frames 40 --output s3/v7/L4_teaser.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 100,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s3/v7/L4_teaser",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.0001,
+    "epsilon": 0.001,
+    "K_min": 2,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 0
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "off",
+    "self_collision_default": false,
+    "friction": {
+      "enable": true,
+      "eps_v": 3.162e-05,
+      "normal_force": "paper"
+    },
+    "drop_parallel_edge_pairs": false
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12,
+      "batched": true
+    },
+    "early_accept_velocity_tol": 0.0,
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 0.0001,
+    "max_iters": 10000,
+    "check_interval": 8,
+    "graph": true,
+    "fused": true,
+    "fused_max_rows": 65536
+  },
+  "materials": {
+    "paper": {
+      "model": "cloth_stvk",
+      "mu_mem": 76923.07692307692,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 0.0001,
+      "k_bend": 0.000915750915750916
+    }
+  },
+  "bodies": [
+    {
+      "name": "plane",
+      "type": "cloth",
+      "file": "asset/aero/plane_a4.obj",
+      "material": "paper",
+      "move_to_origin": false,
+      "rotation": [0.0, 0.0, 0.0],
+      "translation": [0.831117442839665, 1.0, 0.996],
+      "initial_velocity": [0.0, 0.0, 0.0],
+      "thickness": 5e-05,
+      "friction": 0.3,
+      "self_collision": true
+    }
+  ],
+  "planes": [
+    {
+      "point": [0.0, 0.0, 0.0625],
+      "normal": [0.0, 0.0, 1.0],
+      "friction": 0.5
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": false,
+    "debug_check_penetration": true
+  },
+  "coupling": {
+    "h0": 0.000195,
+    "beta": {
+      "rule": "sheet_mass",
+      "alpha": 1.0
+    },
+    "tau_min": 0.001,
+    "eps_r": 0.01,
+    "eps_a": 1e-06,
+    "k_max": 8,
+    "min_sweeps": 1,
+    "snapshot": "when_needed",
+    "n_redo": 3,
+    "c_s": 2.0,
+    "probe_stride": 20,
+    "resolve_warm": true,
+    "resolve_from_iterate": false,
+    "ledger_csv": "ledger.csv"
+  },
+  "air": {
+    "simulator": "euler",
+    "driver": {
+      "cfl": 0.5,
+      "first_frame": 0,
+      "fps": 200,
+      "last_frame": 100,
+      "min_step_frame_fraction": 0.0,
+      "output_base_dir": "output/s3/v7/L4_teaser",
+      "queue_size": 10,
+      "snapshot_stride": 0
+    },
+    "scene": {
+      "test": "box",
+      "coarse_level": 1,
+      "fine_level": 4,
+      "flowmap_stride": 1,
+      "refine_threshold": 0.1,
+      "gravity": 0.0,
+      "particle_life": 0.05,
+      "sdf_isovalue": 0.025,
+      "reserve_particles_m": 4,
+      "dump_stride": 4,
+      "box": {
+        "domain_tiles": [4, 2, 2],
+        "boundary": {
+          "x-": "open",
+          "x+": "open",
+          "y-": "open",
+          "y+": "open",
+          "z-": "neumann",
+          "z+": "open"
+        },
+        "inflow_velocity": [0.0, 0.0, 0.0],
+        "rho": 1.2,
+        "band_cells": 2,
+        "particles_per_cell": 4,
+        "seed": [
+          "band",
+          "nozzle"
+        ],
+        "solids": [
+          {
+            "shape": "cylinder",
+            "center": [0.6, 1.0, 1.0],
+            "axis": [1.0, 0.0, 0.0],
+            "radius": 0.02,
+            "length": 0.15,
+            "outlet": {
+              "speed": 12.0,
+              "ramp": 0.1
+            },
+            "intake": true,
+            "dye": true
+          }
+        ],
+        "dump_format": 2,
+        "ledger": true
+      }
+    }
+  }
+}

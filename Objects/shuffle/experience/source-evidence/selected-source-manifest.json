@@ -1,0 +1,38 @@
+[
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/opposing_coverage_v147/result.json",
+    "sha256": "85bfe1dac2aa015dc75669e2b5fc53b7d350fdb1ea7c446f0bd7038b1ea61ffd",
+    "bytes": 139644,
+    "bundled": "source-evidence/85bfe1dac2aa015d-00172-result.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/grasp_handoff_geometry_v231/geometry.json",
+    "sha256": "ec8f7970044aec1ddfffe3a47ab3b240cd3c24913a77ede4b360e63a6c2774b3",
+    "bytes": 226491,
+    "bundled": "source-evidence/ec8f7970044aec1d-14-geometry.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/engagement_loss_v145/result.json",
+    "sha256": "d61d5761c613cee7e648b1e6a96f18c1e042b22f22396a22d56f8907f439f3fd",
+    "bytes": 1076626,
+    "bundled": "source-evidence/d61d5761c613cee7-00127-result.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/right_support_tangent_v232/construction.json",
+    "sha256": "45b0392381da402d32a52ae5654ba581f7a614991d6261349016b0dc01908a3f",
+    "bytes": 15008,
+    "bundled": "source-evidence/45b0392381da402d-6-construction.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/right_support_tangent_v232/audit_a2.json",
+    "sha256": "40261cea67aa5cc75da7025e68f2c8222e683a5e24f7912dca73e02adf57eaa7",
+    "bytes": 11949,
+    "bundled": "source-evidence/40261cea67aa5cc7-7-audit_a2.json"
+  },
+  {
+    "original_source": "/nfs/turbo/coe-zmao/hymanzzs/shuffle_al_20261010/research/physics/packet_support_v118/result.json",
+    "sha256": "ed07bbecc4f881e78fc794dbc0168a263a326d26f278a4a13da9c218395247d5",
+    "bytes": 327060,
+    "bundled": "source-evidence/ed07bbecc4f881e7-00175-result.json"
+  }
+]

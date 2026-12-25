@@ -1,0 +1,288 @@
+{
+  "type": "object",
+  "properties": {
+    "context_id": {
+      "type": "string"
+    },
+    "schema_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "schema_id": {
+            "type": "string"
+          },
+          "applicability": {
+            "type": "string",
+            "enum": [
+              "applicable",
+              "conditional",
+              "not_applicable",
+              "unknown"
+            ],
+            "description": "Physical match only; diagnostic readiness and empirical transfer support are assessed separately."
+          },
+          "role_bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "entity": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "role",
+                "entity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "matched_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unresolved_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "current_fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope_comparison": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "within_observed_scope",
+                  "transfer_hypothesis",
+                  "unknown"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_id",
+          "applicability",
+          "role_bindings",
+          "matched_conditions",
+          "unresolved_conditions",
+          "schema_evidence_ids",
+          "current_fact_ids",
+          "scope_comparison"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observations_to_check": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available_saved",
+              "requires_derivation",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "quantity",
+          "why",
+          "source",
+          "availability"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next_step": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "offline_check",
+            "proposed_experiment",
+            "no_action"
+          ]
+        },
+        "objective": {
+          "type": "string"
+        },
+        "procedure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "recorded",
+                  "derived",
+                  "proposed"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "current_fact_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "value",
+              "origin",
+              "rationale",
+              "current_fact_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watch": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_information": {
+          "type": "string"
+        },
+        "remaining_uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schema_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "current_fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "execution_status": {
+          "type": "string",
+          "enum": [
+            "proposed_not_executed"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "objective",
+        "procedure",
+        "parameters",
+        "controls",
+        "watch",
+        "stop_conditions",
+        "expected_information",
+        "remaining_uncertainty",
+        "schema_ids",
+        "current_fact_ids",
+        "execution_status"
+      ],
+      "additionalProperties": false
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "type": "string"
+          },
+          "not_selected_because": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "option",
+          "not_selected_because"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "method_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "context_id",
+    "schema_assessments",
+    "observations_to_check",
+    "next_step",
+    "alternatives",
+    "method_note"
+  ],
+  "additionalProperties": false
+}

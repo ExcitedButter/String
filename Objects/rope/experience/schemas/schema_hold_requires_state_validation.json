@@ -1,0 +1,243 @@
+{
+  "boundaries": {
+    "observed_scope": "同一Rope的四个保持分支，分别覆盖各Event的完整所给窗口；初始状态和接触布局不同，控制器也并非全部相同，没有独立物体重复。",
+    "transfer_hypothesis": "其他柔性物体承托任务也可能需要用保持段检验实际稳定性；尚未验证跨物体或硬件迁移。",
+    "unknowns": [
+      "失稳来自接触几何、物体内部状态还是伺服响应的贡献尚未分离。",
+      "稳定分支在更长保持时间或后续扰动下的表现未知。"
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "hold_unstable",
+        "hold_stable",
+        "hold_under75",
+        "hold_oblique"
+      ],
+      "quantity": "保持计划、实际运动及初始检查点身份",
+      "why_it_matters": "区分保持目标与实际静止，并判断分支差异是否可归因于某项调整。"
+    },
+    {
+      "evidence_ids": [
+        "hold_unstable",
+        "hold_stable",
+        "hold_under75"
+      ],
+      "quantity": "按材料区域的接触数、载荷及绳体运动的持续时间序列",
+      "why_it_matters": "检验交接前承托是否持续；速度指相邻几何保存点的最大材料节点位移除以时间间隔，使用几何/力时钟，不是瞬时速度，单个初始载荷不足以判断稳定。"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream10_no_motion_control_r6"
+      ],
+      "id": "hold_unstable",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__on__rope_geom_051__count",
+          "end_index": 74,
+          "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+          "start_index": 74,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "left_robot__count",
+          "end_index": 91,
+          "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 5
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 81,
+          "event_id": "event_3bb918c851a8440003a09d80388952f0c92e4e8247378fbb046737a2594cded9",
+          "start_index": 81,
+          "statistic": "first",
+          "value": 1.9934667891562856
+        }
+      ],
+      "observation": "参考抬升后的保持分支中，左手对材料区域051的接触在样本74归零，窗口末左手仍有其他接触；绳体有限差分速度出现较大峰值。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_upstream10_centered_hold_r6",
+        "RUN_restart_robot_upstream10_thumb_recenter_r6",
+        "RUN_restart_robot_upstream10_centered_thumb_lift_r6"
+      ],
+      "id": "hold_stable",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 91,
+          "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 10
+        },
+        {
+          "channel": "left_robot__force_z_N",
+          "end_index": 91,
+          "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": -0.03712102325576083
+        },
+        {
+          "channel": "max_centerline_speed_m_s",
+          "end_index": 1,
+          "event_id": "event_e81403d85d04e167b04a78e2cdce541ed514a0c461c9f7b0bfaafae7a9191853",
+          "start_index": 1,
+          "statistic": "first",
+          "value": 0.02694956577774793
+        }
+      ],
+      "observation": "重新居中并抬升后的保持分支，左手接触数全窗至少10，垂直力首末差较小，绳体速度峰值较低；此分支与失稳分支的起始检查点不同，不能隔离重新居中的效果。",
+      "role": "boundary"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_under75_after16_hold_oct7_r6"
+      ],
+      "id": "hold_under75",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__normal_N",
+          "end_index": 67,
+          "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 15.46592790470558
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 10,
+          "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+          "start_index": 10,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 36,
+          "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+          "start_index": 36,
+          "statistic": "first",
+          "value": 2
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 67,
+          "event_id": "event_a2e2c82f401fbff1d5e0304734293f5834da9e2d781781692d985d285acd5048",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0
+        }
+      ],
+      "observation": "另一个保持分支中，右手初始法向载荷较大，但样本10接触归零，随后存在短暂再接触，窗口末再次为零。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_oblique_matched_hold_r6"
+      ],
+      "id": "hold_oblique",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 55,
+          "event_id": "event_6f249f3bac702b79ea47e14a3d3471b20ef6fd506902ce3764cba7e9de080d9a",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 55,
+          "event_id": "event_6f249f3bac702b79ea47e14a3d3471b20ef6fd506902ce3764cba7e9de080d9a",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 2
+        }
+      ],
+      "observation": "斜向状态的保持分支中，右手接触数全窗保持2，说明保持期间失去接触并非所有已观察状态的必然结果。",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "hold_unstable",
+        "hold_stable",
+        "hold_under75",
+        "hold_oblique"
+      ],
+      "statement": "保持控制目标期间，已有承托接触仍可能衰减或消失，并伴随绳体明显运动；另一些初始接触状态在保持窗口内维持接触且运动较小。因此，保持指令本身不能作为承托稳定的判据。"
+    }
+  ],
+  "id": "schema_hold_requires_state_validation",
+  "name": "保持指令不能替代承托稳定性验证",
+  "physical_context": {
+    "interaction": "机械手承托绳体并保持控制目标，绳体同时可能接触桌面。",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream10_no_motion_control_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_upstream10_centered_hold_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_under75_after16_hold_oct7_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_oblique_matched_hold_r6"
+          }
+        ],
+        "meaning": "承担绳体接触约束的机械手。",
+        "role": "承托手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream10_no_motion_control_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_upstream10_centered_hold_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_under75_after16_hold_oct7_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_oblique_matched_hold_r6"
+          }
+        ],
+        "meaning": "受到承托和环境接触约束的绳体。",
+        "role": "柔性物体"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "在开始交接或继续送绳前，增加保持观察段，以材料区域接触是否持续及绳体运动是否收敛决定是否继续，而不是仅检查控制目标保持不变。",
+      "purpose": "observe",
+      "when_insufficient": "短窗口只能排查已出现的失稳；不能证明长期稳定，也不能由这些分支差异确定某个手指调整的独立效果。"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "_comment": "S3 Task 8, V4 (tool/gen_aero_scenes.py v4; doc/aero-s3-measurements.md section 2): the 10 x 10 cm sheet of sheet_in_box.json at sigma_s = 55 g/m^2 (density 800, thickness 6.875e-05 m, mass 0.00055 kg; E 3.5 GPa) falling from rest; coupling k_max 8 with the default stop test: the sweeps to tolerance, beta rule sheet_mass (R0); h0 4.9e-05 s; the air v4_air_still.json; 10 frames of 0.005 s.",
+  "simulation": {
+    "dt": 0.005,
+    "frames": 10,
+    "gravity": [0.0, 0.0, -9.81],
+    "output_dir": "s3/v4/sigma_55_tol",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "K_min": 6
+  },
+  "newton": {
+    "increment_velocity_tol": 3e-06
+  },
+  "linear_solver": {
+    "rel_tol": 1e-08
+  },
+  "materials": {
+    "paper": {
+      "model": "cloth_stvk",
+      "mu_mem": 92548.07692307692,
+      "nu": 0.3,
+      "density": 800.0,
+      "thickness": 6.875e-05,
+      "k_bend": 5.2075508313301294e-05
+    }
+  },
+  "bodies": [
+    {
+      "name": "sheet",
+      "type": "cloth",
+      "file": "asset/air/plate_10x10.obj",
+      "material": "paper",
+      "thickness": 0.0001,
+      "friction": 0.3,
+      "self_collision": true
+    }
+  ],
+  "logging": {
+    "level": "info",
+    "timing": false
+  },
+  "coupling": {
+    "h0": 4.9e-05,
+    "beta": {
+      "rule": "sheet_mass",
+      "alpha": 1.0
+    },
+    "tau_min": 0.001,
+    "eps_r": 0.01,
+    "eps_a": 1e-06,
+    "k_max": 8,
+    "min_sweeps": 1,
+    "snapshot": "when_needed",
+    "n_redo": 3,
+    "c_s": 2.0,
+    "probe_stride": 20,
+    "resolve_warm": true,
+    "resolve_from_iterate": false,
+    "ledger_csv": "ledger.csv"
+  },
+  "air": {
+    "scene": "v4_air_still.json"
+  }
+}

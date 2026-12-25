@@ -1,0 +1,23 @@
+{
+ "run": "/mnt/work_new/String_World/audio_signal/../String_World_Solver/FEM/output/output/shake_fixed",
+ "mode": "fixed",
+ "n_events": 0,
+ "events_per_wall": {
+  "-x": 0,
+  "-y": 0,
+  "-z(floor)": 0,
+  "+x": 0,
+  "+y": 0,
+  "+z(lid)": 0,
+  "die-die": 0
+ },
+ "impulse_sum_Ns": 0.0,
+ "impulse_max_Ns": 0.0,
+ "peak_pressure_Pa": 0.0,
+ "peak_SPL_dB": -146.02059991327963,
+ "gain": 0.06375046126749825,
+ "signal_rms_dbfs": -240.0,
+ "noise_db": -60.0,
+ "n_wall_modes": 228,
+ "events": []
+}

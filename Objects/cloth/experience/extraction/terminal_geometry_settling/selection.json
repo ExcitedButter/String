@@ -1,0 +1,34 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 173,
+      "evidence": [
+        {
+          "channel": "vertex_speed_p50_m_s",
+          "end_index": 173,
+          "start_index": 0
+        },
+        {
+          "channel": "vertex_speed_p95_m_s",
+          "end_index": 173,
+          "start_index": 0
+        },
+        {
+          "channel": "vertex_speed_p100_m_s",
+          "end_index": 173,
+          "start_index": 0
+        }
+      ],
+      "observation": "Saved all-vertex displacement statistics continue through the final release and terminal observation window.",
+      "participants": [
+        "cloth"
+      ],
+      "start_index": 0,
+      "title": "Full-garment motion during the final release and hold",
+      "why_record": "Judge the final garment from actual material motion in addition to the pad-unloading record.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

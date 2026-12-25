@@ -1,0 +1,770 @@
+{
+ "asset": "harp",
+ "motion": "motion.npz",
+ "start": 0,
+ "end": 1127,
+ "preroll": 0,
+ "substeps": 10,
+ "save_every": 10,
+ "dt": 0.002,
+ "phases": [
+  {
+   "name": "hold",
+   "start": 0,
+   "end": 4
+  },
+  {
+   "name": "move_C3",
+   "start": 4,
+   "end": 44
+  },
+  {
+   "name": "place_C3",
+   "start": 44,
+   "end": 50
+  },
+  {
+   "name": "pluck_C3",
+   "start": 50,
+   "end": 57
+  },
+  {
+   "name": "back_C3",
+   "start": 57,
+   "end": 65
+  },
+  {
+   "name": "hold",
+   "start": 65,
+   "end": 66
+  },
+  {
+   "name": "move_G3",
+   "start": 66,
+   "end": 79
+  },
+  {
+   "name": "place_G3",
+   "start": 79,
+   "end": 85
+  },
+  {
+   "name": "pluck_G3",
+   "start": 85,
+   "end": 92
+  },
+  {
+   "name": "back_G3",
+   "start": 92,
+   "end": 100
+  },
+  {
+   "name": "hold",
+   "start": 100,
+   "end": 101
+  },
+  {
+   "name": "move_E3",
+   "start": 101,
+   "end": 114
+  },
+  {
+   "name": "place_E3",
+   "start": 114,
+   "end": 120
+  },
+  {
+   "name": "pluck_E3",
+   "start": 120,
+   "end": 127
+  },
+  {
+   "name": "back_E3",
+   "start": 127,
+   "end": 135
+  },
+  {
+   "name": "hold",
+   "start": 135,
+   "end": 136
+  },
+  {
+   "name": "move_G3",
+   "start": 136,
+   "end": 149
+  },
+  {
+   "name": "place_G3",
+   "start": 149,
+   "end": 155
+  },
+  {
+   "name": "pluck_G3",
+   "start": 155,
+   "end": 162
+  },
+  {
+   "name": "back_G3",
+   "start": 162,
+   "end": 170
+  },
+  {
+   "name": "hold",
+   "start": 170,
+   "end": 171
+  },
+  {
+   "name": "move_F3",
+   "start": 171,
+   "end": 184
+  },
+  {
+   "name": "place_F3",
+   "start": 184,
+   "end": 190
+  },
+  {
+   "name": "pluck_F3",
+   "start": 190,
+   "end": 198
+  },
+  {
+   "name": "back_F3",
+   "start": 198,
+   "end": 205
+  },
+  {
+   "name": "hold",
+   "start": 205,
+   "end": 206
+  },
+  {
+   "name": "move_C4",
+   "start": 206,
+   "end": 219
+  },
+  {
+   "name": "place_C4",
+   "start": 219,
+   "end": 225
+  },
+  {
+   "name": "pluck_C4",
+   "start": 225,
+   "end": 233
+  },
+  {
+   "name": "back_C4",
+   "start": 233,
+   "end": 240
+  },
+  {
+   "name": "hold",
+   "start": 240,
+   "end": 241
+  },
+  {
+   "name": "move_A3",
+   "start": 241,
+   "end": 254
+  },
+  {
+   "name": "place_A3",
+   "start": 254,
+   "end": 260
+  },
+  {
+   "name": "pluck_A3",
+   "start": 260,
+   "end": 268
+  },
+  {
+   "name": "back_A3",
+   "start": 268,
+   "end": 275
+  },
+  {
+   "name": "hold",
+   "start": 275,
+   "end": 276
+  },
+  {
+   "name": "move_C4",
+   "start": 276,
+   "end": 289
+  },
+  {
+   "name": "place_C4",
+   "start": 289,
+   "end": 295
+  },
+  {
+   "name": "pluck_C4",
+   "start": 295,
+   "end": 302
+  },
+  {
+   "name": "back_C4",
+   "start": 302,
+   "end": 310
+  },
+  {
+   "name": "hold",
+   "start": 310,
+   "end": 311
+  },
+  {
+   "name": "move_G3",
+   "start": 311,
+   "end": 324
+  },
+  {
+   "name": "place_G3",
+   "start": 324,
+   "end": 330
+  },
+  {
+   "name": "pluck_G3",
+   "start": 330,
+   "end": 338
+  },
+  {
+   "name": "back_G3",
+   "start": 338,
+   "end": 345
+  },
+  {
+   "name": "hold",
+   "start": 345,
+   "end": 346
+  },
+  {
+   "name": "move_D4",
+   "start": 346,
+   "end": 359
+  },
+  {
+   "name": "place_D4",
+   "start": 359,
+   "end": 365
+  },
+  {
+   "name": "pluck_D4",
+   "start": 365,
+   "end": 372
+  },
+  {
+   "name": "back_D4",
+   "start": 372,
+   "end": 380
+  },
+  {
+   "name": "hold",
+   "start": 380,
+   "end": 381
+  },
+  {
+   "name": "move_B3",
+   "start": 381,
+   "end": 394
+  },
+  {
+   "name": "place_B3",
+   "start": 394,
+   "end": 400
+  },
+  {
+   "name": "pluck_B3",
+   "start": 400,
+   "end": 408
+  },
+  {
+   "name": "back_B3",
+   "start": 408,
+   "end": 415
+  },
+  {
+   "name": "hold",
+   "start": 415,
+   "end": 416
+  },
+  {
+   "name": "move_D4",
+   "start": 416,
+   "end": 429
+  },
+  {
+   "name": "place_D4",
+   "start": 429,
+   "end": 435
+  },
+  {
+   "name": "pluck_D4",
+   "start": 435,
+   "end": 442
+  },
+  {
+   "name": "back_D4",
+   "start": 442,
+   "end": 450
+  },
+  {
+   "name": "hold",
+   "start": 450,
+   "end": 451
+  },
+  {
+   "name": "move_C3",
+   "start": 451,
+   "end": 464
+  },
+  {
+   "name": "place_C3",
+   "start": 464,
+   "end": 470
+  },
+  {
+   "name": "pluck_C3",
+   "start": 470,
+   "end": 477
+  },
+  {
+   "name": "back_C3",
+   "start": 477,
+   "end": 485
+  },
+  {
+   "name": "hold",
+   "start": 485,
+   "end": 486
+  },
+  {
+   "name": "move_G3",
+   "start": 486,
+   "end": 499
+  },
+  {
+   "name": "place_G3",
+   "start": 499,
+   "end": 505
+  },
+  {
+   "name": "pluck_G3",
+   "start": 505,
+   "end": 512
+  },
+  {
+   "name": "back_G3",
+   "start": 512,
+   "end": 520
+  },
+  {
+   "name": "hold",
+   "start": 520,
+   "end": 521
+  },
+  {
+   "name": "move_E3",
+   "start": 521,
+   "end": 534
+  },
+  {
+   "name": "place_E3",
+   "start": 534,
+   "end": 540
+  },
+  {
+   "name": "pluck_E3",
+   "start": 540,
+   "end": 548
+  },
+  {
+   "name": "back_E3",
+   "start": 548,
+   "end": 555
+  },
+  {
+   "name": "hold",
+   "start": 555,
+   "end": 556
+  },
+  {
+   "name": "move_G3",
+   "start": 556,
+   "end": 569
+  },
+  {
+   "name": "place_G3",
+   "start": 569,
+   "end": 575
+  },
+  {
+   "name": "pluck_G3",
+   "start": 575,
+   "end": 582
+  },
+  {
+   "name": "back_G3",
+   "start": 582,
+   "end": 590
+  },
+  {
+   "name": "hold",
+   "start": 590,
+   "end": 591
+  },
+  {
+   "name": "move_A3",
+   "start": 591,
+   "end": 604
+  },
+  {
+   "name": "place_A3",
+   "start": 604,
+   "end": 610
+  },
+  {
+   "name": "pluck_A3",
+   "start": 610,
+   "end": 618
+  },
+  {
+   "name": "back_A3",
+   "start": 618,
+   "end": 625
+  },
+  {
+   "name": "hold",
+   "start": 625,
+   "end": 626
+  },
+  {
+   "name": "move_E4",
+   "start": 626,
+   "end": 639
+  },
+  {
+   "name": "place_E4",
+   "start": 639,
+   "end": 645
+  },
+  {
+   "name": "pluck_E4",
+   "start": 645,
+   "end": 652
+  },
+  {
+   "name": "back_E4",
+   "start": 652,
+   "end": 660
+  },
+  {
+   "name": "hold",
+   "start": 660,
+   "end": 661
+  },
+  {
+   "name": "move_C4",
+   "start": 661,
+   "end": 674
+  },
+  {
+   "name": "place_C4",
+   "start": 674,
+   "end": 680
+  },
+  {
+   "name": "pluck_C4",
+   "start": 680,
+   "end": 688
+  },
+  {
+   "name": "back_C4",
+   "start": 688,
+   "end": 695
+  },
+  {
+   "name": "hold",
+   "start": 695,
+   "end": 696
+  },
+  {
+   "name": "move_E4",
+   "start": 696,
+   "end": 709
+  },
+  {
+   "name": "place_E4",
+   "start": 709,
+   "end": 715
+  },
+  {
+   "name": "pluck_E4",
+   "start": 715,
+   "end": 722
+  },
+  {
+   "name": "back_E4",
+   "start": 722,
+   "end": 730
+  },
+  {
+   "name": "hold",
+   "start": 730,
+   "end": 731
+  },
+  {
+   "name": "move_G3",
+   "start": 731,
+   "end": 744
+  },
+  {
+   "name": "place_G3",
+   "start": 744,
+   "end": 750
+  },
+  {
+   "name": "pluck_G3",
+   "start": 750,
+   "end": 758
+  },
+  {
+   "name": "back_G3",
+   "start": 758,
+   "end": 765
+  },
+  {
+   "name": "hold",
+   "start": 765,
+   "end": 766
+  },
+  {
+   "name": "move_D4",
+   "start": 766,
+   "end": 779
+  },
+  {
+   "name": "place_D4",
+   "start": 779,
+   "end": 785
+  },
+  {
+   "name": "pluck_D4",
+   "start": 785,
+   "end": 792
+  },
+  {
+   "name": "back_D4",
+   "start": 792,
+   "end": 800
+  },
+  {
+   "name": "hold",
+   "start": 800,
+   "end": 801
+  },
+  {
+   "name": "move_B3",
+   "start": 801,
+   "end": 814
+  },
+  {
+   "name": "place_B3",
+   "start": 814,
+   "end": 820
+  },
+  {
+   "name": "pluck_B3",
+   "start": 820,
+   "end": 827
+  },
+  {
+   "name": "back_B3",
+   "start": 827,
+   "end": 835
+  },
+  {
+   "name": "hold",
+   "start": 835,
+   "end": 836
+  },
+  {
+   "name": "move_D4",
+   "start": 836,
+   "end": 849
+  },
+  {
+   "name": "place_D4",
+   "start": 849,
+   "end": 855
+  },
+  {
+   "name": "pluck_D4",
+   "start": 855,
+   "end": 862
+  },
+  {
+   "name": "back_D4",
+   "start": 862,
+   "end": 870
+  },
+  {
+   "name": "hold",
+   "start": 870,
+   "end": 871
+  },
+  {
+   "name": "move_C3",
+   "start": 871,
+   "end": 884
+  },
+  {
+   "name": "place_C3",
+   "start": 884,
+   "end": 890
+  },
+  {
+   "name": "pluck_C3",
+   "start": 890,
+   "end": 897
+  },
+  {
+   "name": "back_C3",
+   "start": 897,
+   "end": 905
+  },
+  {
+   "name": "hold",
+   "start": 905,
+   "end": 906
+  },
+  {
+   "name": "move_G3",
+   "start": 906,
+   "end": 919
+  },
+  {
+   "name": "place_G3",
+   "start": 919,
+   "end": 925
+  },
+  {
+   "name": "pluck_G3",
+   "start": 925,
+   "end": 932
+  },
+  {
+   "name": "back_G3",
+   "start": 932,
+   "end": 940
+  },
+  {
+   "name": "hold",
+   "start": 940,
+   "end": 941
+  },
+  {
+   "name": "move_E3",
+   "start": 941,
+   "end": 954
+  },
+  {
+   "name": "place_E3",
+   "start": 954,
+   "end": 960
+  },
+  {
+   "name": "pluck_E3",
+   "start": 960,
+   "end": 967
+  },
+  {
+   "name": "back_E3",
+   "start": 967,
+   "end": 975
+  },
+  {
+   "name": "hold",
+   "start": 975,
+   "end": 976
+  },
+  {
+   "name": "move_G3",
+   "start": 976,
+   "end": 989
+  },
+  {
+   "name": "place_G3",
+   "start": 989,
+   "end": 995
+  },
+  {
+   "name": "pluck_G3",
+   "start": 995,
+   "end": 1002
+  },
+  {
+   "name": "back_G3",
+   "start": 1002,
+   "end": 1010
+  },
+  {
+   "name": "ring",
+   "start": 1010,
+   "end": 1127
+  }
+ ],
+ "options": {
+  "asset": "harp",
+  "out_name": null,
+  "tuning": "natural",
+  "core_stress": 900000000.0,
+  "q_end": 700.0,
+  "table_height": 0.75,
+  "shoulder_y": 0.1,
+  "board_tilt": 28.0,
+  "board_len": 1.33,
+  "base_height": 0.1,
+  "play_height": 0.28,
+  "play_min": 0.25,
+  "play_max": 0.8,
+  "play_board_min": 0.14,
+  "box_width_bottom": 0.5,
+  "box_width_top": 0.12,
+  "box_depth_bottom": 0.4,
+  "box_depth_top": 0.12,
+  "rib_width": 0.05,
+  "neck_width": 0.055,
+  "neck_height": 0.12,
+  "column_radius": 0.045,
+  "column_overhang": 0.08,
+  "base_width": 0.44,
+  "pedal_length": 0.12,
+  "blender": "/tmp/claude-1000/-home-birdpeople-Github-sharpa-hand-demo/ee9ec709-9f40-4239-b10b-2cd2d10e2890/scratchpad/blender_dl/blender-4.5.15-linux-x64/blender",
+  "no_blender": false,
+  "dt": 0.002,
+  "save_every": 1,
+  "checkpoint_every": 250,
+  "node_spacing": 0.003,
+  "courant": 0.5,
+  "k_contact": 20000.0,
+  "contact_damping": 0.3,
+  "contact_offset": 0.0005,
+  "contact_every": 4,
+  "mu_pluck": 0.3,
+  "audio_rate": 48000,
+  "pluck": "A4",
+  "plectrum_radius": 0.008,
+  "plectrum_speed": 0.3,
+  "plectrum_from": 0.025,
+  "plectrum_dir": "1,0,0",
+  "rest_seconds": 1.0,
+  "ring_seconds": 3.0,
+  "hands": true,
+  "play_name": "harp_play",
+  "substeps": 10,
+  "start_frame": -1,
+  "end_frame": -1,
+  "play_save_every": 10
+ }
+}
