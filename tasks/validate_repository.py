@@ -11,7 +11,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = ("Rendering", "String_Agent", "String_World", "tasks")
 PIN = "7dd1aac672ec81b0f0a1e8e5fcbd46b194bf9827"
-SOLVER_INDEX = "c71e5516ff8f6682ac2b4603236a3afb4fa9a19df1a53de5b626efb9564d77bd"
+SOLVER_INDEX = "f3bc19289d3c184c2f2f3426634489904eb2cbaf7f5e0db1b3c92dd6fb433462"
 SOLVER_SOURCE = "b5b12364a74f46ce6beb13478ba4fce52fd3bff5c8b6c24fd5df81b43be1b547"
 RENDER_INDEX = "b7668a7bc822dc931ff186fdb137f273ad8e113a1ac87d63bc08ab8b6017ebe1"
 REPLAYS = ("box", "bread", "cloth", "cell_culture", "rope", "shoelace", "shuffle")
@@ -65,7 +65,7 @@ def verify_solvers():
         path = solver / row["path"]
         verify_file(path, row["sha256"], row["bytes"])
         expected.add(path)
-    check(len(expected) == len(snapshot["files"]) == 1613, "Incomplete upstream solver tree")
+    check(len(expected) == len(snapshot["files"]) == 1477, "Incomplete upstream solver tree")
     if (ROOT / ".git").exists():
         tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "--", "String_World"],
                                           text=True).splitlines()

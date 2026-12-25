@@ -62,7 +62,7 @@ New managed applications should be registered in tasks.
 
 ## Source boundary
 
-The 1,613 original solver files are pinned by
+The 1,477 original solver files are pinned by
 [String_World-solver-files.json](solvers/String_World-solver-files.json).
 The snapshot and licenses retain their original bytes. The historical README
 describes that snapshot. Current launchers, sensor models and additional solvers
