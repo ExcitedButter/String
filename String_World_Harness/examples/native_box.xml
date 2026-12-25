@@ -1,0 +1,10 @@
+<mujoco model="introspection_contact_fixture">
+  <option timestep="0.001" integrator="Euler"><flag energy="enable"/></option>
+  <worldbody>
+    <geom name="floor" type="plane" size="1 1 .1" condim="6"/>
+    <body name="box" pos="0 0 .049">
+      <freejoint/>
+      <geom name="object" type="box" size=".05 .05 .05" mass="1" condim="6"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,366 @@
+{
+  "boundaries": {
+    "observed_scope": "同一Rope、同一起点的三种3s下降方案，及碰撞修正支之后的已保存解钩、右手退出、左手释放和最终退出链。没有把失败分支末态接到成功分支。",
+    "transfer_hypothesis": "允许借助环境承托的柔性物体放置任务，可优先试验“建立环境支撑—逐步撤手”；跨物体有效性未验证。",
+    "unknowns": [
+      "较深下降与手臂姿态轨迹共同改变，未隔离深度的作用，也没有通用的55mm要求。",
+      "桌面和双手受力不是整套物体平衡方程；惯性、内力及接触力矩未在此闭合。",
+      "释放后的目标形状与承载能力需要任务专门指标，不能只由接触归零决定。",
+      "没有同状态下提前撤手的对照，无法证明该顺序是完成支撑交接的必要条件。"
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "shallow_placement",
+        "clear_placement",
+        "withdrawal",
+        "final_free"
+      ],
+      "quantity": "各手和环境作用于物体的有符号支撑分力、持续接触及实际物体状态",
+      "why_it_matters": "判断载荷是否转移并确认退出后状态，而不是把接触存在或挤压力当作承托完成。"
+    },
+    {
+      "evidence_ids": [
+        "deeper_placement_collision",
+        "clear_placement",
+        "withdrawal"
+      ],
+      "quantity": "逐步碰撞/关节边界以及真实检查点连接",
+      "why_it_matters": "区分抓持改善与动作可行，并确保后续退出确实来自被选择的放置分支。"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [
+        "RUN_restart_robot_intermediate_pitch_descent_oct8_r6"
+      ],
+      "id": "shallow_placement",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 81,
+          "event_id": "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5",
+          "start_index": 81,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "table__count",
+          "end_index": 119,
+          "event_id": "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 3
+        }
+      ],
+      "observation": "较浅左手下降/跟随俯仰方案在样本81左手失触；此时并非完全没有桌面接触。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_intermediate_table_descent_oct8_r6"
+      ],
+      "id": "deeper_placement_collision",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 119,
+          "event_id": "event_d589ce939e062bcf52ea19156cb05a0f7a1e70b7c148322fa9c90765cc0467ca",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 119,
+          "event_id": "event_d589ce939e062bcf52ea19156cb05a0f7a1e70b7c148322fa9c90765cc0467ca",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 10.853637449821978
+        }
+      ],
+      "observation": "更深的配合下降保持双手接触、桌面末值向上力约10.85N，但小指擦桌73个积分步，不能称全约束成功。",
+      "role": "boundary"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_balanced_pinky_descent_oct8_r6",
+        "PLAN_restart_balanced_pinky_descent_oct8_r6"
+      ],
+      "id": "clear_placement",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 119,
+          "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 119,
+          "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 5.296810991372054
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 119,
+          "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 10.851496679527813
+        },
+        {
+          "channel": "right_robot__force_z_N",
+          "end_index": 119,
+          "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 4.234146940283234
+        },
+        {
+          "channel": "right_robot__force_z_N",
+          "end_index": 119,
+          "event_id": "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 1.1313938984071616
+        }
+      ],
+      "observation": "仅针对非抓握小指作控制修正后，双手接触持续且禁止碰撞计数为0；桌面向上力增大、右手垂直承托减小。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_lowered_right_withdraw_oct8_r6",
+        "RUN_restart_robot_lowered_right_unhook_oct8_r6"
+      ],
+      "id": "withdrawal",
+      "numeric_refs": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 40,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 40,
+          "statistic": "first",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 105,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 40,
+          "statistic": "max",
+          "value": 2
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 105,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 66,
+          "statistic": "max",
+          "value": 0
+        },
+        {
+          "channel": "left_robot__count",
+          "end_index": 105,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 2
+        },
+        {
+          "channel": "left_robot__force_z_N",
+          "end_index": 105,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 0,
+          "statistic": "max",
+          "value": -1.58210838937705
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 105,
+          "event_id": "event_78c829f4d75e3d533ff45f5eff2960140cc0bfea60b08fcdf2c8df51f6e36c8c",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 9.07782016297287
+        }
+      ],
+      "observation": "经后续解钩段再退出，右手在样本40首次零接触，之后于样本56–57及65短暂重接触；样本66–105均为零接触。左手仍接触但垂直作用向下，桌面向上力持续。",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "RUN_restart_robot_intermediate_final_retreat_oct8_r6"
+      ],
+      "id": "final_free",
+      "numeric_refs": [
+        {
+          "channel": "left_robot__count",
+          "end_index": 187,
+          "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0
+        },
+        {
+          "channel": "right_robot__count",
+          "end_index": 187,
+          "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0
+        },
+        {
+          "channel": "table__force_z_N",
+          "end_index": 187,
+          "event_id": "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 10.353091299387055
+        }
+      ],
+      "observation": "后续左手释放之后，4.7s退出窗的全部保存点中双手都无接触，桌面仍有向上力；不证明拉紧绳结的承载能力。",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "shallow_placement",
+        "deeper_placement_collision",
+        "clear_placement",
+        "withdrawal",
+        "final_free"
+      ],
+      "statement": "桌面已有接触仍可能在配合下降中丢失手部抓持；本例改用更充分的放置并消除非抓握手指干涉，随后实现逐步撤手、最终双手零接触的支撑交接。证据支持这个可行组合过程，不隔离下降距离的单独效果，也不证明该顺序是必要条件。"
+    }
+  ],
+  "id": "schema_environment_support_handoff",
+  "name": "先完成支撑转移，再撤去操作手",
+  "physical_context": {
+    "interaction": "双手支撑柔性物体，将其放置到环境支撑面后逐步释放。",
+    "physical_conditions": [
+      "任务允许物体与环境形成承托接触，且释放后应由剩余支撑维持目标状态。"
+    ],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+          },
+          {
+            "participant": "left_robot",
+            "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+          }
+        ],
+        "meaning": "改变物体支撑位置并逐步撤去接触的手。",
+        "role": "放置/释放手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+          },
+          {
+            "participant": "right_robot",
+            "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+          }
+        ],
+        "meaning": "与放置手共同承担初始载荷并退出。",
+        "role": "另一支撑手"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "table",
+            "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+          },
+          {
+            "participant": "table",
+            "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+          },
+          {
+            "participant": "table",
+            "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+          },
+          {
+            "participant": "table",
+            "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+          },
+          {
+            "participant": "table",
+            "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+          }
+        ],
+        "meaning": "接收物体载荷的接触表面。",
+        "role": "环境支撑"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_intermediate_pitch_descent_oct8_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_intermediate_table_descent_oct8_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_balanced_pinky_descent_oct8_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_lowered_right_withdraw_oct8_r6"
+          },
+          {
+            "participant": "rope",
+            "run_id": "restart_robot_intermediate_final_retreat_oct8_r6"
+          }
+        ],
+        "meaning": "载荷和形状随多点接触变化的柔性物体。",
+        "role": "被放置物体"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "放置/释放受阻时，先考虑调整物体落到支撑面的方式，核对载荷确实转移及空闲手指有退出空间，再分步释放并检查释放后的状态。",
+      "purpose": "consider_adjustment",
+      "when_insufficient": "桌面接触数、某一帧的向上力或手部失触都不足以证明任务完成；仍需核对形状、位置及释放后的持续性。"
+    }
+  ]
+}

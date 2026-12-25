@@ -1,0 +1,22 @@
+{
+ "scene": "pipette_first_stop",
+ "title": "Pipette, To The First Stop",
+ "notes": "",
+ "duration_s": 4.981999999999673,
+ "frames": 250,
+ "fingertips": {
+  "thumb": {
+   "peak_normal_N": 1.3608288926647012,
+   "peak_tangential_N": 0.7727162923623333,
+   "peak_depth_mm": 0.7364897456303805,
+   "peak_level": 107,
+   "frames_in_contact": 238,
+   "corr_depth_force": 0.8051725186570426,
+   "corr_depth_mj_penetration": 0.9999998433183731,
+   "max_abs_depth_minus_mj_penetration_mm": 0.0007342770676385113,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}

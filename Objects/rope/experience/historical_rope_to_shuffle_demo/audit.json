@@ -1,0 +1,359 @@
+{
+  "version": "rope-to-shuffle-unified-camera-20261026",
+  "referenced_thread": {
+    "id": "01a13ca3-da25-7ca0-b27e-92222e46b85d",
+    "title": "Render"
+  },
+  "video_sha256": "8fcaa5499a5e78996942f2a0e02c198fd1e3bb87107a207b27f2e5b8fc1b8c88",
+  "desktop_file": "/Users/zhaozesen/Desktop/Rope-to-Card-Shuffle-Transfer-Demo.mp4",
+  "fps": 20,
+  "frames": 1457,
+  "duration_s": 72.85,
+  "resolution": [
+    3840,
+    1080
+  ],
+  "source_hashes": {
+    "outputs/rope_real_replay/rope-demo-scene.mp4": "da7cecd656f3ce2952e45bc973ca2ac00f5d02b533166c10c2228739a8676824",
+    "outputs/two_style_render_20261021/full/beige/shuffle/Cinematic.mp4": "752d635b766fe7a62ed3b1d76d02a1a4c96e45ecd1fd9aab23007023b71ee7bb",
+    "outputs/agentic_4d_render_20261020/sources/shuffle/scene.npz": "41c42f940c8d07b10b755452f6a81c6eae1dc2056404e24bbead78ca8f03eaa1",
+    "outputs/agentic_4d_render_20261020/sources/shuffle/scene.json": "025fcfb5a758db29112e874c2390b8967d5dc08dd08e71520ebccd17136f4e6c",
+    "outputs/rope_history_v1/schemas.json": "e10a7b732be05d8818c2ebd2800abb71a9ff96d52ad33a637b8c4ef77b582855",
+    "outputs/rope_real_replay/english-demo.json": "974cbab10c1c62643af62050bef3442e2387ed521e3bda346536aa7545bdda79",
+    "outputs/rope_real_replay/rope-event-schema-demo.mp4": "2b2727a7e4cc80492823af33adfc69225a05a5e861b43182e49b511b285bd436",
+    "outputs/rope_shuffle_transfer_demo/geometry-check.json": "97c5301738bf16cefaa7c0a6fc44c6b0a1b01e5fef2076892f3adc987d5fa6d9",
+    "work/build_rope_shuffle_transfer_demo.py": "964e0e2c382aa35fe882fe2cac815851e6d8f97383d4534e2771526f32c8de0a",
+    "outputs/rope_demo_json/records/schema_H1.json": "e99f871c04200d7a207ccc32ce12a8e11a4170fb2214eb5c1719837d81b869b7",
+    "outputs/rope_demo_json/records/schema_S5.json": "3c0f067d5547aff3c896c4e526c007ef6046da3fc51ef9c280e83563c127a3a4",
+    "outputs/rope_demo_json/records/schema_S3.json": "001f7fd7666247f856ea7a783be71d4491b4f5976b7a7a8e0f8338420af025c2",
+    "outputs/rope_demo_json/records/event_01_bending_relaxes.json": "224b80ce19085a532302cac96e7fb5aa847d4bae8ccc5559f7fd1c747f806dea",
+    "outputs/rope_demo_json/records/event_02_hand_release.json": "b95ca5737b7e2715ee79a885ad2014abcd13e9e21048de15b65000d8b26d2875"
+  },
+  "sources_unchanged": true,
+  "physics_steps": 0,
+  "event_records_registered": 0,
+  "new_schema_records": 0,
+  "presentation_renderer": "work/mujoco_camera_unified_20261026/compose_revision.py",
+  "existing_schema_id": "schema_environment_support_handoff",
+  "retained_schema_ids": [
+    "schema_vertical_support",
+    "schema_contact_partner_identity",
+    "schema_environment_support_handoff"
+  ],
+  "event_layer_reset_at_s": null,
+  "old_rope_events_shown_during_cards": true,
+  "retained_rope_display_groups": [
+    {
+      "code": "D1",
+      "label": "Lift stalls",
+      "quantities": [
+        "height",
+        "contacts",
+        "normal"
+      ],
+      "schemas": [
+        "S3"
+      ],
+      "windows_s": [
+        [
+          0.75,
+          3.8
+        ]
+      ],
+      "source_event_ids": [],
+      "basis": "Early no-lift saved replay; illustrative episode label, no new Event log.",
+      "display_inputs": [
+        "contact",
+        "force",
+        "position",
+        "velocity"
+      ],
+      "display_id": "r_stall"
+    },
+    {
+      "code": "D2",
+      "label": "Grip lost",
+      "quantities": [
+        "height",
+        "contacts",
+        "normal"
+      ],
+      "schemas": [
+        "S3",
+        "H1"
+      ],
+      "windows_s": [
+        [
+          4.4,
+          6.4
+        ],
+        [
+          17.35,
+          18.9
+        ],
+        [
+          39.3,
+          40.5
+        ],
+        [
+          48.05,
+          48.7
+        ]
+      ],
+      "source_event_ids": [
+        "event_f5c4b8cf17e7e680ce06934f67af6c5b66bf3f0a8a7f0a2f9ef7734ba66c570a",
+        "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46",
+        "event_a16bd5f2691a946612b5cc81eb86aa461864a665f4b9b80f23a0f376f99d08e5"
+      ],
+      "basis": "Early single-end drop and later logged grip-loss episodes, grouped for the demo.",
+      "display_inputs": [
+        "contact",
+        "force",
+        "position",
+        "velocity"
+      ],
+      "display_id": "r_lost"
+    },
+    {
+      "code": "D3",
+      "label": "Lift supported",
+      "quantities": [
+        "height",
+        "normal",
+        "support"
+      ],
+      "schemas": [
+        "S3"
+      ],
+      "windows_s": [
+        [
+          7.5,
+          11.7
+        ],
+        [
+          21.5,
+          23.45
+        ],
+        [
+          27.2,
+          28.15
+        ],
+        [
+          43.9,
+          45.75
+        ]
+      ],
+      "source_event_ids": [
+        "event_540722c6ff37c5c1f53fa265b0a269bef78669189e20b2a253fc7d09dfcbfcc8"
+      ],
+      "basis": "Saved lift and carry scenes plus logged lowering episode; application highlights are illustrative.",
+      "display_inputs": [
+        "force",
+        "position",
+        "velocity"
+      ],
+      "display_id": "r_supported"
+    },
+    {
+      "code": "D4",
+      "label": "Contact shifts",
+      "quantities": [
+        "contacts",
+        "normal"
+      ],
+      "schemas": [
+        "H1"
+      ],
+      "windows_s": [
+        [
+          13.0,
+          15.1
+        ],
+        [
+          25.2,
+          26.7
+        ],
+        [
+          38.15,
+          38.85
+        ],
+        [
+          39.3,
+          40.5
+        ],
+        [
+          42.55,
+          43.9
+        ]
+      ],
+      "source_event_ids": [
+        "event_b2876f4077745bd175be379a27fa08dcfe279afd05623c267269ce3d4cd25f46"
+      ],
+      "basis": "Saved grasp changes and logged fingertip loss; grouped interpretation, not new measured transitions.",
+      "display_inputs": [
+        "contact",
+        "force"
+      ],
+      "display_id": "r_shift"
+    },
+    {
+      "code": "D5",
+      "label": "Load transfer",
+      "quantities": [
+        "support",
+        "audit"
+      ],
+      "schemas": [
+        "S5"
+      ],
+      "windows_s": [
+        [
+          11.8,
+          12.65
+        ],
+        [
+          34.7,
+          35.2
+        ],
+        [
+          50.85,
+          52.8
+        ]
+      ],
+      "source_event_ids": [
+        "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f"
+      ],
+      "basis": "Illustrative early support setup and later logged environmental handoff.",
+      "display_inputs": [
+        "force"
+      ],
+      "display_id": "r_transfer"
+    },
+    {
+      "code": "D6",
+      "label": "Hand release",
+      "quantities": [
+        "contacts",
+        "support",
+        "audit"
+      ],
+      "schemas": [
+        "S5"
+      ],
+      "windows_s": [
+        [
+          24.1,
+          24.8
+        ],
+        [
+          53.95,
+          59.95
+        ]
+      ],
+      "source_event_ids": [
+        "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b"
+      ],
+      "basis": "Saved hand release episodes; reuse interpretation is illustrative.",
+      "display_inputs": [
+        "contact",
+        "force"
+      ],
+      "display_id": "r_release"
+    }
+  ],
+  "guidance_chain": "New card context → retained S5 → retrieve past Rope Load transfer and Hand release → inspect their past force/contact evidence. The same old Event instances are referenced, not rewritten. New card phase/Event views are appended as the saved process unfolds. The two bending phases reference the same existing complete log. Recall is illustrative, not recorded agent decisions or controlled transfer proof.",
+  "rope_event_refs": [
+    "event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f",
+    "event_69d33d5640ce116345052c5710b3237fbd75ac8de3f29f17f01cd0649623be3b"
+  ],
+  "time_mapping": {
+    "rope": {
+      "demo_window_s": [
+        0,
+        60.0
+      ],
+      "source_video_start_s": 0,
+      "speed": 1,
+      "all_1200_source_frames_preserved": false,
+      "encoded_stream_copied": false,
+      "all_1200_saved_state_samples_preserved": true
+    },
+    "task_switch_hold": {
+      "demo_window_s": [
+        60.0,
+        62.0
+      ],
+      "source_card_frame": 0,
+      "retained_event_display_groups": 6,
+      "retained_schemas": 3
+    },
+    "cards_continuous": {
+      "demo_window_s": [
+        62.0,
+        71.33333333333333
+      ],
+      "source_display_window_s": [
+        0,
+        7
+      ],
+      "speed": 0.75,
+      "video_output_fps": 20,
+      "source_video_fps": 30,
+      "all_geometry_samples_archived": 210
+    },
+    "final_hold": {
+      "demo_window_s": [
+        71.33333333333333,
+        72.85
+      ],
+      "source_card_frame": 209
+    }
+  },
+  "pre_action_reuse_windows_s": [
+    [
+      60.3,
+      61.4
+    ],
+    [
+      68.93333333333334,
+      70.13333333333333
+    ]
+  ],
+  "reuse_is_illustrative": true,
+  "card_hand_retreat_evidence_window_s": [
+    6.2,
+    6.966666666666667
+  ],
+  "retained_rope_display_group_count": 6,
+  "new_card_display_node_count": 3,
+  "existing_card_logged_episode_count": 2,
+  "final_event_display_node_count": 9,
+  "added_display_phase": "Bending builds",
+  "display_phase_source_event_id": "demo_event_7d2e9d6e3df17f4652345da4e1af47345434fd3c7e39c23bc7430a8848575762",
+  "recalled_display_event_ids": [
+    "r_transfer",
+    "r_release"
+  ],
+  "recalled_schema_codes": [
+    "S5"
+  ],
+  "display_annotations": "The six existing Rope display groups remain. Bending builds, Bending relaxes and Hand release append three card display nodes using two existing logged episodes. Both bending nodes reference the same complete deformation Event, not independent trials or new log records. Six Rope groups are not six newly created logs: grouped source IDs and the illustrative D1 label retain their original provenance. The two Hand release nodes belong to different objects/windows. These are curated demo annotations, not newly registered Harness Events.",
+  "event_selection_review": "event-display-selection.json",
+  "artificial_guidance_pause": false,
+  "limitations": [
+    "Cards use native saved AL geometry, recorded kinematic robot motion and an initialized grasp with constraints.",
+    "No card force or contact trace is supplied by this render export. Support transfer is a proposed diagnostic use, not a measured card force result.",
+    "Schema and Event recall illustrates attention at the task switch and before withdrawal; it is not a historical agent decision. The card replay is not paused for the withdrawal cue.",
+    "No with/without-Schema comparison or efficiency gain is established."
+  ],
+  "skill_application": "schema-application.json",
+  "geometry_evidence": "geometry-check.json",
+  "previous_audit": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/mujoco_camera_unified_20261026/previous/transfer-page/audit.json",
+  "visual_revision": {
+    "rope": "Unified fixed oblique MuJoCo camera, black arms",
+    "cards": "MuJoCo visual scene with unchanged AL solver deformation and robot transforms",
+    "card_backs": "Red on all 54 cards; printed fronts retained on the opposite side",
+    "source_audit": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/mujoco_camera_unified_20261026/composition-audit.json",
+    "visual_review": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/mujoco_camera_unified_20261026/visual-review.json"
+  }
+}

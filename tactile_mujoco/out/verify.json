@@ -1,0 +1,115 @@
+{
+ "registration_thumb": {
+  "median_mm": 5.022087120406714e-07,
+  "p95_mm": 0.0008913842117854136,
+  "mjray_ok": 0.9866666666666667
+ },
+ "registration_index": {
+  "median_mm": 0.001413689423353145,
+  "p95_mm": 0.015485239283933801,
+  "mjray_ok": 1.0
+ },
+ "registration_middle": {
+  "median_mm": 0.0014136894233447153,
+  "p95_mm": 0.015485239283931338,
+  "mjray_ok": 1.0
+ },
+ "registration_ring": {
+  "median_mm": 0.0014136894233522912,
+  "p95_mm": 0.015485239283930492,
+  "mjray_ok": 1.0
+ },
+ "registration_pinky": {
+  "median_mm": 0.0014136894233495773,
+  "p95_mm": 0.01548523928393933,
+  "mjray_ok": 1.0
+ },
+ "press_sphere": [
+  {
+   "force_N": 0.09993260826074127,
+   "tacmap_mm": 0.32711354413208704,
+   "mj_penetration_mm": 0.3272402120441604,
+   "pixels": 531,
+   "level": 63
+  },
+  {
+   "force_N": 0.24999805372167144,
+   "tacmap_mm": 0.5863081507241482,
+   "mj_penetration_mm": 0.586445124442607,
+   "pixels": 923,
+   "level": 102
+  },
+  {
+   "force_N": 0.49999959320744397,
+   "tacmap_mm": 0.8727834026144203,
+   "mj_penetration_mm": 0.8729467418087224,
+   "pixels": 1349,
+   "level": 112
+  },
+  {
+   "force_N": 1.0000005077429281,
+   "tacmap_mm": 1.6853370166813093,
+   "mj_penetration_mm": 1.6855492160091023,
+   "pixels": 2487,
+   "level": 139
+  },
+  {
+   "force_N": 1.5000013664141796,
+   "tacmap_mm": 2.528071104465083,
+   "mj_penetration_mm": 2.528325267037416,
+   "pixels": 3542,
+   "level": 167
+  },
+  {
+   "force_N": 2.0000025681386537,
+   "tacmap_mm": 3.370804752306007,
+   "mj_penetration_mm": 3.371101883702079,
+   "pixels": 4459,
+   "level": 195
+  }
+ ],
+ "press_cylinder": [
+  {
+   "force_N": 0.0999755830283235,
+   "tacmap_mm": 0.18020441585045555,
+   "mj_penetration_mm": 0.1803379523600626,
+   "pixels": 318,
+   "level": 34
+  },
+  {
+   "force_N": 0.24999756472126194,
+   "tacmap_mm": 0.586405548204689,
+   "mj_penetration_mm": 0.5864446164741371,
+   "pixels": 961,
+   "level": 102
+  },
+  {
+   "force_N": 0.49288703903092235,
+   "tacmap_mm": 0.7865274765921526,
+   "mj_penetration_mm": 0.7864125263928493,
+   "pixels": 1257,
+   "level": 109
+  },
+  {
+   "force_N": 1.0000005564605565,
+   "tacmap_mm": 0.8729961890105682,
+   "mj_penetration_mm": 0.8729533819158675,
+   "pixels": 1378,
+   "level": 112
+  },
+  {
+   "force_N": 1.5000014450449033,
+   "tacmap_mm": 1.264657632818855,
+   "mj_penetration_mm": 1.264168540929085,
+   "pixels": 1893,
+   "level": 125
+  },
+  {
+   "force_N": 2.0000026682843317,
+   "tacmap_mm": 1.6865249930551602,
+   "mj_penetration_mm": 1.6855570495673935,
+   "pixels": 2398,
+   "level": 139
+  }
+ ]
+}

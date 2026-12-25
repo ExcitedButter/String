@@ -1,0 +1,66 @@
+{
+  "coverage_note": "Primary-agent offline synthesis from saved logs. No new physical run, no historical agent-learning claim. Windows selected for diagnostic contrast, not phase-count coverage. All supplied channels within each selected window are materialized unchanged.",
+  "events": [
+    {
+      "end_index": 230,
+      "evidence": [
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 230,
+          "start_index": 0
+        },
+        {
+          "channel": "packet_centroid_z_m",
+          "end_index": 230,
+          "start_index": 0
+        }
+      ],
+      "observation": "The card plane-deviation statistic rises and later falls during prescribed manipulation.",
+      "participants": [
+        "cards",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 0,
+      "title": "Card bending and relaxation",
+      "why_record": "Retain deformation history for choosing when a placement or release assessment should be made.",
+      "why_window": "Keep baseline, response and subsequent state together: The card plane-deviation statistic rises and later falls during prescribed manipulation."
+    },
+    {
+      "end_index": 363,
+      "evidence": [
+        {
+          "channel": "packet_centroid_x_m",
+          "end_index": 363,
+          "start_index": 230
+        },
+        {
+          "channel": "packet_centroid_y_m",
+          "end_index": 363,
+          "start_index": 230
+        },
+        {
+          "channel": "packet_centroid_z_m",
+          "end_index": 363,
+          "start_index": 230
+        },
+        {
+          "channel": "median_card_plane_rms_m",
+          "end_index": 363,
+          "start_index": 230
+        }
+      ],
+      "observation": "The low packet continues changing centroid position during the later prescribed movement.",
+      "participants": [
+        "cards",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 230,
+      "title": "Low packet pose during final manipulation",
+      "why_record": "Measure post-placement movement without equating apparent flatness with exact rest.",
+      "why_window": "Keep baseline, response and subsequent state together: The low packet continues changing centroid position during the later prescribed movement."
+    }
+  ],
+  "omitted": []
+}

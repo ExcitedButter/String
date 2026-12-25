@@ -1,0 +1,65 @@
+[
+  {
+    "case": "rope",
+    "frames": 900,
+    "unique_geometry_files": 147,
+    "unique_faces": 791666,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "cloth",
+    "frames": 900,
+    "unique_geometry_files": 1371,
+    "unique_faces": 19789859,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "shuffle",
+    "frames": 900,
+    "unique_geometry_files": 31667,
+    "unique_faces": 4995200,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "bread",
+    "frames": 900,
+    "unique_geometry_files": 1080,
+    "unique_faces": 309766534,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "pipette",
+    "frames": 900,
+    "unique_geometry_files": 1335,
+    "unique_faces": 19907047,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "shoelace",
+    "frames": 900,
+    "unique_geometry_files": 1774,
+    "unique_faces": 13943590,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  },
+  {
+    "case": "box",
+    "frames": 900,
+    "unique_geometry_files": 275,
+    "unique_faces": 302652,
+    "all_poses_finite": true,
+    "source_mapping_exact": true,
+    "physics_steps": 0
+  }
+]

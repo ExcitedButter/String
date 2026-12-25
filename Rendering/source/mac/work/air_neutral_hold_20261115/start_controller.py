@@ -1,0 +1,4 @@
+from pathlib import Path
+import os,json,time,subprocess
+R=Path('/data/hymanzzs/codex/air_neutral_hold_20261115');assert not(R/'status.json').exists();assert not(R/'run/surface_0.bgeo').exists();assert json.loads((R/'setup-lock.json').read_text())['original_bases_unchanged'];assert json.loads((R/'preview-review.json').read_text())['passed']
+e=os.environ.copy();e.update(PYTHONPATH=str(R/'runtime'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='4');f=(R/'workflow.log').open('a');p=subprocess.Popen(['/data/hf_home/envs/deform360_full/bin/python',str(R/'run_until_settled.py')],env=e,stdout=f,stderr=subprocess.STDOUT,start_new_session=True);(R/'controller-launch.json').write_text(json.dumps(dict(pid=p.pid,gpu_index=3,at=time.time(),will_wait_for_pretty_box_success_and_idle=True),indent=2));print('Queued air controller',p.pid)

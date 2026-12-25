@@ -1,0 +1,16 @@
+{
+  "status": "FAIL_ORIGINAL_IRREVERSIBLE_DAMAGE_CRITERION_OBSERVED_PARTIAL_NATIVE_RUN",
+  "complete_native_run": false,
+  "last_saved_time_s": 121.7,
+  "left_fixed_core_rise_m": 0.01011897623538971,
+  "mean_damage_increase": 0.004399224650114775,
+  "fraction_damage_increase_gt01": 0.0066652952067475825,
+  "threshold_unchanged": 0.005,
+  "normal_N": [
+    0.42631321255809246,
+    0.16113728720948223,
+    0.4595106497903878,
+    0.0956995489281294
+  ],
+  "intentional_own_worker_stop": "main_requested_stop.json verifies ownchild PID/UID/boot/argv. Native stopped SIGTERM after irreversibleFAIL, not a full retention assessment. Original runstatusfailed preserved."
+}

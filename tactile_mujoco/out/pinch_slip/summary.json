@@ -1,0 +1,35 @@
+{
+ "scene": "pinch_slip",
+ "title": "Grip Relaxed Until The Object Slips",
+ "notes": "",
+ "duration_s": 5.581999999999607,
+ "frames": 280,
+ "fingertips": {
+  "thumb": {
+   "peak_normal_N": 2.9017178870849945,
+   "peak_tangential_N": 2.5710239648420883,
+   "peak_depth_mm": 0.8272593891028691,
+   "peak_level": 110,
+   "frames_in_contact": 160,
+   "corr_depth_force": 0.8989446865257653,
+   "corr_depth_mj_penetration": 0.9999914191900087,
+   "max_abs_depth_minus_mj_penetration_mm": 0.003991729819188827,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  },
+  "index": {
+   "peak_normal_N": 1.6860305235810076,
+   "peak_tangential_N": 1.6104032300943323,
+   "peak_depth_mm": 0.5840262931725723,
+   "peak_level": 102,
+   "frames_in_contact": 252,
+   "corr_depth_force": 0.6907170958134627,
+   "corr_depth_mj_penetration": 0.9998309682125361,
+   "max_abs_depth_minus_mj_penetration_mm": 0.01165335739436213,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 0,
+   "max_force_in_contact_without_map_N": 0.0
+  }
+ }
+}

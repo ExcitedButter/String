@@ -1,0 +1,223 @@
+{
+  "boundaries": {
+    "observed_scope": "Two selected windows from the saved prefix and repaired suffix of one cloth task; reference definition changes at60.6s. These are not independent replications. Extended with the full saved70–89s later-handling window; sources remain separate across the60.6s reset.",
+    "transfer_hypothesis": "Not validated on a second object, new state or real hardware.",
+    "unknowns": [
+      "Cloth strain and stable material contact identity not provided; no held-out control or hardware test."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "earlier_acquisition",
+        "later_counterexample"
+      ],
+      "quantity": "The per-participant response channels and their native definitions/time windows used below",
+      "why_it_matters": "Before transferring sheet support, compare each pad response with demand and verify the intended contacted material, rather than increasing demand or trusting one already-loaded hand."
+    },
+    {
+      "evidence_ids": [
+        "zero_demand_loaded"
+      ],
+      "quantity": "Actual pad reactions during zero-demand motion",
+      "why_it_matters": "Avoid interpreting a zero target as separation"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "earlier_acquisition",
+      "numeric_refs": [
+        {
+          "channel": "right_hand_target_N",
+          "end_index": 9599,
+          "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+          "start_index": 9599,
+          "statistic": "first",
+          "value": 2.0
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 9599,
+          "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+          "start_index": 9599,
+          "statistic": "first",
+          "value": 0.02415825098273131
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 9599,
+          "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+          "start_index": 9599,
+          "statistic": "first",
+          "value": 0.002208592539881791
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 11999,
+          "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+          "start_index": 11999,
+          "statistic": "first",
+          "value": 1.906944091905955
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 11999,
+          "event_id": "event_3f1b044116076275be8d34b5e613d9d51dec5db07bd2538378bbd6d6911e4a3b",
+          "start_index": 11999,
+          "statistic": "first",
+          "value": 1.7146235748655134
+        }
+      ],
+      "observation": "At32s right demand is2N with very small two-pad response; by40s both pads have substantial compression.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [
+        "cloth_boundary"
+      ],
+      "id": "later_counterexample",
+      "numeric_refs": [
+        {
+          "channel": "right_hand_target_N",
+          "end_index": 15869,
+          "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+          "start_index": 15869,
+          "statistic": "first",
+          "value": 8.0
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 15869,
+          "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+          "start_index": 15869,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 15869,
+          "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+          "start_index": 15869,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "right_hand_pad0_compression_N",
+          "end_index": 18119,
+          "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+          "start_index": 18119,
+          "statistic": "first",
+          "value": 2.304369108352865
+        },
+        {
+          "channel": "right_hand_pad1_compression_N",
+          "end_index": 18119,
+          "event_id": "event_cfde72f2873483ddf31ee6c9aa5371ed99d0b2f702553b08af01629632cdfd49",
+          "start_index": 18119,
+          "statistic": "first",
+          "value": 2.413097998067327
+        }
+      ],
+      "observation": "During the later native block, higher right demand again coexists with zero two-pad compression before a later acquisition.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "zero_demand_loaded",
+      "numeric_refs": [
+        {
+          "channel": "right_target_N",
+          "end_index": 4878,
+          "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+          "start_index": 4878,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "right_pad0_N",
+          "end_index": 4878,
+          "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+          "start_index": 4878,
+          "statistic": "first",
+          "value": 4.056779332935547
+        },
+        {
+          "channel": "right_pad1_N",
+          "end_index": 4878,
+          "event_id": "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135",
+          "start_index": 4878,
+          "statistic": "first",
+          "value": 3.8593449973549108
+        }
+      ],
+      "observation": "At86.26s the target is zero while both actual pad loads are positive; the complete episode preserves surrounding motion.",
+      "role": "counterexample"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "earlier_acquisition",
+        "later_counterexample",
+        "zero_demand_loaded"
+      ],
+      "statement": "In these recorded acquisitions, an increased force target can coexist with little or no two-pad compression; bilateral readiness must be judged from the achieved response of each participating pad. Conversely, zero demand need not imply zero achieved contact loading during later handling."
+    }
+  ],
+  "id": "cloth_demand_response_separation",
+  "name": "Requested grip is not acquired bilateral support",
+  "physical_context": {
+    "interaction": "Force-controlled pads acquiring a deformable sheet",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "cloth",
+            "run_id": "prefix_spread39_run"
+          },
+          {
+            "participant": "cloth",
+            "run_id": "repaired_suffix83_run"
+          }
+        ],
+        "meaning": "Deformable body",
+        "role": "sheet"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "right_hand",
+            "run_id": "prefix_spread39_run"
+          },
+          {
+            "participant": "right_hand",
+            "run_id": "repaired_suffix83_run"
+          }
+        ],
+        "meaning": "Pad pair seeking contact",
+        "role": "acquiring_hand"
+      },
+      {
+        "bindings": [
+          {
+            "participant": "right",
+            "run_id": "full_repaired_suffix_300hz_70"
+          }
+        ],
+        "meaning": "Pad pair during unloading",
+        "role": "later_pad_pair"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before transferring sheet support, compare each pad response with demand and verify the intended contacted material, rather than increasing demand or trusting one already-loaded hand.",
+      "purpose": "diagnose",
+      "when_insufficient": "Compression alone cannot establish slip margin, correct material identity or load retention; no isolated causal effect of changing target force is established."
+    }
+  ]
+}

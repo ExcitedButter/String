@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 31767,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/analysis/moment_mass30_semantic_balanced2183_native/observation.json",
+      "role": "observation",
+      "sha256": "072ad446f00ea4a8809bff6f19a7a35135ec71e650735da7b40a9dc5fd4d216e"
+    },
+    {
+      "bytes": 35821,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/box_harness_experience_20261116/analysis/moment_mass30_semantic_balanced2183_native/model_input.json",
+      "role": "model_input",
+      "sha256": "6531f843b3f68f6fa18a6ed6d5abd5549be388eaa7d832e07bc10ba448754e47"
+    }
+  ],
+  "object_id": "box",
+  "observation_sha256": "d726635711d2a1e2bc9497342c5930a64e401a9b90ab34ffebf600c1b3fffe80",
+  "run_id": "moment_mass30_semantic_balanced2183_native",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 60,
+    "observation_sha256": "d726635711d2a1e2bc9497342c5930a64e401a9b90ab34ffebf600c1b3fffe80",
+    "sample_count": 1,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

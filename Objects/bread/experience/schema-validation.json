@@ -1,0 +1,195 @@
+{
+  "events": 9,
+  "input_sha256": "ba6901f9104e70c1d31f40294f6e91a93fa3c079c545ab7431f36e542a9798c9",
+  "numeric_checks": [
+    {
+      "computed": 0.007927255665280183,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.5540012343143739,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.44595762188876625,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 1.4731652036329075,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 2.0266013652495616,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.08158663660287857,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.07866514474153519,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.013234588219159295,
+      "event_id": "event_03494600b0efdd6ff042b4f139bdf5606cf353d650a0ddfbdd82b8c6d6f290eb",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.01011897623538971,
+      "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.0066652952067475825,
+      "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 0.005,
+      "event_id": "event_7b8ec2b6dab4d0a465b45bfec59c9ee3768af4c2e298265fc5c0af5d28e9734a",
+      "schema_id": "bread_grip_damage_tradeoff"
+    },
+    {
+      "computed": 68.16159733268414,
+      "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+      "schema_id": "bread_force_source_separation"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+      "schema_id": "bread_force_source_separation"
+    },
+    {
+      "computed": 4.4622931480407715,
+      "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+      "schema_id": "bread_force_source_separation"
+    },
+    {
+      "computed": 48.11889621644099,
+      "event_id": "event_55a7df155520711c33ebc52385797400ec34920750e24acf506f400ee1b3ea5f",
+      "schema_id": "bread_force_source_separation"
+    },
+    {
+      "computed": 0.521291915244169,
+      "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.4785160803678717,
+      "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.00928025914437997,
+      "event_id": "event_8276234c94a9474085a24d6a2e731db5951d0d32365181138c4811dc2721397f",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.08135242760181427,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.010368667542934418,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.09016695048869987,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.07652543485164642,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.6364893192738637,
+      "event_id": "event_0a834d1ba97431c3f3d45835f032d924682484b9be129068ac5566d7e0aa9ca5",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.07465116679668427,
+      "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 0.6861460208892822,
+      "event_id": "event_dfddcf15aa48bb3520d9eb607d1973db4ae2e2a4723ea529e5fcd9ea947b7672",
+      "schema_id": "bread_cut_not_sustained_carry"
+    },
+    {
+      "computed": 41.906572925700125,
+      "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+      "schema_id": "bread_digit_load_distribution"
+    },
+    {
+      "computed": 36.10742223417408,
+      "event_id": "event_02498469f737c594d49a26a3336d21c2edfe83e189e2055e20a889c04bbdda8a",
+      "schema_id": "bread_digit_load_distribution"
+    },
+    {
+      "computed": 17.536121893435276,
+      "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+      "schema_id": "bread_digit_load_distribution"
+    },
+    {
+      "computed": 5.208207516978707,
+      "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+      "schema_id": "bread_digit_load_distribution"
+    },
+    {
+      "computed": 0.97625,
+      "event_id": "event_5f9334b0c57c96e17c43c36a68fe646e3195ab3958e9349239ca0b2059b7343f",
+      "schema_id": "bread_digit_load_distribution"
+    },
+    {
+      "computed": 0.475800589727765,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    },
+    {
+      "computed": 0.5162586573407391,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    },
+    {
+      "computed": 0.0,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    },
+    {
+      "computed": 0.5731262195415486,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    },
+    {
+      "computed": 0.00042270351492180677,
+      "event_id": "event_6fc61f51859b54e31a216430e5e775892c1f9d3dfa64d137f9bdfe481462f666",
+      "schema_id": "bread_serving_release_boundary"
+    }
+  ],
+  "physics_steps": 0,
+  "schemas": 5,
+  "semantic_adoption": false,
+  "status": "saved_candidate_experience"
+}

@@ -1,0 +1,37 @@
+{
+    "driver": {
+        "cfl": 0.5,
+        "first_frame": 0,
+        "fps": 200,
+        "last_frame": 99,
+        "min_step_frame_fraction": 0.0,
+        "output_base_dir": "output/s2/task14/v3_plate_aoa5",
+        "queue_size": 10,
+        "snapshot_stride": 0
+    },
+    "scene": {
+        "coarse_level": 1,
+        "fine_level": 6,
+        "flowmap_stride": 5,
+        "refine_threshold": 0.1,
+        "gravity": 0.0,
+        "particle_life": 0.1,
+        "test": "box",
+        "sdf_isovalue": 0.025,
+        "reserve_particles_m": 1,
+        "dump_stride": 1,
+        "box": {
+            "domain_tiles": [2, 1, 1],
+            "boundary": {"x-": "neumann", "x+": "open", "y-": "open", "y+": "open", "z-": "open", "z+": "open"},
+            "inflow_velocity": [6.0, 0.0, 0.0],
+            "rho": 1.2,
+            "band_cells": 2,
+            "particles_per_cell": 8,
+            "seed": ["band"],
+            "probe_stride": 0,
+            "ledger": true,
+            "sheets": [{"mesh": "asset/air/plate_20x20_aoa5.obj", "sigma_s": 0.08, "motion": {"type": "static"}}]
+        }
+    },
+    "simulator": "euler"
+}

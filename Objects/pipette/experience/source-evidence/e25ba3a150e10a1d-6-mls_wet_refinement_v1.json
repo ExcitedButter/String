@@ -1,0 +1,271 @@
+{
+  "comparison_implementation": {
+    "bytes": 6174,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/compare_source_wet_refinement_v1.py",
+    "role": "evidence",
+    "sha256": "ebbcd9198a1c4beb988b5b51ffed76fc5b270f8c028316f490437550843ae62f"
+  },
+  "criteria": "Unchanged compare_source_wet_refinement_v1.py criteria: capture difference<=0.01 and each body wall-impulse difference<=0.05",
+  "evidence": [
+    {
+      "bytes": 905,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "9a36bd915b37dc873f35be91218f51ea40d3487cb260352300bd61fbc58f6f43"
+    },
+    {
+      "bytes": 468,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1/result.json",
+      "role": "evidence",
+      "sha256": "4bd9f3431cd0de43d69b1b03c4df8c8ebcf3cadf850759cb9a2082e755af7582"
+    },
+    {
+      "bytes": 150614,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1/source_spatial_checks_v1.json",
+      "role": "evidence",
+      "sha256": "57fe044e00f3069bb194792767d98f2471992ca67ddb2a144d2cd39adfdb740d"
+    },
+    {
+      "bytes": 4598,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1/coupled_final_checkpoint/coupler_state.json",
+      "role": "evidence",
+      "sha256": "94c26f5b1635ffcab5c5027911d591c4124312fd5febc9bd080a5286bb2f9a56"
+    },
+    {
+      "bytes": 917,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_finer_mls_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "59b3fe93a582ecc33c15cc286d56acf2da7221d32cbf84eac9efd89427846821"
+    },
+    {
+      "bytes": 468,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_finer_mls_v1/result.json",
+      "role": "evidence",
+      "sha256": "88e9f07dfd3e8c49af288f26773794b1079c00d61d38e5ac52aeee5aa45016c4"
+    },
+    {
+      "bytes": 150701,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_finer_mls_v1/source_spatial_checks_v1.json",
+      "role": "evidence",
+      "sha256": "436e8aaecd2b2c973ed7bda5792ab0af0e688c4826882d503e37fbee6459f838"
+    },
+    {
+      "bytes": 4605,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_finer_mls_v1/coupled_final_checkpoint/coupler_state.json",
+      "role": "evidence",
+      "sha256": "6eee915ed629049dac4ce7d8f5f46e3075f6d407165ea5d2219b1a220796fc1d"
+    },
+    {
+      "bytes": 919,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_halfdt_mls_v1/execution_identity.json",
+      "role": "evidence",
+      "sha256": "cab04070611844d3407323e9b04391d3b867686abea3a7c0f7cdaca4c88a71d0"
+    },
+    {
+      "bytes": 469,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_halfdt_mls_v1/result.json",
+      "role": "evidence",
+      "sha256": "9070a574aa460a7b8681524f26052adce3cbad51817b64652f3d9d502ab66d86"
+    },
+    {
+      "bytes": 150371,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_halfdt_mls_v1/source_spatial_checks_v1.json",
+      "role": "evidence",
+      "sha256": "e0582475b3235f3e376a53629a6f071a339a7d6293ec9ac1578efddde9165e25"
+    },
+    {
+      "bytes": 4610,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_halfdt_mls_v1/coupled_final_checkpoint/coupler_state.json",
+      "role": "evidence",
+      "sha256": "552562cb2b82e5cbcb222608f3d6ee96dced4c8939676ee092686970e4a322f5"
+    }
+  ],
+  "scope": "Matched16s original-source wet diagnostic. Does not establish full pipetting, return, static-duration or real-water fidelity.",
+  "status": "PASS_LOCAL_REFINEMENT",
+  "tests": [
+    {
+      "base": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1",
+      "capture_fraction_difference": 2.6441811629140943e-08,
+      "checks": {
+        "capture_fraction_difference_at_most_0_01": true,
+        "declared_one_factor_numerical_comparison": true,
+        "each_body_wall_impulse_relative_difference_at_most_0_05": true,
+        "finite_warning_free_diagnostics": true,
+        "same_complete_diagnostic_interval": true,
+        "same_controller_and_duration": true,
+        "same_material_boundary_and_initial_inventory": true,
+        "same_native_model_except_timestep": true
+      },
+      "grid_dx_m": [
+        0.00125,
+        0.001
+      ],
+      "kind": "space",
+      "maximum_inventory_curve_difference_uL": {
+        "beaker": 1537.7199012039928,
+        "large_tube": 1504.2650826496701,
+        "outside_vessels": 1244.2715711519227
+      },
+      "native_coupling_mpm_dt_s": [
+        [
+          6.25e-05,
+          6.25e-05,
+          1.5625e-05
+        ],
+        [
+          6.25e-05,
+          6.25e-05,
+          1.5625e-05
+        ]
+      ],
+      "other": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_finer_mls_v1",
+      "status": "PASS_LOCAL_REFINEMENT",
+      "wall_body_order": [
+        "large_tube",
+        "beaker",
+        "table"
+      ],
+      "wall_impulse_absolute_difference_Ns": [
+        0.0030024770647702546,
+        0.00300023490316753,
+        0.0
+      ],
+      "wall_impulse_relative_difference": [
+        0.0006597421121316662,
+        0.0019238516912087305,
+        0.0
+      ],
+      "wall_impulses_Ns": [
+        [
+          [
+            -0.011499325515522124,
+            0.0021251488352768827,
+            -4.550970898143978
+          ],
+          [
+            0.0114980839361434,
+            -0.0021229964688965317,
+            -1.5594500285292707
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            -0.012356701442071844,
+            0.00218681374678023,
+            -4.548094099144442
+          ],
+          [
+            0.012346958706620224,
+            -0.002182548246242192,
+            -1.5623270538479024
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "base": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_mls_v1",
+      "capture_fraction_difference": 0.0,
+      "checks": {
+        "capture_fraction_difference_at_most_0_01": true,
+        "declared_one_factor_numerical_comparison": true,
+        "each_body_wall_impulse_relative_difference_at_most_0_05": true,
+        "finite_warning_free_diagnostics": true,
+        "same_complete_diagnostic_interval": true,
+        "same_controller_and_duration": true,
+        "same_material_boundary_and_initial_inventory": true,
+        "same_native_model_except_timestep": true
+      },
+      "grid_dx_m": [
+        0.00125,
+        0.00125
+      ],
+      "kind": "time",
+      "maximum_inventory_curve_difference_uL": {
+        "beaker": 2242.4512868244783,
+        "large_tube": 1936.363625850773,
+        "outside_vessels": 1494.9151142956848
+      },
+      "native_coupling_mpm_dt_s": [
+        [
+          6.25e-05,
+          6.25e-05,
+          1.5625e-05
+        ],
+        [
+          3.125e-05,
+          3.125e-05,
+          7.8125e-06
+        ]
+      ],
+      "other": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/research/runs/source_wet_halfdt_mls_v1",
+      "status": "PASS_LOCAL_REFINEMENT",
+      "wall_body_order": [
+        "large_tube",
+        "beaker",
+        "table"
+      ],
+      "wall_impulse_absolute_difference_Ns": [
+        0.0010331598167294556,
+        0.001032698027922087,
+        0.0
+      ],
+      "wall_impulse_relative_difference": [
+        0.00022701889971333143,
+        0.0006622007648228767,
+        0.0
+      ],
+      "wall_impulses_Ns": [
+        [
+          [
+            -0.011499325515522124,
+            0.0021251488352768827,
+            -4.550970898143978
+          ],
+          [
+            0.0114980839361434,
+            -0.0021229964688965317,
+            -1.5594500285292707
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            -0.0104980873794073,
+            0.0019522610794864468,
+            -4.5507836784185445
+          ],
+          [
+            0.010497373332859687,
+            -0.0019513048307594036,
+            -1.5596386166697873
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "verifier": {
+    "bytes": 1475,
+    "path": "/nfs/turbo/coe-zmao/hymanzzs/pipette_oct29_20261102/scripts/compare_source_mls_refinement_v1.py",
+    "role": "evidence",
+    "sha256": "97b702e2a191bfba061ba3a9efa889be35b50e819f2a2798ad890551dee9903f"
+  }
+}

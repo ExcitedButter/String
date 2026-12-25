@@ -1,0 +1,44 @@
+{
+  "evidence": [
+    {
+      "bytes": 27236,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/prefix_entry08/contacts35.json",
+      "role": "evidence",
+      "sha256": "57f7b5b0a3e266f46a01eae2f279adc40b3289251c14d84dc78c211347da04b9"
+    },
+    {
+      "bytes": 107500,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/prefix_entry08/transport35_38p5.json",
+      "role": "evidence",
+      "sha256": "1f30cf8c18afe19510abc8d55c7c644bdca78f6db1284b130f2e9526f12f8e22"
+    },
+    {
+      "bytes": 529823,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/prefix_entry08_preview/view_35.000.png",
+      "role": "evidence",
+      "sha256": "4ddf13399185000ebd5f016fad2832011d7192621cb8d1b22d1516a8e47b06ed"
+    },
+    {
+      "bytes": 516,
+      "path": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/prefix_entry08_run/result.json",
+      "role": "evidence",
+      "sha256": "17cf3e10533a3ed9041a9c86eb352465e9c400d38d8bbafae160b6c30be4760b"
+    }
+  ],
+  "full_folding_complete": false,
+  "left_max_original_material_pad_frame_drift_m": 0.0008040305106024213,
+  "material_parameters_changed": false,
+  "observed_right_material_mean_height_increase_m": [
+    0.07979302888208059,
+    0.07987747457720983
+  ],
+  "observed_right_material_mean_horizontal_motion_m": [
+    0.049940771896468644,
+    0.05007118891848659
+  ],
+  "reviewer": "Main",
+  "right_max_original_material_pad_frame_drift_m": 0.0015982361676835921,
+  "scope": "Original first right body/edge acquisition and8cm lift after local open-entry position adaptation. Not a true-corner certification or full folding result.",
+  "status": "GRASP_TRANSPORT_PASSED",
+  "visual_review": "35s opposed-pad capture on hanging/bunched cloth is consistent with active native contact identities. Tracked material rises7.98cm and moves5.00cm with the actual pads through38.5; both left contacts remain. Full continuous video export running."
+}

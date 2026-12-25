@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 13462144,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/pipette/bomex250_guided_release_v6/observation.json",
+      "role": "observation",
+      "sha256": "19f1b9cf721dfb5193d53624f9142ff577fe42abcdc58adc42d484cbb22e6d8b"
+    },
+    {
+      "bytes": 11349398,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/seven_experience_20261115/analysis/pipette/bomex250_guided_release_v6/model_input.json",
+      "role": "model_input",
+      "sha256": "67eaf04729727076dd59d9556bbca5bc1633c661bce570628c446109aace0072"
+    }
+  ],
+  "object_id": "pipette",
+  "observation_sha256": "977ee2a0a7e89c37f2f03b346b62923293742c812efc47552d957703a04d2a20",
+  "run_id": "bomex250_guided_release_v6",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 52,
+    "observation_sha256": "977ee2a0a7e89c37f2f03b346b62923293742c812efc47552d957703a04d2a20",
+    "sample_count": 9681,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

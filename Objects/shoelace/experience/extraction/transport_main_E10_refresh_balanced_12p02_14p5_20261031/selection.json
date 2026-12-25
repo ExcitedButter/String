@@ -1,0 +1,111 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "0_material_point_displacement_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_material_point_displacement_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_material_point_displacement_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_wrist_displacement_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_wrist_displacement_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_wrist_displacement_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_point_relative_wrist_change_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_point_relative_wrist_change_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "0_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_material_point_displacement_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_material_point_displacement_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_material_point_displacement_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_wrist_displacement_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_wrist_displacement_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_wrist_displacement_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_point_relative_wrist_change_mm_x",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_point_relative_wrist_change_mm_y",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "1_point_relative_wrist_change_mm_z",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The report compares fixed material sections with wrist displacement over the same interval.",
+      "participants": [
+        "lace",
+        "hand0",
+        "hand1"
+      ],
+      "start_index": 0,
+      "title": "Material and wrist displacement over an actual adjustment",
+      "why_record": "Check that a held fold follows the hands instead of treating wrist motion as cloth or lace transport.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

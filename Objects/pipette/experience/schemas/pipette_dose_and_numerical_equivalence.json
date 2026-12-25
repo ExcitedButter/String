@@ -1,0 +1,125 @@
+{
+  "boundaries": {
+    "observed_scope": "Original revision18 inlet-refinement comparison and70–72s pour recovery experiment, including split71s; comparisons are aggregates from complete declared windows.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "Not exact restart equivalence, physical density calibration or real dose accuracy."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "dose_refinement",
+        "macro_micro"
+      ],
+      "quantity": "Dose difference under time refinement and particle-state recovery error separately from inventory balance",
+      "why_it_matters": "Avoids conflating different numerical claims"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "dose_refinement",
+      "numeric_refs": [
+        {
+          "channel": "final_difference_uL",
+          "end_index": 0,
+          "event_id": "event_dfbc5f09aa257fdde7ee60802e7fcd570605fbb5dfc7e1623802e2b060721c45",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 29.107078094202166
+        },
+        {
+          "channel": "peak_difference_uL",
+          "end_index": 0,
+          "event_id": "event_dfbc5f09aa257fdde7ee60802e7fcd570605fbb5dfc7e1623802e2b060721c45",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 29.034324748909285
+        }
+      ],
+      "observation": "The inlet refinement dose difference exceeds the unchanged20uL criterion.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "macro_micro",
+      "numeric_refs": [
+        {
+          "channel": "total_spatial_difference_uL",
+          "end_index": 0,
+          "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "beaker_difference_uL",
+          "end_index": 0,
+          "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.9691800695327402
+        },
+        {
+          "channel": "fluid_particle_x",
+          "end_index": 0,
+          "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.001271069049835205
+        },
+        {
+          "channel": "native_qpos",
+          "end_index": 0,
+          "event_id": "event_dc1bcb3b34d5f6ae610d0c708980643836b07da7205dd6dc523fbf30289ab687",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 2.7269491198383704e-08
+        }
+      ],
+      "observation": "The recovered pour keeps total classified reference volume equal while particle positions differ and beaker inventories remain close.",
+      "role": "boundary"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "dose_refinement",
+        "macro_micro"
+      ],
+      "statement": "The recorded inlet refinement changes the delivered dose, while a separate recovered pour can have similar vessel inventories despite larger particle-state differences."
+    }
+  ],
+  "id": "pipette_dose_and_numerical_equivalence",
+  "name": "Volume bookkeeping does not establish numerical equivalence",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "fluid",
+            "run_id": "history_inlet_timestep_refinement"
+          },
+          {
+            "participant": "fluid",
+            "run_id": "history_pour_recovery_comparison_units2"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Before accepting a liquid model for dose prediction or exact physical restart, evaluate those quantities directly at their declared tolerances. Do not substitute conserved total volume or visually similar liquid for dose convergence or state recovery.",
+      "purpose": "diagnose",
+      "when_insufficient": "These historical comparisons use different devices and numerical paths. The records bound current evidence but do not identify one source of variability or prove failure for every later model."
+    }
+  ]
+}

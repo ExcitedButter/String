@@ -1,0 +1,252 @@
+{
+  "native_steps": 0,
+  "records": [
+    {
+      "actual_final_hinge_angles_deg": [
+        35.6497379865081,
+        30.48976525365054,
+        38.85362423145875,
+        2.6108726217121667
+      ],
+      "actual_initial_hinge_angles_deg": [
+        27.476100190423285,
+        62.62013061599856,
+        31.866134618581164,
+        40.65871750949778
+      ],
+      "digit_labels": [
+        "left_thumb",
+        "left_index",
+        "right_thumb",
+        "right_index"
+      ],
+      "evidence": {
+        "bytes": 5847,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/mass30_early_lift2126_native/main_review.json",
+        "role": "evidence",
+        "sha256": "dd6da4bc9292d52e3349df605b584e380a511b55f8f22cc91309f2525e92b9b5"
+      },
+      "hinge_labels": [
+        "left_wall",
+        "left_rollover",
+        "right_wall",
+        "right_rollover"
+      ],
+      "mean_actual_hinge_rate_rad_s": [
+        0.7560778427582051,
+        -2.96658060179516,
+        0.647266263887496,
+        -3.5134101553012953
+      ],
+      "mean_contact_moment_Nmm": [
+        [
+          12.831802720057864,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -9.708911216612124,
+          -0.8982788405679775,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.310068560518515,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -6.185293681225507,
+          -1.076585678395816
+        ]
+      ],
+      "mean_normal_moment_Nmm": [
+        [
+          12.844060096745181,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -6.203835815814932,
+          1.1118249125649466,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          10.3187837160125,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -4.83884602274247,
+          -0.37298558752014166
+        ]
+      ],
+      "mean_tangent_moment_Nmm": [
+        [
+          -0.01225737668731873,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -3.5050754007971907,
+          -2.0101037531329236,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.008715155493978286,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.3464476584830416,
+          -0.7036000908756739
+        ]
+      ],
+      "run": "research/mass30_early_lift2126_native",
+      "samples": 190,
+      "window_s": [
+        0.7,
+        0.89
+      ]
+    },
+    {
+      "actual_final_hinge_angles_deg": [
+        27.5819416026661,
+        62.42937692315087,
+        32.04732828611928,
+        40.299655449841524
+      ],
+      "actual_initial_hinge_angles_deg": [
+        27.476100190423285,
+        62.62013061599856,
+        31.866134618581164,
+        40.65871750949778
+      ],
+      "digit_labels": [
+        "left_thumb",
+        "left_index",
+        "right_thumb",
+        "right_index"
+      ],
+      "evidence": {
+        "bytes": 7654,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/mass30_semantic_balanced2183_native/main_review.json",
+        "role": "evidence",
+        "sha256": "4abd8724cdb701cb94105f874deb50248864536d5014a798d287f8b164b5c706"
+      },
+      "hinge_labels": [
+        "left_wall",
+        "left_rollover",
+        "right_wall",
+        "right_rollover"
+      ],
+      "mean_actual_hinge_rate_rad_s": [
+        0.45933498702018394,
+        -0.8266092147937716,
+        0.7862411757004815,
+        -1.5597507259293284
+      ],
+      "mean_contact_moment_Nmm": [
+        [
+          14.690159153416921,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -11.973971890713772,
+          -0.28114743208168286,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.13934594466167,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -9.088184907893812,
+          -0.6201253424949168
+        ]
+      ],
+      "mean_normal_moment_Nmm": [
+        [
+          14.866202015305866,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -7.729638303956241,
+          2.244578281547139,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.219601875357204,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.865869495395567,
+          3.072724479786918
+        ]
+      ],
+      "mean_tangent_moment_Nmm": [
+        [
+          -0.1760428618889424,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -4.244333586757532,
+          -2.5257257136288214,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.08025593069553201,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -7.222315412498245,
+          -3.6928498222818353
+        ]
+      ],
+      "run": "research/mass30_semantic_balanced2183_native",
+      "samples": 5,
+      "window_s": [
+        0.7,
+        0.705
+      ]
+    }
+  ],
+  "scope": "Actual robot contact contributions only; no total dynamics, crease error, causal mechanism or stable grasp inferred.",
+  "status": "RECORDED_NATIVE_CONTACT_HINGE_MOMENT_AUDIT",
+  "task_success": false
+}

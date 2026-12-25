@@ -1,0 +1,41 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 0,
+      "evidence": [
+        {
+          "channel": "left_thumb_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_index_left_wall_contact_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_index_left_rollover_normal_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        },
+        {
+          "channel": "left_index_left_rollover_tangent_moment_Nmm",
+          "end_index": 0,
+          "start_index": 0
+        }
+      ],
+      "observation": "The second saved interval again contains opposing thumb/index sidewall moments and negative rollover contact moments; its observation interval is much shorter.",
+      "participants": [
+        "box",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 0,
+      "title": "Opposed moments in a short alternative lift continuation",
+      "why_record": "Retain the alternative controller branch as a boundary on causal comparison, with duration and unchanged start angles explicit.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

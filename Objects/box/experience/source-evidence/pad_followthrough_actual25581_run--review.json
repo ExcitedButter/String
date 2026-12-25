@@ -1,0 +1,98 @@
+{
+  "actual_execution": true,
+  "actual_wall_s": 13.066575119271874,
+  "all_actual_boundaries_match_prediction": true,
+  "complete_native_repeat_bitwise": true,
+  "complete_restart_command_verified": true,
+  "disk_restart_checks": [
+    {
+      "block": 0,
+      "disk_boundary": {
+        "bytes": 14875,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/pad_followthrough_actual25581_run/checkpoints/block_0000/planning_boundary.npz",
+        "role": "evidence",
+        "sha256": "e93a8ce9aeff0ebcd71ae3c0d3b1dcbbe494b677d88f46e892ea97bf0839e21e"
+      },
+      "passed": true
+    },
+    {
+      "block": 200,
+      "disk_boundary": {
+        "bytes": 14852,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/pad_followthrough_actual25581_run/checkpoints/block_0200/planning_boundary.npz",
+        "role": "evidence",
+        "sha256": "ce6092c9ee5aeb00c704e7b24e074dfa4625fea88e681567d38ef8360a9f4d9b"
+      },
+      "passed": true
+    },
+    {
+      "block": 399,
+      "disk_boundary": {
+        "bytes": 14757,
+        "path": "/nfs/turbo/coe-zmao/hymanzzs/box_general_20261015/research/pad_followthrough_actual25581_run/checkpoints/block_0399/planning_boundary.npz",
+        "role": "evidence",
+        "sha256": "70301e5bf8585422668e8cb464e9e71dd3390661a1ede6ccfc07bfbf8c2d2404"
+      },
+      "passed": true
+    }
+  ],
+  "geometry_migration_declared": true,
+  "independent_checks": [
+    {
+      "block": 0,
+      "errors": {
+        "actual_all_surface_history": 0.0,
+        "actual_collision_scope_history": 0.0,
+        "actual_patch_force_history": 0.0,
+        "material_position_m": 0.0,
+        "material_speed_m_s": 0.0,
+        "palmar_force": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "robot_qvel": 0.0
+      },
+      "passed": true
+    },
+    {
+      "block": 200,
+      "errors": {
+        "actual_all_surface_history": 0.0,
+        "actual_collision_scope_history": 0.0,
+        "actual_patch_force_history": 0.0,
+        "material_position_m": 0.0,
+        "material_speed_m_s": 0.0,
+        "palmar_force": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "robot_qvel": 0.0
+      },
+      "passed": true
+    },
+    {
+      "block": 399,
+      "errors": {
+        "actual_all_surface_history": 0.0,
+        "actual_collision_scope_history": 0.0,
+        "actual_patch_force_history": 0.0,
+        "material_position_m": 0.0,
+        "material_speed_m_s": 0.0,
+        "palmar_force": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "robot_qvel": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "no_old_control_prefix_replayed": true,
+  "numerical_acceptance_not_task_success": true,
+  "original_source_pose_velocity_history_mapped_by_name": true,
+  "original_speed": true,
+  "same_model_as_selected_saved_source": true,
+  "task_success": false,
+  "validation_wall_s": 11.088696790859103,
+  "window_s": [
+    147.17000000071116,
+    149.1700000007207
+  ]
+}

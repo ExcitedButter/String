@@ -1,0 +1,253 @@
+{
+  "action": {
+    "checkpoint": "/gpfs/accounts/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/repaired_suffix68_run/checkpoints/step_00017760",
+    "interval_s": [
+      58.7,
+      59.2
+    ],
+    "source_contacts": "/nfs/turbo/coe-zmao/hymanzzs/cloth_fem_20261015/research/quality_mesh_300_r28/suffix66_hem_contacts58p7.json"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 1
+  },
+  "id": "event_201926126a67354f09b237966ebd653bc3e9d06761f7fb6a86e580b111a6cafe",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "One aggregate report for the whole interval, not a reconstructed continuous trajectory. Intermediate force and drift samples absent."
+  ],
+  "object_id": "cloth",
+  "participants": [
+    "cloth",
+    "right"
+  ],
+  "physics": {
+    "channels": {
+      "right_handgeom_14_maximum_drift_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "actual pad",
+          "meaning": "Maximum tracked material displacement in moving actual pad frame over the complete interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.037574704035655784
+        ]
+      },
+      "right_handgeom_14_translation_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.0011260142672614541
+        ]
+      },
+      "right_handgeom_14_translation_y_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.0011691051211609182
+        ]
+      },
+      "right_handgeom_14_translation_z_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.003576150849991279
+        ]
+      },
+      "right_handgeom_24_maximum_drift_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "actual pad",
+          "meaning": "Maximum tracked material displacement in moving actual pad frame over the complete interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.03691690405555401
+        ]
+      },
+      "right_handgeom_24_translation_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.0008248355532467968
+        ]
+      },
+      "right_handgeom_24_translation_y_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -3.9002129737453206e-05
+        ]
+      },
+      "right_handgeom_24_translation_z_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "saved world",
+          "meaning": "Aggregate original contact-material mean displacement over the full declared diagnostic interval",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.003884399702260271
+        ]
+      },
+      "right_opposition_deg": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Terminal pad opposition error",
+          "participants": [
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "deg"
+        },
+        "values": [
+          11.368239047218776
+        ]
+      },
+      "right_pad0_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual terminal main-face compression",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      },
+      "right_pad1_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual terminal main-face compression",
+          "participants": [
+            "cloth",
+            "right"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "state_time_s": [
+      59.2
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "cloth": {
+        "description": "FEM garment",
+        "native_name": "cloth"
+      },
+      "right": {
+        "description": "right hand",
+        "native_name": "right"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      0
+    ],
+    "observation_sha256": "a89b41f21ee9d5a34d88af494f912239d92b429215a286832f7e17ace1e416bb",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "7b1c6a63d0710e2f9e69666c18ae9d4a443b5b4da5db70a78586bfed8845581f"
+    },
+    "sources": [
+      {
+        "bytes": 1505,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/cloth/00828-suffix68_right_lift_review.json",
+        "role": "saved original Harness evidence",
+        "sha256": "2515cc5e0f98c6fdda4525e939c86d646a6388a6237d8b228b42822b26e2f003"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_lift68",
+  "time_window_s": [
+    null,
+    null
+  ]
+}

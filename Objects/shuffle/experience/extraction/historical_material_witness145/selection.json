@@ -1,0 +1,1100 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 20,
+      "evidence": [
+        {
+          "channel": "card0_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card0_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card0_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card0_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card1_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card1_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card1_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card1_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card2_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card2_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card2_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card2_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card3_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card3_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card3_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card3_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card4_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card4_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card4_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card4_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card5_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card5_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card5_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card5_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card6_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card6_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card6_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card6_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card7_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card7_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card7_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card7_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card8_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card8_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card8_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card8_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card9_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card9_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card9_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card9_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card10_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card10_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card10_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card10_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card11_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card11_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card11_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card11_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card12_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card12_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card12_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card12_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card13_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card13_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card13_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card13_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card14_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card14_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card14_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card14_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card15_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card15_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card15_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card15_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card16_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card16_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card16_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card16_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card17_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card17_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card17_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card17_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card18_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card18_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card18_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card18_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card19_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card19_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card19_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card19_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card20_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card20_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card20_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card20_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card21_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card21_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card21_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card21_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card22_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card22_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card22_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card22_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card23_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card23_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card23_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card23_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card24_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card24_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card24_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card24_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card25_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card25_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card25_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card25_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card26_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card26_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card26_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card26_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card27_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card27_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card27_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card27_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card28_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card28_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card28_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card28_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card29_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card29_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card29_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card29_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card30_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card30_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card30_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card30_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card31_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card31_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card31_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card31_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card32_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card32_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card32_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card32_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card33_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card33_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card33_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card33_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card34_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card34_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card34_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card34_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card35_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card35_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card35_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card35_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card36_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card36_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card36_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card36_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card37_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card37_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card37_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card37_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card38_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card38_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card38_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card38_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card39_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card39_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card39_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card39_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card40_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card40_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card40_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card40_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card41_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card41_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card41_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card41_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card42_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card42_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card42_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card42_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card43_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card43_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card43_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card43_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card44_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card44_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card44_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card44_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card45_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card45_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card45_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card45_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card46_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card46_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card46_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card46_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card47_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card47_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card47_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card47_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card48_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card48_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card48_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card48_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card49_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card49_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card49_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card49_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card50_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card50_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card50_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card50_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card51_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card51_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card51_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card51_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card52_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card52_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card52_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card52_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card53_signed_initial_normal_gap_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card53_hand_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card53_card_normal_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        },
+        {
+          "channel": "card53_relative_tangential_motion_mm",
+          "end_index": 20,
+          "start_index": 0
+        }
+      ],
+      "observation": "The54 original material witnesses exhibit different relative normal and tangential motion during the same prescribed hand movement.",
+      "participants": [
+        "cards",
+        "hands"
+      ],
+      "start_index": 0,
+      "title": "Layer-specific card separation during the complete recorded prefix",
+      "why_record": "Retain the failure of packet-wide proximity to describe every layer, including the departing outer cards.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

@@ -1,0 +1,12 @@
+{
+  "time_s": 60.6,
+  "frame_30hz": 1818,
+  "source_statement": "Reference-definition reinitialization at 60.6 s. Render export joins identical cloth positions and robot qpos; this is not proof of continuous native FEM state.",
+  "source_runs": [
+    "/scratch/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/prefix_spread39_run",
+    "/scratch/zmao_root/zmao98/hymanzzs/cloth_fem_20261015_refined_bunched/repaired_suffix83_run"
+  ],
+  "same_position_at_join": true,
+  "full_state_continuity_verified": false,
+  "instruction": "Keep this source boundary explicit; do not describe the rendered sequence as one uninterrupted native physics integration."
+}

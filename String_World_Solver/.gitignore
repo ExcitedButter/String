@@ -1,0 +1,4 @@
+# the shared environment is rebuilt from README.md, not stored
+env/
+__pycache__/
+*.pyc

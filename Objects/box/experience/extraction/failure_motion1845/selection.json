@@ -1,0 +1,51 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness only. Sparse delayed force channels retain their own clock and null gaps. Historical assistance remains. This is an interim review; later GL history is pending.",
+  "events": [
+    {
+      "end_index": 30,
+      "evidence": [
+        {
+          "channel": "left_thumb_command_relative_approach_mm_s",
+          "end_index": 30,
+          "start_index": 0
+        },
+        {
+          "channel": "left_thumb_actual_relative_approach_mm_s",
+          "end_index": 30,
+          "start_index": 0
+        },
+        {
+          "channel": "left_thumb_normal_N",
+          "end_index": 30,
+          "start_index": 0
+        },
+        {
+          "channel": "left_thumb_support_orientation_error_deg",
+          "end_index": 30,
+          "start_index": 0
+        },
+        {
+          "channel": "right_index_command_relative_approach_mm_s",
+          "end_index": 30,
+          "start_index": 0
+        },
+        {
+          "channel": "right_index_actual_relative_approach_mm_s",
+          "end_index": 30,
+          "start_index": 0
+        }
+      ],
+      "observation": "Commanded relative approach and achieved relative approach differ, including opposite signs; the loaded left thumb loses normal force while its orientation error decreases.",
+      "participants": [
+        "box",
+        "left_hand",
+        "right_hand"
+      ],
+      "start_index": 0,
+      "title": "Normal approach demand and achieved motion during a failed continuation",
+      "why_record": "Distinguish actuator tracking and changing material motion from an apparently insufficient force target; preserves the accompanying improvement in orientation as contrary evidence.",
+      "why_window": "The full supplied branch episode or explicitly labelled interval aggregate is retained, including starting state and end response; no state-reset boundary is bridged."
+    }
+  ],
+  "omitted": []
+}

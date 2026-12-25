@@ -1,0 +1,182 @@
+{
+  "boundaries": {
+    "observed_scope": "Consecutive selected ancestry segments72.2–77.2s and77.205–79.205s. Each remains a separate Event; no artificial interpolation or uninterrupted contact trace is claimed.",
+    "transfer_hypothesis": "Candidate extension to other articulated folds or gripper handoffs is untested; no hardware validation.",
+    "unknowns": [
+      "Which support carries each part of the load cannot be reconstructed from hand-only contact memory."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "setdown_context",
+        "pose_retained",
+        "unloaded_snapshot"
+      ],
+      "quantity": "Object height/orientation before and through unloading, plus receiving-support context",
+      "why_it_matters": "Separates setdown from falling after pad-force loss"
+    },
+    {
+      "evidence_ids": [
+        "unloaded_snapshot"
+      ],
+      "quantity": "Achieved hand loads with explicit force timestamps",
+      "why_it_matters": "Prevents null gaps or command targets being treated as measured unloading"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "setdown_context",
+      "numeric_refs": [
+        {
+          "channel": "base_z_m",
+          "end_index": 1000,
+          "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.03764117208535499
+        },
+        {
+          "channel": "base_z_m",
+          "end_index": 1000,
+          "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0006115192555926182
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 1000,
+          "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 28.045994788038012
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 1000,
+          "event_id": "event_0442c0296c5539e1146b93720b0f10818ec43fd97fe2dd6e14a49a1f7ad14cda",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.19172476485452172
+        }
+      ],
+      "observation": "The saved setdown segment descends and levels the carton base.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "pose_retained",
+      "numeric_refs": [
+        {
+          "channel": "base_z_m",
+          "end_index": 400,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.0006232476224778442
+        },
+        {
+          "channel": "base_z_m",
+          "end_index": 400,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 0,
+          "statistic": "min",
+          "value": 0.0005636127512979741
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 400,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.2043758259627949
+        },
+        {
+          "channel": "hinge_lid_rad",
+          "end_index": 400,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 0,
+          "statistic": "delta",
+          "value": -2.6082508569919005e-05
+        }
+      ],
+      "observation": "During the subsequent unloading segment the native base-height range is small and the lid coordinate is nearly unchanged.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "unloaded_snapshot",
+      "numeric_refs": [
+        {
+          "channel": "hand0_normal_sum_N",
+          "end_index": 7,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 7,
+          "statistic": "first",
+          "value": 0.0
+        },
+        {
+          "channel": "base_z_m",
+          "end_index": 7,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 7,
+          "statistic": "first",
+          "value": 0.0006198648867697809
+        },
+        {
+          "channel": "base_tilt_deg",
+          "end_index": 7,
+          "event_id": "event_ae002afb02a0aa45cd32f0ca6dff5ab2ebd7caa4082a68e2f390dbb7998fb41a",
+          "start_index": 7,
+          "statistic": "first",
+          "value": 0.20243293201008017
+        }
+      ],
+      "observation": "A saved boundary has zero logged load for the left hand while the low, near-level base pose remains.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "setdown_context",
+        "pose_retained",
+        "unloaded_snapshot"
+      ],
+      "statement": "After descending into a low, near-level setdown pose, this carton remains near that pose during left-hand unloading; a zero hand-load snapshot need not mean the object was dropped."
+    }
+  ],
+  "id": "box_setdown_unload_context",
+  "name": "Hand unloading after setdown is not necessarily dropping",
+  "physical_context": {
+    "interaction": "Robot manipulation and folding of an articulated carton",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "box",
+            "run_id": "native_table_received_actual18415_run"
+          },
+          {
+            "participant": "box",
+            "run_id": "native_left_unload_actual18484_run"
+          }
+        ],
+        "meaning": "Articulated carton",
+        "role": "carton"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Judge release using the object trajectory and receiving-support context. Distinguish an intentional setdown from unsupported fall before treating pad-force loss as task failure.",
+      "purpose": "diagnose",
+      "when_insufficient": "The archive omits a complete external-support wrench and includes earlier ideal side latches; this is not proof of friction-only closure or arbitrary unsupported release."
+    }
+  ]
+}

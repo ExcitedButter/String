@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 61689,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shuffle/late_handoff_geometry231/observation.json",
+      "role": "observation",
+      "sha256": "2ea408575f03255543b191198178d2cfc01ce90196d7677b422ababd79052f36"
+    },
+    {
+      "bytes": 74102,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/shuffle/late_handoff_geometry231/model_input.json",
+      "role": "model_input",
+      "sha256": "a257bbfcc4cd325a2e7e36a83e031758316b0ef1ca35ecaa99b8ff7c2468537b"
+    }
+  ],
+  "object_id": "shuffle",
+  "observation_sha256": "1b24e3d428cd7210fe53de5b9b48e65acdfbfac6c1b631bdf7ab545bc0bd8970",
+  "run_id": "late_handoff_geometry231",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 110,
+    "observation_sha256": "1b24e3d428cd7210fe53de5b9b48e65acdfbfac6c1b631bdf7ab545bc0bd8970",
+    "sample_count": 2,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

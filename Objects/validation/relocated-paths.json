@@ -1,0 +1,44 @@
+[
+  {
+    "case": "rope",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"rope\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/rope-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "cloth",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"cloth\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/cloth-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "shuffle",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"shuffle\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/shuffle-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "bread",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"bread\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/bread-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "pipette",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"pipette\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/pipette-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "shoelace",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"shoelace\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/shoelace-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  },
+  {
+    "case": "box",
+    "passed": true,
+    "source_paths_hidden": true,
+    "output": "{\n  \"case\": \"box\",\n  \"frames\": 3,\n  \"fps\": 30,\n  \"dynamics_steps\": 0,\n  \"camera\": \"custom\",\n  \"output\": \"/output/box-final-layout.mp4\",\n  \"renderer_sha256\": \"e1b044efa7e0b06cccdf881c01d8a8d9e627d482abbb4e11e1a7bf1564bd15a9\"\n}\nMultiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.\n"
+  }
+]

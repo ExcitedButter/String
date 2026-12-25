@@ -1,0 +1,30 @@
+{
+  "status": "RIGHT_EMPTY_CLOSURE_CONTROL_STOP",
+  "scope": "Operational robot collision-guard stop; not native convergence failure.",
+  "last_successful_complete_checkpoint": "bunched33_run/checkpoints/step_00007010",
+  "checkpoint_time_s": 23.366666666666667,
+  "observed_target_motion_during_entry_m": 0.019968945648387533,
+  "actual_right_main_pad_N": [
+    0,
+    0
+  ],
+  "rejected_pair": [
+    "right_handgeom_14",
+    "right_handgeom_24"
+  ],
+  "continuation": "34 uses successful full entry state, current nearby fronthem3536, combined translation/closure and later force ramp. No failed intermediate state restored.",
+  "material_contact_unchanged": true,
+  "last_exported_progress": {
+    "elapsed_s": 125.13168855104595,
+    "partial_snapshots_at_committed_boundaries": true,
+    "simulated_s": 23.75,
+    "step": 7125,
+    "total_steps": 19500,
+    "valid_cloth_frames": 713
+  },
+  "failure_stats": {
+    "frame": 7132.0,
+    "hit_cap": 0.0,
+    "prescribed_hits": 0.0
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "status": "EXECUTED_CUT_PREFIX_GRIP_AND_LOAD_DIAGNOSTIC_ONLY",
+  "source_run": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/research/physics/fresh_robust_four_early156_v2705",
+  "source_terminal_status": "failed",
+  "kind": "four",
+  "cut_interval_s": [
+    160.0,
+    172.0
+  ],
+  "native_cut_intervals": 12000,
+  "actual_finger_contacts": {
+    "thumb": {
+      "mean_contact_normal_sum_N": 17.536121893435276,
+      "maximum_contact_normal_sum_N": 22.090795495666953,
+      "normal_impulse_Ns": 210.4334627212233,
+      "active_fraction_above_original10mN": 1.0,
+      "longest_missing_original10mN_s": 0.0,
+      "mean_net_contact_force_norm_N": 21.8637287190934,
+      "maximum_net_contact_force_norm_N": 24.549813312905194,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.9479928329590124
+    },
+    "index": {
+      "mean_contact_normal_sum_N": 11.250792897829141,
+      "maximum_contact_normal_sum_N": 14.748334896042616,
+      "normal_impulse_Ns": 135.0095147739497,
+      "active_fraction_above_original10mN": 1.0,
+      "longest_missing_original10mN_s": 0.0,
+      "mean_net_contact_force_norm_N": 14.113194792801636,
+      "maximum_net_contact_force_norm_N": 17.399103411872478,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.5811942400950094
+    },
+    "middle": {
+      "mean_contact_normal_sum_N": 5.208207516978707,
+      "maximum_contact_normal_sum_N": 7.574934007428665,
+      "normal_impulse_Ns": 62.49849020374449,
+      "active_fraction_above_original10mN": 1.0,
+      "longest_missing_original10mN_s": 0.0,
+      "mean_net_contact_force_norm_N": 5.805376770134697,
+      "maximum_net_contact_force_norm_N": 8.413630591702391,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.6741475452839925
+    },
+    "ring": {
+      "mean_contact_normal_sum_N": 6.750662494888083,
+      "maximum_contact_normal_sum_N": 9.549304496628855,
+      "normal_impulse_Ns": 81.00794993865699,
+      "active_fraction_above_original10mN": 0.97625,
+      "longest_missing_original10mN_s": 0.006,
+      "mean_net_contact_force_norm_N": 7.890678604359001,
+      "maximum_net_contact_force_norm_N": 11.1474512976382,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.7746077413506178
+    },
+    "little": {
+      "mean_contact_normal_sum_N": 0.0,
+      "maximum_contact_normal_sum_N": 0.0,
+      "normal_impulse_Ns": 0.0,
+      "active_fraction_above_original10mN": 0.0,
+      "longest_missing_original10mN_s": 12.0,
+      "mean_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.0
+    },
+    "right_palm": {
+      "mean_contact_normal_sum_N": 0.0,
+      "maximum_contact_normal_sum_N": 0.0,
+      "normal_impulse_Ns": 0.0,
+      "active_fraction_above_original10mN": 0.0,
+      "longest_missing_original10mN_s": 12.0,
+      "mean_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.0
+    },
+    "left_hand": {
+      "mean_contact_normal_sum_N": 0.0,
+      "maximum_contact_normal_sum_N": 0.0,
+      "normal_impulse_Ns": 0.0,
+      "active_fraction_above_original10mN": 0.0,
+      "longest_missing_original10mN_s": 12.0,
+      "mean_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_force_norm_N": 0.0,
+      "maximum_net_contact_moment_about_knife_COM_Nm": 0.0
+    }
+  },
+  "thumb_index_fraction_of_digit_normal_impulse": 0.7065004375385652,
+  "contact_geometry": [
+    {
+      "geom": 0,
+      "name": "table",
+      "body": "world",
+      "maximum_contact_depth_m": 4.347363107021912e-05,
+      "maximum_contact_normal_N": 1.8612507966038403
+    },
+    {
+      "geom": 82,
+      "name": null,
+      "body": "right_thumb_DP",
+      "maximum_contact_depth_m": 0.0002965185888656274,
+      "maximum_contact_normal_N": 22.090795495666953
+    },
+    {
+      "geom": 94,
+      "name": "right_soft_fingertip_94",
+      "body": "right_index_elastomer",
+      "maximum_contact_depth_m": 0.0006959938747058319,
+      "maximum_contact_normal_N": 14.748334896042616
+    },
+    {
+      "geom": 100,
+      "name": null,
+      "body": "right_middle_MP",
+      "maximum_contact_depth_m": 0.0002443158888574886,
+      "maximum_contact_normal_N": 7.574934007428665
+    },
+    {
+      "geom": 104,
+      "name": "right_soft_fingertip_104",
+      "body": "right_middle_elastomer",
+      "maximum_contact_depth_m": 2.5113095332057544e-05,
+      "maximum_contact_normal_N": 1.3030228410832876
+    },
+    {
+      "geom": 108,
+      "name": null,
+      "body": "right_ring_PP",
+      "maximum_contact_depth_m": 0.00019486322027873165,
+      "maximum_contact_normal_N": 9.499362908225914
+    },
+    {
+      "geom": 110,
+      "name": null,
+      "body": "right_ring_MP",
+      "maximum_contact_depth_m": 0.00021788535092389505,
+      "maximum_contact_normal_N": 5.648050376458145
+    }
+  ],
+  "bread_reaction_on_knife_cut_window": {
+    "rows": 12000,
+    "maximum_force_N": 3.6597983837127686,
+    "P99_force_N": 3.5343212556838988,
+    "RMS_force_N": 1.8454126119613647,
+    "maximum_moment_about_knife_COM_Nm": 0.18033288419246674,
+    "maximum_force_recorded_interval_s": [
+      162.72300720214844,
+      162.7239990234375
+    ]
+  },
+  "bread_reaction_on_knife_all_prefix_through_cut": {
+    "rows": 90000,
+    "maximum_force_N": 3.6597983837127686,
+    "P99_force_N": 3.371988713741301,
+    "RMS_force_N": 0.6738494038581848,
+    "maximum_moment_about_knife_COM_Nm": 0.18033288419246674,
+    "maximum_force_recorded_interval_s": [
+      162.72300720214844,
+      162.7239990234375
+    ]
+  },
+  "sampled_right_finger_drive": [
+    {
+      "joint": 34,
+      "name": "right_thumb_CMC_FE",
+      "maximum_sampled_torque_Nm": 1.434562954532963,
+      "original_cap_Nm": 3.3,
+      "maximum_sampled_cap_ratio": 0.4347160468281706,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 35,
+      "name": "right_thumb_CMC_AA",
+      "maximum_sampled_torque_Nm": 2.062775809897267,
+      "original_cap_Nm": 3.3,
+      "maximum_sampled_cap_ratio": 0.6250835787567476,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 36,
+      "name": "right_thumb_MCP_FE",
+      "maximum_sampled_torque_Nm": 1.3992929991771355,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.750693669086446,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 37,
+      "name": "right_thumb_MCP_AA",
+      "maximum_sampled_torque_Nm": 0.6649314727112692,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.3567228930854448,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 38,
+      "name": "right_thumb_IP",
+      "maximum_sampled_torque_Nm": 0.638,
+      "original_cap_Nm": 0.638,
+      "maximum_sampled_cap_ratio": 1.0,
+      "sampled_fraction_at_cap": 0.0995850622406639
+    },
+    {
+      "joint": 39,
+      "name": "right_index_MCP_FE",
+      "maximum_sampled_torque_Nm": 0.6651894547775522,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.3568612954815194,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 40,
+      "name": "right_index_MCP_AA",
+      "maximum_sampled_torque_Nm": 1.2535607237032025,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.672511117866525,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 41,
+      "name": "right_index_PIP",
+      "maximum_sampled_torque_Nm": 0.37796519424150465,
+      "original_cap_Nm": 0.638,
+      "maximum_sampled_cap_ratio": 0.5924219345478129,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 42,
+      "name": "right_index_DIP",
+      "maximum_sampled_torque_Nm": 0.13699541080966957,
+      "original_cap_Nm": 0.189369,
+      "maximum_sampled_cap_ratio": 0.7234310304731479,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 43,
+      "name": "right_middle_MCP_FE",
+      "maximum_sampled_torque_Nm": 0.4830947884623864,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.25917102385321156,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 44,
+      "name": "right_middle_MCP_AA",
+      "maximum_sampled_torque_Nm": 0.09034502883006722,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.04846836310625923,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 45,
+      "name": "right_middle_PIP",
+      "maximum_sampled_torque_Nm": 0.10540419015591086,
+      "original_cap_Nm": 0.638,
+      "maximum_sampled_cap_ratio": 0.16521032939797942,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 46,
+      "name": "right_middle_DIP",
+      "maximum_sampled_torque_Nm": 0.0034289998194363116,
+      "original_cap_Nm": 0.189369,
+      "maximum_sampled_cap_ratio": 0.018107503442677055,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 47,
+      "name": "right_ring_MCP_FE",
+      "maximum_sampled_torque_Nm": 0.38324813607323066,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.2056052232152525,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 48,
+      "name": "right_ring_MCP_AA",
+      "maximum_sampled_torque_Nm": 0.6107842771273208,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.3276739684159446,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 49,
+      "name": "right_ring_PIP",
+      "maximum_sampled_torque_Nm": 0.03194327146433697,
+      "original_cap_Nm": 0.638,
+      "maximum_sampled_cap_ratio": 0.050067823611813424,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 50,
+      "name": "right_ring_DIP",
+      "maximum_sampled_torque_Nm": 0.00048340757653171884,
+      "original_cap_Nm": 0.189369,
+      "maximum_sampled_cap_ratio": 0.002552728147329916,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 51,
+      "name": "right_pinky_CMC",
+      "maximum_sampled_torque_Nm": 0.015413360076517781,
+      "original_cap_Nm": 0.5285,
+      "maximum_sampled_cap_ratio": 0.029164352084234214,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 52,
+      "name": "right_pinky_MCP_FE",
+      "maximum_sampled_torque_Nm": 0.018891634904230934,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.010134997266218311,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 53,
+      "name": "right_pinky_MCP_AA",
+      "maximum_sampled_torque_Nm": 0.020529340264222692,
+      "original_cap_Nm": 1.864,
+      "maximum_sampled_cap_ratio": 0.01101359456235123,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 54,
+      "name": "right_pinky_PIP",
+      "maximum_sampled_torque_Nm": 0.002928801040219646,
+      "original_cap_Nm": 0.638,
+      "maximum_sampled_cap_ratio": 0.004590597241723583,
+      "sampled_fraction_at_cap": 0.0
+    },
+    {
+      "joint": 55,
+      "name": "right_pinky_DIP",
+      "maximum_sampled_torque_Nm": 0.0004070950302695488,
+      "original_cap_Nm": 0.189369,
+      "maximum_sampled_cap_ratio": 0.0021497448382235148,
+      "sampled_fraction_at_cap": 0.0
+    }
+  ],
+  "knife_mass_kg": 0.06,
+  "original_four_digit_presence_criterion_satisfied": true,
+  "material_identification": "NOT_IDENTIFIED",
+  "hardware_force_capacity": "NOT_ESTABLISHED",
+  "task_completion": "NOT_INFERRED",
+  "source_manifest": "/nfs/turbo/coe-zmao/hymanzzs/bread_general_20261020/runtime/fresh_robust_four_early156_v2705_postprocess_v2707/raw_canonical_manifest.json",
+  "source_sha256": {
+    "rigid_knife_wrench_1ms.npz": "064881db8a97669e1c98b0e445938d22c39d188b80e1528987e7fb601491757f",
+    "live_knife_wrench_1ms.npz": "7cc5e9d3bbec6e13928d73145bd35e066d407aadecfc33bdabf2ebdd5939d6fa",
+    "robot_trajectory.npz": "2ac82a99a0138a709f3cb7a543004c99a81f41f52169a11841306a4cfeceee21",
+    "spec.json": "d2a2da24e7a855d72144ca6e340bae9ca75f90c3bece2529d203455c9902ebdb",
+    "run.json": "9b6eab8bed4eee4048ed601748812f90906c71614188178e4526f105bf929c53"
+  },
+  "manufacturer_context": {
+    "url": "https://www.sharpa.com/pages/w01",
+    "checked_UTC": "2026-11-02",
+    "fingertip_force_columns_N": [
+      20,
+      12
+    ],
+    "tactile_max_load_N": 50,
+    "product_variant_and_applicability": "NOT_VERIFIED_FOR_THIS_ASSET; summed normals on proximal housings are not a single calibrated fingertip force, so do not declare either compliance or violation from these numbers."
+  },
+  "scope": "Actual 1ms native sparse hand/knife contact forces, aggregated per digit, separately from native MPM bread/knife interval-averaged force and moment. Not instantaneous32-substep peaks. Zero sparse contact sum means no recorded pair; positive thumb/index throughout is directly observed. Normal-force sums differ from net vector force, torque and hardware capacity. Joint drive values are sampled20Hz, not a new every-step capacity audit. Historicalfailedserving source can prove its executed cut prefix only; must repeat on chosen freshcomplete run before final claims. Originalphysics/caps/friction/gates unchanged; no dynamics/state edit, reset, attachment, adoption or tolerance relaxation."
+}

@@ -1,0 +1,37 @@
+{
+  "coverage_note": "主Agent应用现有 propose-physical-events skill，在完整历史审计后选择；不是隔离模型自动扫描全历史。完整仿真窗的末尾状态可能比最后接触样本晚25ms，本文仅记录实际保存的接触样本。",
+  "events": [
+    {
+      "end_index": 127,
+      "evidence": [
+        {
+          "channel": "right_robot__count",
+          "end_index": 127,
+          "start_index": 0
+        },
+        {
+          "channel": "right_robot__normal_N",
+          "end_index": 127,
+          "start_index": 0
+        },
+        {
+          "channel": "left_robot__count",
+          "end_index": 127,
+          "start_index": 0
+        }
+      ],
+      "observation": "右手接触在整个移动与随后保持窗持续存在，法向载荷保持非零。",
+      "participants": [
+        "left_robot",
+        "right_robot",
+        "rope",
+        "table"
+      ],
+      "start_index": 0,
+      "title": "修改运动计划后的进给及保持",
+      "why_record": "记录修改计划后的局部保持；路径、时序与姿态共同改变。",
+      "why_window": "保留这次短测试从起始基线、内部变化到末段响应的完整有效保存窗；不把同一次失触过程的载荷、接触与运动变化再拆成多条。"
+    }
+  ],
+  "omitted": []
+}

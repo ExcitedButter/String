@@ -1,0 +1,1418 @@
+{
+ "obj": "plane_a4.obj",
+ "paths_relative_to": "the directory of this JSON file",
+ "units": "m",
+ "frame": "x along the keel from the tail (x = 0) to the nose, y = 0 the symmetry plane, z up; the keel's bottom edge on the x axis, the wings above; the triangles face the sheet's front face",
+ "sheet_mm": [
+  297.0,
+  210.0
+ ],
+ "h_mesh_m": 0.005,
+ "layer_gap_m": 0.006,
+ "strip_height_m": 0.008,
+ "keel_depth_m": 0.02,
+ "wing_dihedral_deg": 165.0,
+ "n_vertices": 2963,
+ "n_triangles": 5718,
+ "area_m2": 0.06237000000000001,
+ "sigma_s_kg_m2": 0.08,
+ "mass_kg": 0.004989600000000001,
+ "length_m": 0.297,
+ "bbox_m": [
+  [
+   0.0,
+   -0.08727281321677391,
+   -0.000729775978002889
+  ],
+  [
+   0.297,
+   0.08727281321677388,
+   0.030868446271989633
+  ]
+ ],
+ "center_of_mass_m": [
+  0.14241947703581653,
+  1.521377850257671e-16,
+  0.0205028530024784
+ ],
+ "keel": {
+  "bottom_edge_vertices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60
+  ],
+  "symmetry_plane_normal": [
+   0.0,
+   1.0,
+   0.0
+  ]
+ },
+ "held_strip": {
+  "vertices": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   1601,
+   1602,
+   1603,
+   1604,
+   1605,
+   1606,
+   1607,
+   1608,
+   1609,
+   1610,
+   1611,
+   1612
+  ],
+  "x_range_frac": [
+   0.4,
+   0.6
+  ],
+  "x_range_m": [
+   0.1188,
+   0.1782
+  ],
+  "centre_m": [
+   0.14888255716033488,
+   -8.497800811372872e-20,
+   0.0027275822242868917
+  ],
+  "n_crease": 13,
+  "n_right": 12,
+  "n_left": 12
+ },
+ "material": {
+  "model": "cloth_stvk",
+  "density": 800.0,
+  "thickness": 0.0001,
+  "nu": 0.3,
+  "E_Pa": 2000000000.0,
+  "mu_mem": 76923.07692307692,
+  "k_bend": 0.000915750915750916,
+  "k_bend_over_card_convention": 10.0,
+  "D_Nm": 0.0001831501831501832,
+  "k_bend_card_convention": 9.15750915750916e-05,
+  "k_bend_cylindrical_match": 2.9865232859495666e-05,
+  "mean_hinge_length_m": 0.005042503015588236,
+  "mean_hinge_height_m": 0.0014437365207658585,
+  "cylindrical_match": {
+   "kappa_per_m": 1.0,
+   "c_mean": 3.0662775008625207,
+   "c_min": 3.0067442221405614,
+   "c_max": 3.1227251611557105,
+   "c_by_bend_direction_deg": {
+    "0": 3.0129154400342117,
+    "15": 3.040726591924072,
+    "30": 3.0960453621474047,
+    "45": 3.1227251611525477,
+    "60": 3.092957309361069,
+    "75": 3.035380749500532,
+    "90": 3.0067442221405614,
+    "105": 3.0353807494993323,
+    "120": 3.0929573093613745,
+    "135": 3.1227251611557105,
+    "150": 3.0960453621474042,
+    "165": 3.0407265919260316
+   }
+  },
+  "formulas": {
+   "sigma_s": "density x thickness = 0.080 kg/m^2",
+   "mu_mem": "E/(2(1+nu)) x thickness = 2e+09/(2 x 1.3) x 0.0001 = 76923.1 N/m (the card's convention: mu_mem is an areal shear stiffness, MS sec. 3.5)",
+   "D": "E t^3/(12(1-nu^2)) = 2e+09 x 0.0001^3 / (12 x 0.91) = 0.00018315 N m",
+   "hinge_energy": "contact_solver per hinge (MS sec. 3.7, src/fem/bending.cu): k_bend |e|/hbar (theta - theta_rest)^2, hbar = (A1 + A2)/(3|e|), i.e. c_h/2 (theta - theta_rest)^2 with c_h = 2 k_bend |e|/hbar",
+   "k_bend_card_convention": "D/2 = E t^3/(24(1-nu^2)) = 9.15751e-05 N m (the card's and Codim-IPC's constant; it matches a sphere's mean-curvature energy: sum |e|/hbar theta^2 = 4 kappa^2 A on a lattice)",
+   "k_bend_cylindrical_match": "D/(2c) = 2.98652e-05 N m with c = sum(|e|/hbar theta^2) / (kappa^2 sum(|e| hbar)) = 3.0663 for a uniform cylindrical curvature kappa = 1/m on this mesh (flat), averaged over bend directions 0..165 deg (c = 3 exactly on an equilateral lattice, so k_bend = D/6)",
+   "k_bend": "10 x D/2 = 0.000915751 N m: the EFFECTIVE bending stiffness of the folded structure, a modelling choice (S4 as amended 2026-10-06, ruling R13: the three-fold dart lacks the real dart's stiffening layers, and at D/2 the plane held by its strip sags like a flat 80 g/m^2 cantilever; --k-bend-factor)"
+  },
+  "card_reference": {
+   "source": "sharpa_hand_demo app/config/hand_shuffle_mb.json, materials.card",
+   "model": "cloth_stvk",
+   "mu_mem": 346153.84615384607,
+   "k_bend": 0.003708791208791208,
+   "nu": 0.3,
+   "density": 800.0,
+   "thickness": 0.0003,
+   "E_Pa": 3000000000.0,
+   "mu_mem_from_formula": 346153.84615384607,
+   "k_bend_from_D_over_2": 0.003708791208791208
+  }
+ },
+ "contact": {
+  "thickness": 0.0001,
+  "friction": 0.3,
+  "self_collision": true
+ },
+ "folds": [
+  {
+   "name": "keel",
+   "panels": [
+    "keel_right",
+    "keel_left"
+   ],
+   "angle_deg": 162.74614688264273,
+   "assignment": "mountain",
+   "signed_angle_deg": -162.74614688264273,
+   "rigid": true,
+   "source": "180 - 2 asin(layer_gap / (2 keel_depth)), mountain",
+   "crease_flat_m": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.297,
+     0.0
+    ]
+   ],
+   "vertices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "measured_signed_deg": [
+    -162.74614688264285,
+    -162.74614688264273
+   ]
+  },
+  {
+   "name": "wing_right",
+   "panels": [
+    "keel_right",
+    "wing_right"
+   ],
+   "angle_deg": 73.87307344132137,
+   "assignment": "valley",
+   "signed_angle_deg": 73.87307344132137,
+   "rigid": true,
+   "source": "90 - keel_opening/2 - (180 - wing dihedral)/2, valley",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.0,
+     0.02
+    ]
+   ],
+   "vertices": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "measured_signed_deg": [
+    73.87307344132137,
+    73.87307344132199
+   ]
+  },
+  {
+   "name": "corner_right",
+   "panels": [
+    "keel_right",
+    "flap_keel_right"
+   ],
+   "angle_deg": 175.36854095818924,
+   "assignment": "valley",
+   "signed_angle_deg": 175.36854095818924,
+   "rigid": true,
+   "source": "180 - 2 asin(layer_gap / (2 flap reach)), valley",
+   "crease_flat_m": [
+    [
+     0.297,
+     0.0
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ]
+   ],
+   "vertices": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+   ],
+   "measured_signed_deg": [
+    175.36854095818902,
+    175.36854095818924
+   ]
+  },
+  {
+   "name": "flap_wing_right",
+   "panels": [
+    "flap_keel_right",
+    "flap_wing_a_right"
+   ],
+   "angle_deg": 95.11264067711362,
+   "assignment": "mountain",
+   "signed_angle_deg": -95.11264067711362,
+   "rigid": true,
+   "source": "solved with the bend so that the flap closes against the wing",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     0.105
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ]
+   ],
+   "vertices": [
+    66,
+    1284,
+    1285,
+    1286,
+    1287,
+    1288,
+    1289,
+    1290,
+    1291,
+    1292,
+    1293,
+    1294,
+    1295,
+    1296,
+    1297,
+    1298,
+    1299,
+    1300
+   ],
+   "measured_signed_deg": [
+    -95.11264067711366,
+    -95.11264067711292
+   ]
+  },
+  {
+   "name": "flap_bend_right",
+   "panels": [
+    "flap_wing_a_right",
+    "flap_wing_b_right"
+   ],
+   "angle_deg": 42.97519644967088,
+   "assignment": "valley",
+   "signed_angle_deg": 42.97519644967088,
+   "rigid": true,
+   "source": "solved: the bend crease that takes the flap's excess at V (the S4 sec. 1 fallback)",
+   "crease_flat_m": [
+    [
+     0.2345,
+     0.105
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ]
+   ],
+   "vertices": [
+    66,
+    1370,
+    1371,
+    1372,
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+   ],
+   "measured_signed_deg": [
+    42.97519644967068,
+    42.97519644967172
+   ]
+  },
+  {
+   "name": "corner_wing_right",
+   "panels": [
+    "wing_right",
+    "flap_wing_b_right"
+   ],
+   "angle_deg": 151.57492596977437,
+   "assignment": "valley",
+   "signed_angle_deg": 151.57492596977437,
+   "rigid": true,
+   "source": "closes the cycle around V: measured from the embedding",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.192,
+     0.105
+    ]
+   ],
+   "vertices": [
+    66,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376
+   ],
+   "measured_signed_deg": [
+    151.5749259697728,
+    151.5749259697736
+   ]
+  },
+  {
+   "name": "wing_left",
+   "panels": [
+    "keel_left",
+    "wing_left"
+   ],
+   "angle_deg": 73.87307344132137,
+   "assignment": "valley",
+   "signed_angle_deg": 73.87307344132137,
+   "rigid": true,
+   "source": "90 - keel_opening/2 - (180 - wing dihedral)/2, valley",
+   "crease_flat_m": [
+    [
+     0.0,
+     -0.02
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ]
+   ],
+   "vertices": [
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1528,
+    1529,
+    1530,
+    1531,
+    1532,
+    1533,
+    1534,
+    1535,
+    1536,
+    1537,
+    1538,
+    1539,
+    1540,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548,
+    1549,
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    1565,
+    1566,
+    1567,
+    1568,
+    1569,
+    1570,
+    1571,
+    1572,
+    1573
+   ],
+   "measured_signed_deg": [
+    73.87307344132077,
+    73.87307344132145
+   ]
+  },
+  {
+   "name": "corner_left",
+   "panels": [
+    "keel_left",
+    "flap_keel_left"
+   ],
+   "angle_deg": 175.36854095818924,
+   "assignment": "valley",
+   "signed_angle_deg": 175.36854095818924,
+   "rigid": true,
+   "source": "180 - 2 asin(layer_gap / (2 flap reach)), valley",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.297,
+     -0.0
+    ]
+   ],
+   "vertices": [
+    60,
+    1512,
+    1513,
+    1514,
+    1515,
+    1516,
+    1517
+   ],
+   "measured_signed_deg": [
+    175.36854095818927,
+    175.36854095818944
+   ]
+  },
+  {
+   "name": "flap_wing_left",
+   "panels": [
+    "flap_keel_left",
+    "flap_wing_a_left"
+   ],
+   "angle_deg": 95.11264067711362,
+   "assignment": "mountain",
+   "signed_angle_deg": -95.11264067711362,
+   "rigid": true,
+   "source": "solved with the bend so that the flap closes against the wing",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.27699999999999997,
+     -0.105
+    ]
+   ],
+   "vertices": [
+    1517,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2741,
+    2742,
+    2743,
+    2744,
+    2745,
+    2746,
+    2747,
+    2748,
+    2749,
+    2750,
+    2751
+   ],
+   "measured_signed_deg": [
+    -95.1126406771147,
+    -95.1126406771138
+   ]
+  },
+  {
+   "name": "flap_bend_left",
+   "panels": [
+    "flap_wing_a_left",
+    "flap_wing_b_left"
+   ],
+   "angle_deg": 42.97519644967088,
+   "assignment": "valley",
+   "signed_angle_deg": 42.97519644967088,
+   "rigid": true,
+   "source": "solved: the bend crease that takes the flap's excess at V (the S4 sec. 1 fallback)",
+   "crease_flat_m": [
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.2345,
+     -0.105
+    ]
+   ],
+   "vertices": [
+    1517,
+    2821,
+    2822,
+    2823,
+    2824,
+    2825,
+    2826,
+    2827,
+    2828,
+    2829,
+    2830,
+    2831,
+    2832,
+    2833,
+    2834,
+    2835,
+    2836,
+    2837,
+    2838,
+    2839,
+    2840
+   ],
+   "measured_signed_deg": [
+    42.975196449670456,
+    42.97519644967222
+   ]
+  },
+  {
+   "name": "corner_wing_left",
+   "panels": [
+    "wing_left",
+    "flap_wing_b_left"
+   ],
+   "angle_deg": 151.57492596977437,
+   "assignment": "valley",
+   "signed_angle_deg": 151.57492596977437,
+   "rigid": true,
+   "source": "closes the cycle around V: measured from the embedding",
+   "crease_flat_m": [
+    [
+     0.192,
+     -0.105
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ]
+   ],
+   "vertices": [
+    1517,
+    1803,
+    1804,
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810,
+    1811,
+    1812,
+    1813,
+    1814,
+    1815,
+    1816,
+    1817,
+    1818,
+    1819,
+    1820,
+    1821,
+    1822,
+    1823,
+    1824,
+    1825,
+    1826,
+    1827
+   ],
+   "measured_signed_deg": [
+    151.57492596977448,
+    151.57492596977573
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "keel_right",
+   "n_triangles": 576,
+   "first_triangle": 0,
+   "flat_polygon_m": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.297,
+     0.0
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.0,
+     0.02
+    ]
+   ],
+   "interior_dihedral_max_deg": 6.498247679395565e-13
+  },
+  {
+   "name": "wing_right",
+   "n_triangles": 1791,
+   "first_triangle": 576,
+   "flat_polygon_m": [
+    [
+     0.0,
+     0.02
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.192,
+     0.105
+    ],
+    [
+     0.0,
+     0.105
+    ]
+   ],
+   "interior_dihedral_max_deg": 1.2640078589263255e-12
+  },
+  {
+   "name": "flap_keel_right",
+   "n_triangles": 168,
+   "first_triangle": 2367,
+   "flat_polygon_m": [
+    [
+     0.297,
+     0.0
+    ],
+    [
+     0.297,
+     0.105
+    ],
+    [
+     0.27699999999999997,
+     0.105
+    ],
+    [
+     0.27699999999999997,
+     0.02
+    ]
+   ],
+   "interior_dihedral_max_deg": 7.152406422661586e-13
+  },
+  {
+   "name": "flap_wing_a_right",
+   "n_triangles": 158,
+   "first_triangle": 2535,
+   "flat_polygon_m": [
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.27699999999999997,
+     0.105
+    ],
+    [
+     0.2345,
+     0.105
+    ]
+   ],
+   "interior_dihedral_max_deg": 8.268204855318612e-13
+  },
+  {
+   "name": "flap_wing_b_right",
+   "n_triangles": 166,
+   "first_triangle": 2693,
+   "flat_polygon_m": [
+    [
+     0.27699999999999997,
+     0.02
+    ],
+    [
+     0.2345,
+     0.105
+    ],
+    [
+     0.192,
+     0.105
+    ]
+   ],
+   "interior_dihedral_max_deg": 7.666491516567866e-13
+  },
+  {
+   "name": "keel_left",
+   "n_triangles": 576,
+   "first_triangle": 2859,
+   "flat_polygon_m": [
+    [
+     0.0,
+     -0.02
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.297,
+     -0.0
+    ],
+    [
+     0.0,
+     -0.0
+    ]
+   ],
+   "interior_dihedral_max_deg": 5.160372341323735e-13
+  },
+  {
+   "name": "wing_left",
+   "n_triangles": 1791,
+   "first_triangle": 3435,
+   "flat_polygon_m": [
+    [
+     0.0,
+     -0.105
+    ],
+    [
+     0.192,
+     -0.105
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.0,
+     -0.02
+    ]
+   ],
+   "interior_dihedral_max_deg": 1.1141497445741218e-12
+  },
+  {
+   "name": "flap_keel_left",
+   "n_triangles": 168,
+   "first_triangle": 5226,
+   "flat_polygon_m": [
+    [
+     0.27699999999999997,
+     -0.02
+    ],
+    [
+     0.27699999999999997,
+     -0.105
+    ],
+    [
+     0.297,
+     -0.105
+    ],
+    [
+     0.297,
+     -0.0
+    ]
+   ],
+   "interior_dihedral_max_deg": 1.1418040941792045e-12
+  },
+  {
+   "name": "flap_wing_a_left",
+   "n_triangles": 158,
+   "first_triangle": 5394,
+   "flat_polygon_m": [
+    [
+     0.2345,
+     -0.105
+    ],
+    [
+     0.27699999999999997,
+     -0.105
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ]
+   ],
+   "interior_dihedral_max_deg": 5.892705856607708e-13
+  },
+  {
+   "name": "flap_wing_b_left",
+   "n_triangles": 166,
+   "first_triangle": 5552,
+   "flat_polygon_m": [
+    [
+     0.192,
+     -0.105
+    ],
+    [
+     0.2345,
+     -0.105
+    ],
+    [
+     0.27699999999999997,
+     -0.02
+    ]
+   ],
+   "interior_dihedral_max_deg": 1.1138141143568412e-12
+  }
+ ],
+ "report": {
+  "min_angle_deg": 17.102728969052194,
+  "min_nonadjacent_gap_m": 0.0059321159799855154,
+  "min_nonadjacent_gap_pair": [
+   "keel_right",
+   "flap_wing_a_left"
+  ],
+  "gap_threshold_m": 0.0055,
+  "dihedral_max_error_deg": 1.5631940186722204e-12,
+  "interior_dihedral_max_deg": 1.2640078589263255e-12,
+  "euler_characteristic": 1,
+  "components": 1,
+  "duplicate_vertices": 0,
+  "area_rel_error": 2.220446049250313e-16,
+  "self_intersections": 0,
+  "closure_residual_m": 7.979727989493313e-17,
+  "rest_clearance_m": {
+   "search_radius_m": 0.001,
+   "min_vertex_triangle": 7.145491451582923e-05,
+   "min_edge_edge": 6.905673758643515e-05,
+   "below_0p25mm": {
+    "vertex_triangle": 16,
+    "edge_edge": 58
+   },
+   "below_0p5mm": {
+    "vertex_triangle": 80,
+    "edge_edge": 240
+   },
+   "below_1mm": {
+    "vertex_triangle": 276,
+    "edge_edge": 813
+   },
+   "min_location": {
+    "kind": "edge_edge",
+    "distance_m": 6.905673758643515e-05,
+    "edge_a_panels": [
+     "flap_keel_left",
+     "flap_wing_a_left"
+    ],
+    "edge_b_panels": [
+     "wing_left"
+    ],
+    "edge_a_midpoint_m": [
+     0.27450408163265305,
+     0.003141737755806631,
+     0.01975634431476138
+    ]
+   }
+  },
+  "layer_gaps_m": {
+   "keel_top_edges": 0.005999999999999998,
+   "flap_corner_to_keel": 0.005995100040015659,
+   "flap_wing_crease_end_to_wing": 0.0012147335467702191,
+   "flap_tip_below_wing": 0.014305044233300843
+  },
+  "flap_model": "bend crease from V to the flap's top-edge midpoint (the S4 sec. 1 fallback: the blend of two rigid placements bends the flap's creases 2.4 deg and shrinks the sheet 0.55 %, measured by tool/plane/measure_flap_blend.py)"
+ },
+ "relaxation": {
+  "tool": "tool/plane/relax_plane.py",
+  "note": "the committed plane_a4.obj is this relaxation of the generator's mesh (same topology and vertex order); the rest of this JSON is the generator's (the requested folds, the report on the generated mesh). Regenerate: gen_paper_plane.py --layer-gap 6 --k-bend-factor 10, then relax_plane.py",
+  "why": "the generator's mesh starts with contact pairs inside the solver's offset at V, which the solver pushes out the first time a motion closes them: the pop bent the keel crease ahead of the strip 14 deg in the throw (Task 4 fix rounds 2-3); relaxed once, none is inside",
+  "scene": {
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dt_s": 0.005,
+   "d_hat_m": 0.0001,
+   "contact_thickness_m": 5e-05,
+   "pair_offset_xi_m": 0.0001,
+   "k_bend": 0.000915750915750916,
+   "mu_mem": 76923.07692307692,
+   "hand": null,
+   "strip": null,
+   "floor": null
+  },
+  "criteria": {
+   "speed_below_m_s": 0.0001,
+   "pairs_inside_xi": 0,
+   "consecutive_frames": 5,
+   "crease_change_bound_deg": 2.0
+  },
+  "method": "the plane at rest left its pairs inside xi alone, so they were opened to the solver's target (opening) and the opened mesh settled as its own rest shape under the solver",
+  "opening": {
+   "target_m": 0.0002,
+   "from_frame": 5,
+   "frame_off_generated_m": 1.4774764078850922e-08,
+   "sweeps": 1,
+   "projections": 6,
+   "vertices_moved": 10,
+   "vertices_in_projected_pairs": 12,
+   "max_move_m": 7.441344226558534e-05,
+   "first_run": {
+    "frames": 200,
+    "largest_vertex_speed_last_m_s": 2.9802322387695312e-06,
+    "pairs_inside_xi_last": 18,
+    "sweep_steps_reported": 200,
+    "active_pairs": "none at any frame: a plane at rest never closes a pair, so the solver's collision detection never reports one"
+   },
+   "settled_frame_off_by_m": 1.4774764078850922e-08
+  },
+  "frames_run": 200,
+  "settled_frame": 5,
+  "settled_t_s": 0.025,
+  "final_max_vertex_speed_m_s": 7.450580596923828e-07,
+  "creases": {
+   "keel": {
+    "requested_deg": 162.74614688264273,
+    "hinges": 60,
+    "max_abs_change_deg": 1.1368683772161603e-13,
+    "mean_change_deg": 3.789561257387201e-15,
+    "at_hinge_mid_m": [
+     0.294525,
+     1.734723475976807e-18,
+     2.7755575615628914e-17
+    ],
+    "generated_max_abs_change_deg": 1.1368683772161603e-13
+   },
+   "wing_right": {
+    "requested_deg": 73.87307344132137,
+    "hinges": 56,
+    "max_abs_change_deg": 0.9197312687130363,
+    "mean_change_deg": 0.026147366464860915,
+    "at_hinge_mid_m": [
+     0.27451569556694894,
+     -0.0029926864955327373,
+     0.019806741656667952
+    ],
+    "generated_max_abs_change_deg": 6.252776074688882e-13
+   },
+   "corner_right": {
+    "requested_deg": 175.36854095818924,
+    "hinges": 6,
+    "max_abs_change_deg": 0.00012045363934021225,
+    "mean_change_deg": -2.0075606604071556e-05,
+    "at_hinge_mid_m": [
+     0.2786666677597246,
+     -0.002750004161952413,
+     0.01812586842415686
+    ],
+    "generated_max_abs_change_deg": 2.5579538487363607e-13
+   },
+   "flap_wing_right": {
+    "requested_deg": 95.11264067711362,
+    "hinges": 17,
+    "max_abs_change_deg": 1.6263590904547272,
+    "mean_change_deg": -0.12479040099187992,
+    "at_hinge_mid_m": [
+     0.27451563038337307,
+     -0.0031493737351178256,
+     0.01972176662970418
+    ],
+    "generated_max_abs_change_deg": 6.821210263296962e-13
+   },
+   "flap_bend_right": {
+    "requested_deg": 42.97519644967088,
+    "hinges": 20,
+    "max_abs_change_deg": 1.6765849577059626,
+    "mean_change_deg": -0.165156590635355,
+    "at_hinge_mid_m": [
+     0.2708171419519274,
+     -0.006490767368020234,
+     0.019151152033575022
+    ],
+    "generated_max_abs_change_deg": 8.242295734817162e-13
+   },
+   "corner_wing_right": {
+    "requested_deg": 151.57492596977437,
+    "hinges": 25,
+    "max_abs_change_deg": 1.1444531214617086,
+    "mean_change_deg": -0.08986347347648006,
+    "at_hinge_mid_m": [
+     0.27189954248967463,
+     -0.008056050480114985,
+     0.020440917960593823
+    ],
+    "generated_max_abs_change_deg": 1.5631940186722204e-12
+   },
+   "wing_left": {
+    "requested_deg": 73.87307344132137,
+    "hinges": 56,
+    "max_abs_change_deg": 0.91973126871288,
+    "mean_change_deg": 0.026147366464892383,
+    "at_hinge_mid_m": [
+     0.2745156955669489,
+     0.0029926864955326987,
+     0.019806741656668042
+    ],
+    "generated_max_abs_change_deg": 5.968558980384842e-13
+   },
+   "corner_left": {
+    "requested_deg": 175.36854095818924,
+    "hinges": 6,
+    "max_abs_change_deg": 0.00012045363899915174,
+    "mean_change_deg": -2.007560636722398e-05,
+    "at_hinge_mid_m": [
+     0.2786666677597246,
+     0.002750004161952387,
+     0.018125868424156956
+    ],
+    "generated_max_abs_change_deg": 2.2737367544323206e-13
+   },
+   "flap_wing_left": {
+    "requested_deg": 95.11264067711362,
+    "hinges": 17,
+    "max_abs_change_deg": 1.626359090455395,
+    "mean_change_deg": -0.12479040099105569,
+    "at_hinge_mid_m": [
+     0.27451563038337307,
+     0.0031493737351177796,
+     0.019721766629704273
+    ],
+    "generated_max_abs_change_deg": 1.0800249583553523e-12
+   },
+   "flap_bend_left": {
+    "requested_deg": 42.97519644967088,
+    "hinges": 20,
+    "max_abs_change_deg": 1.6765849577065879,
+    "mean_change_deg": -0.16515659063569643,
+    "at_hinge_mid_m": [
+     0.2708171419519274,
+     0.006490767368020206,
+     0.019151152033575147
+    ],
+    "generated_max_abs_change_deg": 1.3287149158713873e-12
+   },
+   "corner_wing_left": {
+    "requested_deg": 151.57492596977437,
+    "hinges": 25,
+    "max_abs_change_deg": 1.144453121460316,
+    "mean_change_deg": -0.08986347347477817,
+    "at_hinge_mid_m": [
+     0.27189954248967463,
+     0.008056050480114957,
+     0.02044091796059396
+    ],
+    "generated_max_abs_change_deg": 1.3642420526593924e-12
+   }
+  },
+  "panel_interior_max_abs_dihedral_deg": {
+   "keel_right": 0.3738674370819378,
+   "wing_right": 1.6351443117718123,
+   "flap_keel_right": 0.40225507363836976,
+   "flap_wing_a_right": 1.9551774271859326,
+   "flap_wing_b_right": 0.06252548564707103,
+   "keel_left": 0.3738674370809629,
+   "wing_left": 1.6351443117713664,
+   "flap_keel_left": 0.40225507363836976,
+   "flap_wing_a_left": 1.955177427187051,
+   "flap_wing_b_left": 0.06252548565290009
+  },
+  "max_vertex_displacement_m": 7.441344226558534e-05,
+  "max_displacement_vertex": 2751,
+  "max_displacement_at_m": [
+   0.2720081632653061,
+   0.0032834755116132874,
+   0.019738968696237508
+  ],
+  "strip_max_displacement_m": 0.0,
+  "rest_pairs_inside_xi": {
+   "xi_m": 0.0001,
+   "before": {
+    "vertex_triangle_inside": 4,
+    "edge_edge_inside": 14,
+    "vertex_triangle_locked": 0,
+    "edge_edge_locked": 0,
+    "min_vertex_triangle_m": 7.145491451582923e-05,
+    "min_edge_edge_m": 6.905673758643515e-05
+   },
+   "after": {
+    "vertex_triangle_inside": 0,
+    "edge_edge_inside": 0,
+    "vertex_triangle_locked": 0,
+    "edge_edge_locked": 0,
+    "min_vertex_triangle_m": null,
+    "min_edge_edge_m": null
+   }
+  },
+  "rest_clearance_m": {
+   "search_radius_m": 0.001,
+   "min_vertex_triangle": 0.00014297397081409154,
+   "min_edge_edge": 0.00011492589061353529,
+   "below_0p25mm": {
+    "vertex_triangle": 16,
+    "edge_edge": 58
+   },
+   "below_0p5mm": {
+    "vertex_triangle": 80,
+    "edge_edge": 240
+   },
+   "below_1mm": {
+    "vertex_triangle": 276,
+    "edge_edge": 811
+   },
+   "min_location": {
+    "kind": "edge_edge",
+    "distance_m": 0.00011492589061353529,
+    "edge_a_panels": [
+     "keel_left"
+    ],
+    "edge_b_panels": [
+     "flap_keel_left"
+    ],
+    "edge_a_midpoint_m": [
+     0.2910011382215143,
+     0.0005977422879700296,
+     0.003939862864866854
+    ]
+   }
+  },
+  "bbox_m": [
+   [
+    0.0,
+    -0.08727281321677391,
+    -0.000729775978002889
+   ],
+   [
+    0.297,
+    0.08727281321677388,
+    0.030868446271989633
+   ]
+  ],
+  "area_m2": 0.06236974221592825,
+  "center_of_mass_m": [
+   0.14241894188253343,
+   1.538224369166385e-16,
+   0.020502869096642923
+  ],
+  "solver_sweep": {
+   "steps_reported": 0,
+   "last_step_reported": null,
+   "note": "the solver's debug sweep ('pairs violate the minimum separation': vertex-triangle pairs inside xi), per step of the settled run"
+  },
+  "input_obj_sha256": "65dc76b12625e66bc1e5f19a73b4b734628f79ca75ac3b0e89a0c41248d933d8",
+  "output_obj_sha256": "b8f6a07bb7a2ac453f12664968ba3f3dbc9e320f1bca443ec192613b3b1b8620"
+ }
+}

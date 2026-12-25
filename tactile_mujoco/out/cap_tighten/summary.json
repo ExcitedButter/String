@@ -1,0 +1,22 @@
+{
+ "scene": "cap_tighten",
+ "title": "Tightening A Winged Bottle Cap",
+ "notes": "",
+ "duration_s": 4.981999999999673,
+ "frames": 250,
+ "fingertips": {
+  "index": {
+   "peak_normal_N": 2.539500079278642,
+   "peak_tangential_N": 1.522511026330851,
+   "peak_depth_mm": 0.29521640776974567,
+   "peak_level": 57,
+   "frames_in_contact": 139,
+   "corr_depth_force": 0.8773455928775108,
+   "corr_depth_mj_penetration": 0.9999498416487033,
+   "max_abs_depth_minus_mj_penetration_mm": 0.007490468591499433,
+   "nonzero_map_without_contact_frames": 0,
+   "contact_without_map_frames": 6,
+   "max_force_in_contact_without_map_N": 0.3345480572220936
+  }
+ }
+}

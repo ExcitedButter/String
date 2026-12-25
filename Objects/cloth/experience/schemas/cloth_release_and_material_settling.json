@@ -1,0 +1,117 @@
+{
+  "boundaries": {
+    "observed_scope": "Final123–128.8s r28 suffix;300Hz force/readback and30Hz saved geometry have different sampling and remain distinct Events.",
+    "transfer_hypothesis": "Transfer beyond these objects, initial states and control/model revisions is unverified.",
+    "unknowns": [
+      "A reconstructed geometric movie is not a continuous native-state proof."
+    ]
+  },
+  "diagnostic_requirements": [
+    {
+      "evidence_ids": [
+        "pad_unloading",
+        "material_response"
+      ],
+      "quantity": "Actual unloading plus subsequent all-material motion",
+      "why_it_matters": "Prevents stopping the evaluation at the open command"
+    }
+  ],
+  "evidence": [
+    {
+      "fact_refs": [],
+      "id": "pad_unloading",
+      "numeric_refs": [
+        {
+          "channel": "left_pad0_N",
+          "end_index": 1740,
+          "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        },
+        {
+          "channel": "right_pad0_N",
+          "end_index": 1740,
+          "event_id": "event_7740b7a35c5d32a300b83f404249129a2760a82b5521f6ddae6a4f3526ea596e",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0
+        }
+      ],
+      "observation": "Both pad pairs end unloaded after the final opening.",
+      "role": "support"
+    },
+    {
+      "fact_refs": [],
+      "id": "material_response",
+      "numeric_refs": [
+        {
+          "channel": "vertex_speed_p95_m_s",
+          "end_index": 173,
+          "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+          "start_index": 0,
+          "statistic": "first",
+          "value": 0.20005647763609885
+        },
+        {
+          "channel": "vertex_speed_p95_m_s",
+          "end_index": 173,
+          "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+          "start_index": 0,
+          "statistic": "last",
+          "value": 0.0010529805615078654
+        },
+        {
+          "channel": "vertex_speed_p100_m_s",
+          "end_index": 173,
+          "event_id": "event_601331c63e30e1bcf3dcb42f714cf92a61583ca8ec1587a428f0c486a0772d1c",
+          "start_index": 0,
+          "statistic": "max",
+          "value": 0.693652331829071
+        }
+      ],
+      "observation": "All-vertex speed statistics retain the garment response through the same terminal interval.",
+      "role": "support"
+    }
+  ],
+  "experience": [
+    {
+      "epistemic": "observed_relation",
+      "evidence_ids": [
+        "pad_unloading",
+        "material_response"
+      ],
+      "statement": "The final opening episode includes pad unloading while the full garment continues to move during the saved terminal interval."
+    }
+  ],
+  "id": "cloth_release_and_material_settling",
+  "name": "Release requires unloading and subsequent material observation",
+  "physical_context": {
+    "interaction": "Physical manipulation under recorded original Harness controls",
+    "physical_conditions": [],
+    "roles": [
+      {
+        "bindings": [
+          {
+            "participant": "cloth",
+            "run_id": "full_repaired_suffix_300hz_123"
+          },
+          {
+            "participant": "cloth",
+            "run_id": "terminal_geometry_settling"
+          }
+        ],
+        "meaning": "Manipulated physical object",
+        "role": "object"
+      }
+    ]
+  },
+  "status": "candidate_experience",
+  "use_guidance": [
+    {
+      "guidance": "Continue observing the garment after commanded opening and measured unloading. Check all-material motion before calling the final shape settled.",
+      "purpose": "diagnose",
+      "when_insufficient": "Zero pad load does not prove zero geometric contact; saved30Hz finite differences miss faster motion and do not alone establish a flat or correctly folded shirt."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "task": "thickness",
+ "note": "Three strings at the same tension (80 N), 0.5, 1.5 and 3.0 mm thick, each pressed 10 mm.",
+ "segments": [
+  [
+   0.1,
+   0.95,
+   "Diameter 0.5 mm"
+  ],
+  [
+   1.15,
+   2.0,
+   "Diameter 1.5 mm"
+  ],
+  [
+   2.2,
+   3.05,
+   "Diameter 3.0 mm"
+  ]
+ ],
+ "contact_z": 0.3,
+ "frames": 1675,
+ "dt": 0.002,
+ "strings": [
+  {
+   "name": "D0.5",
+   "y": -0.03,
+   "radius": 0.00025,
+   "tension": 80.0,
+   "f0": 507.16871950812146
+  },
+  {
+   "name": "D1.5",
+   "y": 0.0,
+   "radius": 0.00074,
+   "tension": 80.0,
+   "f0": 156.41202034662643
+  },
+  {
+   "name": "D3.0",
+   "y": 0.03,
+   "radius": 0.00148,
+   "tension": 80.0,
+   "f0": 41.86033626625593
+  }
+ ]
+}

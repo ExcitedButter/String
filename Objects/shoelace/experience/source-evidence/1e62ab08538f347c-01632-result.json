@@ -1,0 +1,2345 @@
+{
+  "coupling": "explicit one-step reaction lag",
+  "dt_s": 0.001,
+  "error": null,
+  "finite_finger_limits": true,
+  "full_goal_complete": false,
+  "hand_grasp_attachments": false,
+  "hand_pose_overwrites_after_initialization": 0,
+  "native_exit_code": 0,
+  "physics_steps": 1200,
+  "remaining": [
+    "Actual timestep sensitivity not accepted",
+    "Hand/shoe conflict would stop; no full rigid-shoe coupling claim",
+    "Material candidate not identified",
+    "No full tying or grasp success claim"
+  ],
+  "robot_feedback": true,
+  "rope_state_overwrites_after_initialization": 0,
+  "simulated_duration_s": 1.2,
+  "states": [
+    {
+      "frame": 1,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1.npy",
+      "source_time_s": 140.8,
+      "strands": [
+        {
+          "centerline_length_m": 0.446053147315979,
+          "invalid_tets": 0,
+          "minimum_detF": 0.5393639805967547,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4097445011138916,
+          "invalid_tets": 0,
+          "minimum_detF": 0.31947816141368685,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_10.npy",
+      "source_time_s": 140.809,
+      "strands": [
+        {
+          "centerline_length_m": 0.45081043243408203,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9097466433430009,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4082496166229248,
+          "invalid_tets": 0,
+          "minimum_detF": 0.92146899291818,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 20,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_20.npy",
+      "source_time_s": 140.81900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44894325733184814,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8956284539282454,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4101059138774872,
+          "invalid_tets": 0,
+          "minimum_detF": 0.924381964040772,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_30.npy",
+      "source_time_s": 140.829,
+      "strands": [
+        {
+          "centerline_length_m": 0.4486742615699768,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8990384588461643,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4074149429798126,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9184842107223088,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 40,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_40.npy",
+      "source_time_s": 140.839,
+      "strands": [
+        {
+          "centerline_length_m": 0.4482727646827698,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9037857289029049,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4091959595680237,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9161001412371513,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 50,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_50.npy",
+      "source_time_s": 140.84900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4489937126636505,
+          "invalid_tets": 0,
+          "minimum_detF": 0.924733779678998,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40831321477890015,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9313180415170829,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_60.npy",
+      "source_time_s": 140.859,
+      "strands": [
+        {
+          "centerline_length_m": 0.4493427276611328,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9256711576268366,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40843522548675537,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9270918871732685,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 70,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_70.npy",
+      "source_time_s": 140.869,
+      "strands": [
+        {
+          "centerline_length_m": 0.4489209055900574,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9310033752514234,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088926315307617,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9201182469817343,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 80,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_80.npy",
+      "source_time_s": 140.87900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4487576484680176,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9307711758546952,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086036682128906,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9212067516709406,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 90,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_90.npy",
+      "source_time_s": 140.889,
+      "strands": [
+        {
+          "centerline_length_m": 0.44951173663139343,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9240480923181303,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.408532053232193,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9227440319579725,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 100,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_100.npy",
+      "source_time_s": 140.899,
+      "strands": [
+        {
+          "centerline_length_m": 0.4494149088859558,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9061700099346379,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087691605091095,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9240307584679857,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 110,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_110.npy",
+      "source_time_s": 140.90900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44922250509262085,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8784738760518943,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087104797363281,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9251303691612326,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 120,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_120.npy",
+      "source_time_s": 140.919,
+      "strands": [
+        {
+          "centerline_length_m": 0.4491899311542511,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8495268102914301,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40870201587677,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9251296714018163,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 130,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_130.npy",
+      "source_time_s": 140.929,
+      "strands": [
+        {
+          "centerline_length_m": 0.44940441846847534,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8360059622991886,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087637960910797,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9251388004208444,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 140,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_140.npy",
+      "source_time_s": 140.93900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44980138540267944,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8349470822035246,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088920056819916,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9238741114790583,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 150,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_150.npy",
+      "source_time_s": 140.949,
+      "strands": [
+        {
+          "centerline_length_m": 0.4498177170753479,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8316804540572625,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088956415653229,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9179724623371947,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 160,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_160.npy",
+      "source_time_s": 140.959,
+      "strands": [
+        {
+          "centerline_length_m": 0.44976669549942017,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8364857739631851,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40897515416145325,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9113488647860797,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 170,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_170.npy",
+      "source_time_s": 140.96900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4495323896408081,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8428640011420635,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40901076793670654,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9074465289579806,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 180,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_180.npy",
+      "source_time_s": 140.979,
+      "strands": [
+        {
+          "centerline_length_m": 0.4497036337852478,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8490365644848342,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088754653930664,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9069911827923196,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 190,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_190.npy",
+      "source_time_s": 140.989,
+      "strands": [
+        {
+          "centerline_length_m": 0.44914716482162476,
+          "invalid_tets": 0,
+          "minimum_detF": 0.853239987961829,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.408858060836792,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9075885229991687,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 200,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_200.npy",
+      "source_time_s": 140.99900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4489856958389282,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8583074855625064,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088468551635742,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9084575823519935,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 210,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_210.npy",
+      "source_time_s": 141.00900000000001,
+      "strands": [
+        {
+          "centerline_length_m": 0.4493114650249481,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8605552752973943,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40883004665374756,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9086508035636511,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 220,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_220.npy",
+      "source_time_s": 141.019,
+      "strands": [
+        {
+          "centerline_length_m": 0.4491529166698456,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8695112123850247,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40876221656799316,
+          "invalid_tets": 0,
+          "minimum_detF": 0.908954561496152,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 230,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_230.npy",
+      "source_time_s": 141.02900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44907519221305847,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8768132584228752,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873223543167114,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9094595067269782,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 240,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_240.npy",
+      "source_time_s": 141.03900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44923028349876404,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8733515594786774,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086989462375641,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9102105865918542,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 250,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_250.npy",
+      "source_time_s": 141.049,
+      "strands": [
+        {
+          "centerline_length_m": 0.44929176568984985,
+          "invalid_tets": 0,
+          "minimum_detF": 0.868456410609057,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087751507759094,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9108269988894117,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 260,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_260.npy",
+      "source_time_s": 141.059,
+      "strands": [
+        {
+          "centerline_length_m": 0.44930997490882874,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8672071736174439,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086419343948364,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9112811239760944,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 270,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_270.npy",
+      "source_time_s": 141.06900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4492146670818329,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8683729904334532,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086976945400238,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9121034334480365,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 280,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_280.npy",
+      "source_time_s": 141.079,
+      "strands": [
+        {
+          "centerline_length_m": 0.44929707050323486,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8715241014984507,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087201952934265,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9125843641256234,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 290,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_290.npy",
+      "source_time_s": 141.089,
+      "strands": [
+        {
+          "centerline_length_m": 0.44931626319885254,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8736323809206147,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874457359313965,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9130419780093869,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 300,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_300.npy",
+      "source_time_s": 141.09900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4492068886756897,
+          "invalid_tets": 0,
+          "minimum_detF": 0.87625712391885,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087882339954376,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9136993836726437,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 310,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_310.npy",
+      "source_time_s": 141.109,
+      "strands": [
+        {
+          "centerline_length_m": 0.44925084710121155,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8805462450746555,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087856709957123,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9138672529588476,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 320,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_320.npy",
+      "source_time_s": 141.119,
+      "strands": [
+        {
+          "centerline_length_m": 0.44919055700302124,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8837412642828755,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087946116924286,
+          "invalid_tets": 0,
+          "minimum_detF": 0.913930516479246,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 330,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_330.npy",
+      "source_time_s": 141.12900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44907689094543457,
+          "invalid_tets": 0,
+          "minimum_detF": 0.888755902623075,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40879976749420166,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9138330627474559,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 340,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_340.npy",
+      "source_time_s": 141.139,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490817189216614,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8931258486601322,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087982773780823,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9136826374466559,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 350,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_350.npy",
+      "source_time_s": 141.149,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490712881088257,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8961707115522654,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4088153839111328,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9135455858679988,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 360,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_360.npy",
+      "source_time_s": 141.15900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490436315536499,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8960291885622887,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40879011154174805,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9134216172783948,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 370,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_370.npy",
+      "source_time_s": 141.169,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490346908569336,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8955421206671443,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874263644218445,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9132779369852843,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 380,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_380.npy",
+      "source_time_s": 141.179,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490223526954651,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8939640757706753,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40870869159698486,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9131468163616646,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 390,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_390.npy",
+      "source_time_s": 141.18900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44902491569519043,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8923349724302175,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868833661079407,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9130612826865673,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 400,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_400.npy",
+      "source_time_s": 141.199,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490312933921814,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8913692051400847,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086754322052002,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9130488393103124,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 410,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_410.npy",
+      "source_time_s": 141.209,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490432143211365,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8906463362152337,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40867096185684204,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9130535491863715,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 420,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_420.npy",
+      "source_time_s": 141.21900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490460455417633,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8901609632061969,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40867286920547485,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9130850646533346,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 430,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_430.npy",
+      "source_time_s": 141.229,
+      "strands": [
+        {
+          "centerline_length_m": 0.449047327041626,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8900345882608061,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086754024028778,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9131155916277915,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 440,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_440.npy",
+      "source_time_s": 141.239,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490487277507782,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8899843772598712,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40867772698402405,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9131433275645838,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 450,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_450.npy",
+      "source_time_s": 141.24900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490503668785095,
+          "invalid_tets": 0,
+          "minimum_detF": 0.88993808568306,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40867990255355835,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9131718194074103,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 460,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_460.npy",
+      "source_time_s": 141.25900000000001,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490714371204376,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8898363925166096,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868279337882996,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9132157782506283,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 470,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_470.npy",
+      "source_time_s": 141.269,
+      "strands": [
+        {
+          "centerline_length_m": 0.44908615946769714,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8897052507040414,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868425369262695,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9132480496236255,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 480,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_480.npy",
+      "source_time_s": 141.27900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490847885608673,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8896423280573003,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868598222732544,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9132748552145296,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 490,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_490.npy",
+      "source_time_s": 141.28900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44908466935157776,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8895835366954462,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.408687561750412,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9133048588694244,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 500,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_500.npy",
+      "source_time_s": 141.299,
+      "strands": [
+        {
+          "centerline_length_m": 0.4490851163864136,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8895289825488608,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868905186653137,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9133311411407663,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 510,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_510.npy",
+      "source_time_s": 141.309,
+      "strands": [
+        {
+          "centerline_length_m": 0.44912034273147583,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8893940272425508,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40869084000587463,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9133610866490431,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 520,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_520.npy",
+      "source_time_s": 141.31900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4489702582359314,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8875844185316437,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086884558200836,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9134122556728946,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 530,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_530.npy",
+      "source_time_s": 141.329,
+      "strands": [
+        {
+          "centerline_length_m": 0.4491281509399414,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8768294657712782,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868234634399414,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9134697045314917,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 540,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_540.npy",
+      "source_time_s": 141.339,
+      "strands": [
+        {
+          "centerline_length_m": 0.4491913914680481,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8666776806044211,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086751937866211,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9135305258939335,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 550,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_550.npy",
+      "source_time_s": 141.34900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.449221134185791,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8656748906458774,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866971015930176,
+          "invalid_tets": 0,
+          "minimum_detF": 0.913577101334962,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 560,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_560.npy",
+      "source_time_s": 141.359,
+      "strands": [
+        {
+          "centerline_length_m": 0.4492655098438263,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8659908809745455,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086671471595764,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9136174550878631,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 570,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_570.npy",
+      "source_time_s": 141.369,
+      "strands": [
+        {
+          "centerline_length_m": 0.44928520917892456,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8673537283005522,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866735577583313,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9136542618970654,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 580,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_580.npy",
+      "source_time_s": 141.37900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44923627376556396,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8655232513044465,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866655111312866,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9136901383603796,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 590,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_590.npy",
+      "source_time_s": 141.389,
+      "strands": [
+        {
+          "centerline_length_m": 0.4493005871772766,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8636063880820489,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866637229919434,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9137271777560539,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 600,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_600.npy",
+      "source_time_s": 141.399,
+      "strands": [
+        {
+          "centerline_length_m": 0.4493938684463501,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8597562953932781,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866827964782715,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9137634612456942,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 610,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_610.npy",
+      "source_time_s": 141.40900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44956496357917786,
+          "invalid_tets": 0,
+          "minimum_detF": 0.855014162960051,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4086679220199585,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9138082341415643,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 620,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_620.npy",
+      "source_time_s": 141.419,
+      "strands": [
+        {
+          "centerline_length_m": 0.44974780082702637,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8520339705659573,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866392850875854,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9138567865676053,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 630,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_630.npy",
+      "source_time_s": 141.429,
+      "strands": [
+        {
+          "centerline_length_m": 0.4496731162071228,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8485398039597626,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40866464376449585,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9139030131289257,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 640,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_640.npy",
+      "source_time_s": 141.43900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44955557584762573,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8484806418415725,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40868163108825684,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9139558684046997,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 650,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_650.npy",
+      "source_time_s": 141.449,
+      "strands": [
+        {
+          "centerline_length_m": 0.44970813393592834,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8471621263803151,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087187647819519,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9140065722556072,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 660,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_660.npy",
+      "source_time_s": 141.459,
+      "strands": [
+        {
+          "centerline_length_m": 0.4496017098426819,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8502196479530637,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087322950363159,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9140704172421856,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 670,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_670.npy",
+      "source_time_s": 141.46900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4495856761932373,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8561403088481065,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40875309705734253,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9141183882020465,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 680,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_680.npy",
+      "source_time_s": 141.479,
+      "strands": [
+        {
+          "centerline_length_m": 0.4497421979904175,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8616914316065223,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40876051783561707,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9141555438909569,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 690,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_690.npy",
+      "source_time_s": 141.489,
+      "strands": [
+        {
+          "centerline_length_m": 0.449837863445282,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8622138802491608,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087623655796051,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9141708945981124,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 700,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_700.npy",
+      "source_time_s": 141.49900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44972896575927734,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8568488242062345,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40876007080078125,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9142015378658053,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 710,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_710.npy",
+      "source_time_s": 141.50900000000001,
+      "strands": [
+        {
+          "centerline_length_m": 0.44950515031814575,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8410846885203281,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087534248828888,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9142247965130106,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 720,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_720.npy",
+      "source_time_s": 141.519,
+      "strands": [
+        {
+          "centerline_length_m": 0.44961977005004883,
+          "invalid_tets": 0,
+          "minimum_detF": 0.828269919487435,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874481201171875,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9142605566830887,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 730,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_730.npy",
+      "source_time_s": 141.52900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.44978082180023193,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8181075942475969,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873920917510986,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9143025385412942,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 740,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_740.npy",
+      "source_time_s": 141.53900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45026370882987976,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8149233799383122,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087373614311218,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9143409734558009,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 750,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_750.npy",
+      "source_time_s": 141.549,
+      "strands": [
+        {
+          "centerline_length_m": 0.4511510133743286,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8053412883643404,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873730182647705,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9143648717158043,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 760,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_760.npy",
+      "source_time_s": 141.559,
+      "strands": [
+        {
+          "centerline_length_m": 0.45111656188964844,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7974964020853705,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087393283843994,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9143869674306493,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 770,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_770.npy",
+      "source_time_s": 141.56900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4510786235332489,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7914924799102965,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087425470352173,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9144056906416496,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 780,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_780.npy",
+      "source_time_s": 141.579,
+      "strands": [
+        {
+          "centerline_length_m": 0.4510643184185028,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7967279301311895,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874528884887695,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9144134822884633,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 790,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_790.npy",
+      "source_time_s": 141.589,
+      "strands": [
+        {
+          "centerline_length_m": 0.4506654143333435,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7892511519286933,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874677896499634,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9144290074354727,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 800,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_800.npy",
+      "source_time_s": 141.59900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4506709575653076,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7889925229017263,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087468981742859,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9144554641466688,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 810,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_810.npy",
+      "source_time_s": 141.609,
+      "strands": [
+        {
+          "centerline_length_m": 0.4504152834415436,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7959997646872525,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087456166744232,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9144864562940698,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 820,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_820.npy",
+      "source_time_s": 141.619,
+      "strands": [
+        {
+          "centerline_length_m": 0.45026469230651855,
+          "invalid_tets": 0,
+          "minimum_detF": 0.795455812177125,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087434709072113,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9145126804187937,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 830,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_830.npy",
+      "source_time_s": 141.62900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.450359970331192,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7842041518568788,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874141454696655,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9145458239910612,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 840,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_840.npy",
+      "source_time_s": 141.639,
+      "strands": [
+        {
+          "centerline_length_m": 0.4506128430366516,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7921468648433662,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874001383781433,
+          "invalid_tets": 0,
+          "minimum_detF": 0.914567047506636,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 850,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_850.npy",
+      "source_time_s": 141.649,
+      "strands": [
+        {
+          "centerline_length_m": 0.45061182975769043,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7895475981019342,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873944759368896,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9145883873154469,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 860,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_860.npy",
+      "source_time_s": 141.65900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45063573122024536,
+          "invalid_tets": 0,
+          "minimum_detF": 0.783740600506476,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873974561691284,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9146096689776396,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 870,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_870.npy",
+      "source_time_s": 141.669,
+      "strands": [
+        {
+          "centerline_length_m": 0.4509897232055664,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7848789813536201,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087405800819397,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9146276362826057,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 880,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_880.npy",
+      "source_time_s": 141.679,
+      "strands": [
+        {
+          "centerline_length_m": 0.45078718662261963,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7900190412657749,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874141454696655,
+          "invalid_tets": 0,
+          "minimum_detF": 0.914655779245724,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 890,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_890.npy",
+      "source_time_s": 141.68900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45067256689071655,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7889052892323806,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087420403957367,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9146821196636841,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 900,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_900.npy",
+      "source_time_s": 141.699,
+      "strands": [
+        {
+          "centerline_length_m": 0.4508817195892334,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7876211481799911,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087420701980591,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9147132281043211,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 910,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_910.npy",
+      "source_time_s": 141.709,
+      "strands": [
+        {
+          "centerline_length_m": 0.4509888291358948,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7860928905629299,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874147415161133,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9147381148568308,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 920,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_920.npy",
+      "source_time_s": 141.71900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4514150321483612,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7855369149544773,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40874040126800537,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9147689325643777,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 930,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_930.npy",
+      "source_time_s": 141.729,
+      "strands": [
+        {
+          "centerline_length_m": 0.45182621479034424,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7787841179458403,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087391495704651,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9147841088316792,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 940,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_940.npy",
+      "source_time_s": 141.739,
+      "strands": [
+        {
+          "centerline_length_m": 0.4516376554965973,
+          "invalid_tets": 0,
+          "minimum_detF": 0.776104661905447,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873807668685913,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9148080652383006,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 950,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_950.npy",
+      "source_time_s": 141.74900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45125630497932434,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7722057882758946,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087374210357666,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9148281839681331,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 960,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_960.npy",
+      "source_time_s": 141.75900000000001,
+      "strands": [
+        {
+          "centerline_length_m": 0.4513247013092041,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7662411662724384,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087371826171875,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9148554547319813,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 970,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_970.npy",
+      "source_time_s": 141.769,
+      "strands": [
+        {
+          "centerline_length_m": 0.45126664638519287,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7763120206276621,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087373912334442,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9148829580823015,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 980,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_980.npy",
+      "source_time_s": 141.77900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45121344923973083,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7719576993219085,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087377190589905,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9149079029814292,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 990,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_990.npy",
+      "source_time_s": 141.78900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.451318621635437,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7790315713175361,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087379574775696,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9149367437039637,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1000,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1000.npy",
+      "source_time_s": 141.799,
+      "strands": [
+        {
+          "centerline_length_m": 0.45135486125946045,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7802040617475937,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873801708221436,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9149561646743801,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1010,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1010.npy",
+      "source_time_s": 141.809,
+      "strands": [
+        {
+          "centerline_length_m": 0.4512370526790619,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7772002998435675,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087379574775696,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9149757600846505,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1020,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1020.npy",
+      "source_time_s": 141.81900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4514937400817871,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7813176548854155,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873777866363525,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9149921574309302,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1030,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1030.npy",
+      "source_time_s": 141.829,
+      "strands": [
+        {
+          "centerline_length_m": 0.45141535997390747,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7662944492544431,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087376594543457,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150083803373559,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1040,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1040.npy",
+      "source_time_s": 141.839,
+      "strands": [
+        {
+          "centerline_length_m": 0.4518112540245056,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7761361761940084,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873754024505615,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150269872551201,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1050,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1050.npy",
+      "source_time_s": 141.84900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45134544372558594,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7681428284850593,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873754024505615,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150447801202322,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1060,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1060.npy",
+      "source_time_s": 141.859,
+      "strands": [
+        {
+          "centerline_length_m": 0.4515773355960846,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7668096946311247,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873757004737854,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150648407034466,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1070,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1070.npy",
+      "source_time_s": 141.869,
+      "strands": [
+        {
+          "centerline_length_m": 0.4514853358268738,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7803989736499568,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087377190589905,
+          "invalid_tets": 0,
+          "minimum_detF": 0.915075074508217,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1080,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1080.npy",
+      "source_time_s": 141.87900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4517124891281128,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7663068431091042,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873777866363525,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150873434446177,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1090,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1090.npy",
+      "source_time_s": 141.889,
+      "strands": [
+        {
+          "centerline_length_m": 0.4519560933113098,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7596743300489093,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873798727989197,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9150992053546925,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1100,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1100.npy",
+      "source_time_s": 141.899,
+      "strands": [
+        {
+          "centerline_length_m": 0.45216670632362366,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7685476414387988,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873807668685913,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9151141490355218,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1110,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1110.npy",
+      "source_time_s": 141.90900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45184794068336487,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7569260722255895,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087381660938263,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9151249061598543,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1120,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1120.npy",
+      "source_time_s": 141.919,
+      "strands": [
+        {
+          "centerline_length_m": 0.45235687494277954,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7602618729111141,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087381064891815,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9151437456640905,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1130,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1130.npy",
+      "source_time_s": 141.929,
+      "strands": [
+        {
+          "centerline_length_m": 0.4526413679122925,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7450375054852572,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.40873807668685913,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9151601430103703,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1140,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1140.npy",
+      "source_time_s": 141.93900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.4526160955429077,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7461240334105498,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087378978729248,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9151772962626841,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1150,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1150.npy",
+      "source_time_s": 141.949,
+      "strands": [
+        {
+          "centerline_length_m": 0.4520711302757263,
+          "invalid_tets": 0,
+          "minimum_detF": 0.7599686576145157,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087376892566681,
+          "invalid_tets": 0,
+          "minimum_detF": 0.915194333221762,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1160,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1160.npy",
+      "source_time_s": 141.959,
+      "strands": [
+        {
+          "centerline_length_m": 0.451237291097641,
+          "invalid_tets": 0,
+          "minimum_detF": 0.800703656252679,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.408737450838089,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152153241508647,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1170,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1170.npy",
+      "source_time_s": 141.96900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45094364881515503,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8135638164541387,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087371826171875,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152316633505264,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1180,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1180.npy",
+      "source_time_s": 141.979,
+      "strands": [
+        {
+          "centerline_length_m": 0.451096773147583,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8172028958225251,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.408736914396286,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152487584562223,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1190,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1190.npy",
+      "source_time_s": 141.989,
+      "strands": [
+        {
+          "centerline_length_m": 0.4506726861000061,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8197088908628534,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087366461753845,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152708541710673,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1200,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1200.npy",
+      "source_time_s": 141.99900000000002,
+      "strands": [
+        {
+          "centerline_length_m": 0.45023006200790405,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8329008250198572,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087364375591278,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152896936753036,
+          "name": "B"
+        }
+      ]
+    },
+    {
+      "frame": 1201,
+      "path": "/nfs/turbo/coe-zmao/hymanzzs/agentic4D_shoes/physics/sharpa_native_tying/runs/actual_coupled_observed_pickup/native/x_1201.npy",
+      "source_time_s": 142.0,
+      "strands": [
+        {
+          "centerline_length_m": 0.45018700079963503,
+          "invalid_tets": 0,
+          "minimum_detF": 0.8344923466362905,
+          "name": "A"
+        },
+        {
+          "centerline_length_m": 0.4087364233259543,
+          "invalid_tets": 0,
+          "minimum_detF": 0.9152911268750628,
+          "name": "B"
+        }
+      ]
+    }
+  ],
+  "status": "COUPLED_DIAGNOSTIC_COMPLETE",
+  "task_success": "NOT_ASSESSED",
+  "wall_s": 473.02857156377286,
+  "wrist_force_limit_N": 20.0,
+  "wrist_torque_limit_Nm": 2.0
+}

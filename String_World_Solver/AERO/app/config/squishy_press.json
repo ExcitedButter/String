@@ -1,0 +1,265 @@
+{
+  "_comment": "Reproduction of Zheng et al. 2025 Figure 1 (teaser), 'Squishy balls under extreme compression', from the authors' own scene (Barrier-Free-Supplementary, CubicBarrier/fluffy.ipynb) and Table 2: five copies of fluffy_ball.mesh at scale 0.03 (radius 0.539 m) inside a 32-gon can of radius 1.1415 m and height 2.8293 m whose top ring and cap descend on the notebook's schedule -- ten segments to y = 2.8293*0.1^t floored at 0.05 m by t = 1.8 s, held to 2.0 s, released to y = 3.0 by 2.1 s -- as per-vertex keyframes (press_keyframes.npy over cylinder_hub.obj). COR E=1e4 nu=0.4 rho=1e2, h=0.01, delta=1e-3, K_min 2, eps 1e-3, no friction, 300 frames. The paper's text says a 5 mm floor; the script says 0.05 scene units, and every other quantity in it is in metres. Asset: run asset/trapped_balls/fetch.sh first.",
+  "simulation": {
+    "dt": 0.01,
+    "frames": 300,
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ],
+    "output_dir": "output/squishy_press",
+    "save_bgeo": true,
+    "save_every": 1
+  },
+  "contact": {
+    "enable": true,
+    "d_hat": 0.001,
+    "epsilon": 0.001,
+    "K_min": 2,
+    "max_outer_iters": 500,
+    "decay_factor": 0.9,
+    "decay_remove_threshold": 0.01,
+    "mu_mode": "diag_max",
+    "mu_scale": 0.1,
+    "alpha_lower_bound": 1e-06,
+    "toi_tie_tolerance": 1e-06,
+    "stall": {
+      "iters": 50,
+      "alpha": 0.0001,
+      "mu_factor": 2.0,
+      "d_hat_factor": 0.5,
+      "max_adaptations": 10
+    },
+    "ccd": {
+      "s": 0.1,
+      "max_iter": 100,
+      "float_screen": false,
+      "rebuild_quality_ratio": 1.5
+    },
+    "inversion_free": "auto",
+    "self_collision_default": true,
+    "toi_filter_domain": "paper",
+    "friction": {
+      "enable": false,
+      "eps_v": 0.001,
+      "normal_force": "paper"
+    }
+  },
+  "newton": {
+    "inner_max_iters": 8,
+    "line_search": {
+      "max_halvings": 30,
+      "energy_tolerance": 1e-12
+    },
+    "early_accept_velocity_tol": 0
+  },
+  "linear_solver": {
+    "type": "pcg",
+    "preconditioner": "block_jacobi",
+    "rel_tol": 0.0001,
+    "max_iters": 2000,
+    "check_interval": 8
+  },
+  "materials": {
+    "ball": {
+      "model": "COR",
+      "E": 10000.0,
+      "nu": 0.4,
+      "density": 100.0
+    }
+  },
+  "bodies": [
+    {
+      "name": "ball0",
+      "type": "tet",
+      "file": "trapped_balls/fluffy_ball.mesh",
+      "material": "ball",
+      "move_to_origin": false,
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.193028,
+        0.558291,
+        -0.511409
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true
+    },
+    {
+      "name": "ball1",
+      "type": "tet",
+      "file": "trapped_balls/fluffy_ball.mesh",
+      "material": "ball",
+      "move_to_origin": false,
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.420378,
+        0.834243,
+        0.381124
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true
+    },
+    {
+      "name": "ball2",
+      "type": "tet",
+      "file": "trapped_balls/fluffy_ball.mesh",
+      "material": "ball",
+      "move_to_origin": false,
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.336715,
+        1.49787,
+        -0.455952
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true
+    },
+    {
+      "name": "ball3",
+      "type": "tet",
+      "file": "trapped_balls/fluffy_ball.mesh",
+      "material": "ball",
+      "move_to_origin": false,
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.508072,
+        1.36212,
+        0.28483
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true
+    },
+    {
+      "name": "ball4",
+      "type": "tet",
+      "file": "trapped_balls/fluffy_ball.mesh",
+      "material": "ball",
+      "move_to_origin": false,
+      "scale": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        -0.204015,
+        2.20436,
+        0.351375
+      ],
+      "initial_velocity": [
+        0,
+        0,
+        0
+      ],
+      "thickness": 0.0,
+      "friction": 0.0,
+      "self_collision": true
+    }
+  ],
+  "colliders": [
+    {
+      "name": "can",
+      "type": "tri",
+      "file": "trapped_balls/cylinder_hub.obj",
+      "thickness": 0.0,
+      "friction": 0.0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "motion": {
+        "type": "keyframes",
+        "file": "trapped_balls/press_keyframes.npy",
+        "substeps": 1
+      }
+    }
+  ],
+  "planes": [],
+  "spheres": [],
+  "contact_table": {
+    "exclude": [],
+    "friction": []
+  },
+  "logging": {
+    "level": "info",
+    "stats_csv": "stats.csv",
+    "timing": true,
+    "debug_check_penetration": false
+  }
+}

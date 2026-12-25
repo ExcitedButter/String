@@ -1,0 +1,101 @@
+{
+  "coverage_note": "Primary-agent selection from original Harness data. Explicit nulls, clocks, interventions and model boundaries retained. No new physics or automatic success claim.",
+  "events": [
+    {
+      "end_index": 307,
+      "evidence": [
+        {
+          "channel": "preinsert_wait_s",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "max_tracking_error_m",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "grip_translation_limit_m",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "ik_rotation_error_rad",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "ik_position_error_m",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "index_normal_N",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "thumb_normal_N",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "tube_origin_x",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "tube_origin_y",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "tube_origin_z",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "palm_target_x",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "palm_target_y",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "palm_target_z",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "grip_position_correction_m_x",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "grip_position_correction_m_y",
+          "end_index": 307,
+          "start_index": 0
+        },
+        {
+          "channel": "grip_position_correction_m_z",
+          "end_index": 307,
+          "start_index": 0
+        }
+      ],
+      "observation": "The original attempt retains every controller observation through its recorded terminal condition.",
+      "participants": [
+        "pipette",
+        "tube",
+        "hand"
+      ],
+      "start_index": 0,
+      "title": "Complete recorded tube-grasp attempt",
+      "why_record": "Keep failed grasp and rack-return alternatives alongside the later complete sequence; no success from a stop label alone.",
+      "why_window": "Keeps the complete supplied interaction or declared observation window, with its starting state, changes and ending response; native branch boundaries are not bridged."
+    }
+  ],
+  "omitted": []
+}

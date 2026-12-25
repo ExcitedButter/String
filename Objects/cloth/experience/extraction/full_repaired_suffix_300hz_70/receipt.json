@@ -1,0 +1,44 @@
+{
+  "event_count": 1,
+  "event_ids": [
+    "event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135"
+  ],
+  "events": [
+    {
+      "bytes": 1640839,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/cloth/full_repaired_suffix_300hz_70/events/event_2d7da2d3aaef190bcbec49758bff5895ae1a01d649847e1c0f4bcf9b4a397135.json",
+      "role": "pure_physical_event",
+      "sha256": "e6adc5b6ac52ce6273bb5847727d4682550d11c9956bb93f8d19a8179842a959"
+    }
+  ],
+  "limits": "References and file identity checked; selection meaning requires review. No simulation, Schema induction or success adoption occurred.",
+  "object_id": "cloth",
+  "observation_sha256": "116789bf4c5e9bfa0b5cd5533340f8580925b4214615802bdfeeef14bc0342e9",
+  "proposal_sha256": "354387e0b4503f3be5cafd503ebce9dd29b328ac49f8a0bcc42f659ed000f1c2",
+  "registration": null,
+  "run_id": "full_repaired_suffix_300hz_70",
+  "selection": {
+    "bytes": 1400,
+    "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/cloth/full_repaired_suffix_300hz_70/selection.json",
+    "role": "proposal",
+    "sha256": "afaf499b8eeccb971f97029f46c17c1da62562615cf04cb13780fef51b7ef43f"
+  },
+  "status": "materialized",
+  "task_revision": null,
+  "validation": {
+    "event_count": 1,
+    "events": [
+      {
+        "event_index": 0,
+        "evidence_reference_count": 4,
+        "sample_indices_inclusive": [
+          0,
+          5700
+        ]
+      }
+    ],
+    "proposal_sha256": "354387e0b4503f3be5cafd503ebce9dd29b328ac49f8a0bcc42f659ed000f1c2",
+    "semantic_validation": false
+  },
+  "workspace": null
+}

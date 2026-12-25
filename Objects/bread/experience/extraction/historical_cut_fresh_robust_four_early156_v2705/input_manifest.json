@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "bytes": 20704,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/bread/historical_cut_fresh_robust_four_early156_v2705/observation.json",
+      "role": "observation",
+      "sha256": "4874d904d0bb2ffdaf9fe0f281524af482621e90fb3e6ea2b92e6d3cb1b6850b"
+    },
+    {
+      "bytes": 23676,
+      "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/analysis/bread/historical_cut_fresh_robust_four_early156_v2705/model_input.json",
+      "role": "model_input",
+      "sha256": "3f0fe6069ce81c0c58399f13589ebb09761efc1411cfdefd5a7bbafe5be87bc2"
+    }
+  ],
+  "object_id": "bread",
+  "observation_sha256": "da729d0c668ec9bd5d832b1cb0febafd9bb79fbf524823586221ca2174876d32",
+  "run_id": "historical_cut_fresh_robust_four_early156_v2705",
+  "status": "awaiting_proposal",
+  "validation": {
+    "channel_count": 38,
+    "observation_sha256": "da729d0c668ec9bd5d832b1cb0febafd9bb79fbf524823586221ca2174876d32",
+    "sample_count": 1,
+    "semantic_validation": false,
+    "sources_verified": true
+  }
+}

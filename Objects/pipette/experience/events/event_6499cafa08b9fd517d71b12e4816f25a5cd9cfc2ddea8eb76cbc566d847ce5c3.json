@@ -1,0 +1,406 @@
+{
+  "action": {
+    "scope": "FAILED_PREFIX_DIAGNOSIS_ONLY",
+    "source_run": "supplied_scene_cycle_v43"
+  },
+  "coverage": {
+    "original_harness_only": true,
+    "physics_steps_for_extraction": 0,
+    "recorded_samples": 8
+  },
+  "id": "event_6499cafa08b9fd517d71b12e4816f25a5cd9cfc2ddea8eb76cbc566d847ce5c3",
+  "log_version": "pure_physical_event/v1",
+  "missing_data": [
+    "Sparse selected native snapshots; gaps are not interpolated. These historical controls/model precede current BOMEX revision."
+  ],
+  "object_id": "pipette",
+  "participants": [
+    "hand",
+    "pipette",
+    "tip"
+  ],
+  "physics": {
+    "channels": {
+      "eject_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual joint displacement",
+          "participants": [
+            "pipette"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.00023713396567467943,
+          0.0002468608850419106,
+          0.0002521803078983747,
+          0.0002524415673669671,
+          0.00024110656665944798,
+          0.0001446731453533548,
+          0.00017918736132402677,
+          0.00022099480171911668
+        ]
+      },
+      "index_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "middle_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          8.76253491461222,
+          8.972870794090548,
+          8.97091283377317,
+          8.955826856686853,
+          8.87042189516872,
+          8.875072809688296,
+          8.877559252451114,
+          8.592575909313773
+        ]
+      },
+      "nose_in_hand_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "hand",
+          "meaning": "Actual tool nose position in hand frame",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.02094140273947452,
+          0.019567625502564835,
+          0.01930920039033618,
+          0.01926820657481485,
+          0.01894875606826243,
+          0.01820514233514221,
+          0.017818847362547425,
+          0.01671715091916446
+        ]
+      },
+      "nose_in_hand_y_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "hand",
+          "meaning": "Actual tool nose position in hand frame",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.14831431768983988,
+          0.14799535286560483,
+          0.14793514219517892,
+          0.14792432274762268,
+          0.14783082977103096,
+          0.1476368433814138,
+          0.1475399689756036,
+          0.14723941185247263
+        ]
+      },
+      "nose_in_hand_z_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "hand",
+          "meaning": "Actual tool nose position in hand frame",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.10278642099080582,
+          0.10207642237152094,
+          0.10195049186765756,
+          0.10192901053894023,
+          0.10175433865408087,
+          0.1013899498595974,
+          0.10119828453976781,
+          0.10037104452481019
+        ]
+      },
+      "other_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          9.96347979948443,
+          9.887888283804145,
+          10.086604521816652,
+          10.47275881877765,
+          10.71407102405399,
+          10.880257492698185,
+          10.898416663267998,
+          9.338426955245286
+        ]
+      },
+      "pinky_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          5.655472310872617,
+          5.943583238607027,
+          6.000975526057766,
+          5.965838470518143,
+          5.93970767666292,
+          6.124145165078307,
+          6.196669610447426,
+          4.781880705654403
+        ]
+      },
+      "plunger_m": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Actual joint displacement",
+          "participants": [
+            "pipette"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -9.264631398828556e-09,
+          -1.1941272325555709e-08,
+          -8.706353395266997e-09,
+          -8.747672970856688e-09,
+          -9.126012290766167e-09,
+          -9.255329279999866e-09,
+          -8.64942644407229e-09,
+          -9.856552046694868e-09
+        ]
+      },
+      "ring_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          11.48036835395529,
+          11.393741850012164,
+          11.368673112374912,
+          11.355046348305198,
+          11.241770152393327,
+          11.205328428747643,
+          11.207222451721654,
+          8.105071194434265
+        ]
+      },
+      "thumb_normal_N": {
+        "definition": {
+          "clock": "state",
+          "frame": null,
+          "meaning": "Recorded contact normal force attributed to hand region",
+          "participants": [
+            "pipette",
+            "hand"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "N"
+        },
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "tip_in_tool_x_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "tool",
+          "meaning": "Actual tip reference position in tool frame",
+          "participants": [
+            "pipette",
+            "tip"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          5.4464499558558934e-05,
+          0.00015260490686040223,
+          4.537070892740606e-05,
+          4.1433069971034935e-05,
+          -1.2075631070355758e-05,
+          1.354723899670063e-05,
+          1.5124369921455463e-05,
+          2.577254140247129e-05
+        ]
+      },
+      "tip_in_tool_y_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "tool",
+          "meaning": "Actual tip reference position in tool frame",
+          "participants": [
+            "pipette",
+            "tip"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          0.00013998035466363106,
+          0.00010905407863528641,
+          3.337699357110808e-05,
+          2.980137162257708e-05,
+          -1.4538664352962016e-05,
+          8.053816621795393e-06,
+          1.0799441123671914e-05,
+          1.8376713612431433e-05
+        ]
+      },
+      "tip_in_tool_z_m": {
+        "definition": {
+          "clock": "state",
+          "frame": "tool",
+          "meaning": "Actual tip reference position in tool frame",
+          "participants": [
+            "pipette",
+            "tip"
+          ],
+          "scope": "Recorded or explicitly derived original-Harness observations; no new physical execution",
+          "unit": "m"
+        },
+        "values": [
+          -0.08300624192926354,
+          -0.021652962206511788,
+          -0.0107974502609791,
+          -0.0098042780879063,
+          -0.006458763922224636,
+          -0.006195117893908403,
+          -0.00623172942394283,
+          -0.006504442037643898
+        ]
+      }
+    },
+    "force_time_s": null,
+    "sample_indices_inclusive": [
+      0,
+      7
+    ],
+    "state_time_s": [
+      13.00000000003932,
+      14.400000000046004,
+      14.650000000047198,
+      14.69000000004739,
+      15.00000000004887,
+      15.700000000052212,
+      16.060000000052224,
+      17.500000000018172
+    ]
+  },
+  "provenance": {
+    "data_kind": "saved_simulation_observations",
+    "epistemic": "observed",
+    "force_time_origin_s": null,
+    "observation_participants": {
+      "hand": {
+        "description": "Finite-drive hand",
+        "native_name": "hand"
+      },
+      "pipette": {
+        "description": "Pipette tool",
+        "native_name": "pipette"
+      },
+      "tip": {
+        "description": "Removable tip",
+        "native_name": "tip"
+      }
+    },
+    "observation_sample_indices_inclusive": [
+      0,
+      7
+    ],
+    "observation_sha256": "5cf84cba57ff93375866b7054f40c2ddfb76564ff8728b959f1f0fa259b66a45",
+    "selection": {
+      "event_index": 0,
+      "proposal_sha256": "e7f74a65c24e2786811dc56018ce56da930f0ede0ddc73562c00aa3c8bdfbf56"
+    },
+    "sources": [
+      {
+        "bytes": 204712,
+        "path": "/Users/zhaozesen/Documents/Codex/2026-10-09/referenced-chatgpt-conversation-this-is-an-2/outputs/six_harness_experience_20261116/source/pipette/00876-summary.json",
+        "role": "saved original Harness evidence",
+        "sha256": "71a2885b00393b949c9995a1daa765dc487dada9c3b66c2e4839b49c8e393b1e"
+      }
+    ]
+  },
+  "relative_time_window_s": [
+    null,
+    null
+  ],
+  "run_id": "historical_mount_supplied_scene_cycle_v43",
+  "time_window_s": [
+    null,
+    null
+  ]
+}
