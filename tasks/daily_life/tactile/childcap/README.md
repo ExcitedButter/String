@@ -1,6 +1,6 @@
 # Open a child-resistant cap
 
-[Demo 22 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 23 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The left hand holds a free bottle. Three fingers of the right hand (thumb, index, middle) press the cap down and twist it.
 Touch tells whether the inner and outer teeth have engaged and whether the thread has run out. The hand then lifts the cap

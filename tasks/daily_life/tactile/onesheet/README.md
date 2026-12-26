@@ -1,6 +1,6 @@
 # Lift one sheet from a stack
 
-[Demo 29 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 30 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 A fanned pile of six card-stiff sheets (0.3 mm, FEM cloth) lies on a platform with its near edge overhanging. The left hand,
 palm up, puts its index middle phalanx under the overhang and closes the thumb on the pile from above. The right index

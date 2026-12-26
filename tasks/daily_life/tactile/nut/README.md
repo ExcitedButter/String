@@ -1,6 +1,6 @@
 # Thread a nut onto a bolt
 
-[Demo 28 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 29 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The two Sharpa index fingers take turns pushing a four-lobed nut round a threaded bolt. The thread is 36 mm across
 (major diameter) with a 10 mm pitch, single start, rounded profile and 0.8 mm radial clearance.

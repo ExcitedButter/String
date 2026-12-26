@@ -12,7 +12,7 @@
 
 ## Task videos
 
-[Daily Life · 36 tasks](tasks/daily_life/README.md) · [Tactile · 19 of 36](tasks/daily_life/tactile/README.md) · [Olympics · 5 basketball clips](tasks/Olympics/README.md) · [Run status](tasks/README.md#task-directory)
+[Daily Life · 36 tasks](tasks/daily_life/README.md) · [Precise Force Control · 13 demos](tasks/daily_life/precise_force_control/README.md) · [Tactile · 19 demos](tasks/daily_life/tactile/README.md) · [Olympics · 5 basketball clips](tasks/Olympics/README.md) · [Run status](tasks/README.md#task-directory)
 
 ## Overview
 

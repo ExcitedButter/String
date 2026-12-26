@@ -1,6 +1,6 @@
 # Release a side-release buckle
 
-[Demo 18 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 19 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The buckle starts latched, with prongs 35% stiffer than nominal (hidden from the policy). The left hand holds the male
 part. Two right fingers (thumb from below, middle from above) press the two side buttons. Touch tells whether the

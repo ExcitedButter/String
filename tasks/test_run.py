@@ -106,7 +106,8 @@ class Plans(unittest.TestCase):
     def test_registered_ids_and_readmes(self):
         tasks = runtime.ROOT / "tasks"
         nested = tasks / "daily_life/tactile"
-        ids = {p.parent.name for p in tasks.glob("*/*/README.md") if p.parent != nested}
+        gallery = tasks / "daily_life/precise_force_control"
+        ids = {p.parent.name for p in tasks.glob("*/*/README.md") if p.parent not in (nested, gallery)}
         tactile = {p.parent.name for p in nested.glob("*/README.md")}
         self.assertEqual(len(tactile), 19)
         self.assertTrue(ids.isdisjoint(tactile))
@@ -121,6 +122,27 @@ class Plans(unittest.TestCase):
             self.assertIn(f"tasks/run.py {key}\n", guide)
             self.assertIn("receipt.json", guide)
 
+    def test_daily_life_demo_folders(self):
+        tasks = runtime.ROOT / "tasks"
+        daily = tasks / "daily_life"
+        videos = json.loads((tasks / "videos.json").read_text())
+        force = (daily / "precise_force_control/README.md").read_text()
+        tactile = (daily / "tactile/README.md").read_text()
+        for text, start, stop in ((force, 1, 14), (tactile, 14, 33)):
+            self.assertEqual(re.findall(r"\[Demo (\d+)\]", text),
+                             [f"{i:02d}" for i in range(start, stop)])
+        self.assertIn("dressing.mp4) | Put on a shirt", force)
+        self.assertNotIn("Put on a shirt", tactile)
+        for row in videos.values():
+            if row["group"].split("/")[0] != "daily_life":
+                continue
+            n = int(row["demo"].split()[1])
+            if n < 13:
+                self.assertEqual(row["section"], "Precise Force Control")
+            elif n <= 32:
+                self.assertGreater(n, 13)  # Reserved for the archived film.
+                self.assertEqual(row["section"], "Tactile")
+
     def test_release_clips_and_groups(self):
         import hashlib
 
@@ -134,7 +156,7 @@ class Plans(unittest.TestCase):
         numbers = {(v["group"].split("/")[0], v["demo"]) for v in videos.values()}
         self.assertEqual(len(numbers), len(videos))
         self.assertEqual({v["demo"] for v in videos.values() if v["group"] == "daily_life/tactile"},
-                         {f"Demo {i:02d}" for i in range(13, 32)})
+                         {f"Demo {i:02d}" for i in range(14, 33)})
         self.assertEqual({k for k, v in videos.items() if v["task"] == "basketball"},
                          {"A1", "A2", "A3", "A4", "A5"})
         for clip, item in videos.items():

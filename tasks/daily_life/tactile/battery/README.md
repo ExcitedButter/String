@@ -1,6 +1,6 @@
 # Seat a battery in a hand-held box
 
-[Demo 17 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 18 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The left hand lifts a battery box by its handle and holds it. Three fingers of the right hand pinch the battery, carry it
 over and insert it. Touch tells whether the minus end has pushed into the spring and whether the plus end has dropped

@@ -1,6 +1,6 @@
 # Push a T-shaped block
 
-[Demo 15 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 16 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 Compare centred and off-centre pushes of a T-shaped block. The task ID is `push_t`.
 

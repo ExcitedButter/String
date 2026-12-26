@@ -1,6 +1,6 @@
 # Open a cat’s cradle with two hands
 
-[Demo 21 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 22 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 This is an elastic-band cat's cradle, not a string one. The loop starts on both thumbs and little fingers.
 

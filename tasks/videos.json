@@ -26,7 +26,8 @@
       "frames": 900,
       "sha256": "2112b04ecf0d68fbab142a45a74e918115145c01731c99037a1f0d645ca16c1d",
       "evidence": "Recorded replay"
-    }
+    },
+    "section": "Precise Force Control"
   },
   "shoelace": {
     "demo": "Demo 02",
@@ -56,7 +57,8 @@
       "frames": 900,
       "sha256": "e4888ecfab786714922ff045f3133dcab6310ff3fa086255594aa93a04efc063",
       "evidence": "Recorded replay"
-    }
+    },
+    "section": "Precise Force Control"
   },
   "cloth": {
     "demo": "Demo 03",
@@ -85,7 +87,8 @@
       "frames": 900,
       "sha256": "56354dab2263ae9f63808a172bd3e0cda4ecaba6542b0370d857fbbb372bb470",
       "evidence": "Recorded replay"
-    }
+    },
+    "section": "Precise Force Control"
   },
   "foldplane": {
     "demo": "Demo 04",
@@ -107,7 +110,8 @@
     "source": "published/media/pretty/rig_paper.mp4",
     "frames": 249,
     "sha256": "be7e5c5dacdd5640facce4702c9b7cc8e4731eab0390d3cf03cc5654ec51b8a0",
-    "evidence": "Original render"
+    "evidence": "Original render",
+    "section": "Precise Force Control"
   },
   "box": {
     "demo": "Demo 05",
@@ -136,7 +140,8 @@
       "frames": 900,
       "sha256": "41ba08215ad63b79aca5d30c0390ab334dbdab7a423d868b0fb03655e11d6362",
       "evidence": "Recorded replay"
-    }
+    },
+    "section": "Precise Force Control"
   },
   "cell_culture": {
     "demo": "Demo 06",
@@ -166,7 +171,8 @@
       "frames": 900,
       "sha256": "5cab6fb216fd0a8b3dc520dc30c3e21dc18480d3555c7ace5878c74f5abadf68",
       "evidence": "Recorded replay"
-    }
+    },
+    "section": "Precise Force Control"
   },
   "water_pour": {
     "demo": "Demo 07",
@@ -189,7 +195,8 @@
     "video": "daily_life/water_pour/video.mp4",
     "frames": 335,
     "sha256": "8a7a43e2a2b545e76758dee8ce0ae2495c30cc8008c87a188a79bcdff68e51ed",
-    "source": "published/media/w2/liquid.mp4"
+    "source": "published/media/w2/liquid.mp4",
+    "section": "Precise Force Control"
   },
   "paper_plane": {
     "demo": "Demo 08",
@@ -212,7 +219,8 @@
     "video": "daily_life/paper_plane/video.mp4",
     "frames": 393,
     "sha256": "f6e98ff78db5e9b1122a52ac8013f62d8570b5e3a221b2cf11a51b9bfdc3a4ca",
-    "source": "published/media/w2/air.mp4"
+    "source": "published/media/w2/air.mp4",
+    "section": "Precise Force Control"
   },
   "shuffle": {
     "demo": "Demo 09",
@@ -234,7 +242,8 @@
     "video": "daily_life/shuffle/video.mp4",
     "frames": 360,
     "sha256": "dcc9e622068350eb82edc4f069da8c0f5f07991b983039683bc2cca0bf81af41",
-    "source": "published/media/w2/cards.mp4"
+    "source": "published/media/w2/cards.mp4",
+    "section": "Precise Force Control"
   },
   "bread": {
     "demo": "Demo 10",
@@ -257,7 +266,8 @@
     "video": "daily_life/bread/video.mp4",
     "frames": 361,
     "sha256": "4828285cff1c1644b8784a9e7de0583813304a3ad0c0442241a390d8e26aa032",
-    "source": "published/media/w2/bread.mp4"
+    "source": "published/media/w2/bread.mp4",
+    "section": "Precise Force Control"
   },
   "snowball": {
     "demo": "Demo 11",
@@ -279,7 +289,8 @@
     "video": "daily_life/snowball/video.mp4",
     "frames": 341,
     "sha256": "e2758e126cb9711f779c42016e01e15c7a709e41e72d401e4a5c9bf0e082eb70",
-    "source": "published/media/w2/snow.mp4"
+    "source": "published/media/w2/snow.mp4",
+    "section": "Precise Force Control"
   },
   "harp": {
     "demo": "Demo 12",
@@ -303,10 +314,11 @@
     "video": "daily_life/harp/video.mp4",
     "frames": 552,
     "sha256": "80742b4461f0bd0c38a0929b70866956376c704bf4a5a92e3ae648d2f1edff72",
-    "source": "published/media/w2/harp.mp4"
+    "source": "published/media/w2/harp.mp4",
+    "section": "Precise Force Control"
   },
   "button_press": {
-    "demo": "Demo 13",
+    "demo": "Demo 14",
     "task": "button_press",
     "group": "daily_life/tactile",
     "title": "Press a switch",
@@ -326,10 +338,11 @@
     "video": "daily_life/tactile/button_press/video.mp4",
     "frames": 500,
     "sha256": "f2e8166d40be3496bbf74c84329311635fc66455feb7934b5afbccf0989cf6e9",
-    "source": "daily_life/tactile/button_press/tactile/out/button_click/button_click.mp4"
+    "source": "daily_life/tactile/button_press/tactile/out/button_click/button_click.mp4",
+    "section": "Tactile"
   },
   "pinch_slip": {
-    "demo": "Demo 14",
+    "demo": "Demo 15",
     "task": "pinch_slip",
     "group": "daily_life/tactile",
     "title": "Detect slip in a pinch",
@@ -349,10 +362,11 @@
     "video": "daily_life/tactile/pinch_slip/video.mp4",
     "frames": 280,
     "sha256": "89fbd9f1e92fb8f9c515505a69ed20a5f88544ff72c182ea4728dbdc9a1267de",
-    "source": "daily_life/tactile/pinch_slip/tactile/out/pinch_slip/pinch_slip.mp4"
+    "source": "daily_life/tactile/pinch_slip/tactile/out/pinch_slip/pinch_slip.mp4",
+    "section": "Tactile"
   },
   "push_t": {
-    "demo": "Demo 15",
+    "demo": "Demo 16",
     "task": "push_t",
     "group": "daily_life/tactile",
     "title": "Push a T-shaped block",
@@ -372,10 +386,11 @@
     "video": "daily_life/tactile/push_t/video.mp4",
     "frames": 200,
     "sha256": "f5d98192becacbd0d94efcd596f689a0e6fd1fde674a29803a9f889c631af8fe",
-    "source": "daily_life/tactile/push_t/tactile/out/push_t_off_centre/push_t_off_centre.mp4"
+    "source": "daily_life/tactile/push_t/tactile/out/push_t_off_centre/push_t_off_centre.mp4",
+    "section": "Tactile"
   },
   "screw_cap": {
-    "demo": "Demo 16",
+    "demo": "Demo 17",
     "task": "screw_cap",
     "group": "daily_life/tactile",
     "title": "Unscrew a winged cap",
@@ -395,10 +410,11 @@
     "video": "daily_life/tactile/screw_cap/video.mp4",
     "frames": 250,
     "sha256": "c1986ac60f6319fbad439285662e22fd22bdaa87be5396bc045b6501ea571678",
-    "source": "daily_life/tactile/screw_cap/tactile/out/cap_unscrew/cap_unscrew.mp4"
+    "source": "daily_life/tactile/screw_cap/tactile/out/cap_unscrew/cap_unscrew.mp4",
+    "section": "Tactile"
   },
   "battery": {
-    "demo": "Demo 17",
+    "demo": "Demo 18",
     "task": "battery",
     "group": "daily_life/tactile",
     "title": "Insert a battery",
@@ -419,10 +435,11 @@
     "video": "daily_life/tactile/battery/video.mp4",
     "frames": 339,
     "sha256": "6e9140a39c9b47738d7840b774488e7b3a53f6e0bb2986416c1921d4b97e4cf2",
-    "source": "daily_life/tactile/battery/videos/battery_closed_close_1x.mp4"
+    "source": "daily_life/tactile/battery/videos/battery_closed_close_1x.mp4",
+    "section": "Tactile"
   },
   "buckle": {
-    "demo": "Demo 18",
+    "demo": "Demo 19",
     "task": "buckle",
     "group": "daily_life/tactile",
     "title": "Release a buckle",
@@ -442,10 +459,11 @@
     "video": "daily_life/tactile/buckle/video.mp4",
     "frames": 341,
     "sha256": "4e0683bf6f21f5b1c339fde66175974b5adef2dfcee25cca2802ef52c3c12d8e",
-    "source": "daily_life/tactile/buckle/videos/buckle_closed_close_1x.mp4"
+    "source": "daily_life/tactile/buckle/videos/buckle_closed_close_1x.mp4",
+    "section": "Tactile"
   },
   "button": {
-    "demo": "Demo 19",
+    "demo": "Demo 20",
     "task": "button",
     "group": "daily_life/tactile",
     "title": "Fasten a button",
@@ -465,10 +483,11 @@
     "video": "daily_life/tactile/button/video.mp4",
     "frames": 258,
     "sha256": "a1468a832053aef34e119586e850e6c81f9005e57695c9ef1e0a657fb6e51bda",
-    "source": "daily_life/tactile/button/videos/button_closed_close_2x.mp4"
+    "source": "daily_life/tactile/button/videos/button_closed_close_2x.mp4",
+    "section": "Tactile"
   },
   "cardtable": {
-    "demo": "Demo 20",
+    "demo": "Demo 21",
     "task": "cardtable",
     "group": "daily_life/tactile",
     "title": "Balance two cards",
@@ -487,10 +506,11 @@
     "video": "daily_life/tactile/cardtable/video.mp4",
     "frames": 339,
     "sha256": "041ca3cd8aa17d4b19391fd7ed4e65ca7a745d49cdfd040f5cb1ee9f4bc4cddd",
-    "source": "daily_life/tactile/cardtable/videos/cardtable_closed_close_1x.mp4"
+    "source": "daily_life/tactile/cardtable/videos/cardtable_closed_close_1x.mp4",
+    "section": "Tactile"
   },
   "cats_cradle": {
-    "demo": "Demo 21",
+    "demo": "Demo 22",
     "task": "cats_cradle",
     "group": "daily_life/tactile",
     "title": "Make a cat’s cradle",
@@ -509,10 +529,11 @@
     "video": "daily_life/tactile/cats_cradle/video.mp4",
     "frames": 599,
     "sha256": "a33eec1d1b18c6fb7c42f4bba71c54c3196da047db817e4f48a90750a04ec459",
-    "source": "daily_life/tactile/cats_cradle/videos/cradle_scripted_close_1x.mp4"
+    "source": "daily_life/tactile/cats_cradle/videos/cradle_scripted_close_1x.mp4",
+    "section": "Tactile"
   },
   "childcap": {
-    "demo": "Demo 22",
+    "demo": "Demo 23",
     "task": "childcap",
     "group": "daily_life/tactile",
     "title": "Open a safety cap",
@@ -532,10 +553,11 @@
     "video": "daily_life/tactile/childcap/video.mp4",
     "frames": 372,
     "sha256": "193279fd922e8efe53f1314d3cd4438fb0711060b6d99ef489c5680f2dc2b231",
-    "source": "daily_life/tactile/childcap/videos/childcap_closed_close_3x.mp4"
+    "source": "daily_life/tactile/childcap/videos/childcap_closed_close_3x.mp4",
+    "section": "Tactile"
   },
   "envelope": {
-    "demo": "Demo 23",
+    "demo": "Demo 24",
     "task": "envelope",
     "group": "daily_life/tactile",
     "title": "Insert a letter",
@@ -555,10 +577,11 @@
     "video": "daily_life/tactile/envelope/video.mp4",
     "frames": 287,
     "sha256": "32cba904b1db76ded8006e81fed3f90ed6391a3b371af4c332931d9596ee97fd",
-    "source": "daily_life/tactile/envelope/videos/envelope_scripted_close_1x.mp4"
+    "source": "daily_life/tactile/envelope/videos/envelope_scripted_close_1x.mp4",
+    "section": "Tactile"
   },
   "jenga": {
-    "demo": "Demo 24",
+    "demo": "Demo 25",
     "task": "jenga",
     "group": "daily_life/tactile",
     "title": "Remove a loose block",
@@ -577,10 +600,11 @@
     "video": "daily_life/tactile/jenga/video.mp4",
     "frames": 288,
     "sha256": "4a2b229e2145ffa4539fcb8779bea9c2cc7f6eb3b797876a3a6238b0fede4ccc",
-    "source": "daily_life/tactile/jenga/videos/jenga_closed_close_6x.mp4"
+    "source": "daily_life/tactile/jenga/videos/jenga_closed_close_6x.mp4",
+    "section": "Tactile"
   },
   "keylock": {
-    "demo": "Demo 25",
+    "demo": "Demo 26",
     "task": "keylock",
     "group": "daily_life/tactile",
     "title": "Turn a key in a lock",
@@ -600,10 +624,11 @@
     "video": "daily_life/tactile/keylock/video.mp4",
     "frames": 200,
     "sha256": "dec574c29df6afd8cf79de9ce0842ae616071a01635444a2cb1e8278038c69dd",
-    "source": "daily_life/tactile/keylock/videos/keylock_scripted_close_1x.mp4"
+    "source": "daily_life/tactile/keylock/videos/keylock_scripted_close_1x.mp4",
+    "section": "Tactile"
   },
   "lockpick": {
-    "demo": "Demo 26",
+    "demo": "Demo 27",
     "task": "lockpick",
     "group": "daily_life/tactile",
     "title": "Inspect a simulated lock",
@@ -623,10 +648,11 @@
     "video": "daily_life/tactile/lockpick/video.mp4",
     "frames": 370,
     "sha256": "437f83dc68c2441fabbc793d93a521361905d54b15ce8c242e22f627e2cff395",
-    "source": "daily_life/tactile/lockpick/videos/lockpick_closed_close_2x.mp4"
+    "source": "daily_life/tactile/lockpick/videos/lockpick_closed_close_2x.mp4",
+    "section": "Tactile"
   },
   "necklace": {
-    "demo": "Demo 27",
+    "demo": "Demo 28",
     "task": "necklace",
     "group": "daily_life/tactile",
     "title": "Fasten a necklace",
@@ -646,10 +672,11 @@
     "video": "daily_life/tactile/necklace/video.mp4",
     "frames": 235,
     "sha256": "1b2ad3fb767d68ba636cb54a23785cb826d47c2b33bb31b61f61ed2843cf2e79",
-    "source": "daily_life/tactile/necklace/videos/necklace_scripted_close_2x.mp4"
+    "source": "daily_life/tactile/necklace/videos/necklace_scripted_close_2x.mp4",
+    "section": "Tactile"
   },
   "nut": {
-    "demo": "Demo 28",
+    "demo": "Demo 29",
     "task": "nut",
     "group": "daily_life/tactile",
     "title": "Thread a nut",
@@ -669,10 +696,11 @@
     "video": "daily_life/tactile/nut/video.mp4",
     "frames": 410,
     "sha256": "66db7090eb1b8064a4feaa55efadea7c3d830840f03dc4885c6026f8b34f9022",
-    "source": "daily_life/tactile/nut/videos/nut_scripted_close_1x.mp4"
+    "source": "daily_life/tactile/nut/videos/nut_scripted_close_1x.mp4",
+    "section": "Tactile"
   },
   "onesheet": {
-    "demo": "Demo 29",
+    "demo": "Demo 30",
     "task": "onesheet",
     "group": "daily_life/tactile",
     "title": "Lift one sheet",
@@ -691,10 +719,11 @@
     "video": "daily_life/tactile/onesheet/video.mp4",
     "frames": 260,
     "sha256": "1e564d15c84831c1b9528cd7d7042a6800e30dc2cfc48dccc1ee083fc6027f55",
-    "source": "daily_life/tactile/onesheet/videos/onesheet_closed_close_1x.mp4"
+    "source": "daily_life/tactile/onesheet/videos/onesheet_closed_close_1x.mp4",
+    "section": "Tactile"
   },
   "pageturn": {
-    "demo": "Demo 30",
+    "demo": "Demo 31",
     "task": "pageturn",
     "group": "daily_life/tactile",
     "title": "Turn a page",
@@ -714,10 +743,11 @@
     "video": "daily_life/tactile/pageturn/video.mp4",
     "frames": 375,
     "sha256": "6636b64c0b771d28946720f893eef011cfd37522219b42ccd585b72c3cd74288",
-    "source": "daily_life/tactile/pageturn/videos/pageturn_closed_close_2x.mp4"
+    "source": "daily_life/tactile/pageturn/videos/pageturn_closed_close_2x.mp4",
+    "section": "Tactile"
   },
   "sewing": {
-    "demo": "Demo 31",
+    "demo": "Demo 32",
     "task": "sewing",
     "group": "daily_life/tactile",
     "title": "Sew a running stitch",
@@ -738,7 +768,8 @@
     "video": "daily_life/tactile/sewing/video.mp4",
     "frames": 409,
     "sha256": "24920319b86c8df82c68533829c387b807dddcb9aab55470337cc9d9a862883b",
-    "source": "daily_life/tactile/sewing/videos/sewing_scripted_close_3x.mp4"
+    "source": "daily_life/tactile/sewing/videos/sewing_scripted_close_3x.mp4",
+    "section": "Tactile"
   },
   "selfdrop": {
     "demo": "Demo 33",

@@ -1,6 +1,6 @@
 # Stand two cards together on a table
 
-[Demo 20 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 21 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The first step of a card pyramid on a bare table, with no rack. Each hand (YAM arm + Sharpa hand) lifts a card from
 the table edge, stands it up and leans the two cards together. It lowers each card until the fingertips feel the

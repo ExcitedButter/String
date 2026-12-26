@@ -1,6 +1,6 @@
 # Winged screw cap
 
-[Demo 16 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 17 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 Compare tightening and loosening a winged cap by touch. The task ID is `screw_cap`.
 

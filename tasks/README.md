@@ -9,8 +9,10 @@ and presentation in [Rendering](../Rendering/README.md).
 
 ## Video library
 
-[Daily Life](daily_life/README.md) has 36 tasks, including 19 in
-[Tactile](daily_life/tactile/README.md). [Olympics](Olympics/README.md)
+[Daily Life](daily_life/README.md) has 36 task IDs. Its two demo folders are
+[Precise Force Control](daily_life/precise_force_control/README.md) (01–13)
+and [Tactile](daily_life/tactile/README.md) (14–32). The first includes a
+link to the archived dressing video. Six more demos are listed in the repository. [Olympics](Olympics/README.md)
 has one basketball task with five clips (A1–A5). The [video index](videos.json)
 lists 42 numbered demos and five alternate replays with source paths, frame
 counts and SHA-256 checksums. Folding and launching a paper plane share one

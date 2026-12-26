@@ -1,6 +1,6 @@
 # Extract a block by touch
 
-[Demo 24 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 25 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The tower has 16 layers of three 135 × 45 × 27 mm blocks (FEM solids) on a table. In each candidate layer (8, 6, 10, 4, 12),
 one of the three blocks is 1 mm thinner and carries no load. Which one is drawn from `--seed`. The policy never reads the

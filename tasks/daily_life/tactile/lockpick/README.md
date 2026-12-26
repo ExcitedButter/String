@@ -1,6 +1,6 @@
 # Pick a pin-tumbler lock
 
-[Demo 26 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 27 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 One hand keeps a light torque on the plug: the left index finger presses the tension wrench's handle. The other hand
 holds a pick and pushes the three pins up one by one. Touch tells which pin binds and when the torque gives (a pin has

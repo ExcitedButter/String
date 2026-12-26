@@ -1,6 +1,6 @@
 # Fasten a necklace around a neck
 
-[Demo 27 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 28 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The necklace lies in a tray as an open loop. It is one FEM tet body:
 - a 3 mm cord;

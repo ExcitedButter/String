@@ -25,6 +25,8 @@ from String_World.paths import task_group
 
 def task_readmes(tasks):
     for path in tasks.glob('*/*/README.md'):
+        if path.parent == tasks / 'daily_life/precise_force_control':
+            continue  # Video index linking to existing task owners.
         if path.parent == tasks / 'daily_life/tactile':
             yield from path.parent.glob('*/README.md')
         else:

@@ -1,6 +1,6 @@
 # Stitch two cloth panels
 
-[Demo 31 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 32 · Reference video](video.mp4) · [Run review](../../../README.md#task-directory)
 
 Two overlapping cloth panels have four pre-punched eyelets along a vertical seam. The right hand works on the front
 side and the left hand on the back. They pass a twin-pointed needle (eye in the middle) back and forth through the

@@ -1,6 +1,6 @@
 # Switch press
 
-[Demo 13 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 14 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 Press a switch through its click point with a fingertip. The task ID is `button_press`.
 

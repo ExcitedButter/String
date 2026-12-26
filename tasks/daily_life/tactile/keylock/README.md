@@ -1,6 +1,6 @@
 # Open a lock with a key
 
-[Demo 25 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 26 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The left YAM arm and Sharpa hand hold a key in a lateral pinch (thumb pad against the side of the index middle phalanx),
 insert it along the keyway and turn it about 90 degrees. A cam pin on the back of the plug pushes the bolt out.

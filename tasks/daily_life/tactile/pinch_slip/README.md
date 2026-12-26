@@ -1,6 +1,6 @@
 # Pinch and slip
 
-[Demo 14 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 15 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 Inspect slip during a thumb and index finger pinch. The task ID is `pinch_slip`.
 

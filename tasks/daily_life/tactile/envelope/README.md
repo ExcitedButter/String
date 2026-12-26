@@ -1,6 +1,6 @@
 # Insert a letter into an envelope
 
-[Demo 23 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
+[Demo 24 · Archived simulation](video.mp4) · [Run review](../../../README.md#task-directory)
 
 The envelope stands in a holder with its mouth up. Its bottom seam is clamped (a prescribed region); the stand itself
 is drawn only. The left index finger reaches into the mouth and pulls the front sheet open. The right hand holds the
