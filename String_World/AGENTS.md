@@ -4,7 +4,7 @@ Follow the root README and AGENTS.md. Reusable physics/sensor/audio code and
 solver-side tests belong here; task scenes, policies, evaluation and task data
 belong in tasks. Do not import task implementations into a simulator module.
 
-Keep the pinned AERO, FEM and MPM snapshot, manifests and licenses under
+Keep the distributed AERO, FEM and MPM sources, manifests and licenses under
 `solvers/` byte-for-byte. Add solver changes under the relevant extensions
 or integrated backends. Keep sensor models under `sensors/`. Put adapters,
 measurements, build tools and solver experiments under `harness/`. Use

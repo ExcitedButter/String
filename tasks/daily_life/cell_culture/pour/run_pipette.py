@@ -41,7 +41,7 @@ redoes the spatial part with our solver, the same split as the original:
   keeps (c + v) dt below 0.35 cells.
 - --surface-tension (off by default, as the original runs): water's surface
   energy (0.072 N/m) as a capillary stress on the grid
-  (surface_tension.SurfaceTension, gated by check_tension.py) and the
+  (surface_tension.SurfaceTension) and the
   walls' adhesion: the beaker borosilicate glass at --contact-angle (50
   degrees in the model, the meniscus of 30-degree glass at these cells), the
   tube at --tube-contact-angle (90). With it, drop
@@ -179,7 +179,7 @@ def parse_args():
                    help="the model's contact angle of water on the beaker's borosilicate glass (degrees). Glass "
                         "is about 30, but at 1.25 mm cells a film thinner than a cell costs too little surface "
                         "energy and at 30 one climbs 6 mm up the wall; at 50 the meniscus follows Laplace-Young's "
-                        "for 30-degree glass (check_tension.py C5)")
+                        "for 30-degree glass")
     p.add_argument("--tube-contact-angle", type=float, default=90.0,
                    help="water on the large tube (degrees): a ribbed 50 mL centrifuge tube, polypropylene-like "
                         "(90-100); at glass's 30 the water poured over its lip runs down its outside")

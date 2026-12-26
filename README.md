@@ -141,7 +141,7 @@ Open `comparison.json` in the printed run directory. Look for `"arrays_equal": t
 
 ### Browse all 37 tasks
 
-[Daily Life](tasks/daily_life/README.md) has 36 tasks and [Olympics](tasks/Olympics/README.md) has one. The six categories below group each task once by what it tests. Select a task for its inputs and commands.
+[Daily Life](tasks/daily_life/README.md) has 35 tasks. [Biology](tasks/biology/README.md) and [Olympics](tasks/Olympics/README.md) each have one. The six categories below group each task once by what it tests. Select a task for its inputs and commands.
 
 | Category | Tasks | Task guides |
 | --- | ---: | --- |
@@ -150,7 +150,7 @@ Open `comparison.json` in the printed run directory. Look for `"arrays_equal": t
 | Tactile sensing | 4 | [Press a switch](tasks/daily_life/tactile/button_press/README.md) · [Detect slip](tasks/daily_life/tactile/pinch_slip/README.md) · [Push a T-block](tasks/daily_life/tactile/push_t/README.md) · [Turn a cap](tasks/daily_life/tactile/screw_cap/README.md) |
 | Sound | 5 | [Locate a falling ball](tasks/daily_life/selfdrop/README.md) · [Locate a ball rolling off a table](tasks/daily_life/tabledrop/README.md) · [Identify what fell last](tasks/daily_life/clutter/README.md) · [Shake a box](tasks/daily_life/shakebox/README.md) · [Play a harp](tasks/daily_life/harp/README.md) |
 | Multiphysics | 3 | [Fly a paper plane](tasks/daily_life/paper_plane/README.md) · [Shape a snowball](tasks/daily_life/snowball/README.md) · [Pour water](tasks/daily_life/water_pour/README.md) |
-| Robot control | 3 | [Play basketball](tasks/Olympics/basketball/README.md) · [Test a robot arm](tasks/daily_life/robot_arm_lab/README.md) · [Simulate suturing](tasks/daily_life/surgery/README.md) |
+| Robot control | 3 | [Play basketball](tasks/Olympics/basketball/README.md) · [Test a robot arm](tasks/daily_life/robot_arm_lab/README.md) · [Simulate suturing](tasks/biology/surgery/README.md) |
 
 Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task directory](tasks/README.md#task-directory) lists 29 verified reruns and 23 earlier runs across 26 tasks. The [reproduction guide](REPRODUCIBILITY.md) covers GPU requirements and data downloads.
 
@@ -174,8 +174,8 @@ At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We t
 3. **Test and submit.** Run your task and the checks below. Keep generated files under `SW_OUT`. Use a subject such as `feat(objects/tactile): add a grip test` and the [commit template](.gitmessage). Include your command, result and limitations in the pull request.
 
 ```sh
-python3 -B tasks/validate_repository.py
-python3 -B -m unittest discover -s tasks
+python3 -B tasks/run.py --list
+python3 -B tasks/run.py surgery --variant recording --plan
 git diff --check
 ```
 

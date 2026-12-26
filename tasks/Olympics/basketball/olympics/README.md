@@ -25,7 +25,6 @@ bash tasks/Olympics/basketball/olympics.sh verify "$suite"
 bash tasks/Olympics/basketball/olympics.sh verify "$suite" --replay-court "$SW_OUT/paired-check"
 bash String_Agent/harness.sh humanoid trace "$suite/chain/trial" right_shoulder_pitch_joint 1635
 bash String_Agent/harness.sh humanoid trace "$suite/duel/guard/trial" left_shoulder_pitch_joint 3659
-"$H4D_PYTHON" -B tasks/Olympics/basketball/olympics/test_olympics.py
 ```
 
 Alternatively, run `bash tasks/Olympics/basketball/basketball.sh olympics all`. Replace `all` with any short name below for a single task. Results go to `$SW_OUT/O01/olympics/<name>/<name>`. Verify from the parent directory. The task manifest binds input identities and paths. Regenerate from source after moving the code or run directory.

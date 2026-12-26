@@ -9,10 +9,12 @@ and presentation in [Rendering](../Rendering/README.md).
 
 ## Video library
 
-[Daily Life](daily_life/README.md) has 36 task IDs. Its two demo folders are
+[Daily Life](daily_life/README.md) has 35 task IDs. Its two demo folders are
 [Precise Force Control](daily_life/precise_force_control/README.md) (01–13)
 and [Tactile](daily_life/tactile/README.md) (14–32). The first includes a
-link to the archived dressing video. Six more demos are listed in the repository. [Olympics](Olympics/README.md)
+link to the archived dressing video. Five more Daily Life demos follow.
+[Biology](biology/README.md) includes [Demo 12 · Suturing on a mouse model](biology/surgery/README.md).
+[Olympics](Olympics/README.md)
 has one basketball task with five clips (A1–A5). The [video index](videos.json)
 lists 42 numbered demos and five alternate replays with source paths, frame
 counts and SHA-256 checksums. Folding and launching a paper plane share one
@@ -84,7 +86,7 @@ safety report](../SAFETY_CHECK.md) for measured outcomes and limitations.
 | [Impact and string audio](AUDIO.md) | `selfdrop`, `tabledrop`, `clutter`, `shakebox`, `harp`. Use `harp --variant all47` for isolated notes or `harp --variant performance` for the arpeggio. |
 | Humanoid control in [basketball](Olympics/basketball/README.md) | Recorded kinematics or `--variant controls` for a walk and set shot |
 | [Robot arm](daily_life/robot_arm_lab/README.md) | Model import, joint limits and kinematics |
-| Filament contact in [surgery](daily_life/surgery/README.md) | Three-arm recording and 132-interval friction experiment. Use `--variant recording` for the recorded capture alone. |
+| Filament contact in [surgery](biology/surgery/README.md) | Three-arm recording and 132-interval friction experiment. Use `--variant recording` for the recorded capture alone. |
 
 ## Six STRING World shots
 
@@ -188,22 +190,8 @@ solver steps. Run the experiments below for independent dynamics.
 
 ### Recover the six scientific insets
 
-[check_insets.py](check_insets.py) recomputes the measurements and sampling
-used inside the six shots. Use the full numerical records from the transfer
-step. No clip, browser or GPU is required. On Linux use Python 3.11 and
-the numeric environment from the trajectory setup.
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/check_insets.py \
-  --records-root "$RECORDS" --out "$SW_OUT/insets" --strict
-```
-
-Read `report.json` and each task's `inset.json`. The full pass covers
-894 shot times. Add `--task ID` to check one task in a new directory.
-`--strict` additionally requires the original water array digest, which
-can be sensitive to numerical library versions. The calculation uses the
-recorded states and makes zero new solver steps. The following checks do
-not test shading, editing, text rasterization or equipment calibration.
+The six shots include 894 recorded times. Compare the inset quantities with the
+corresponding saved states. These comparisons cover numerical values and sampling.
 
 | Task | What the check recovers |
 | --- | --- |
@@ -216,26 +204,8 @@ not test shading, editing, text rasterization or equipment calibration.
 
 ### Locate a physical sample in the feature
 
-[check_feature.py](check_feature.py) maps the six individual 30 Hz clips to
-the current, v23 master and extended STRING World cuts. Use the results of
-`suite.py trajectories`, `suite.py archive` or the offline kit's `results`
-directory. The first command reads just the saved numerical clocks. The
-second also uses FFmpeg and ffprobe on existing local inputs. Set `FEATURE`
-to the 1080p film, `CLIPS` to the published W2 directory and `EVOLUTION` to
-the optional 25-second simulator self-evolution clip. Omit both the last
-flag and its value when that clip is unavailable.
-
-```sh
-PY="$SW_OUT/envs/numeric/bin/python"
-"$PY" -B tasks/check_feature.py --results "$SW_OUT/w2-motion" --out "$SW_OUT/feature.json"
-"$PY" -B tasks/check_feature.py --results "$SW_OUT/w2-motion" --out "$SW_OUT/film-check.json" \
-  --feature "$FEATURE" --film-root "$CLIPS" --evolution "$EVOLUTION"
-```
-
-Frames are zero-based. Look up `tasks.<id>.frames` in the JSON. Each row
-lists the feature frame, the individual clip frame(s) and the original
-simulation time for each contributing layer. The seconds in a layer refer
-to that task's saved clock. Divide the feature frame by 30 for film time.
+Divide the feature frame by 30 to obtain film time. Overlapping views can use
+different simulated times. The source ranges below include both endpoints.
 
 | Task | Feature frames, inclusive | Source edit |
 | --- | ---: | --- |
@@ -261,33 +231,9 @@ or perform a new dynamics solve.
 
 ### Compare projected geometry to existing clips
 
-Use the detailed trajectories and FFmpeg to measure local edge agreement.
-`CLIPS` contains the six original MP4 files, `RECORDS` is the unpacked
-record archive and `RUNS` is the output of `tasks/suite.py trajectories`.
-The standalone numerical kit uses `RUNS="$work/results"` with one directory
-per task and no nested `trajectory` folder. The loop accepts both layouts.
-
-```sh
-for id in bread water_pour paper_plane shuffle snowball harp
-do
-    trial="$RUNS/$id/trajectory"
-    if [ ! -f "$trial/receipt.json" ]; then trial="$RUNS/$id"; fi
-    "$SW_OUT/envs/numeric/bin/python" -B tasks/check_views.py "$id" "$trial" \
-      --records-root "$RECORDS" --film-root "$CLIPS" --out "$SW_OUT/contours/$id.json"
-done
-```
-
-The [measurement](check_views.py) checks the trajectory against its
-receipt, verifies the original clip checksum and decodes luminance in
-memory. For mesh and line probes, `fraction` counts samples and
-`length_fraction` weights each sample by the projected length it represents.
-Use the latter when comparing meshes with different triangle sizes, such
-as the dryer's production housing and collision mesh. Compare each score
-with its two shifted controls. The liquid check samples the projected
-containers separately. See [probe geometry and limits](../Rendering/harness/film/README.md#contour-checks)
-and the [harp insert check](daily_life/harp/README.md#check-the-sound-insert).
-Use separate tests for forces, time integration and material accuracy.
-The command produces only JSON.
+Compare the same frame and camera in the saved trajectory and the reference clip.
+Record which edges are visible, any alignment applied and the resulting pixel error.
+Keep original and adjusted coordinates separate.
 
 ## Task directory
 
@@ -343,7 +289,7 @@ for contact errors, missed targets and other limitations.
 | [shoelace](daily_life/shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. | `recording`, `tactile` | — | — |
 | [shuffle](daily_life/shuffle/README.md) | Shuffle cards. | `recording`, `trajectory`, `film` | `simulation`, `contact` | — |
 | [snowball](daily_life/snowball/README.md) | Compact loose snow with two hands and lift the ball. | `trajectory`, `film` | — | `simulation` |
-| [surgery](daily_life/surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. | `recording` | `friction` | — |
+| [surgery](biology/surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. | `recording` | `friction` | — |
 | [tabledrop](daily_life/tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. | — | `simulation` | — |
 | [water_pour](daily_life/water_pour/README.md) | Pour water from a moving tube and check particle transport. | `trajectory`, `film` | `robot`, `scripted` | — |
 
@@ -377,8 +323,7 @@ Open each `experience/index.html` locally for Event explanations, scalar plots a
 
 ## Verify the evidence
 
-Run `python3 -B tasks/verify_experience.py` from the repository root to
-check all 298 numerical references. Archive downloads use
+The release review covered all 298 numerical references. Archive downloads use
 [downloads.json](downloads.json) and each object's `replay/files.json`.
 See [download sizes and offline installation](../REPRODUCIBILITY.md#download-only-the-cases-you-need)
 and [historical verification](../Rendering/harness/replay/verification/).

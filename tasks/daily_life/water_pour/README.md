@@ -106,67 +106,9 @@ from the wall geometry used by the escape check.
 
 ### Check motion between saved states
 
-The [path check](check_paths.py) first transforms both endpoints into
-the moving local frame of each container. It then assumes a straight
-segment in that frame. At each overlap depth it intersects the
-segment with the axial limits of the wall and floor, then evaluates
-the extremes of the squared radius on that interval. A binary search
-brackets the largest overlap within 10⁻⁶ mm for that interpolation.
-
-```sh
-PY="$SW_OUT/envs/numeric/bin/python"
-"$PY" -B tasks/daily_life/water_pour/check_paths.py --records-root "$RECORDS" \
-  --out "$SW_OUT/original-paths.json"
-SOURCE="$SW_OUT/replays/cell_culture/replay/native_sources"
-"$PY" -B tasks/daily_life/water_pour/check_paths.py --source "$SOURCE" \
-  --run "$TRIAL/cell_culture/pour/run" --out "$TRIAL/paths.json"
-```
-
-The first command uses the offline numerical archive. Both cover 385
-intervals. For a computed run add `--whole` with a new output path to
-include the rest of the 22 s. `between_only` counts segments exceeding
-a given depth between endpoints when neither endpoint exceeds it.
-The original recording has 589 such particles at zero depth in the
-tube, with the largest estimated overlap between quarter ticks 8730
-and 8731. This estimate alone cannot establish a solver error.
-
-To inspect that interval at the actual MPM rate, run the following
-after setup. This requests about 770 MB of additional disk space.
-
-```sh
-python3 -B tasks/run.py water_pour --variant robot --wall-tick 8730
-```
-
-Any starting tick from 8521 to 8864 is valid. The option records every
-state from that quarter tick through the next in `cell_culture/pour/run/wall.npy`.
-The [window check](check_window.py) requires exact agreement with both
-endpoint files, reconstructs each wall pose at the actual solver time
-and writes `wall.json`. Compare `solver_samples` with `by_depth_mm` and
-`peaks` for the same run. `predicted_only` counts particle IDs with a
-hidden overlap on the chord but none in the saved substeps.
-`measured_only` counts the reverse. This single interval does not cover
-all 1,056,000 integration steps.
-
-To share every step in one window, set `TRIAL` to the independent
-`robot` result and `NATIVE` to the replay's `native_sources` directory
-containing `scene.json` and `scene.npz`. Use the numeric environment
-from the trajectory task and a new external destination `DEST`.
-
-```sh
-py="$SW_OUT/envs/numeric/bin/python"
-script=tasks/daily_life/water_pour/check_window.py
-"$py" -B "$script" --source "$NATIVE" --run "$TRIAL/cell_culture/pour/run" \
-  --tick 8730 --export-window "$DEST/window.npz" --out "$DEST/original.json"
-"$py" -B "$script" --source "$NATIVE" --run "$DEST/window.npz" \
-  --tick 8730 --out "$DEST/restored.json"
-cmp "$DEST/original.json" "$DEST/restored.json"
-```
-
-The portable file keeps the two independently recorded endpoints and
-the run metadata. Its integer differences recover every float32 bit,
-including signed zero. The reader verifies the SHA-256 of all restored
-coordinates before evaluating the two walls. It needs about 2 GB of
-working memory. This data covers one saved interval only.
+For a between-frame comparison, use the frame of the moving container. An
+interpolated path can differ from solver substeps. Preserve the source times
+and report interpolated estimates separately.
 
 ### Reconstruct the original motion on CPU
 
@@ -230,22 +172,6 @@ and a 3 × 4 `camera_projection` per layer. Multiply the matrix by a homogeneous
 point and divide the first two results by the third for pixel coordinates.
 The 347 layers cover 335 frames. The two overlapping views use separate
 times and share the same estimate where their source frames coincide.
-
-Set `TRIAL` to a trajectory output and `CLIPS` to the existing W2 clips.
-The optional [alignment check](check_camera.py) needs FFmpeg. It decodes
-the original in memory, skips the 12 blended frames and checks the remaining
-323 frames. It does not write images.
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/daily_life/water_pour/check_camera.py \
-  "$TRIAL/trajectory.npz" "$CLIPS/liquid.mp4" --out "$TRIAL/camera-check.json"
-```
-
-A sample has edge support when a four-pixel intensity difference reaches
-30 gray levels within three pixels of the predicted contour along its
-normal. The comparison offsets the same probes by ±24 pixels. This measures
-alignment with visible contrast. It cannot establish a unique pose or
-pixel identity. The fit and this diagnostic use the same published clip.
 
 ### Recover the beaker section
 

@@ -17,7 +17,7 @@ Apply nested AGENTS.md files in the directories you edit.
 - Shared renderers belong in `Rendering/`; task camera presets remain with tasks.
   Reusable agent workflow belongs in `String_Agent/` (the Harness); its
   AGENTS.md applies there.
-- Preserve the original solver snapshot and licenses. Its manifest is a pinned
+- Preserve the original solver implementation, licenses and reference manifest. Its manifest is a pinned
   provenance baseline, not a file to regenerate to make checks pass. Original
   bundled demos are retained baseline/regression material; new applications are
   managed under tasks. New extension paths are validated separately.
@@ -36,8 +36,9 @@ checkout-relative paths or documented overrides, never personal absolute paths.
 - Update root/task documentation when ownership, paths, interfaces or run commands
   change. A task README must state its backend/build, inputs, commands, outputs,
   acceptance checks and limits; distinguish scene code from reusable solver code.
-- Run `python -B tasks/validate_repository.py` and the relevant tests; for a
-  layout change also run `python -B -m unittest discover -s tasks`.
+- Inspect the task inventory with `python3 -B tasks/run.py --list`. Check the
+  affected plans, run the relevant tasks and verify the links in changed docs.
+  Keep standalone test scripts outside the release and preserve runtime checks.
   Changes to numerics need the affected backend's physical regression checks.
   Report missing dependencies or checks not run; never invent success.
 - Inspect `git status`, `git diff --check` and staged changes. Stage only related

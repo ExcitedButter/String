@@ -154,7 +154,7 @@ The task libraries contain selected simulation states and research records. They
 1. Start with the [bread history](tasks/daily_life/bread/experience/HISTORY.md). The knife can finish the cut before a later attempt to lift the two pieces fails.
 2. Read [the candidate schema](tasks/daily_life/bread/experience/schemas/bread_cut_not_sustained_carry.json). It identifies the evidence, diagnostic signals, known limits and transfer hypothesis.
 3. Follow its `event_id` values through the [event index](tasks/daily_life/bread/experience/event-index.json). Inspect the referenced samples and their source time ranges.
-4. Run `python3 -B tasks/verify_experience.py`. This checks stored references and numerical consistency. Whether the schema transfers to another object remains an experimental question.
+4. Trace the numerical fields back to the recorded source arrays before reusing a schema.
 
 Each object also has a local HTML view under `tasks/daily_life/<case>/experience/index.html`. Read about [how these records are formed](String_Agent/harness/docs/EVENTS.md) or browse the [complete object index](tasks/README.md#object-replay-and-experience-libraries).
 
@@ -208,16 +208,15 @@ bash String_Agent/harness.sh new "$SW_OUT/first-task" --object-id demo
 
 Choose a fresh task directory each time. Review `TASK.md`, `task.json`, `inputs.json` and `runtime.json` inside that directory. See [the workflow](String_Agent/harness/docs/PIPELINE.md), [simulation queries](String_Agent/harness/docs/SIMULATOR.md) and [state contract](String_Agent/harness/docs/STATE_CONTRACT.md) before supplying task-specific inputs.
 
-For the [humanoid profile](String_Agent/harness/humanoid/GUIDE.md) and the complete synthetic checks, use a **separate environment from the replay renderer**. From the active agent environment, run
+For the [humanoid profile](String_Agent/harness/humanoid/GUIDE.md), use a **separate environment from the replay renderer**. From the active agent environment, run
 
 ```sh
 python -m pip install "mujoco==3.7.0" "scipy>=1.10" "PyYAML>=6"
 bash String_Agent/harness.sh new "$SW_OUT/g1-example" --object-id g1-example --profile humanoid_short
 bash String_Agent/harness.sh humanoid --help
-python -B String_Agent/harness/validate.py --out "$SW_OUT/agent-check"
 ```
 
-Use a new output path for each validation. The receipts are `validation.json` and `tests.txt`. This suite exercises synthetic mechanics, command flow and packaging. The [configuration](pyproject.toml) also supports package installation with the `mujoco` or `humanoid` extra. Select one MuJoCo version per environment.
+Keep the generated workspace outside the checkout.
 
 ## Run a simulation
 
@@ -234,12 +233,10 @@ Each backend has its own dependencies and entry points. Use the build specified 
 
 ## Check a checkout
 
-```sh
-python3 -B tasks/validate_repository.py
-python3 -B -m unittest discover -s tasks
-```
-
-The validator checks 1,477 pinned solver files, 184 retained rendering sources and the seven object libraries. A successful check establishes file identity, layout and record consistency. See [how to contribute a task](README.md#how-to-contribute-a-task) and the [validation requirements](AGENTS.md#before-completing-a-change).
+Run `python3 -B tasks/run.py --list` and `python3 -B tasks/run.py surgery --variant recording --plan`
+to review the task inventory and the playback command. Use `--check` after installing
+the selected runtime. Review [how to contribute a task](README.md#how-to-contribute-a-task) and the [validation requirements](AGENTS.md#before-completing-a-change)
+before committing changes.
 
 In a Git checkout, the documentation and script scans cover tracked files and
 new source files. Git-ignored local archives and run outputs stay outside those

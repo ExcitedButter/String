@@ -39,7 +39,6 @@ def prepare(model, assets, out):
                 "harness.sh",
                 "harness/humanoid/GUIDE.md",
                 "harness/config/*.json",
-                "harness/tests/test_humanoid*.py",
             ],
         ),
         ("String_World", ["solvers/mujoco/session.mjs", "harness/__init__.py",

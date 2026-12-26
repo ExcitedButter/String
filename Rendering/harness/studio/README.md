@@ -20,8 +20,7 @@ blender = Path("/opt/blender/blender")
 report = export(config, home, blender, verify_only=True)
 ```
 
-Run `python3 -B -m unittest discover -s Rendering/harness/studio/tests` to
-check device selection and frame validation without rendering.
+Review device selection and frame validation before rendering.
 
 [The scheduler](frames.py) dispatches paired views and independent frames to [persistent Cycles workers](frame_worker.py). The default `AUTO` policy prefers NVIDIA CUDA. Each worker uses a separate available GPU for path tracing. CPU threads prepare geometry, denoise and write the RGB image. The [device selector](devices.py) respects the inherited visibility mask. The [Blender binding](cycles_device.py) checks the PCI address and enables one matching card. A machine without an available NVIDIA driver can render on CPU.
 

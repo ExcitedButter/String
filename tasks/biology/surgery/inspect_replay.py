@@ -120,6 +120,28 @@ def write_csv(out, frame, meta, arrays):
     return path
 
 
+def verify_restart(m, a):
+    """Reject an inconsistent hand-off before using the saved mechanical state."""
+    from friction_study.prepare import read_arrays, sha
+
+    fixture = json.loads((HERE / "input/fixture.json").read_text())
+    seed = read_arrays(HERE / "input/input.json")
+    check(sha(HERE / "bench.py") == fixture["bench_sha256"], "Changed fixture geometry")
+    last = fixture["source_frame"]
+    check(last == m["frames"] - 1, "Incorrect restart frame")
+    chapters = [row[0] for row in m["chapters"]]
+    check(len(chapters) == 133 and chapters == sorted(chapters) and
+          chapters[0] == 0 and chapters[-1] == last, "Invalid recording chapters")
+    for name in ("stage", "detail"):
+        camera = a[name].reshape(m["frames"], 18)
+        check(np.isfinite(camera).all() and (camera[:, 12:14] > 0).all(), "Invalid camera")
+    check(np.isfinite(a["telemetry"]).all(), "Non-finite telemetry")
+    check(np.allclose(points_at(m, a, last), seed["q0"], atol=.5/m["qscale"], rtol=0),
+          "Restart coordinates disagree with the recording")
+    poses = a["xf"].reshape(m["frames"], 3, 64)[last, :, :13]
+    check(np.array_equal(poses, seed["p0"].astype(np.float32)), "Restart poses disagree")
+
+
 def output_folder(value):
     check(value, "Set SW_OUT outside the checkout or supply --out")
     out = Path(value).expanduser().resolve()
@@ -143,6 +165,7 @@ def main():
     if args.viewer or args.frame is not None:
         out = output_folder(args.out)
     m, raw, a = load()
+    verify_restart(m, a)
     if args.report:
         report = dict(frames=m["frames"], fps=m["fps"], nodes=m["nodes"], parts=len(m["shapes"]),
                       trace_sha256=TRACE, dynamics_steps=0)

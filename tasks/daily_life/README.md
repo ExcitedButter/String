@@ -2,7 +2,7 @@
 
 [All tasks](../README.md#task-directory) · [Precise Force Control](precise_force_control/README.md) · [Tactile](tactile/README.md) · [Olympics](../Olympics/README.md)
 
-36 task IDs. The numbers identify demos. Folding and launching a paper plane share one task ID. Demo 13 is an archived video without a runnable task ID. See the [run review](../README.md#task-directory) for completed runs and reference footage.
+35 task IDs. The numbers identify demos. Folding and launching a paper plane share one task ID. Demo 13 is an archived video without a runnable task ID. See the [run review](../README.md#task-directory) for completed runs and reference footage.
 
 ## Precise Force Control
 
@@ -61,4 +61,3 @@ These six entries retain their original task IDs and run records.
 | [Demo 35](clutter/video.mp4) | [Identify the last object to fall](clutter/README.md) | Auditory perception, Impact | Rigid objects, Screen | STRING FEM, Acoustic model |
 | [Demo 36](shakebox/video.mp4) | [Listen inside a box](shakebox/README.md) | Auditory perception, Vibration | Rigid box, Loose insert | STRING FEM, Acoustic model |
 | [Demo 37](robot_arm_lab/video.mp4) | [Compare robot arm motion](robot_arm_lab/README.md) | Kinematics, Joint control | Rigid links, Rotary joints | MuJoCo 3.7.0 |
-| [Demo 38](surgery/video.mp4) | [Coordinate three robotic arms](surgery/README.md) | Filament contact, Multi-arm control | Thread, Curved tool, Synthetic pad | Recorded motion, STRING FEM contact study |

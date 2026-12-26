@@ -5,7 +5,7 @@ __pycache__/
 /Rendering/outputs/
 /Rendering/frames/
 /tasks/.downloads/
-/tasks/daily_life/surgery/local/
+/tasks/biology/surgery/local/
 /tasks/daily_life/cell_culture/local/
 .ruff_cache/
 /tasks/*/*/.replay-install-*/
@@ -20,3 +20,11 @@ __pycache__/
 *.egg-info/
 
 /tasks/daily_life/.downloads/
+
+# Private working collections
+/tasks/[Ee][Nn][Ee][Rr][Gg][Yy]/
+/tasks/[Pp][Ll][Aa][Tt][Oo]/
+/tasks/[Pp][Uu][Ll][Aa][Tt][Oo]/
+/tasks/[Ff][Ii][Ll][Mm][Ss]/
+/tasks/asset/
+/String_Agent/.candidates/

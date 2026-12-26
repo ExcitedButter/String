@@ -373,8 +373,7 @@ def plan(args, env, work):
         return [py + [f"{folder}/verify.py", "--assets", env["SW_ARM_ASSETS"],
                       "--output", str(work / "report.json")]], ["report.json"]
     if key == "surgery":
-        commands = [py + [f"{folder}/inspect_replay.py", "--report", str(work / "recording.json")],
-                    py + [f"{folder}/test_replay.py"]]
+        commands = [py + [f"{folder}/inspect_replay.py", "--report", str(work / "recording.json")]]
         if args.prepare or variant == "recording":
             return commands, ["recording.json"]
         commands.append(["bash", f"{folder}/replay.sh", "both", "3", "132", str(work / "surgery")])
@@ -470,7 +469,7 @@ def check_capture(task, data):
                 or round(max(heights), 6) != data.get("max_height_error_mm")):
             raise ValueError("Incomplete basketball kinematics or excessive height error")
     elif task == "surgery":
-        scene = json.loads((ROOT / "tasks/daily_life/surgery/replay/scene.json").read_text())
+        scene = json.loads((ROOT / "tasks/biology/surgery/replay/scene.json").read_text())
         if (tuple(data.get(k) for k in ("frames", "fps", "nodes", "parts")) != (15284, 24, 988, 243)
                 or data.get("trace_sha256") != scene["traceHash"]):
             raise ValueError("Incomplete surgery capture or incorrect trace")

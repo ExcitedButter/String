@@ -31,13 +31,5 @@ The lead handles experiments, diagnosis and verification. This launcher
 has no automatic reviewer scheduling or verified report consumption.
 See [delegation](../subagents/README.md) for the optional external workers.
 
-From the repository root, verify scaffolding in a new external directory.
-
-```sh
-python -B String_Agent/harness/claude/validate_claude.py --out "$SW_OUT/claude-check"
-```
-
-This checks skill links, imports and the user-owned role directory without
-starting Claude Code. Run `String_Agent/harness/validate.py` separately
-for shared behavior. Maintain shared rules once in `AGENTS.md`, `docs/`
+Maintain shared rules once in `AGENTS.md`, `docs/`
 and `.agents/skills/`.

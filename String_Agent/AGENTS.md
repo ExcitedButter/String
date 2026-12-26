@@ -72,8 +72,7 @@ When enabled, the efficiency and physics reviewers advise the lead. Check
 source evidence and formal conditions. Review advice as relevant without
 creating a disposition log for every suggestion. See [review roles](harness/subagents/README.md).
 
-After maintenance run `python -B harness/validate.py --out /external/new-directory`
-from here. Synthetic tests cover the framework. [Claude](harness/claude/README.md)
+After maintenance check the affected commands and their outputs. [Claude](harness/claude/README.md)
 contains platform-specific setup only.
 
 ## Task experience

@@ -29,7 +29,7 @@ interface, so a flat surface's E per unit area is k gamma', with k from the
 same transfers over a lattice-sampled slab (flat_energy_factor: 0.45 at
 2 particles per cell along each axis, the bulk's sampling noise left out);
 gamma' = gamma / k makes it gamma, and the Laplace pressure 2 gamma / R and
-the oscillation of a drop follow (check_tension.py measures both).
+the oscillation of a drop follow.
 
 Walls. The water's colour drops to 0 at a wall as it does at a free surface,
 so the energy above counts the water against the glass as if it faced air:
@@ -45,11 +45,11 @@ gamma cos theta. Each particle has the potential -(W / k_a) V psi(d) at
 distance d from a wall: psi is 1 over the colliders' margin (1.5 cells,
 where they hold the water) and falls as (1 - s)^2 over a further 1.5 cells,
 and k_a = sum V psi per area of water at rest on the glass (0.7 cells,
-measured; check_tension.py). The force, (W / k_a) V psi'(d) toward the glass,
+measured). The force, (W / k_a) V psi'(d) toward the glass,
 goes onto the particle's nodes. At theta = 90 degrees the surface then meets
 the glass flat, and at 30 degrees (water on clean glass) the meniscus holds
 the gamma cos theta / (rho g) per length of glass that the force balance asks
-(check_tension.py C2, C3).
+(archived checks C2 and C3).
 
 Time step: explicit capillary waves need dt < sqrt(rho dx^3 / (2 pi gamma)),
 about 2 ms at 1.25 mm cells, a hundred times the water's acoustic step.
@@ -70,7 +70,7 @@ from rigid_shell_ext import ShellParam, shell_sdf
 from warp_utils import MPMModelStruct, MPMStateStruct
 
 
-ADHESION_K = 0.7     # k_a in cells: check_tension.py --only calibrate measures 0.69 (C2: flat at 90 degrees)
+ADHESION_K = 0.7     # k_a in cells: the archived comparison measured 0.69 (C2: flat at 90 degrees)
 
 
 @wp.struct

@@ -42,7 +42,7 @@ mkdir "$out" &&
   --gain-from "$out/shake_loose_sound.json"
 ```
 
-After synthesis, use `"$py" -B tasks/check_audio.py --physical --task shakebox --run "$SW_OUT"`.
+After synthesis, compare the generated track with the recorded impact times and inspect the channel levels.
 Substitute the matching task ID for other scenes. See the
 [seed and cache settings](../../../../String_World/sensors/audio/README.md#repeating-a-room-experiment)
 before comparing repeated runs. Exact reproduction of the imported, unseeded

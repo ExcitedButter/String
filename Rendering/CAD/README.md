@@ -92,12 +92,6 @@ for frame, opacity in ((1, 1.0), (25, 0.15), (55, 1.0)):
 
 ## Verify
 
-```sh
-python3 -B -m unittest discover -s Rendering/CAD/tests
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-  -P Rendering/CAD/tests/blender_checks.py
-```
-
-The first check covers the palette, transfer curve and light data. The Blender
-checks cover linked meshes, unchanged animation, slot errors, shell opacity,
-camera and world preservation, scaled light power and the sampling defaults.
+Inspect the palette, transfer curve and lighting. Compare the original and
+finished scenes for linked meshes, animation timing, slot assignments, shell
+opacity, cameras and world settings.

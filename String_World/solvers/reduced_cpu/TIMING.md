@@ -50,7 +50,7 @@ Fine has the densest spatial sampling. Balanced had the lowest peak
 compression. Its liquid mass stayed at 17.496 kg. In ten seconds the sphere
 contacted cloth and liquid, and the synthesizer emitted 480,000 samples
 with a peak magnitude of 0.772. The suspended block moved under gravity
-and drag without touching the sphere. [Tests](tests/test_realtime.py)
+and drag without touching the sphere. Previous checks
 also cover impulse response, decay, volume preservation, momentum exchange,
 settling, free flight, bounce, air divergence, fixed supports and controls.
 

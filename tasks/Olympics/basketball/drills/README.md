@@ -74,7 +74,6 @@ Check the seed and ball in `condition.json`, observations and predictions in `sy
 ```bash
 bash tasks/Olympics/basketball/basketball.sh drive
 "$H4D_PYTHON" -B tasks/Olympics/basketball/drills/calibrate_stance.py "$SW_OUT/O01/drive/trial" --workers 5
-(cd tasks/Olympics/basketball/drills && "$H4D_PYTHON" -B -m unittest discover -p 'test*.py')
 ```
 
 <a id="drive"></a>

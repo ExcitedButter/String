@@ -18,8 +18,6 @@ include and library paths through your compiler environment.
 ```sh
 c++ -O3 -std=c++17 -fopenmp -shared -fPIC Rendering/harness/wet_lab/optics.cpp \
   -o "$SW_OUT/optics.so" -lembree4
-OPTICS_LIB="$SW_OUT/optics.so" python -B Rendering/harness/wet_lab/test_stage.py
-python -B Rendering/harness/wet_lab/look/test_look.py
 ```
 
 ## Use a replacement layer

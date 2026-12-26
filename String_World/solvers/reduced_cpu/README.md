@@ -29,7 +29,6 @@ python3 -B String_World/solvers/reduced_cpu/benchmark.py --mode matrix --seconds
   --out "$SW_OUT/Realtime/matrix.json"
 python3 -B String_World/solvers/reduced_cpu/benchmark.py --pace --seconds 30 --repeat 1 --strict
 python3 -B String_World/solvers/reduced_cpu/benchmark.py --tune --out "$SW_OUT/Realtime/tune.json"
-python3 -B -m unittest discover -s String_World/solvers/reduced_cpu/tests -v
 ```
 
 - `--mode all` runs all six components by default. `matrix` also times the

@@ -121,7 +121,7 @@ point with `k (r + offset - d)`, and the finger gets the opposite. It is the ela
 applies a damping term in the normal velocity and Coulomb friction; both need velocities it does not save, so there is no
 tangential force here.
 
-Checked against two records that neither the ray caster nor the penalty rule has a part in (`String_World/sensors/tactile/backends/fem/tests/test_force.py`):
+Checked against two records that neither the ray caster nor the penalty rule has a part in:
 
 | Reference | Force output | Reference value | Ratio |
 | --- | --- | --- | --- |
@@ -189,7 +189,6 @@ Shared implementation paths in this table are relative to
 | Solver: `hand.py` | the ten fingertips of a run as sensors: registration, snapping, the offset surface |
 | Solver: `tactile_from_run.py` | run directory to `tacmap.npz` |
 | Solver: `view.py` | contact sheet of one pluck; video of all fingertips, optionally stacked under a rendered clip |
-| `String_World/sensors/tactile/backends/fem/tests/` | the test scripts below, and `test_force.py` (Force, above) |
 | `tasks/` | probe-task generator, per-task clip maker, assets and configs |
 | `make_clips.py` | slow-motion and 3D clips of the harp plucks |
 | `configs/harp_fine.json` | the first 3 s of `harp_play` saved at every step |
@@ -200,103 +199,6 @@ Shared implementation paths in this table are relative to
 `force_normal_N`, `force_point_m`, `nodes_in_contact` (see Force); `steps`, `time_s`,
 `sensors` (left then right; thumb, index, middle, ring, pinky), `strings`, `valid` (10, 240, 240), `offset_m`,
 `stiffness_N_per_m`.
-
-## Tests
-
-### Reproduce the short and full contact checks
-
-From the repository root, set `SW_OUT` to an absolute external directory,
-run `python3 -B tasks/run.py harp --setup` and choose an available GPU.
-Use a new output directory for each simulation.
-The 3 s test keeps every solver step. The full score saves one in ten.
-
-```sh
-export SW_PY="$SW_OUT/envs/fem/bin/python"
-source String_World/env.sh
-sensor=String_World/sensors/tactile/backends/fem
-work="$SW_OUT/harp-contact"
-mkdir -p "$work"
-cfg="$PWD/tasks/daily_life/harp/tactile/configs/harp_fine.json"
-(cd "$SW_FEM" && "$SW_CS_RUN" "$cfg" --output "$work/fine")
-"$SW_PY" -B "$sensor/tactile_from_run.py" "$work/fine" --out "$work/fine.npz"
-"$SW_PY" -B tasks/daily_life/harp/tactile/compare.py --fine "$work/fine.npz" --exact
-"$SW_PY" -B "$sensor/tests/test_against_solver.py" "$work/fine" "$work/fine.npz"
-```
-
-For an existing `harp --variant performance` run, set `RUN` to the directory
-containing its receipt. The last command reports the failed full-score checks
-and exits with status 1 on the reference build.
-
-```sh
-"$SW_PY" -B "$sensor/tactile_from_run.py" "$RUN/run" --out "$work/full.npz"
-"$SW_PY" -B tasks/daily_life/harp/tactile/compare.py --full "$work/full.npz" --exact
-"$SW_PY" -B "$sensor/tests/test_against_solver.py" "$RUN/run" "$work/full.npz"
-```
-
-The full score has 228 sensor-frames in contact. The right index on D5 at
-steps 4250, 4270 and 8450 exceeds the 20 µm depth tolerance. Step 4270 also
-exceeds the 250 µm axis-to-node tolerance. The ray depth at that step exceeds
-the string diameter, outside the range of the chord model. These samples come
-after the first 3 s. See [the measured values](../../../../SAFETY_CHECK.md#竖琴).
-
-### Check all seven probes
-
-After `python3 -B tasks/run.py harp --variant probes --reuse-device`,
-set `PROBES` to its run directory. Use the same `sensor` and `SW_PY` as above.
-
-```sh
-"$SW_PY" -B tasks/daily_life/harp/tactile/compare.py --probes "$PROBES" --exact --out "$work/probes.json"
-"$SW_PY" -B "$sensor/tests/test_force.py" "$PROBES/fem" "$PROBES/harp/tactile/out"
-```
-
-The first comparison checks all fields, including the mask where force points
-are undefined. `depth_only` counts image contacts without a loaded string
-node. `force_only` counts loaded nodes without a contact on the sensor grid.
-Both can occur because the sensor samples rays and the FEM solver samples
-nodes. The second test compares force with the soundboard load and string bend.
-
-### Original short-run measurements
-
-The original branch reports the checks below as passing. Numbers are from
-`output/tactile_harp_fine` (1501 steps, six plucks, 201 sensor-frames in contact).
-They are not new results from this migration. Invoke these scripts from the
-repository root with the sensor environment and required saved runs.
-
-`python String_World/sensors/tactile/backends/fem/tests/test_closed_form.py` (no run needed)
-
-- Quantisation equals Sharpa's formula; all 256 levels round-trip. The blur equals torchvision's `GaussianBlur(9, 1.5)` on
-  uint8 to within one level (checked in an environment that has torchvision; the solver's does not, and the test skips it).
-- A cylinder pressed to a known depth into a flat patch: the depth profile matches the closed form to 1e-16 m, for four
-  radius and depth pairs.
-- The analytic capsule against the same capsule as a mesh through the two-pass path: 0.9 um. A bent chain against ray
-  marching: 0.2 um.
-- A 5 mm ball pressed 0.4 mm into Sharpa's index-finger map: 0.4 um from the closed form, 442 pixels in contact against 443.
-- A ball inside the finger, behind the surface, is hit by 3666 rays and reads zero (the inside test). A ball 0.5 mm clear
-  of the pad reads zero.
-
-`python String_World/sensors/tactile/backends/fem/tests/test_registration.py <run_dir> [--sharpa-assets <sharpa-urdf-usd-xml clone>]`
-
-- The elastomer link poses of `motion.npz` reproduce the keyframed collider vertices to 6e-8 m, for all ten fingertips.
-- Pixels stay on the moving collider between keyframes to 0.5 um (the rigid fit: 82 um).
-- The sensing surface is 0.5 mm from the collider for 90% (thumb) and 93% (fingers) of the pixels and never farther; the
-  rest are in the groove where the pad meets the shell around it.
-- Rays point into the finger for every pixel. Every finger pixel and 99.7% of the thumb's have collider under them.
-
-`python String_World/sensors/tactile/backends/fem/tests/test_against_solver.py <run_dir> <tacmap.npz>` (references computed without the ray caster)
-
-- Non-zero maps occur only in steps where the solver's `stats.csv` reports string contact: 201 of 201.
-- Peak depth equals the deepest `r + offset - d` along the string's axis, by exact point-to-triangle distance: median
-  difference 1.9 um, 95% under 14 um, largest 25 um, for depths of 82 to 485 um (140 sensor-frames with the deepest point
-  over a pixel). In the 34 sensor-frames where the string is leaving over the fingertip, past the map's edge, the map reads
-  less (down to -223 um) and never more than 9 um above.
-- Force: `k` times the node gaps against `T |bend|`, the force the string's tension needs to hold its kink at the finger:
-  median ratio 1.10, quartiles 1.08 to 1.14, over 1.6 to 12 N. Depth rises with that force (Spearman 0.86).
-- The stripe runs along the string (median 0.5 degrees off, 95% under 1.3) and is as wide as the string's chord at that
-  depth (median ratio 0.94): 0.9 mm for the thinnest string plucked (radius 0.53 mm), 1.4 mm for the thickest (1.05 mm).
-- Time alignment: saved step N goes with the collider at keyframe N / substeps. One solver step (2 ms) early or late turns
-  a 0.7 N rms force residual into 10 N.
-- Negative controls: both thumbs and both pinkies read zero for the whole run and have no string within reach; with the
-  strings moved 3 mm off the pad, none of 101 contact frames reads anything.
 
 ## Limits
 

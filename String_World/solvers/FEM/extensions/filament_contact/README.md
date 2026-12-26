@@ -16,10 +16,7 @@ interpreter in an existing environment.
 ```sh
 export PYTHON_EXE="${PYTHON_EXE:-python3}"
 bash build.sh "$SW_OUT/bare"
-PYTHONPATH="$SW_OUT/bare" "$PYTHON_EXE" -B test_contact.py
 FILAMENT_MOVING_SURFACES=1 bash build.sh "$SW_OUT/surfaces"
-PYTHONPATH="$SW_OUT/surfaces" "$PYTHON_EXE" -B test_contact.py
-PYTHONPATH="$SW_OUT/surfaces" "$PYTHON_EXE" -B test_guides.py
 ```
 
 The default build uses the rectangular opposed pads. The optional build
@@ -35,7 +32,7 @@ tetrahedral network, an optional rigid body, opposed moving pads, a joint
 and a support surface. Supply positions, topology and material properties,
 then start the world with the pad transforms. The inputs are kinematic drive
 samples. Forces, elastic strains and sliding emerge from the solve.
-The argument shapes and contact tests are in `test_contact.py`. The axial
+The axial
 solve can use the optional contact-space iteration in `coupled.inc`.
 
 After `start`, a call to

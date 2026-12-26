@@ -43,7 +43,6 @@ Run from the repository root with Python 3.11 or newer.
 ~~~bash
 python -B tasks/Olympics/basketball/verify.py
 python -B Rendering/harness/replay/basketball.py A1 --frame 135
-python -B -m unittest discover -s tasks/Olympics/basketball
 ~~~
 
 Frame 135 is 2.70 seconds into A1. The inspector prints the source tick, robot

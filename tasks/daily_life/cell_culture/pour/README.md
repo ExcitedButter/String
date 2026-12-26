@@ -83,7 +83,6 @@ Inspect the initial overlap and later maximum for each cup separately
 from the number of particle exits below the rim. The original initialization
 and the force calculation are unchanged.
 
-- Solver extension gates: `python String_World/solvers/MPM/extensions/check_tension.py`
   (all PASS).
 - Run: `out/run/run.json` summary. All 160,344 particles live, none removed, 39.12 mL in
   the beaker at 83 s, 0.03 mL elsewhere.

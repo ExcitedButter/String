@@ -141,7 +141,7 @@ class Runtime:
         else:
             requirements = [f"{p}=={v}" for p, v in PINS[self.profile].items()]
             if self.profile == "filament":
-                requirements = ["-r", ROOT / "tasks/daily_life/surgery/requirements.txt"]
+                requirements = ["-r", ROOT / "tasks/biology/surgery/requirements.txt"]
             run([*install, *requirements], env)
         env = self.environment(self.base)
         if self.profile == "touch":

@@ -161,7 +161,7 @@ use the supplied inputs. The writer never needs the reference trace.
 
 The [single-string reference](../../sensors/audio/string_modes.py) solves each mode
 of the same spatial grid analytically. The generated solver uses direct
-nodal time integration. The [independent checks](../../sensors/audio/test_string_modes.py)
+nodal time integration. Independent checks
 compare the reference with single-mass motion and a matrix exponential.
 The scope is a linear string under tension with fixed ends, including bending
 and damping. A passing result does not establish accuracy with finger contact,

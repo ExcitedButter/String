@@ -40,54 +40,12 @@ Use the [FEM timing check](BIMANUAL.md#check-step-times-and-solver-flags)
 for solver cost and convergence flags. Acoustic synthesis, video rendering
 and playback have distinct timing budgets.
 
-## Check recorded or newly generated sound
+## Review recorded or newly generated sound
 
-Run these commands at the repository root in the FEM Python environment.
-The first reads 80 baseline WAV files. The second checks 33 optional
-impact and room recordings across the five non-harp tasks. For a new solve
-point `--run` at its directory containing `receipt.json`. Use
-`harp --variant all47` for the plucks and `basketball --variant audio`
-for the dribble.
-
-```sh
-"$SW_OUT/envs/fem/bin/python" -B tasks/check_audio.py --out "$SW_OUT/audio-check.json"
-"$SW_OUT/envs/fem/bin/python" -B tasks/check_audio.py --physical --out "$SW_OUT/room-check.json"
-"$SW_OUT/envs/fem/bin/python" -B tasks/check_audio.py --task selfdrop --run "$RUN" --strict --require-identical --require-events
-```
-
-`--strict` fails if any signal criterion fails. `--require-identical` separately
-requires exact WAV bytes. A fresh result can match the recording and still
-fail a signal check. Add `--require-events` to compare the parsed clips of
-the four directional tasks or both lists of shakebox impacts. For directional
-tasks the report also compares the complete label file byte for byte.
-Use a new path for each report.
-
-Add `--physical` to the last command to compare fresh `out_phys` files with
-the imported room recordings. The original room and modal random states were
-not saved. To check repeatability, synthesize twice from the same simulation
-in separate directories with empty caches and compare those outputs to each
-other. Keep the archive as a separate reference. Reflections can raise the
-error of a direct-path fit, so inspect the individual events in the report.
-
-* **Drop, clutter and basketball** use the original impact times, including
-  on new solves. A 25 ms window starts 5 ms before each event. Fit relative ear
-  delay and shadow from the two channels using the sphere model. Require an
-  unexplained power fraction at most 5% and delay error at most 0.05 ms.
-  Basketball uses the mean delay across nine bounces per listener. For the
-  lateral check, delays below 0.15 ms in magnitude count as central. Compare
-  the last impact of each drop, the order of three fixed positions in clutter
-  and the side of each listener in basketball. A central cue cannot distinguish
-  front from back. A moving ball need not finish in its release sector.
-* **Shakebox** checks that only the loose case registers impacts and that
-  it has more mean square energy. Both sidecar reports must specify the same
-  gain and noise floor.
-* **Harp** measures a spectral peak near the nominal note in each isolated
-  pluck. Flag deviations above 10 cents. The soundboard can change the
-  strongest peak. For the performance, see [the separate score and timeline
-  checks](daily_life/harp/README.md).
-
-These are screening thresholds for the recorded scenes. They do not establish
-perceptual accuracy, room transfer or absolute force calibration.
+Use the run receipt to identify the solver, material, sample rate and audio track.
+For a repeat run, compare duration, peak level and the timing of impacts against
+the selected recording. Keep generated clips and any comparison outputs under
+`SW_OUT`.
 
 ## Task index
 

@@ -892,11 +892,11 @@
     "source": "MuJoCo 3.7.0 · verify.py trajectory for custom, panda and lite6"
   },
   "surgery": {
-    "demo": "Demo 38",
+    "demo": "Demo 12",
     "task": "surgery",
-    "group": "daily_life",
-    "title": "Coordinate three robotic arms",
-    "description": "Three simulated arms manipulate a flexible strand and a curved tool over a synthetic insert.",
+    "group": "biology",
+    "title": "Robotic suturing on a mouse model",
+    "description": "Three robotic arms manipulate a strand and a curved tool on a synthetic mouse model.",
     "categories": [
       "Filament contact",
       "Multi-arm control"
@@ -910,11 +910,11 @@
       "Recorded motion",
       "STRING FEM contact study"
     ],
-    "evidence": "Film excerpt",
-    "video": "daily_life/surgery/video.mp4",
-    "frames": 360,
-    "sha256": "aebf50fed72d440d3d2bcfdf629d12823fb3f62759ca1b8b6a56edd239497def",
-    "source": "published/media/abd/b12.mp4"
+    "evidence": "Two-camera simulation · 2.5× replay",
+    "video": "biology/surgery/video.mp4",
+    "frames": 15284,
+    "sha256": "5587850adbb4d3071c219b8e3a72e7b77fd49029c3a82356d90221a526add9aa",
+    "source": "STRING v22 · thread · 60 fps"
   },
   "A1": {
     "demo": "Demo 01",

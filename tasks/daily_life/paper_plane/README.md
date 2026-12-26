@@ -110,23 +110,6 @@ contours](../../README.md#compare-projected-geometry-to-existing-clips)
 of both the dryer and paper. These tests do not evaluate shading
 or image identity.
 
-To measure a new solve against the existing clip, set `TRACK` to a
-completed `trajectory` directory and `TRIAL` to the output directory of
-the `coupled` or `shell` run. Supply the local clips in `FILM_ROOT`.
-You may pass the [exported sheet](#compare-a-saved-solver-sheet-without-a-gpu)
-instead of the native directory to `--simulation`. The reader uses the
-solver's actual output interval, including the 1 ms no-air control.
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/check_views.py paper_plane "$TRACK" \
-    --simulation "$TRIAL/run" --film-root "$FILM_ROOT" --out "$TRIAL/contours.json"
-```
-
-Compare `held`, `released` and `close` to their `simulation_` and `registered_` counterparts
-and check the frame counts. The comparison probes simulated geometry only
-on frames with visible reference edges. A carried plane can match well
-even if the free flight diverges.
-
 ### Place a deformed sheet on the recorded path
 
 Use the original `trajectory` result for the target poses and the physical run
@@ -251,7 +234,7 @@ head, tapered nozzle, grip and three buttons in `housing_vertices_m` and
 `housing_triangles`. `housing_parts` labels them 0 through 5.
 `housing_zones` retains the surface region of each triangle. Both models
 keep the jet outlet at (0.875, 1, 1) m. The housing never drives the air
-or contact solvers. In the [projected comparison](../../check_views.py),
+or contact solvers. In the projected comparison,
 `dryer` measures the housing and `dryer_collider` the physics model.
 
 For the [grip check](grip.py) use the original robot mesh archive and

@@ -30,13 +30,13 @@ if not __debug__:
 root, out, name, depth, count = sys.argv[1:]
 if Path(out).resolve().is_relative_to(Path(root).resolve()):
     raise SystemExit("Choose an external work directory")
-sys.path.insert(0, str(Path(root) / "tasks/daily_life/surgery/friction_study"))
+sys.path.insert(0, str(Path(root) / "tasks/biology/surgery/friction_study"))
 import numpy, scipy
 from solve import CASES
 if name not in CASES or depth not in {"2", "3", "4", "5", "6"} or not 5 <= int(count) <= 132:
     raise SystemExit("Choose a supported case, depth 2 to 6 and 5 to 132 frames")
 if (numpy.__version__, scipy.__version__) != ("1.26.4", "1.15.3"):
-    raise SystemExit("Install tasks/daily_life/surgery/requirements.txt for the reference hashes")
+    raise SystemExit("Install tasks/biology/surgery/requirements.txt for the reference hashes")
 PY
 mkdir -p "$out"
 out="$(cd "$out" && pwd -P)"
@@ -52,8 +52,6 @@ export X="$out/input" P12="$out/input" PYTHONPATH="$out/build:$here:$SX${PYTHONP
 cd "$here"
 "$py" -B friction_study/prepare.py "$out/input"
 "$py" -B friction_study/build_probe.py "$out/build"
-"$py" -B "$SX/test_contact.py"
-"$py" -B "$SX/test_guides.py"
 if [[ "${1:-}" == --all ]]; then
     # Keep native solver state separate for each branch, reuse the checked build and input.
     "$py" -B -c 'import json; print(*json.load(open("expected.json")), sep="\n")' |

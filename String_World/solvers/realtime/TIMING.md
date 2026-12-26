@@ -116,7 +116,7 @@ rounded the initial mound to about 2.98–3.00 L across the three settings.
 | 2 | 168,868 | 3,057.2 | 46.39 | 15/15 | 98.07 | −101.24 |
 | 1 | 21,199 | 2,242.3 | 34.03 | 15/15 | 0.55 | 0.00 |
 
-The [motion check](../../../tasks/compare_sampling.py) follows each run's
+The motion comparison follows each run's
 own picked particles through frames 1,664–1,754. It measures the change
 in their median height during the final lift and median y during the carry.
 The median coordinates of the hand collision spheres rose 92.82 mm and

@@ -87,7 +87,7 @@ writes to `<scene>/out_phys/`; the videos there are the `out/` videos with the n
 | File | What it is |
 |---|---|
 | `physaudio/physaudio.py` | the sound model |
-| `physaudio/validate.py` | checks against closed-form results (sphere mode +0.7%, plate fundamental, room decay and level) |
+| Archived physical validation | checks against closed-form results (sphere mode +0.7%, plate fundamental, room decay and level) |
 | `physaudio/compare.py` | first version against the new audio: spectrum, measured arrival-time difference per impact |
 | `<scene>/out_phys/` | the new audio, labels and videos |
 | `make_ablations.sh`, `ablations.json` | muted, mono and left-right-swapped copies of the test clips, and the answer expected for each (`SRC=out_phys` for the new audio) |

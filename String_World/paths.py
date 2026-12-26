@@ -42,6 +42,8 @@ TACTILE_TASKS = frozenset({
 def task_group(name):
     """Group a stable ID without changing its external run directory."""
     task = Path(name).parts[0]
+    if task == "surgery":
+        return "biology"
     if task in TACTILE_TASKS:
         return "daily_life/tactile"
     return "Olympics" if task == "basketball" else "daily_life"
@@ -66,7 +68,7 @@ def task_output(directory, kind="out", *, create=True):
     relative = Path(directory).resolve().relative_to(ROOT)
     if relative.parts and relative.parts[0] == "tasks":
         relative = relative.relative_to("tasks")
-        for group in ("daily_life/tactile", "daily_life", "Olympics"):
+        for group in ("daily_life/tactile", "daily_life", "Olympics", "biology"):
             if relative.is_relative_to(group):
                 relative = relative.relative_to(group)
                 break

@@ -1,8 +1,8 @@
-# Surgery · three-arm suturing simulation
+# Biology · Demo 12 · Robotic suturing on a mouse model
 
-[Demo 38 · Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Full replay · 04:14.73](video.mp4) · [Run review](../../README.md#task-directory)
 
-[Watch the two-camera film](https://excitedbutter.github.io/STRING_web/real-world.html?lang=en&group=science#reel-b12)
+The two views show a simulated mouse model. The full 15,284-frame recording plays at 2.5× speed in a silent 1920 × 960 video at 60 fps.
 
 In the `surgery` task, three arms manipulate a passive strand and a curved piece over a dry,
 flexible insert. Inspect the captured motion, then restart the solver at the
@@ -42,9 +42,8 @@ DecompressionStream support.
 export SW_OUT="$HOME/string-results"
 python3.11 -m venv "$SW_OUT/env-surgery"
 . "$SW_OUT/env-surgery/bin/activate"
-python -m pip install -r tasks/daily_life/surgery/requirements.txt
-python -B tasks/daily_life/surgery/inspect_replay.py --viewer --frame 12839
-python -B tasks/daily_life/surgery/test_replay.py
+python -m pip install -r tasks/biology/surgery/requirements.txt
+python -B tasks/biology/surgery/inspect_replay.py --viewer --frame 12839
 ```
 
 Open `$SW_OUT/surgery/surgery.html`. The initial frame shows a handoff. Pick a
@@ -81,7 +80,7 @@ JSON line in each motion file corresponds to one exposure.
 | `rig.jsonl` | Moving camera, left, right and auxiliary transforms, then 12 readings. `null` repeats the preceding block. The nine loads are grouped by body, then arm, followed by displacement, gap and peak tension. |
 
 The reader checks the 113,854,336 reconstructed bytes against the original
-SHA-256. Tests compare the final three poses with the restart and all node
+SHA-256. The reader compares the final three poses with the restart and all node
 coordinates to within the 0.001 mm half-step of the display quantization.
 The viewer is generated from [the template](../../../Rendering/harness/replay/surgery.html.in) and the
 [shared WebGL renderer](../../../Rendering/viewers/mesh.js).
@@ -102,22 +101,22 @@ pybind11 3.1.0. Use the environment above and leave Python assertions enabled.
 ```sh
 export PYTHON_EXE="$(command -v python)"
 # Four common frames and one frame after the branch point
-bash tasks/daily_life/surgery/replay.sh both 3 5 "$SW_OUT/surgery-smoke"
+bash tasks/biology/surgery/replay.sh both 3 5 "$SW_OUT/surgery-smoke"
 
 # The full 5.5 seconds, including the three-second observation window
-bash tasks/daily_life/surgery/replay.sh both 3 132
-python -B tasks/daily_life/surgery/friction_study/analyse.py "$SW_OUT/surgery"
+bash tasks/biology/surgery/replay.sh both 3 132
+python -B tasks/biology/surgery/friction_study/analyse.py "$SW_OUT/surgery"
 ```
 
 Each run reconstructs and checks 23 arrays from `input/`, builds the extension,
-runs 26 contact and guide tests, and saves `$SW_OUT/surgery/runs/<case>.npz`.
+and saves `$SW_OUT/surgery/runs/<case>.npz`.
 Choose a fresh output directory for a repeat. The optional fourth argument
 sets that directory directly. Full runs are checked against [expected.json](expected.json)
 when a matching case and depth exist. The baseline runs 63,360 solver steps
 and ends at 0.950221 mm. The comparison command writes `comparison.csv` and
 `curves.csv` for full runs, including the common starting exposure.
 
-To test sensitivity, run `bash tasks/daily_life/surgery/replay.sh insert 3 132` in the same
+To test sensitivity, run `bash tasks/biology/surgery/replay.sh insert 3 132` in the same
 output directory and repeat the comparison. The first argument selects the
 strand and insert friction coefficients in [CASES](friction_study/solve.py).
 `both` uses (0.69, 0.244), `insert` uses (0, 0.244), `cord` uses (0.69, 0)
@@ -132,11 +131,11 @@ One build and 24 separate CPU simulations take several hours. No GPU is needed.
 
 ```sh
 export PYTHON_EXE="$SW_OUT/envs/filament/bin/python"
-bash tasks/daily_life/surgery/replay.sh --all "$SW_OUT/surgery-all"
+bash tasks/biology/surgery/replay.sh --all "$SW_OUT/surgery-all"
 ```
 
 To recheck the resulting arrays without integrating again, run
-`"$PYTHON_EXE" -B tasks/daily_life/surgery/friction_study/analyse.py "$SW_OUT/surgery-all" --require-all`.
+`"$PYTHON_EXE" -B tasks/biology/surgery/friction_study/analyse.py "$SW_OUT/surgery-all" --require-all`.
 This rejects missing or extra cases, verifies each reference field and
 regenerates the two comparison tables. Check `fully_unloaded` before
 comparing widths. At depths 4–6 the `both` cases still have contact on

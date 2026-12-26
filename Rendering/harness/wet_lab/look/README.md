@@ -85,7 +85,6 @@ export TMPDIR="$SW_OUT/work"
 nice -n 15 g++ -O3 -std=c++17 -fPIC -shared "$LOOK/finish.cpp" -o "$SW_OUT/work/finish.so"
 nice -n 15 python3 -B "$LOOK/movie.py" "$INPUT" "$RELEASE" \
   "$SW_OUT/candidate.mp4" "$SW_OUT/work/finish.so"
-nice -n 15 python3 -B -m unittest discover -s "$LOOK" -v
 ```
 
 * The wide window starts at (0, 60) and measures 1176 × 944 pixels.
@@ -111,12 +110,3 @@ nice -n 15 python3 -B -m unittest discover -s "$LOOK" -v
   177,000,000 bytes with a 320,000,000-byte free-space guard. Check capacity
   before each run. The guard stops a short take on pressure. Re-run the
   interrupted take with a fresh name if an abrupt exit left partial files.
-
-For the Blender integration tests use an empty factory session. These tests
-exercise all shader sockets and check that an unselected object sharing a
-mesh retains its material.
-
-```sh
-CUDA_VISIBLE_DEVICES='' nice -n 15 blender -b -t 2 --factory-startup --disable-autoexec \
-  --python-exit-code 1 -P "$LOOK/check_blender.py"
-```

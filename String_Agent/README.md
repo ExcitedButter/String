@@ -14,7 +14,7 @@ The top-level shell and Python launchers expose the same command line.
 Shared workspace, experiment, validation and evidence code also lives in
 `harness/`. [Configuration](harness/config/), [example inputs](harness/examples/),
 [workflow guides](harness/docs/), [Claude integration](harness/claude/README.md)
-and [tests](harness/tests/) support those workflows. The platform discovers
+support those workflows. The platform discovers
 [skills](.agents/skills/) and [reviewer definitions](.codex/agents/) in their
 standard hidden directories.
 
@@ -59,15 +59,8 @@ The [simulator guide](harness/docs/SIMULATOR.md) covers supported measurements,
 [Events and Schemas](harness/docs/EVENTS.md) explains how to retain evidence.
 An agent must check that a prior finding applies to the current experiment.
 
-## Validate a checkout
+## Check the environment
 
-Install the `validation` extras alongside the dependencies for your backend.
-The native observer has been exercised on MuJoCo 3.3.7 and the humanoid
-workflow on 3.7.0. Use separate environments for the two pinned extras.
-
-```sh
-python -B String_Agent/harness/validate.py --out "$SW_OUT/agent-validation"
-```
-
-The validator requires a new directory. It records tests, source identities
-and package checks. Synthetic tests cannot establish real-world task success.
+Run `bash String_Agent/harness.sh --help` from the repository root. The native
+observer was exercised on MuJoCo 3.3.7 and the humanoid workflow on 3.7.0.
+Use separate environments for the two pinned extras.

@@ -37,54 +37,9 @@ when comparing the two modes. Both record their executable digests.
 
 ### Check the planned robot motion
 
-[Check saved poses](check_plans.py) from the CPU suite on the standard
-YAM and Sharpa bench. This requires the FEM Python environment and the
-optional FCL wheel. Neither the data nor the dependency goes in the checkout.
-
-```sh
-export SW_OUT="$HOME/string-runs"
-py="$SW_OUT/envs/fem/bin/python"
-uv pip install --python "$py" --target "$SW_OUT/plan-check" --no-deps python-fcl==0.7.0.11
-PYTHONPATH="$SW_OUT/plan-check" "$py" -B tasks/check_plans.py "$SW_OUT/check-cpu" \
-  --out "$SW_OUT/plans.json"
-```
-
-For one task supply `--task jenga` and use the trial directory containing
-its `receipt.json`. Use `--strict` for a nonzero exit on any standard-bench
-finding. The script reads all `motion.npz` files and groups identical
-joint and body tracks for each task. Review the extremes and their frame
-numbers. Joint rates are finite differences between saved samples. The
-limit check allows 10⁻⁶ rad of roundoff. No actuator speed limit is assumed.
-
-The check evaluates each saved pose on the complete two-arm model.
-
-* `forward_kinematics` recomputes every link transform from the joint
-  angles. The comparison tolerates 0.001 mm and 0.00001 rad of roundoff.
-  Either sign of a unit quaternion represents the same rotation.
-* `left_right` checks triangle intersections between arms and reports the
-  smallest gap. `standard_table` and `standard_rail` include the parts of
-  faces inside each footprint after clipping to its four edges. Depths
-  measure distance below the top surface. `missed_by_vertices` lists
-  frames with a triangle crossing that a vertex check misses. Fixed
-  bases are excluded. The short card support is reported separately as
-  `card_table`. Use `bench_passed` for joints, pose agreement, cross-arm
-  contacts and fixtures on the standard bench.
-* `same_arm` checks all moving mesh pairs on each side separated by at
-  least two movable joints. It reports each pair's first and last contact
-  and the number of saved frames with intersecting faces. Contact need
-  not persist between those endpoints. `default_pose_same_arm` uses the
-  robot's initial angles before any commands. `frames_with_other_pairs`
-  counts frames with contact between at least one pair absent from that
-  reference. The reference can include overlaps near the thumb base.
-  `passed` and `--strict` flag **all** of these intersections for review,
-  including reference contacts and intentional fingertip opposition.
-
-Mesh intersection alone cannot identify an allowable load. A different
-bench, omitted arm or truncated clip can change the interpretation. No
-test here checks task objects, deformed fingertips, adjacent links,
-containment without surface intersection or motion between samples.
-A dry plan includes no measured feedback from the GPU solve. Passing
-cannot authorize hardware motion.
+Review the joint limits, motion timing and clearance of both hands in the saved
+`motion.npz` for the selected robot. Use the task’s run command to inspect the
+corresponding scene and compare the planned motion with simulated contacts.
 
 ### Check step times and solver flags
 

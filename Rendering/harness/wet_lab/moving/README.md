@@ -16,7 +16,6 @@ directory, build a single translation unit. The parent include path resolves
 ```sh
 c++ -std=c++17 -O3 -fPIC -shared -fopenmp -I.. moving.cpp \
   -o "$SW_OUT/moving.so" -lembree4
-MOVING_LIB="$SW_OUT/moving.so" python -B test_moving.py -v
 ```
 
 For a separate Embree installation, supply the compiler include path,

@@ -45,62 +45,13 @@ The generated signal is synthetic. Human perception requires a listening experim
 
 ### Check string modes and support forces
 
-Run the [inset check](../../README.md#recover-the-six-scientific-insets)
-with `--task harp`. [inset.py](inset.py) projects the active string onto
+[inset.py](inset.py) projects the active string onto
 its main transverse axis. The stored curve selects the sign once per
 string. For F344–551, it checks all 41 samples of the drawn profile,
 its peak, the first eight sine coefficients on the original arc-length
 grid and the signed soundboard and pin forces. The latter are tension
 times the one-sided end slopes with opposite sign conventions. They
 are derived estimates, independent of a force transducer.
-
-## Test a fixed numerical solver on all strings
-
-The [transfer check](check_solver.py) measures whether the unchanged
-velocity-first A4 solver from round six also works on the other 46 strings.
-Use the numeric Python installed by `python3 -B tasks/run.py harp --variant trajectory --setup`.
-There is no search or retuning.
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/daily_life/harp/check_solver.py \
-  --out "$SW_OUT/a4-transfer.json" --strict
-```
-
-Optionally add `--solver "$SW_OUT/a4/solver.py"` to check a completed
-[A4 run](../../../String_World/harness/self_evolution/GUIDE.md) byte for byte.
-Only the pinned built-in source is executed. For each note the tool tests
-the nominal pluck and a shifted, half-amplitude one against independent modal
-solutions. Both RMS errors must be below 1 µm. A nonfinite trajectory or
-an unstable highest mode also fails. For a mode with acceleration
-`−kq − cv` the velocity-first update is strictly stable for positive
-`k` and `c` when `h²k + 2hc < 4`. The report gives the ratio of the left
-side to 4, evaluated at the highest mode. `--strict` returns 1 if any
-note fails. This short displacement test omits fingers, the soundboard,
-room acoustics and perceptual scoring.
-
-### Check the harp in the full feature
-
-The published individual clip is silent. The [feature](../../README.md#locate-a-physical-sample-in-the-feature)
-uses an edited harp cue mixed with background music. Check that track
-from the complete recorded `trajectory.npz`, the original mono performance
-and an existing 1080p feature. This command needs FFmpeg and writes JSON.
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/daily_life/harp/check_mix.py "$TRIAL/trajectory.npz" \
-  --records-root "$RECORDS" --feature "$FEATURE" --out "$SW_OUT/harp-cue.json"
-```
-
-Use a full harp trajectory run for `TRIAL`. The checker identifies pulls
-at 2.5 mm, then maps the notes across four performance intervals. The
-cue uses 55 attacks, including repeated passages. It crossfades audio
-near the midpoints between attacks and preserves the pitch of each note.
-The room view and the soundtrack have distinct source clocks.
-
-Read `channels.mid` for the average of the two channels over 787,200 samples.
-The lag search spans ±1 second. A positive `peak_lag_samples` places the
-best match later in the film. The gain is a least-squares estimate. Background
-music and compression contribute to the residual. Use the independent mono
-WAV comparison below for the original performance.
 
 ## STRING World shot
 
@@ -162,25 +113,3 @@ The [clip reader](../../../Rendering/harness/film/check_clip.py) checks all
 to read local clips or `--records-root DIR` to additionally check the original
 production records. These checks generate no images or movies. They verify
 reference material and do not stand in for a new physical run.
-
-### Check the sound insert
-
-With the full numerical trajectory in `TRACK`, FFmpeg on `PATH`,
-the original `harp.mp4` in `CLIPS` and `INSERT` pointing to the older
-`07_harp_1203.mp4`, run the [insert check](check_insert.py).
-
-```sh
-"$SW_OUT/envs/numeric/bin/python" -B tasks/daily_life/harp/check_insert.py \
-    "$TRACK/trajectory.npz" --film-root "$CLIPS" --insert "$INSERT" \
-    --out "$TRACK/insert.json"
-```
-
-The check verifies both clip digests, then compares frame-to-frame
-brightness changes at offsets of −4 to +4 frames. F330–551 maps to
-F379–600 of the insert. The first 15 frames blend two views and are
-excluded from the brightness test. For each strong rise on the 47 bars
-the report also estimates the time since the nearest motion of that
-string across 2.5 mm. Compare `offset_frames` in 30 Hz frames and read
-`panel_matches` where the note indicator is visible. This tests edit
-timing and note selection. It does not calibrate the insert camera
-or measure the vibrating frequency.
