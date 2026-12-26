@@ -1,7 +1,9 @@
 # Real-time requirements
 
 See [the six measured configurations](../../../README.md#real-time-requirements).
-Each row describes one run on an NVIDIA H100 80 GB. These measurements test
+All runs used one NVIDIA H100 80 GB. The first four rows report one
+trajectory each. The last two pool three complete runs per scene with
+[dedicated CUDA models](../../harness/realtime/README.md). These measurements test
 physics throughput at reduced resolution. They do not establish maximum
 particle counts, task success or fidelity to the full-resolution scenes.
 
@@ -14,16 +16,19 @@ Timing excludes setup, file output, rendering and audio.
 - **MPM** uses synchronized wall time on the 30 Hz motion clock. The first
   frame advances the simulation and warms up the GPU. Timing covers the
   rest of each trajectory.
-- **FEM and AERO** use recorded solver step times. Each frame includes the
-  steps through the next 1/30-second boundary. The harp run covers 22.54 s,
-  with a partial final frame omitted. Card shuffle and paper plane each
-  cover the first 0.4 s. Both exceeded the budget in this short test.
+- **Harp** uses recorded FEM step times through each 1/30-second boundary.
+  The run covers 22.54 s with a partial final frame omitted.
+- **Card shuffle and paper plane** use synchronized wall time, including
+  graph launches and all integration, contact and coupling steps from
+  time zero. The card run has 217 complete frames plus a final 26.67 ms
+  interval. We check that interval separately against its shorter budget.
+  The plane run has 72 complete frames. No trajectory frames are replayed.
 
 ## Settings
 
 The experimental MPM runs use Warp 1.16, CUDA graphs, active grid tiles and
 time steps adjusted for the grid. Sample counts below are per cell axis.
-The mesh runs use the stock FEM and AERO executables with coarser inputs.
+Harp uses stock FEM with a coarser string mesh.
 
 - **Bread tear** uses two samples and 198 substeps per frame in the two-hand
   tear task. The damage model uses the reference softening length.
@@ -36,15 +41,21 @@ The mesh runs use the stock FEM and AERO executables with coarser inputs.
 - **Harp** retains all 47 strings. Each string uses one segment for every
   12 original segments, rounded up, with at least four nodes per string.
   The outer step is 2 ms. Audio capture is off.
-- **Card shuffle** retains all 54 cards and both held columns. Each card
-  has a 2 × 5 mesh. The solver step is 2 ms. We tested 6, 9, 10, 15 and
-  21 vertices per card. The 10-vertex run had the lowest mean step cost
-  per 30 Hz frame. All five runs missed every deadline.
-- **Paper plane** keeps the shell and air coupled. The finest air cells are
-  62.5 mm wide with one particle per seeded cell. The step is 1/600 s.
-  The run peaked at 3,666 air particles. Both this grid and the 31.25 mm
-  grid missed every deadline.
+- **Card shuffle** uses 54 elastic strips with eight nodes apiece, two
+  prescribed columns, moving finger contacts and three substeps per 2 ms.
+- **Paper plane** couples the folded sheet's rigid motion and two bending
+  modes to 875,000 air cells at 40 mm spacing. The air solver uses a
+  lattice Boltzmann grid, so there is no separate particle count.
+
+## Stock solver comparison
+
+With the original executables, reducing resolution alone left every frame
+late in the first 0.4 s. FEM averaged 877.02 ms per frame on its fastest
+card mesh (10 vertices per card out of 6, 9, 10, 15 and 21 tested).
+AERO averaged 2,121.78 ms with 62.5 mm cells, up to 3,666 particles and
+a 1/600 s step. The 31.25 mm runs also missed every deadline.
 
 The [native benchmark](benchmark.py) keeps the original grids and clocks.
-It does not include the experimental drivers used for the reduced settings.
-See [native timings](TIMING.md) for the standard task measurements.
+See [native timings](TIMING.md) for those runs. The reduced models change
+the equations and discretization. Their timings apply only to the listed
+configurations.

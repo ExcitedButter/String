@@ -6,6 +6,13 @@ Demo 04 is an archived folding render. The flight task below starts with a folde
 
 Release a folded A4 plane across the jet and measure the flight. The task ID is `paper_plane`.
 
+## Reduced 30 Hz benchmark
+
+The [CUDA timing experiment](../../../String_World/harness/realtime/README.md)
+uses a two-mode folded sheet and a lattice Boltzmann air grid.
+It runs separately from the task variants below. Read its `timing.json`
+for the frame budget and model checks.
+
 ## Reproduce
 
 The coupled solver uses the AERO plane tools on Python 3.12. Use `uv` and the launcher from the checkout root.
