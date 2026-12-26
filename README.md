@@ -164,8 +164,8 @@ At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We t
 | [Water pour](tasks/daily_life/water_pour/README.md) | **Pass** | 50³ | 504 | 27.82 | 0/659 |
 | [Snowball](tasks/daily_life/snowball/README.md) | **Pass** | 48³ | 2,652 | 23.25 | 0/1,976 |
 | [Harp](tasks/daily_life/harp/README.md) | **Pass** | 690 string nodes | — | 16.90 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) (first 0.4 s) | Fail | 21 vertices per card | — | 1,544.98 | 12/12 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) (first 0.4 s) | Fail | 31.25 mm cells | 32,796 peak | 3,543.99 | 12/12 |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) (first 0.4 s) | Fail | 10 vertices per card | — | 877.02 | 12/12 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) (first 0.4 s) | Fail | 62.5 mm cells | 3,666 peak | 2,121.78 | 12/12 |
 
 ## How to contribute a task
 

@@ -37,9 +37,13 @@ The mesh runs use the stock FEM and AERO executables with coarser inputs.
   12 original segments, rounded up, with at least four nodes per string.
   The outer step is 2 ms. Audio capture is off.
 - **Card shuffle** retains all 54 cards and both held columns. Each card
-  has a 3 × 7 mesh. The solver step is 2 ms.
+  has a 2 × 5 mesh. The solver step is 2 ms. We tested 6, 9, 10, 15 and
+  21 vertices per card. The 10-vertex run had the lowest mean step cost
+  per 30 Hz frame. All five runs missed every deadline.
 - **Paper plane** keeps the shell and air coupled. The finest air cells are
-  31.25 mm wide. The solver advances in 1 ms steps.
+  62.5 mm wide with one particle per seeded cell. The step is 1/600 s.
+  The run peaked at 3,666 air particles. Both this grid and the 31.25 mm
+  grid missed every deadline.
 
 The [native benchmark](benchmark.py) keeps the original grids and clocks.
 It does not include the experimental drivers used for the reduced settings.
