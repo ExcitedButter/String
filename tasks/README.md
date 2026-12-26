@@ -9,9 +9,13 @@ and presentation in [Rendering](../Rendering/README.md).
 
 ## Video library
 
-[Daily Life](daily_life/README.md) has 36 tasks. [Olympics](Olympics/README.md)
+[Daily Life](daily_life/README.md) has 36 tasks, including 19 in
+[Tactile](daily_life/tactile/README.md). [Olympics](Olympics/README.md)
 has one basketball task with five clips (A1–A5). The [video index](videos.json)
-lists 41 MP4 files with their source, material, method, frame count and SHA-256.
+lists 42 numbered demos and five alternate replays with source paths, frame
+counts and SHA-256 checksums. Folding and launching a paper plane share one
+task ID. Demo numbers identify videos within a collection. Use stable task IDs
+for commands and run records.
 The other group directories are reserved for completed releases.
 
 A clip can show recorded motion, an earlier simulation or a reference scene.
@@ -304,35 +308,35 @@ for contact errors, missed targets and other limitations.
 | Task | What you can do | Rerun | Earlier only | Unconfirmed |
 | --- | --- | --- | --- | --- |
 | [basketball](Olympics/basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. | `recording` | `controls`, `olympics`, `audio` | — |
-| [battery](daily_life/battery/README.md) | Seat a battery in a hand-held box using touch. | — | — | `simulation` |
+| [battery](daily_life/tactile/battery/README.md) | Seat a battery in a hand-held box using touch. | — | — | `simulation` |
 | [box](daily_life/box/README.md) | Fold a paper box. | `recording` | — | — |
 | [bread](daily_life/bread/README.md) | Cut and serve bread. | `recording`, `trajectory`, `film` | `tear` | — |
-| [buckle](daily_life/buckle/README.md) | Release a stiff side-release buckle. | — | — | `simulation` |
-| [button](daily_life/button/README.md) | Fasten a garment by passing a button through a buttonhole. | — | — | `simulation` |
-| [button_press](daily_life/button_press/README.md) | Press a switch through its click point with a fingertip. | `tactile` | — | — |
-| [cardtable](daily_life/cardtable/README.md) | Balance two cards in an A-frame. | — | — | `simulation` |
-| [cats_cradle](daily_life/cats_cradle/README.md) | Form a cat’s cradle with an elastic band. | — | `simulation` | — |
+| [buckle](daily_life/tactile/buckle/README.md) | Release a stiff side-release buckle. | — | — | `simulation` |
+| [button](daily_life/tactile/button/README.md) | Fasten a garment by passing a button through a buttonhole. | — | — | `simulation` |
+| [button_press](daily_life/tactile/button_press/README.md) | Press a switch through its click point with a fingertip. | `tactile` | — | — |
+| [cardtable](daily_life/tactile/cardtable/README.md) | Balance two cards in an A-frame. | — | — | `simulation` |
+| [cats_cradle](daily_life/tactile/cats_cradle/README.md) | Form a cat’s cradle with an elastic band. | — | `simulation` | — |
 | [cell_culture](daily_life/cell_culture/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. | `recording`, `tactile` | `pour` | — |
-| [childcap](daily_life/childcap/README.md) | Open a child-resistant cap with two hands. | — | — | `simulation` |
+| [childcap](daily_life/tactile/childcap/README.md) | Open a child-resistant cap with two hands. | — | — | `simulation` |
 | [cloth](daily_life/cloth/README.md) | Fold a T-shirt. | `recording` | — | — |
 | [clutter](daily_life/clutter/README.md) | Identify which occluded object fell last. | — | `simulation` | — |
-| [envelope](daily_life/envelope/README.md) | Insert a letter into an envelope. | — | `simulation` | — |
+| [envelope](daily_life/tactile/envelope/README.md) | Insert a letter into an envelope. | — | `simulation` | — |
 | [harp](daily_life/harp/README.md) | Pluck a harp string and inspect sound, vibration and tactile signals. | `trajectory`, `film` | `simulation`, `all47`, `probes`, `performance` | — |
-| [jenga](daily_life/jenga/README.md) | Find loose blocks by touch and pull them out. | — | — | `simulation` |
-| [keylock](daily_life/keylock/README.md) | Open a lock with a key. | — | `simulation` | — |
-| [lockpick](daily_life/lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. | — | — | `simulation` |
-| [necklace](daily_life/necklace/README.md) | Fasten a necklace. | — | — | `simulation` |
-| [nut](daily_life/nut/README.md) | Thread a nut onto a bolt. | — | `simulation` | — |
-| [onesheet](daily_life/onesheet/README.md) | Lift a single sheet from a stack. | — | — | `simulation` |
-| [pageturn](daily_life/pageturn/README.md) | Turn one page by touch. | — | — | `simulation` |
+| [jenga](daily_life/tactile/jenga/README.md) | Find loose blocks by touch and pull them out. | — | — | `simulation` |
+| [keylock](daily_life/tactile/keylock/README.md) | Open a lock with a key. | — | `simulation` | — |
+| [lockpick](daily_life/tactile/lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. | — | — | `simulation` |
+| [necklace](daily_life/tactile/necklace/README.md) | Fasten a necklace. | — | — | `simulation` |
+| [nut](daily_life/tactile/nut/README.md) | Thread a nut onto a bolt. | — | `simulation` | — |
+| [onesheet](daily_life/tactile/onesheet/README.md) | Lift a single sheet from a stack. | — | — | `simulation` |
+| [pageturn](daily_life/tactile/pageturn/README.md) | Turn one page by touch. | — | — | `simulation` |
 | [paper_plane](daily_life/paper_plane/README.md) | Release a folded paper plane across a 12 m/s dryer jet. | `trajectory`, `film` | `shell` | `coupled` |
-| [pinch_slip](daily_life/pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. | `tactile` | — | — |
-| [push_t](daily_life/push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. | `tactile` | — | — |
+| [pinch_slip](daily_life/tactile/pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. | `tactile` | — | — |
+| [push_t](daily_life/tactile/push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. | `tactile` | — | — |
 | [robot_arm_lab](daily_life/robot_arm_lab/README.md) | Design an arm in the browser and check its motion in MuJoCo. | `kinematics` | — | — |
 | [rope](daily_life/rope/README.md) | Knot a rope or inspect contact during a twirl. | `recording`, `tactile` | — | — |
-| [screw_cap](daily_life/screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. | `tactile` | — | — |
+| [screw_cap](daily_life/tactile/screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. | `tactile` | — | — |
 | [selfdrop](daily_life/selfdrop/README.md) | Localize a ball that falls toward the robot, out of view. | — | `simulation` | — |
-| [sewing](daily_life/sewing/README.md) | Sew a running stitch. | — | — | `simulation` |
+| [sewing](daily_life/tactile/sewing/README.md) | Sew a running stitch. | — | — | `simulation` |
 | [shakebox](daily_life/shakebox/README.md) | Tell a loose object from a fixed one by shaking the box. | — | `simulation` | — |
 | [shoelace](daily_life/shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. | `recording`, `tactile` | — | — |
 | [shuffle](daily_life/shuffle/README.md) | Shuffle cards. | `recording`, `trajectory`, `film` | `simulation`, `contact` | — |

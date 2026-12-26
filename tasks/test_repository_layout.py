@@ -18,6 +18,19 @@ else:
     from validate_repository import repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from String_World.paths import task_group
+
+
+def task_readmes(tasks):
+    for path in tasks.glob('*/*/README.md'):
+        if path.parent == tasks / 'daily_life/tactile':
+            yield from path.parent.glob('*/README.md')
+        else:
+            yield path
+
+
 AREAS = (
     'Rendering/CAD', 'Rendering/harness/wet_lab',
     'Rendering/harness/studio', 'tasks', 'String_World/sensors/audio', 'String_World/sensors/tactile',
@@ -49,7 +62,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         for name in ['basketball/drills', 'basketball/shot', 'basketball/olympics', 'basketball/audio',
                      'surgery/replay', 'surgery/friction_study',
                      'cell_culture/transfer', 'cell_culture/pour', 'cell_culture/tactile', 'shoelace/tactile']:
-            group = 'Olympics' if name.startswith('basketball/') else 'daily_life'
+            group = task_group(name)
             self.assertTrue((ROOT / 'tasks' / group / name).is_dir(), name)
 
     def test_readme_world_previews(self):
@@ -82,15 +95,15 @@ class RepositoryLayoutTests(unittest.TestCase):
             if path.suffix.lower() in {'.md', '.rst', '.html'} or path.is_symlink():
                 continue
             if path.is_file() and path.stat().st_size:
-                populated.add(parts[1])
-        declared = {path.parent.name for path in tasks.glob('*/*/README.md')}
+                populated.add(parts[2] if parts[:2] == ('daily_life', 'tactile') else parts[1])
+        declared = {path.parent.name for path in task_readmes(tasks)}
         self.assertEqual(declared - populated, set(), 'Tasks with no source or data')
 
     def test_task_directory_and_replay_links(self):
         tasks = ROOT / 'tasks'
         text = (tasks / 'README.md').read_text()
-        entries = re.findall(r'^\| \[([a-zA-Z0-9_]+)\]\(([^/]+/[^/]+)/README\.md\)', text, re.M)
-        folders = [p.parent.relative_to(tasks).as_posix() for p in tasks.glob('*/*/README.md')]
+        entries = re.findall(r'^\| \[([a-zA-Z0-9_]+)\]\(([^/]+/(?:tactile/)?[^/]+)/README\.md\)', text, re.M)
+        folders = [p.parent.relative_to(tasks).as_posix() for p in task_readmes(tasks)]
         self.assertCountEqual(entries, [(Path(name).name, name) for name in folders])
         for link in re.findall(r'href="([^"]+)"', (tasks / 'index.html').read_text()):
             if '://' not in link:
@@ -140,11 +153,11 @@ class RepositoryLayoutTests(unittest.TestCase):
         sections = re.findall(r'^### (\w+)\n(.*?)(?=^##+ |\Z)', guide, re.M | re.S)
         self.assertCountEqual([key for key, _ in sections], paths.OWNER.keys())
         for name, owner in paths.OWNER.items():
-            scene = tasks / 'daily_life' / owner / 'tactile/scene.py'
+            scene = tasks / task_group(owner) / owner / 'tactile/scene.py'
             self.assertIn(name, scene.read_text())
             section = dict(sections)[name]
             self.assertIn(f'"$PY" -B tasks/tactile.py {name}`', section)
-            self.assertIn(f'(daily_life/{owner}/tactile/scene.py)', section)
+            self.assertIn(f'({scene.relative_to(tasks).as_posix()})', section)
             archived = paths.output_folder(name, archived=True)
             self.assertEqual(archived, scene.parent / 'out' / name)
             self.assertEqual(json.loads((archived / 'summary.json').read_text())['scene'], name)
@@ -278,7 +291,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         env.pop('SW_CS_RUN', None)
         command = 'source "$1"; printf "%s\\n" "$SW_REPO" "$SW_BT" "$SW_RENDERING" "$SW_OUT" "$SW_FEM" "$SW_CS_RUN" "$SW_PY"'
         output = subprocess.check_output(['bash', '-c', command, 'paths', str(ROOT/'String_World/env.sh')], cwd='/tmp', env=env, text=True).splitlines()
-        self.assertEqual(output, [str(ROOT), str(ROOT/'tasks/daily_life'), str(ROOT/'Rendering/harness/bimanual'), env['SW_OUT'], env['STRING_WORLD_FEM'], env['STRING_WORLD_FEM']+'/build/release/cs_run', env['SW_PY']])
+        self.assertEqual(output, [str(ROOT), str(ROOT/'tasks/daily_life/tactile'), str(ROOT/'Rendering/harness/bimanual'), env['SW_OUT'], env['STRING_WORLD_FEM'], env['STRING_WORLD_FEM']+'/build/release/cs_run', env['SW_PY']])
         with patch.dict(os.environ, env, clear=True):
             spec = importlib.util.spec_from_file_location('bimanual_paths', ROOT/'String_World/paths.py')
             bimanual_paths = importlib.util.module_from_spec(spec)
@@ -373,7 +386,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         def grouped(path):
             if not path.startswith('tasks/'):
                 return path
-            group = 'Olympics' if path.startswith('tasks/basketball/') else 'daily_life'
+            group = task_group(path[6:])
             return 'tasks/' + group + '/' + path[6:]
 
         expected = {grouped(path): sha for path, sha in expected.items()}

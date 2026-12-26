@@ -1,6 +1,6 @@
 # Bread cutting
 
-[Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 10 · Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
 
 Cut and serve bread. The task ID is `bread`.
 

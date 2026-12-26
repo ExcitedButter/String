@@ -1,6 +1,6 @@
 # Rope manipulation
 
-[Recorded replay](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 01 · Original render](render.mp4) · [Full replay](video.mp4) · [Run review](../../README.md#task-directory)
 
 Knot a rope or inspect contact during a twirl. The task ID is `rope`.
 

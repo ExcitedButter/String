@@ -1,6 +1,6 @@
 # Cell culture · simulated pipette transfer
 
-[Recorded replay](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 06 · Original render](render.mp4) · [Full replay](video.mp4) · [Run review](../../README.md#task-directory)
 
 Inspect the pipette transfer, pour, tactile stops and replay evidence. The task ID is `cell_culture`. The original replay archive uses the case name `pipette`.
 

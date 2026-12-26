@@ -1,6 +1,6 @@
 # T-shirt folding
 
-[Recorded replay](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 03 · Original render](render.mp4) · [Full replay](video.mp4) · [Run review](../../README.md#task-directory)
 
 Fold a T-shirt. The task ID is `cloth`.
 

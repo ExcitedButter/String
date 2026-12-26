@@ -1,6 +1,6 @@
 # Ball drop beyond the table
 
-[Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 34 · Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
 
 Localize a ball after it rolls off the far edge of a table. The task ID is `tabledrop`.
 

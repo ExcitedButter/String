@@ -13,7 +13,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-HERE = str(_sw_root / "tasks/daily_life/nut")
+HERE = str(_sw_root / "tasks/daily_life/tactile/nut")
 SP = _sw
 FEM = SP.FEM
 sys.path[:0] = [os.path.join(FEM, "tool", d) for d in ("render", "robot", "")] + [HERE]

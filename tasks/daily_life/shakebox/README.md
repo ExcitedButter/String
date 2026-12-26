@@ -1,6 +1,6 @@
 # Shake a box
 
-[Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 36 · Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
 
 Tell a loose object from a fixed one by shaking the box. The task ID is `shakebox`.
 

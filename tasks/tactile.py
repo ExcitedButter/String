@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from String_World.paths import task_group
 from tasks.tactile_paths import OWNER, output_folder
 
 def run():
@@ -18,7 +19,9 @@ def run():
     if "all" in args.names and len(args.names) != 1:
         parser.error("choose all or individual scenes")
     for name in (OWNER if args.names == ["all"] else args.names):
-        scene = import_module(f"tasks.daily_life.{OWNER[name]}.tactile.scene")
+        owner = OWNER[name]
+        package = task_group(owner).replace("/", ".")
+        scene = import_module(f"tasks.{package}.{owner}.tactile.scene")
         scene.SCENES[name]()
 
 

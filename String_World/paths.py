@@ -10,7 +10,7 @@ FEM = os.environ.get("STRING_WORLD_FEM", str(Path(SOLVER) / "solvers/FEM"))
 AUDIO = str(Path(ROOT) / "tasks/daily_life")
 TACTILE_FEM = str(Path(ROOT) / "tasks/daily_life/harp/tactile")
 TACTILE_MUJOCO = str(Path(ROOT) / "Rendering/harness/tactile")
-BIMANUAL = str(Path(ROOT) / "tasks/daily_life")
+BIMANUAL = str(Path(ROOT) / "tasks/daily_life/tactile")
 RENDERING = str(Path(ROOT) / "Rendering/harness/bimanual")
 OUT = os.environ.get("SW_OUT", str(Path(ROOT).parent / "String_World_runs"))
 FEM_OUTPUT = os.environ.get("SW_FEM_OUTPUT", str(Path(OUT) / "fem"))
@@ -32,9 +32,19 @@ _python = Path(SOLVER) / "env/bin/python"
 PY = os.environ.get("SW_PY", str(_python) if os.access(_python, os.X_OK) else sys.executable)
 
 
+TACTILE_TASKS = frozenset({
+    "battery", "buckle", "button", "button_press", "cardtable", "cats_cradle",
+    "childcap", "envelope", "jenga", "keylock", "lockpick", "necklace", "nut",
+    "onesheet", "pageturn", "pinch_slip", "push_t", "screw_cap", "sewing",
+})
+
+
 def task_group(name):
     """Group a stable ID without changing its external run directory."""
-    return "Olympics" if Path(name).parts[0] == "basketball" else "daily_life"
+    task = Path(name).parts[0]
+    if task in TACTILE_TASKS:
+        return "daily_life/tactile"
+    return "Olympics" if task == "basketball" else "daily_life"
 
 
 def task_dir(name):
@@ -55,8 +65,11 @@ def task_output(directory, kind="out", *, create=True):
     """Runtime outputs use the stable task ID under SW_OUT, never source data."""
     relative = Path(directory).resolve().relative_to(ROOT)
     if relative.parts and relative.parts[0] == "tasks":
-        grouped = len(relative.parts) > 1 and relative.parts[1] in {"daily_life", "Olympics"}
-        relative = Path(*relative.parts[2 if grouped else 1:])
+        relative = relative.relative_to("tasks")
+        for group in ("daily_life/tactile", "daily_life", "Olympics"):
+            if relative.is_relative_to(group):
+                relative = relative.relative_to(group)
+                break
     elif not relative.parts or relative.parts[0] != "Rendering":
         raise ValueError("Expected a task or rendering directory")
     return out(relative, kind, make=create)

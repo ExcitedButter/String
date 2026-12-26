@@ -23,6 +23,6 @@ OWNER = {
 
 
 def output_folder(name, *, archived=False):
-    base = ROOT / "tasks/daily_life" / OWNER[name] / "tactile"
+    base = Path(_sw.task_dir(OWNER[name])) / "tactile"
     out = base / "out" if archived else Path(_sw.task_output(base, create=False))
     return out / name

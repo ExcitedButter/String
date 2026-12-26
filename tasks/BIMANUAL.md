@@ -110,21 +110,21 @@ Use a separate geometric test for contact clearance.
 
 | Task | Folder | Loop | Reference run | Open-loop control | Solver build |
 |---|---|---|---|---|---|
-| Pull Jenga blocks by feel | [jenga](daily_life/jenga/README.md) | closed | `c9r` | `o9r` (fixed pushes) | spring |
-| Fasten a button by feel | [button](daily_life/button/README.md) | closed | `v51p3` | `ol_shift2` | spring |
-| Turn one page by feel | [pageturn](daily_life/pageturn/README.md) | closed | `pt-fD` | `pt-oD` | spring |
-| Pick up exactly one sheet | [onesheet](daily_life/onesheet/README.md) | closed | `f1` | `o1` | spring |
-| Open a child-safety cap | [childcap](daily_life/childcap/README.md) | closed | `f5` | `rr5` (replay of `c2`) | spring |
-| Pick a pin-tumbler lock | [lockpick](daily_life/lockpick/README.md) | closed | `f5` | `r15` (replay of `k1`) | spring |
-| Release a backpack buckle by feel | [buckle](daily_life/buckle/README.md) | closed | `r7_L135` | `r7_open_L135` (replay of `r6_L13g`) | spring + `buckle_patched` |
-| Put a battery into a hand-held box by feel | [battery](daily_life/battery/README.md) | closed | `v14s4` | `o14s4` | spring + `buckle_patched` |
-| Stand two cards into an A-frame on the table | [cardtable](daily_life/cardtable/README.md) | closed | `f0_c7u_hg45` | `f0_o5u_hg45` | spring + `ckpt` |
-| Open a lock with a key | [keylock](daily_life/keylock/README.md) | open | `f000` | — | stock |
-| Screw a nut down a bolt | [nut](daily_life/nut/README.md) | open | `screw8_i3` | — | stock |
-| Put a letter into an envelope | [envelope](daily_life/envelope/README.md) | open | `f2` | — | spring |
-| Fasten a necklace | [necklace](daily_life/necklace/README.md) | open | `f8` (restart chain f5 → f7 → f8) | — | spring |
-| Sew a running stitch | [sewing](daily_life/sewing/README.md) | open | `c4` | — | spring |
-| Cat's cradle with an elastic band | [cats_cradle](daily_life/cats_cradle/README.md) | open | `s2c` (stage 2, from stage-1 `fd1r`) | — | spring |
+| Pull Jenga blocks by feel | [jenga](daily_life/tactile/jenga/README.md) | closed | `c9r` | `o9r` (fixed pushes) | spring |
+| Fasten a button by feel | [button](daily_life/tactile/button/README.md) | closed | `v51p3` | `ol_shift2` | spring |
+| Turn one page by feel | [pageturn](daily_life/tactile/pageturn/README.md) | closed | `pt-fD` | `pt-oD` | spring |
+| Pick up exactly one sheet | [onesheet](daily_life/tactile/onesheet/README.md) | closed | `f1` | `o1` | spring |
+| Open a child-safety cap | [childcap](daily_life/tactile/childcap/README.md) | closed | `f5` | `rr5` (replay of `c2`) | spring |
+| Pick a pin-tumbler lock | [lockpick](daily_life/tactile/lockpick/README.md) | closed | `f5` | `r15` (replay of `k1`) | spring |
+| Release a backpack buckle by feel | [buckle](daily_life/tactile/buckle/README.md) | closed | `r7_L135` | `r7_open_L135` (replay of `r6_L13g`) | spring + `buckle_patched` |
+| Put a battery into a hand-held box by feel | [battery](daily_life/tactile/battery/README.md) | closed | `v14s4` | `o14s4` | spring + `buckle_patched` |
+| Stand two cards into an A-frame on the table | [cardtable](daily_life/tactile/cardtable/README.md) | closed | `f0_c7u_hg45` | `f0_o5u_hg45` | spring + `ckpt` |
+| Open a lock with a key | [keylock](daily_life/tactile/keylock/README.md) | open | `f000` | — | stock |
+| Screw a nut down a bolt | [nut](daily_life/tactile/nut/README.md) | open | `screw8_i3` | — | stock |
+| Put a letter into an envelope | [envelope](daily_life/tactile/envelope/README.md) | open | `f2` | — | spring |
+| Fasten a necklace | [necklace](daily_life/tactile/necklace/README.md) | open | `f8` (restart chain f5 → f7 → f8) | — | spring |
+| Sew a running stitch | [sewing](daily_life/tactile/sewing/README.md) | open | `c4` | — | spring |
+| Cat's cradle with an elastic band | [cats_cradle](daily_life/tactile/cats_cradle/README.md) | open | `s2c` (stage 2, from stage-1 `fd1r`) | — | spring |
 
 The cat's cradle uses a stretched elastic band. The card task covers one
 A-frame. Button fastening had an equally effective open loop on the five-start

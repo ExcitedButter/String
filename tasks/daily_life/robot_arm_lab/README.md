@@ -1,6 +1,6 @@
 # Robot arm lab
 
-[Simulation](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 37 · Simulation](video.mp4) · [Run review](../../README.md#task-directory)
 
 `robot_arm_lab` lets you replay a rigid-body simulation and change the commands at any saved frame. Start with a configurable six-axis arm or compare it with a seven-axis Franka Emika Panda and a six-axis UFACTORY Lite 6. The browser runs the official single-threaded MuJoCo 3.7.0 WebAssembly build. Native Python tests check the same models.
 

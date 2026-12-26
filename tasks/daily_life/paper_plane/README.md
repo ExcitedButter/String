@@ -1,6 +1,8 @@
 # Paper plane in a dryer jet
 
-[Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 04 · Fold](foldplane.mp4) · [Demo 08 · Launch](video.mp4) · [Run review](../../README.md#task-directory)
+
+Demo 04 is an archived folding render. The flight task below starts with a folded plane.
 
 Release a folded A4 plane across the jet and measure the flight. The task ID is `paper_plane`.
 

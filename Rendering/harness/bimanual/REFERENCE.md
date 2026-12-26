@@ -16,9 +16,9 @@ Historical stage names and frame selections below identify the original recordin
    those links are removed (`Rendering/harness/bimanual/audit/fixcommon.TipHider`).
 2. `lab_render/capture.py --cpu --fps 25` records it (`--every 2 --ss 1`; captures `battery_v14s4f`, `battery_o14s4f`).
 3. `lab_render.py` renders it with three task files:
-   - `tasks/daily_life/battery/render_presets/battery.json`: close view, pass 1;
-   - `tasks/daily_life/battery/render_presets/battery_wide.json`: wide view, pass 0;
-   - `tasks/daily_life/battery/render_presets/battery_cut.json`: cut-away, pass 2.
+   - `tasks/daily_life/tactile/battery/render_presets/battery.json`: close view, pass 1;
+   - `tasks/daily_life/tactile/battery/render_presets/battery_wide.json`: wide view, pass 0;
+   - `tasks/daily_life/tactile/battery/render_presets/battery_cut.json`: cut-away, pass 2.
 
    Frames are encoded at 25 fps from frame 1. The Lab pipeline is not part of this folder (`$LAB` in run.sh).
 4. **Audit.** `Rendering/harness/bimanual/audit/audit_run.py adapter_bat.py <run>` finds no hand-hand and no hand-object or hand-table
@@ -36,8 +36,8 @@ Historical stage names and frame selections below identify the original recordin
    - The cut-away is drawn in the housing's frame. The close-up camera target is smoothed.
 2. `lab_render/capture.py --cpu --fps 25` records it (`--every 2 --ss 1`).
 3. `lab_render.py` renders it with two task files:
-   - `tasks/daily_life/buckle/render_presets/buckle.json`: close view;
-   - `tasks/daily_life/buckle/render_presets/buckle_cut.json`: cut-away, pass 2.
+   - `tasks/daily_life/tactile/buckle/render_presets/buckle.json`: close view;
+   - `tasks/daily_life/tactile/buckle/render_presets/buckle_cut.json`: cut-away, pass 2.
 
    No wide view. `buckle.json` has `sheet_fix`: the strap sheets are deduplicated and given 1 mm thickness for
    rendering only. Frames are encoded at 25 fps from frame 1. The Lab pipeline is not part of this folder (`$LAB` in
@@ -60,7 +60,7 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
    (512 frames). It does the same for `ol_shift2` (346 frames). The name `button_v51p3x` only separates this capture from
    an older pre-audit capture of the same run.
 
-   uses `tasks/daily_life/button/render_presets/button.json` and `button_wide.json`.
+   uses `tasks/daily_life/tactile/button/render_presets/button.json` and `button_wide.json`.
 
 `audit_button.py` is the CPU interpenetration audit of the drawn frames (`bash run.sh audit`, `--mode flex --clear` as
 drawn).
@@ -72,8 +72,8 @@ drawn).
      moved out of view (`fixcommon.TipHider`).
    - Every other link is drawn at its IK / collider pose.
 2. `lab_render/capture.py` records it at 25 fps (`--every 4`) with ViewerGL swapped for a recorder.
-3. `lab_render.py` renders the capture with `tasks/daily_life/cardtable/render_presets/cardtable.json` (close: renderer pass 2) and
-   `tasks/daily_life/cardtable/render_presets/cardtable_wide.json` (pass 0).
+3. `lab_render.py` renders the capture with `tasks/daily_life/tactile/cardtable/render_presets/cardtable.json` (close: renderer pass 2) and
+   `tasks/daily_life/tactile/cardtable/render_presets/cardtable_wide.json` (pass 0).
    - The scene is shifted by +4 cm in z so the table top sits on the Lab worktop.
    - The rig plate and the table legs are hidden.
 4. The frames are encoded from frame 1. See `Rendering/harness/bimanual/README.md`.
@@ -97,9 +97,9 @@ other tasks. It is kept in `Rendering/harness/bimanual/audit/`; `run.sh audit` u
    - the arms from the IK joints.
 2. `lab_render/capture.py` records `fd1r` followed by `s2c` at 25 fps (`--stride 2`): 600 frames, 24 s.
 3. `lab_render.py` renders the capture:
-   - `tasks/daily_life/cats_cradle/render_presets/cradle.json` (close) uses a custom front camera (pos [0, 70, 50] cm), because the renderer's own front pass
+   - `tasks/daily_life/tactile/cats_cradle/render_presets/cradle.json` (close) uses a custom front camera (pos [0, 70, 50] cm), because the renderer's own front pass
      sits behind the Lab curtains;
-   - `tasks/daily_life/cats_cradle/render_presets/cradle_wide.json` uses renderer pass 1 at 1.25x field of view;
+   - `tasks/daily_life/tactile/cats_cradle/render_presets/cradle_wide.json` uses renderer pass 1 at 1.25x field of view;
    - the hands are shaded silver (`silver_rx`) and the band red.
 4. The frames are encoded from frame 1. See `Rendering/harness/bimanual/README.md`.
 
@@ -117,9 +117,9 @@ other tasks. It is kept in `Rendering/harness/bimanual/audit/`; `run.sh audit` u
    - `--qfix` opens the idle left ring and little fingers by 0.2 rad. They touch nothing.
 2. `lab_render/capture.py --cpu --fps 25` records the renderer's geometry (`--every 4 --ss 1`).
 3. `lab_render.py` (Blender) renders the capture with three task files:
-   - `tasks/daily_life/childcap/render_presets/childcap.json`: close view, renderer pass 1;
-   - `tasks/daily_life/childcap/render_presets/childcap_wide.json`: wide view, pass 0;
-   - `tasks/daily_life/childcap/render_presets/childcap_cut.json`: cut-away, pass 2.
+   - `tasks/daily_life/tactile/childcap/render_presets/childcap.json`: close view, renderer pass 1;
+   - `tasks/daily_life/tactile/childcap/render_presets/childcap_wide.json`: wide view, pass 0;
+   - `tasks/daily_life/tactile/childcap/render_presets/childcap_cut.json`: cut-away, pass 2.
 
    Frames are encoded at 25 fps from frame 1. The Lab pipeline is not part of this folder (`$LAB` in run.sh).
 4. **Audit.** `audit_cap.py <run> <out> --mode flex --qfix ...` checks the geometry as drawn. In f5 and rr5, no finger
@@ -130,9 +130,9 @@ other tasks. It is kept in `Rendering/harness/bimanual/audit/`; `run.sh audit` u
 
 The Lab video was made with the shared pipeline in `Rendering/harness/bimanual/` (see its README):
 1. `capture.py` recorded the draw calls of `scenes/envelope.py` on the CPU, at 25 fps (288 frames).
-2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/envelope/render_presets/envelope.json` (close view) and
-   `tasks/daily_life/envelope/render_presets/envelope_wide.json` (wide view).
-   These are identical to `tasks/daily_life/envelope/render_presets/envelope.json` and `envelope_wide.json`.
+2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/tactile/envelope/render_presets/envelope.json` (close view) and
+   `tasks/daily_life/tactile/envelope/render_presets/envelope_wide.json` (wide view).
+   These are identical to `tasks/daily_life/tactile/envelope/render_presets/envelope.json` and `envelope_wide.json`.
 3. The frames were encoded at 25 fps from frame 1, because frame 0 holds the renderer's warm-up pose.
 
 The fixed renderer draws the simulated thumb-tip body at its simulated vertex positions and hides the robot's own
@@ -149,7 +149,7 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
    `Rendering/harness/bimanual/capture.sh jenga_c9r scenes/jenga.py --runs $SW_OUT/render_audit/jenga/resim --name c9r --every 4 --ss 1 --flex --out $LR/cap/jenga_c9r/_null.mp4`
    (1717 frames). For `o9r` it adds `--skip 26.4:28.2` (1070 frames).
 
-   `tasks/daily_life/jenga/render_presets/jenga.json` and `jenga_wide.json`.
+   `tasks/daily_life/tactile/jenga/render_presets/jenga.json` and `jenga_wide.json`.
 
 `scenes/jenga.py --runs` defaults to `$SW_OUT/sweep/jenga`, the renderer's original default. The page runs need
 `--runs <resim dir>`, which `run.sh` passes.
@@ -161,9 +161,9 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
 
 The Lab video was made with the shared pipeline in `Rendering/harness/bimanual/` (see its README):
 1. `capture.py` recorded the draw calls of the fixed renderer on the CPU, at 25 fps (201 frames).
-2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/keylock/render_presets/keylock.json` (close view) and
-   `tasks/daily_life/keylock/render_presets/keylock_wide.json` (wide view).
-   These are identical to `tasks/daily_life/keylock/render_presets/keylock.json` and `keylock_wide.json`.
+2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/tactile/keylock/render_presets/keylock.json` (close view) and
+   `tasks/daily_life/tactile/keylock/render_presets/keylock_wide.json` (wide view).
+   These are identical to `tasks/daily_life/tactile/keylock/render_presets/keylock.json` and `keylock_wide.json`.
 3. The frames were encoded at 25 fps from frame 1, because frame 0 holds the renderer's warm-up pose.
 
 In the renderer, the housing is drawn cut open so the plug, cam pin and bolt are visible. The pedestal is only a
@@ -181,9 +181,9 @@ visual prop.
    `--flex` re-solves those fingers' joints so the drawn finger meets its simulated tip.
 2. `lab_render/capture.py --cpu --fps 25` records the geometry (`--every 4 --ss 1`; r15 with `--t1 22.7`).
 3. `lab_render.py` renders it with three task files:
-   - `tasks/daily_life/lockpick/render_presets/lockpick.json`: close view, pass 1;
-   - `tasks/daily_life/lockpick/render_presets/lockpick_wide.json`: wide view, pass 0;
-   - `tasks/daily_life/lockpick/render_presets/lockpick_cut.json`: cut-away, pass 2.
+   - `tasks/daily_life/tactile/lockpick/render_presets/lockpick.json`: close view, pass 1;
+   - `tasks/daily_life/tactile/lockpick/render_presets/lockpick_wide.json`: wide view, pass 0;
+   - `tasks/daily_life/tactile/lockpick/render_presets/lockpick_cut.json`: cut-away, pass 2.
 
    Frames are encoded at 25 fps from frame 1. The Lab pipeline is not part of this folder (`$LAB` in run.sh).
 4. **Audit.** `audit_lock.py <run> <out> --mode flex` checks the geometry as drawn. In f5, one frame has the left index
@@ -195,18 +195,18 @@ visual prop.
 The Lab video was made with the shared pipeline in `Rendering/harness/bimanual/` (see its README):
 1. `capture.py` recorded the draw calls of `scenes/necklace.py`, cut at `--tmax 18.6`, on the CPU at 25 fps
    (466 frames).
-2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/necklace/render_presets/necklace.json` (close view) and
-   `tasks/daily_life/necklace/render_presets/necklace_wide.json` (wide view).
-   These are identical to `tasks/daily_life/necklace/render_presets/necklace.json` and `necklace_wide.json`.
+2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/tactile/necklace/render_presets/necklace.json` (close view) and
+   `tasks/daily_life/tactile/necklace/render_presets/necklace_wide.json` (wide view).
+   These are identical to `tasks/daily_life/tactile/necklace/render_presets/necklace.json` and `necklace_wide.json`.
 3. The frames were encoded at 25 fps from frame 1, because frame 0 holds the renderer's warm-up pose.
 
 ## nut
 
 The Lab video was made with the shared pipeline in `Rendering/harness/bimanual/` (see its README):
 1. `capture.py` recorded the draw calls of `scenes/nut.py` on the CPU, at 25 fps (411 frames).
-2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/nut/render_presets/nut.json` (close view) and
-   `tasks/daily_life/nut/render_presets/nut_wide.json` (wide view).
-   These are identical to `tasks/daily_life/nut/render_presets/nut.json` and `nut_wide.json`.
+2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/tactile/nut/render_presets/nut.json` (close view) and
+   `tasks/daily_life/tactile/nut/render_presets/nut_wide.json` (wide view).
+   These are identical to `tasks/daily_life/tactile/nut/render_presets/nut.json` and `nut_wide.json`.
 3. The frames were encoded at 25 fps from frame 1, because frame 0 holds the renderer's warm-up pose.
 
 This task had no render-audit fix; the original renderer is used.
@@ -220,7 +220,7 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
 
    and does the same for `o1`. This gives 261 and 123 frames at 25 fps.
 
-   It uses the task files `tasks/daily_life/onesheet/render_presets/onesheet.json` and `onesheet_wide.json`.
+   It uses the task files `tasks/daily_life/tactile/onesheet/render_presets/onesheet.json` and `onesheet_wide.json`.
 
 `audit_one.py` is the CPU interpenetration audit of what the renderer draws. Run it with `bash run.sh audit`; `--mode env`
 is the fixed drawing. In the original audit (`f1_env`) the worst hit is 0.24 mm, the left index MP in sheet 0.
@@ -236,7 +236,7 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
    `Rendering/harness/bimanual/capture.sh pageturn_fDx scenes/pageturn.py --name pt-fD --every 4 --ss 1 --flex --out $LR/cap/pageturn_fDx/_null.mp4`
    and does the same for `pt-oD`. This gives 747 and 276 frames at 25 fps.
 
-   It uses `tasks/daily_life/pageturn/render_presets/pageturn.json` and `pageturn_wide.json`.
+   It uses `tasks/daily_life/tactile/pageturn/render_presets/pageturn.json` and `pageturn_wide.json`.
 
 `audit_pt.py` is the CPU interpenetration audit of the drawn frames (`bash run.sh audit`, `--mode flex`).
 
@@ -244,7 +244,7 @@ The page video is a Lab render made with the shared tools in `../lab_render` (RE
 
 The Lab video was made with the shared pipeline in `Rendering/harness/bimanual/` (see its README):
 1. `capture.py` recorded the draw calls of `scenes/sewing.py` on the CPU, at 25 fps (1221 frames).
-2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/sewing/render_presets/sewing.json` (close view) and
-   `tasks/daily_life/sewing/render_presets/sewing_wide.json` (wide view, fixed camera).
-   These are identical to `tasks/daily_life/sewing/render_presets/sewing.json` and `sewing_wide.json`.
+2. `lab_render.py` (Blender/Cycles) rendered them with `tasks/daily_life/tactile/sewing/render_presets/sewing.json` (close view) and
+   `tasks/daily_life/tactile/sewing/render_presets/sewing_wide.json` (wide view, fixed camera).
+   These are identical to `tasks/daily_life/tactile/sewing/render_presets/sewing.json` and `sewing_wide.json`.
 3. The frames were encoded at 25 fps from frame 1, because frame 0 holds the renderer's warm-up pose.

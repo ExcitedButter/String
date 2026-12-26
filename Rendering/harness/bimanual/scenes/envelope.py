@@ -26,7 +26,7 @@ sys.path.insert(0, SP.COMMON)
 FEM = SP.FEM
 HERE = SP.out("envelope", make=False)          # task directory (read only)
 OUTD = SP.out("render_audit", "envelope")
-sys.path[:0] = [os.path.join(FEM, "tool", d) for d in ("render", "robot", "")] + [str(_sw_root / "tasks/daily_life/envelope"), SP.COMMON]
+sys.path[:0] = [os.path.join(FEM, "tool", d) for d in ("render", "robot", "")] + [str(_sw_root / "tasks/daily_life/tactile/envelope"), SP.COMMON]
 os.environ.setdefault("EGL_DEVICE", "0")
 import render_triview as rt                      # noqa: E402
 from render_triview import look_at, read_frame_gl, Layout, disable_distance_fog   # noqa: E402

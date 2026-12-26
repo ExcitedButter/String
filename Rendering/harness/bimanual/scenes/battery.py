@@ -21,7 +21,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-CODE = str(_sw_root / "tasks/daily_life/battery")                              # this task folder (bat_geom, bat_scene2, ...)
+CODE = str(_sw_root / "tasks/daily_life/tactile/battery")                              # this task folder (bat_geom, bat_scene2, ...)
 SP = _sw
 FEM = SP.FEM
 HERE = SP.out("render_audit", "battery")                                      # outputs of this renderer: $SW_OUT/render_audit/battery

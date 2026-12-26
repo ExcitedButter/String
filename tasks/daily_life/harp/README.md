@@ -1,6 +1,6 @@
 # Harp
 
-[Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 12 · Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
 
 Pluck a harp string and inspect sound, vibration and tactile signals. The task ID is `harp`.
 

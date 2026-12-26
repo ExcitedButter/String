@@ -1,6 +1,6 @@
 # Water pouring
 
-[Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 07 · Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
 
 Tilt a robot-held tube over a glass beaker and track the water. The task ID is `water_pour`.
 

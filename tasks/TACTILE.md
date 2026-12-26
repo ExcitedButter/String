@@ -106,28 +106,28 @@ the paths of the original run.
 ### push_t_centred
 
 Run `"$PY" -B tasks/tactile.py push_t_centred`.
-The [index finger](daily_life/push_t/tactile/scene.py) pushes the middle of
+The [index finger](daily_life/tactile/push_t/tactile/scene.py) pushes the middle of
 the T against planar viscous resistance. Check that the T slides straight
 and that contact stays near the centre of the pad.
 
 ### push_t_off_centre
 
 Run `"$PY" -B tasks/tactile.py push_t_off_centre`.
-The [same push](daily_life/push_t/tactile/scene.py) is offset by 34 mm.
+The [same push](daily_life/tactile/push_t/tactile/scene.py) is offset by 34 mm.
 Compare the contact location and T orientation with the centred run. The
 archived trajectory shows a 55-degree turn.
 
 ### cap_unscrew
 
 Run `"$PY" -B tasks/tactile.py cap_unscrew`.
-The [cap model](daily_life/screw_cap/tactile/scene.py) resists the index
+The [cap model](daily_life/tactile/screw_cap/tactile/scene.py) resists the index
 finger with 0.03 N m through the first 15 degrees. Compare the force peak
 and subsequent drop with the angle where the wing breaks free.
 
 ### cap_tighten
 
 Run `"$PY" -B tasks/tactile.py cap_tighten`.
-The [cap](daily_life/screw_cap/tactile/scene.py) seats at 34 degrees.
+The [cap](daily_life/tactile/screw_cap/tactile/scene.py) seats at 34 degrees.
 Inspect the force increase at the stop. The finger follows a position target.
 
 ### pipette_first_stop
@@ -146,7 +146,7 @@ Compare it with the first trace where the second spring engages at 10 mm.
 ### button_click
 
 Run `"$PY" -B tasks/tactile.py button_click`.
-The [button](daily_life/button_press/tactile/scene.py) has a scripted snap
+The [button](daily_life/tactile/button_press/tactile/scene.py) has a scripted snap
 dome. Inspect the force dropping from 0.9 to 0.3 N at the click and the pad
 image as the key bottoms out. The archived map almost saturates.
 
@@ -167,7 +167,7 @@ the transient from the initial weld and hook.
 ### pinch_slip
 
 Run `"$PY" -B tasks/tactile.py pinch_slip`.
-The hand [lifts a 100 g plate](daily_life/pinch_slip/tactile/scene.py)
+The hand [lifts a 100 g plate](daily_life/tactile/pinch_slip/tactile/scene.py)
 by 28 mm and opens. Compare height and normal and tangential forces as the
 plate slips. The map measures indentation. Shear requires a separate readout.
 

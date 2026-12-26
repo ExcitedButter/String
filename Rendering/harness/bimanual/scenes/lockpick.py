@@ -15,7 +15,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-CODE = str(_sw_root / "tasks/daily_life/lockpick")                              # this task folder (lock_mesh, lock_scene)
+CODE = str(_sw_root / "tasks/daily_life/tactile/lockpick")                              # this task folder (lock_mesh, lock_scene)
 SP = _sw
 sys.path.insert(0, SP.COMMON)
 FEM = SP.FEM

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np, trimesh
 from scipy.spatial import ConvexHull
 SP = _sw
-FEM = SP.FEM; HERE = str(_sw_root / "tasks/daily_life/cats_cradle")
+FEM = SP.FEM; HERE = str(_sw_root / "tasks/daily_life/tactile/cats_cradle")
 sys.path[:0] = [os.path.join(FEM, "tool", d) for d in ("render", "robot")]
 os.environ.setdefault("EGL_DEVICE", "0")
 import render_triview as rt

@@ -1,6 +1,6 @@
 # Shoelace tying
 
-[Recorded replay](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 02 · Original render](render.mp4) · [Full replay](video.mp4) · [Run review](../../README.md#task-directory)
 
 Tie a shoelace or inspect fingertip contact during a pull. The task ID is `shoelace`.
 

@@ -1,6 +1,6 @@
 # Packing a snowball
 
-[Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 11 · Film excerpt](video.mp4) · [Run review](../../README.md#task-directory)
 
 Compact loose snow between two palms and measure retention and drift. The task ID is `snowball`.
 

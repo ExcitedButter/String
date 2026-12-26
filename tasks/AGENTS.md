@@ -10,6 +10,8 @@ output location, checks and limits. Shared simulator and sensor code belongs in
 Follow the root README and AGENTS.md for validation and commit requirements.
 
 Use daily_life for the 36 non-basketball IDs and Olympics for basketball.
+Use daily_life/tactile for the 19 touch and bimanual tasks. Keep the ID and
+external output path stable when changing groups.
 Keep unfinished projects outside the release. Put only reviewed playback clips
 in Git. Keep the A1–A5 basketball cuts together under basketball/videos/.
 

@@ -43,12 +43,12 @@ class Plans(unittest.TestCase):
         for task, stage in folders.items():
             with self.subTest(task=task):
                 trace.write_bytes(b"")
-                script = run.ROOT / "tasks/daily_life" / task / "run.sh"
+                script = run.ROOT / "tasks" / run.task_group(task) / task / "run.sh"
                 subprocess.run(["bash", "-e", script, stage], env=env, cwd=self.base, check=True,
                                capture_output=True)
                 args = trace.read_text().split("\0")
                 self.assertIn("-B", args)
-                self.assertTrue(any(argument.endswith(".py") and (run.ROOT / "tasks/daily_life" / task / argument).is_file()
+                self.assertTrue(any(argument.endswith(".py") and (run.ROOT / "tasks" / run.task_group(task) / task / argument).is_file()
                                     for argument in args))
                 self.assertFalse(any(argument.startswith("--") and " " in argument for argument in args))
                 if task == "cats_cradle":
@@ -56,7 +56,7 @@ class Plans(unittest.TestCase):
 
     def test_cradle_preserves_previous_results_and_solver_status(self):
         root = self.base / "绳子 test"
-        script = run.ROOT / "tasks/daily_life/cats_cradle/run_sim.sh"
+        script = run.ROOT / "tasks/daily_life/tactile/cats_cradle/run_sim.sh"
         solver = self.base / "spring probe"
         solver.write_text('#!/bin/bash\nprintf "%s\\n" "$1"\nexit 7\n')
         solver.chmod(0o700)
@@ -104,7 +104,13 @@ class Plans(unittest.TestCase):
                 self.invoke("water_pour", "--plan", "--wall-tick", tick)
 
     def test_registered_ids_and_readmes(self):
-        ids = {p.parent.name for p in (runtime.ROOT / "tasks").glob("*/*/README.md")}
+        tasks = runtime.ROOT / "tasks"
+        nested = tasks / "daily_life/tactile"
+        ids = {p.parent.name for p in tasks.glob("*/*/README.md") if p.parent != nested}
+        tactile = {p.parent.name for p in nested.glob("*/README.md")}
+        self.assertEqual(len(tactile), 19)
+        self.assertTrue(ids.isdisjoint(tactile))
+        ids.update(tactile)
         self.assertEqual(len(ids), 37)
         self.assertEqual(set(run.VARIANTS), ids)
         self.assertEqual({line.split()[0] for line in self.invoke("--list").splitlines()}, ids)
@@ -121,7 +127,14 @@ class Plans(unittest.TestCase):
         tasks = runtime.ROOT / "tasks"
         videos = json.loads((tasks / "videos.json").read_text(encoding="utf-8"))
         self.assertEqual({v["task"] for v in videos.values()}, set(run.VARIANTS))
-        self.assertEqual(len(videos), 41)
+        self.assertEqual(len(videos), 42)
+        self.assertEqual(videos["foldplane"]["task"], "paper_plane")
+        self.assertEqual({k for k, v in videos.items() if "alternate" in v},
+                         {"box", "cloth", "rope", "shoelace", "cell_culture"})
+        numbers = {(v["group"].split("/")[0], v["demo"]) for v in videos.values()}
+        self.assertEqual(len(numbers), len(videos))
+        self.assertEqual({v["demo"] for v in videos.values() if v["group"] == "daily_life/tactile"},
+                         {f"Demo {i:02d}" for i in range(13, 32)})
         self.assertEqual({k for k, v in videos.items() if v["task"] == "basketball"},
                          {"A1", "A2", "A3", "A4", "A5"})
         for clip, item in videos.items():
@@ -129,6 +142,13 @@ class Plans(unittest.TestCase):
                 key = item["task"]
                 group = run.task_group(key)
                 self.assertEqual(item["group"], group)
+                self.assertRegex(item["demo"], r"^Demo [0-9]{2}$")
+                if "alternate" in item:
+                    alternate = item["alternate"]
+                    replay = tasks / alternate["video"]
+                    self.assertTrue(replay.resolve().is_relative_to(tasks / group / key))
+                    self.assertEqual(hashlib.sha256(replay.read_bytes()).hexdigest(), alternate["sha256"])
+                    self.assertEqual(alternate["frames"], 900)
                 target = tasks / item["video"]
                 self.assertTrue(target.resolve().is_relative_to(tasks / group / key))
                 self.assertFalse(target.is_symlink())

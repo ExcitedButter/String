@@ -1,6 +1,6 @@
 # Ball drop toward the robot
 
-[Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
+[Demo 33 · Archived simulation](video.mp4) · [Run review](../../README.md#task-directory)
 
 Localize a ball that falls toward the robot, out of view. The task ID is `selfdrop`.
 
