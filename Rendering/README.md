@@ -5,6 +5,8 @@ sensor data and evaluation records. [Viewers](viewers/) draw mesh and robot
 geometry. [Source archives](source/) preserve the original production files.
 Tasks own the subject, run parameters and camera presets.
 
+[Wet lab rendering](harness/wet_lab/README.md) covers Blender lighting, CPU prop replacement and dual-camera color finishing.
+
 [Studio rendering](harness/studio/README.md) covers WebGL, Cycles, browser capture and resumable frame jobs.
 
 Start with the [film guide](harness/film/README.md) for recorded material and
@@ -27,6 +29,11 @@ light path profiles, a frame selector and linear or logarithmic colouring of
 an existing scalar attribute. The source scene stays unchanged.
 
 ## Choose a renderer
+
+The [CAD harness](CAD/README.md) gives mechanical assemblies 42 material roles
+and an optional nine-light studio. Use the materials alone to keep an outdoor
+scene’s lighting and background. Run its small motor example to check the
+result without importing a model.
 
 Use the lightweight viewer for a quick inspection and the Lab renderer for
 material, lighting and camera work. These modules run independently of the Harness.

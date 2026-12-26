@@ -213,7 +213,9 @@ class Plans(unittest.TestCase):
         self.assertEqual(dirs("String_World/harness"), {"adapters", "aero", "fem", "mpm", "measurements", "self_evolution"})
         self.assertEqual(dirs("String_World/sensors"), {"audio", "tactile"})
         self.assertEqual(dirs("String_World/sensors/tactile/backends"), {"fem", "mujoco"})
-        self.assertEqual(dirs("Rendering"), {"source", "harness", "viewers"})
+        self.assertEqual(dirs("Rendering"), {"source", "harness", "viewers", "CAD"})
+        for entry in ("README.md", "preset.py", "finish.py", "render.py"):
+            self.assertTrue((runtime.ROOT / "Rendering" / "CAD" / entry).is_file())
         self.assertTrue({"humanoid", "robot_arm", "manipulation", "subagents"} <= dirs("String_Agent/harness"))
         self.assertFalse(dirs("String_Agent/harness") & {"solver_adapters", "self_evolution", "soft_body"})
 

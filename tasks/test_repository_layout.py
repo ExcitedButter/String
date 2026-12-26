@@ -19,6 +19,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 AREAS = (
+    'Rendering/CAD', 'Rendering/harness/wet_lab',
     'Rendering/harness/studio', 'tasks', 'String_World/sensors/audio', 'String_World/sensors/tactile',
     'String_World/solvers/FEM/extensions', 'Rendering/harness/bimanual', 'Rendering/harness/audio',
     'String_World/solvers/mujoco', 'Rendering/viewers', 'Rendering/harness/tactile',

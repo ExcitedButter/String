@@ -15,6 +15,7 @@ measurement and robot control can all run independently.
 | [self_evolution](self_evolution/) | Verified numerical trial history | Standalone comparison of code, scores and modes |
 | [studio](studio/README.md) | GLB, Blender scenes and web chapters | WebGL and Cycles rendering, browser capture and frame scheduling |
 | [tactile](tactile/README.md) | Sampled states and tactile traces | Sensor maps and force plots |
+| [wet_lab](wet_lab/README.md) | Evaluated meshes and recorded camera views | Cycles lighting, prop replacement, rigid motion and color finishing |
 
 The [viewer modules](../viewers/) are shared across displays. Historical
 scripts in [source](../source/) retain their original paths for provenance.
