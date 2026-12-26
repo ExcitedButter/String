@@ -2,7 +2,7 @@
 
 Run the commands below from the repository root. Available objects are `rope`,
 `cloth`, `shuffle`, `bread`, `pipette`, `shoelace`, and `box`. Each owns its
-`asset.json`, `experience/`, and `replay/` under `tasks/<case>/`.
+`asset.json`, `experience/`, and `replay/` under `tasks/daily_life/<case>/`.
 
 ## Download the final assets
 
@@ -61,7 +61,7 @@ controller setup. Pinning the upstream solver does not guarantee bitwise physica
 resimulation of historical experiments.
 
 The105Events and41candidate Schemas stay with their objects. Full-history review
-coverage and exclusions are linked from `tasks/<case>/experience/`. See
+coverage and exclusions are linked from `tasks/daily_life/<case>/experience/`. See
 [../../Rendering/harness/replay/verification/](verification/) for prior validation scopes
 and `tasks/downloads.json` for this release's exact payload identities. The current
 layout's verification receipt is `Rendering/harness/replay/verification/full-repository-migration.json`.

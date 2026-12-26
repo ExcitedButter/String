@@ -36,16 +36,16 @@ paper scenes, which can differ from the current task variants.
 | Bread tear | 0.035 | 7.61 | 217.4 |
 | Paper plane, coupled | 0.128 | 102.7 | 802.3 |
 
-The [water task configuration](../../../tasks/cell_culture/pour/configs/pour.json)
+The [water task configuration](../../../tasks/daily_life/cell_culture/pour/configs/pour.json)
 identifies a separate RTX 5090 run with surface tension. Its
-[saved summary](../../../tasks/cell_culture/pour/out/run/run.json)
+[saved summary](../../../tasks/daily_life/cell_culture/pour/out/run/run.json)
 records 2,317.29 s of synchronized compute for 22 s at 160,344 particles,
 or **105.33 wall seconds per simulated second**. All 660
-[logged intervals](../../../tasks/cell_culture/pour/out/run/log.csv)
+[logged intervals](../../../tasks/daily_life/cell_culture/pour/out/run/log.csv)
 missed their compute budget. Even the fastest interval averaged 1.4374 ms
 per step against a 0.02083 ms budget. The two water experiments do not
 isolate the cost of surface tension. The paper's bread scene has
-about 903,000 particles. The [managed tear task](../../../tasks/bread/tear.json)
+about 903,000 particles. The [managed tear task](../../../tasks/daily_life/bread/tear.json)
 uses a 128³ grid with 33,552 particles.
 
 ## Why particle count alone is a poor speed predictor

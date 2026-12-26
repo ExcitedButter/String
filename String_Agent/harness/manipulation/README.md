@@ -113,7 +113,7 @@ against a finger anchor over each held interval. [grasp_drift](shoelace.py)
 reports both marked and nearest distances. A stationary nearest point can
 hide a changing material identity. For whole-body retargeting, keep the two
 wrist targets and the lace in the same transform. Check foot support and
-wrist residuals on the source clock. See the [shoelace task](../../../tasks/shoelace/README.md).
+wrist residuals on the source clock. See the [shoelace task](../../../tasks/daily_life/shoelace/README.md).
 
 After tying, remove all temporary grips and record the remaining supports.
 Start the control and each load test from the same positions and velocities.
@@ -136,7 +136,7 @@ marks alone cannot establish that either end still passes through its loop.
 Follow a marked hem patch from pickup through release. Keep the initial
 material reference fixed. Compare the layer order in a section, the opposite
 corner, and the resting outline. Compare the accepted prefix again after a
-timing edit. The [cloth task](../../../tasks/cloth/README.md) contains the
+timing edit. The [cloth task](../../../tasks/daily_life/cloth/README.md) contains the
 folding replay and recorded evidence.
 
 ## Dressing

@@ -7,8 +7,8 @@ import sys
 
 import numpy as np
 
-TASKS = Path(__file__).resolve().parent
-sys.path.insert(0, str(TASKS.parent))
+TASKS = Path(__file__).resolve().parent / "daily_life"
+sys.path.insert(0, str(TASKS.parents[1]))
 CARD_STEPS = range(11, 3622, 10)
 HARP_STEPS = range(0, 11271, 10)
 DECK = 54 * 105
@@ -61,7 +61,7 @@ def errors(values):
 
 
 def harp(run, original):
-    from tasks.harp.motion import clock, layout as instrument, selected_strings, transverse
+    from tasks.daily_life.harp.motion import clock, layout as instrument, selected_strings, transverse
 
     expected = reference("harp")
     meta = json.loads((run / "strings_meta.json").read_text())
@@ -134,7 +134,7 @@ def cards(run, original, contact):
                interpolated_positions=not contact, measurements=actual,
                deck_centroid_difference_mm=errors(displacement(values[:, 1:4], expected[:, 1:4])))
     if contact:
-        from tasks.shuffle.motion import field, readouts
+        from tasks.daily_life.shuffle.motion import field, readouts
 
         if not values[:, 5].max() > 0:
             raise ValueError("No observed card load")
@@ -172,14 +172,14 @@ def main():
     p.add_argument("--contact", action="store_true")
     p.add_argument("--sound", type=Path, help="Newly synthesized mono performance WAV")
     args = p.parse_args()
-    if args.out.resolve().is_relative_to(TASKS.parent) or args.out.suffix != ".json":
+    if args.out.resolve().is_relative_to(TASKS.parents[1]) or args.out.suffix != ".json":
         p.error("Use a fresh external report")
     folder = args.records_root / "仿真记录" if args.records_root else None
     result = harp(args.run, folder) if args.task == "harp" else cards(args.run, folder, args.contact)
     if args.sound:
         if args.task != "harp":
             p.error("--sound requires harp")
-        from tasks.harp.motion import analyze_audio
+        from tasks.daily_life.harp.motion import analyze_audio
         result["sound"] = analyze_audio(args.sound)
     with args.out.open("x") as stream:
         json.dump(result, stream, allow_nan=False, indent=2)

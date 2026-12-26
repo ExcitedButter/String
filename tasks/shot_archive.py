@@ -10,7 +10,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tasks.runtime import ROOT, external
 
-BASE = ROOT / "tasks"
+BASE = ROOT / "tasks/daily_life"
 SCENES = {"bread": ("scene.json", "scene.npz"), "cell_culture": ("scene.json", "scene.npz"),
           "shuffle": ("scene.npz",)}
 # Additional pose, topology, grain-binding and audio inputs for the trajectory readers.

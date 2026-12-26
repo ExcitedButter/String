@@ -111,7 +111,7 @@ def audit(task, run=None, physical=False):
     if physical and task == "harp":
         raise ValueError("The harp does not use the optional impact and room model")
     folder = Path("basketball/audio" if task == "basketball" else task) / ("out_phys" if physical else "out")
-    reference = TASKS / folder
+    reference = TASKS / ("Olympics" if task == "basketball" else "daily_life") / folder
     folder = (run / folder) if run is not None else reference
     hashes = {}
 

@@ -14,9 +14,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from String_World.harness.measurements.cup import Cup
 from String_World.harness.mpm.trajectory import read_ply
-from tasks.cell_culture.pour import check, containment
+from tasks.daily_life.cell_culture.pour import check, containment
 from tasks.runtime import external
-from tasks.snowball import carry
+from tasks.daily_life.snowball import carry
 
 
 class FillCurve(Cup):

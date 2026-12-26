@@ -12,5 +12,5 @@ Tactile means touch at the fingertip. [tacmap.py](tacmap.py) and
 The two adapters use different contact models. Their maps share a sensor
 convention. Both are simulations. [Finger control](../../../String_Agent/harness/manipulation/pinch.py)
 belongs with the robot. The [scene guide](../../../tasks/TACTILE.md) covers the
-ten MuJoCo recordings and the [harp probes](../../../tasks/harp/tactile/README.md)
+ten MuJoCo recordings and the [harp probes](../../../tasks/daily_life/harp/tactile/README.md)
 cover the FEM path. [Diagnostics](../../../Rendering/harness/tactile/) are optional.

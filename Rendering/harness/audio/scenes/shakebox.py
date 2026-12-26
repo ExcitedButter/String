@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--out"
 ap.add_argument("--gpu", default="1"); ap.add_argument("--fps", type=float, default=50.0); ap.add_argument("--frames", default=None)
 ap.add_argument("--rig-origin", type=float, nargs=3, default=[0.0, -0.05, 0.10]); ap.add_argument("--frac", type=float, default=0.45)
 a = ap.parse_args(); os.environ.update(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu, EGL_DEVICE=a.gpu)
-HERE = str(_sw_root / "tasks/shakebox"); FEM = (_sw.FEM); sys.path.insert(0, os.path.join(_sw.ROOT, "Rendering", "harness", "audio", "robot"))
+HERE = str(_sw_root / "tasks/daily_life/shakebox"); FEM = (_sw.FEM); sys.path.insert(0, os.path.join(_sw.ROOT, "Rendering", "harness", "audio", "robot"))
 from robotviz import Rig, SceneView                                            # noqa: E402
 import imageio.v2 as iio                                                        # noqa: E402
 cfg = _sw.load_json(_sw.scene_config(HERE, a.name)); sh = cfg["_shake"]; dt = cfg["simulation"]["dt"]; n = cfg["simulation"]["frames"]; run = f"{_sw.FEM_OUTPUT}/{a.name}"

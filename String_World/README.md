@@ -20,7 +20,7 @@ robot actions. [Rendering](../Rendering/README.md) consumes saved states.
 | [AERO](solvers/AERO/README.md) | Two-way coupling of deformable thin shells and incompressible air | Paper plane in a jet |
 | [FEM](solvers/FEM/README.md) | Finite element method for solids, thin shells, strings and contact | Hand manipulation, impacts and plucks |
 | [MPM](solvers/MPM/README.md) | Material point method with particle-to-grid transfers | Fracture, granular materials and pouring |
-| [mujoco](solvers/mujoco/README.md) | MuJoCo articulated rigid bodies, URDF import, drive and state handling | [Robot arm](../tasks/robot_arm_lab/README.md) and [humanoid controls](../tasks/basketball/README.md) |
+| [mujoco](solvers/mujoco/README.md) | MuJoCo articulated rigid bodies, URDF import, drive and state handling | [Robot arm](../tasks/daily_life/robot_arm_lab/README.md) and [humanoid controls](../tasks/Olympics/basketball/README.md) |
 | [realtime](solvers/realtime/README.md) | Native task benchmarks with particle counts adjustable on water and snow | [Timing interpretation](solvers/realtime/TIMING.md) |
 | [reduced_cpu](solvers/reduced_cpu/README.md) | Independent CPU example with air, liquid, a rigid sphere, cloth, an elastic solid and impact audio | [Standalone timing tests](solvers/reduced_cpu/TIMING.md) |
 

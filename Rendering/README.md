@@ -38,10 +38,10 @@ result without importing a model.
 Use the lightweight viewer for a quick inspection and the Lab renderer for
 material, lighting and camera work. These modules run independently of the Harness.
 
-- [mesh.js](viewers/mesh.js) renders indexed geometry, moving meshes and sampled tubes in WebGL 2. [Surgery](../tasks/surgery/README.md) builds an offline viewer with the three grippers, two recorded cameras and measured loads.
+- [mesh.js](viewers/mesh.js) renders indexed geometry, moving meshes and sampled tubes in WebGL 2. [Surgery](../tasks/daily_life/surgery/README.md) builds an offline viewer with the three grippers, two recorded cameras and measured loads.
 - [tactile/](harness/tactile/README.md) draws fingertip contact maps and reports the underlying sensor readings.
 - [audio/](harness/audio/Audio_for_Embodied_Manipulation.md) covers sound generation and spatial audio. The [paired views](harness/audio/paired_views.py) use identical front pictures for listening trials and a separate view per run for verification. Try the [listening controls](harness/film/README.md#comparing-sound-over-identical-pictures) on the included movies with FFmpeg.
-- [robot.mjs](viewers/robot.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../tasks/robot_arm_lab/README.md). The viewer reads solved poses.
+- [robot.mjs](viewers/robot.mjs) renders live MuJoCo geometry, world transforms and the TCP frame in the [robot arm bench](../tasks/daily_life/robot_arm_lab/README.md). The viewer reads solved poses.
 - [replay/](harness/replay/README.md): portable saved-state replay with MuJoCo and Blender.
 - [pipette/](harness/pipette/README.md): close-up Cycles renderer of the re-simulated pipette pour.
 - [source/maui/](source/maui/): original Lab/Pretty production scripts, unchanged.
@@ -86,4 +86,4 @@ rewritten to hide historical paths.
 
 [bimanual/](harness/bimanual/README.md) contains the shared geometry capture, Lab/Cycles
 rendering and encoding pipeline. Its task camera/material presets are in
-[tasks/<id>/render_presets](../tasks/BIMANUAL.md).
+[tasks/<group>/<id>/render_presets](../tasks/BIMANUAL.md).

@@ -49,7 +49,7 @@ def run(command, env, **kwargs):
 
 def check_models(folder):
     """Verify the same upstream Git blobs without importing browser tooling or fetching anything."""
-    lock = json.loads((ROOT / "tasks/robot_arm_lab/upstream.json").read_text())
+    lock = json.loads((ROOT / "tasks/daily_life/robot_arm_lab/upstream.json").read_text())
     for model in lock["models"].values():
         for name, digest in model["blobs"].items():
             path = folder / model["directory"] / name
@@ -141,7 +141,7 @@ class Runtime:
         else:
             requirements = [f"{p}=={v}" for p, v in PINS[self.profile].items()]
             if self.profile == "filament":
-                requirements = ["-r", ROOT / "tasks/surgery/requirements.txt"]
+                requirements = ["-r", ROOT / "tasks/daily_life/surgery/requirements.txt"]
             run([*install, *requirements], env)
         env = self.environment(self.base)
         if self.profile == "touch":
@@ -152,7 +152,7 @@ class Runtime:
             if assets.exists():
                 check_models(assets)
             else:
-                run([self.python, "-B", "tasks/robot_arm_lab/assets.py", external(assets), "--models-only"], env)
+                run([self.python, "-B", "tasks/daily_life/robot_arm_lab/assets.py", external(assets), "--models-only"], env)
         if self.extra == "wasm":
             from String_World.harness.adapters.mujoco_wasm import install as install_wasm
             install_wasm(Path(env["MJ_WASM"]), args.wasm_archive)

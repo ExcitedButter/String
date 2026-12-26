@@ -1,0 +1,28 @@
+{
+ "task": "pipette_pour",
+ "description": "The water of the pipette sequence's pour (61-83 s of the run clock) re-simulated with surface tension; the bodies follow the recorded poses and the 900-frame display keeps its timing",
+ "inputs": {
+  "replay": "tasks/daily_life/cell_culture/replay: native_sources/scene.npz and scene.json (body poses, 30 Hz), frames.json, objects.json, materials.json, rendering/rig-*.blend (python tasks/fetch_assets.py cell_culture)",
+  "aspiration_event": "tasks/daily_life/cell_culture/experience/events/event_edd4231d3211b2cafaa5f36b014975260a1a897dabd423f98a21d0508bf099c0.json (read by run_pipette.py; no particle is removed in this window)"
+ },
+ "run": {
+  "script": "tasks/daily_life/cell_culture/pour/run_pipette.py",
+  "args": ["--t-start", "61", "--t-end", "83", "--volume", "3.901e-5", "--save", "all",
+           "--surface-tension", "0.072", "--contact-angle", "50", "--tube-contact-angle", "90"],
+  "out": "$SW_OUT/cell_culture/pour/run",
+  "reference": "out/run/run.json and log.csv: the setup and summary of the reference run (its particles are not kept)",
+  "recorded": {"particles": 160344, "volume_ml": 39.146, "saved_source_frames": "1829-2489",
+               "in_beaker_ml_at_end": 39.118, "wall_s": 2317, "gpu": "RTX 5090, Warp 1.16, CUDA 12.9"}
+ },
+ "mesh": {
+  "script": "tasks/daily_life/cell_culture/pour/mesh_pipette.py",
+  "args": ["--pitch", "0.0005", "--sigma", "3.0", "--max-cells", "140e6", "--jobs", "12"],
+  "out": "$SW_OUT/cell_culture/pour/root (cell_culture/replay/ linked to tasks/daily_life/cell_culture/replay, animation/o0024/ rebuilt)",
+  "recorded": {"display_frames": "678-846", "surfaces": 169, "pitch_m": 0.0005, "volume_error_max": 0.0039}
+ },
+ "render": {
+  "script": "Rendering/harness/pipette/render_pipette_closeup.py",
+  "preset": "tasks/daily_life/cell_culture/pour/render_presets/closeup_16x9.json",
+  "args": ["--root", "$SW_OUT/cell_culture/pour/root", "--frames", "726:840"]
+ }
+}

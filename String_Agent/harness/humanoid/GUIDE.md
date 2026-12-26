@@ -70,11 +70,11 @@ session and verify them independently.
 
 ### Basketball example
 
-`bash tasks/basketball/basketball.sh drive` compiles 4,450 target rows.
+`bash tasks/Olympics/basketball/basketball.sh drive` compiles 4,450 target rows.
 Preparation establishes initial position and velocity. One continuous run
 integrates 35,600 steps through dribbling, gathering, takeoff, release and
 landing. Append `hold` to rerun with a six-second final hold. This variant
-uses timed targets and joint PD. The [drill](../../../tasks/basketball/drills/README.md)
+uses timed targets and joint PD. The [drill](../../../tasks/Olympics/basketball/drills/README.md)
 owns the controller and score.
 
 Inspect `generation.json`, `verification.json` and `score.json` separately.
@@ -85,8 +85,8 @@ PYTHONPATH="$PWD/String_Agent" "$H4D_PYTHON" -B -m harness.humanoid.actions trac
   "$SW_OUT/O01/drive/trial" right_elbow_joint 3353
 ```
 
-Run `bash tasks/basketball/basketball.sh gather stable` for a moving
-dribble and gather. The [task](../../../tasks/basketball/CONTROLS.md) compiles
+Run `bash tasks/Olympics/basketball/basketball.sh gather stable` for a moving
+dribble and gather. The [task](../../../tasks/Olympics/basketball/CONTROLS.md) compiles
 the bounce, waist adjustment, catch and finger closure into joint targets.
 
 ## Whole-body feedback
@@ -96,7 +96,7 @@ arms. For the sixth bounce the newest sample is at 2.694 s and the update
 starts at 2.704 s. Trace both the shoulder and ankle.
 
 ```bash
-bash tasks/basketball/basketball.sh drive-coupled 42
+bash tasks/Olympics/basketball/basketball.sh drive-coupled 42
 export PYTHONPATH="$PWD/String_Agent"
 d="$SW_OUT/O01/drive-coupled-42/trial"
 "$H4D_PYTHON" -B -m harness.humanoid.actions trace "$d" left_shoulder_yaw_joint 1379
@@ -108,7 +108,7 @@ windows sees a 4 × 7 pose history and returns 29 columns. An ankle can
 receive `object_feedback` because the sensor and controlled group are
 independent. The `body` sensor is used during landing.
 
-Run `bash tasks/basketball/basketball.sh drive-control 7` for the full
+Run `bash tasks/Olympics/basketball/basketball.sh drive-control 7` for the full
 movement. Compare `drive-control-arm 7` for right-arm changes only and
 `drive-control-fixed 7` for unchanged targets. All use the same PD,
 sampling clock, initial ball position and net.
@@ -154,7 +154,7 @@ torque. These observations exclude camera error and hardware latency.
 
 ## Object feedback
 
-Run `bash tasks/basketball/basketball.sh drive-feedback 7` to compare a
+Run `bash tasks/Olympics/basketball/basketball.sh drive-feedback 7` to compare a
 nominal and an observation-adjusted plan. The task predicts motion. The
 harness restricts history, writable axes and timing. `drive-fixed 7` uses
 the same initial offset. Failed verification returns a nonzero status.
@@ -192,7 +192,7 @@ fresh instance of the same policy. It checks state bytes, observation times,
 command permissions and recomputed commands. Use trusted callbacks.
 `result.json` identifies the execution as `offline_position_targets`.
 `policy-receipt.json` records feedback verification. The
-[basketball examples](../../../tasks/basketball/CONTROLS.md) include matched
+[basketball examples](../../../tasks/Olympics/basketball/CONTROLS.md) include matched
 controls for moving dribbles, gathers, hand exchanges and shots.
 
 ## Environment

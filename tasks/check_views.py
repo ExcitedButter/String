@@ -13,16 +13,16 @@ sys.path.insert(0, str(ROOT))
 from Rendering.harness.film.camera import matrices, project
 from Rendering.harness.film.contours import Outline, gray_frames, line_samples, summary, support
 from Rendering.harness.film.sampling import Samples
-from tasks.bread.playback import blade_faces
-from tasks.water_pour.check_camera import verify as verify_water
+from tasks.daily_life.bread.playback import blade_faces
+from tasks.daily_life.water_pour.check_camera import verify as verify_water
 
 TASKS = ("bread", "water_pour", "paper_plane", "shuffle", "snowball", "harp")
 
 
 def plane_samples(track, simulation):
     """Evaluate either native output clock at the film times, or use pre-sampled vertices."""
-    from tasks.paper_plane.flight import at_shot_time, saved_clock, simulation_reader
-    from tasks.paper_plane.register import load_samples
+    from tasks.daily_life.paper_plane.flight import at_shot_time, saved_clock, simulation_reader
+    from tasks.daily_life.paper_plane.register import load_samples
 
     vertices, triangles, times = track["vertices_m"], track["triangles"], track["time_s"]
     if simulation.is_file():
@@ -46,7 +46,7 @@ def plane(d, _, simulation=None):
     if "housing_triangles" in d:
         shell = d
     else:
-        from tasks.paper_plane.dryer import housing
+        from tasks.daily_life.paper_plane.dryer import housing
         shell = housing()
     dryer = Outline(shell["housing_triangles"])
     body = shell["housing_vertices_m"]
@@ -164,7 +164,7 @@ def verify(task, archive, clip, records=None, simulation=None):
     if task == "water_pour":
         return verify_water(archive, clip)
     source = dict(paper_plane=plane, bread=knife, shuffle=cards, snowball=hands, harp=strings)[task]
-    spec = json.loads((ROOT / "tasks" / task / "shot.json").read_text())
+    spec = json.loads((ROOT / "tasks/daily_life" / task / "shot.json").read_text())
     counts, lengths, frames, covered = {}, {}, {}, 0
     with np.load(archive, allow_pickle=False) as d:
         probes = source(d, records) if simulation is None else plane(d, records, simulation)
@@ -195,7 +195,7 @@ def main():
     a = p.parse_args()
     if a.out.resolve().is_relative_to(ROOT) or a.out.exists() or a.out.is_symlink():
         p.error("Choose a fresh external report path")
-    spec = json.loads((ROOT / "tasks" / a.task / "shot.json").read_text())
+    spec = json.loads((ROOT / "tasks/daily_life" / a.task / "shot.json").read_text())
     clip = a.film_root / (spec["clip"] + ".mp4")
     receipt = json.loads((a.run / "receipt.json").read_text())
     name = {"paper_plane": "flight.npz", "bread": "knife.npz"}.get(a.task, "trajectory.npz")

@@ -49,7 +49,8 @@ class RepositoryLayoutTests(unittest.TestCase):
         for name in ['basketball/drills', 'basketball/shot', 'basketball/olympics', 'basketball/audio',
                      'surgery/replay', 'surgery/friction_study',
                      'cell_culture/transfer', 'cell_culture/pour', 'cell_culture/tactile', 'shoelace/tactile']:
-            self.assertTrue((ROOT / 'tasks' / name).is_dir(), name)
+            group = 'Olympics' if name.startswith('basketball/') else 'daily_life'
+            self.assertTrue((ROOT / 'tasks' / group / name).is_dir(), name)
 
     def test_readme_world_previews(self):
         text = (ROOT / 'README.md').read_text(encoding='utf-8')
@@ -76,35 +77,35 @@ class RepositoryLayoutTests(unittest.TestCase):
         populated = set()
         for path in repository_files(ROOT, ('tasks',), ''):
             parts = path.relative_to(tasks).parts
-            if len(parts) < 2 or any(part.startswith(('.', '__')) for part in parts):
+            if len(parts) < 3 or any(part.startswith(('.', '__')) for part in parts):
                 continue
             if path.suffix.lower() in {'.md', '.rst', '.html'} or path.is_symlink():
                 continue
             if path.is_file() and path.stat().st_size:
-                populated.add(parts[0])
-        declared = {path.parent.name for path in tasks.glob('*/README.md')}
+                populated.add(parts[1])
+        declared = {path.parent.name for path in tasks.glob('*/*/README.md')}
         self.assertEqual(declared - populated, set(), 'Tasks with no source or data')
 
     def test_task_directory_and_replay_links(self):
         tasks = ROOT / 'tasks'
         text = (tasks / 'README.md').read_text()
-        entries = re.findall(r'^\| \[([a-zA-Z0-9_]+)\]\(([^/]+)/README\.md\)', text, re.M)
-        folders = [p.name for p in tasks.iterdir() if p.is_dir() and not p.name.startswith(('.', '__'))]
-        self.assertCountEqual(entries, [(name, name) for name in folders])
+        entries = re.findall(r'^\| \[([a-zA-Z0-9_]+)\]\(([^/]+/[^/]+)/README\.md\)', text, re.M)
+        folders = [p.parent.relative_to(tasks).as_posix() for p in tasks.glob('*/*/README.md')]
+        self.assertCountEqual(entries, [(Path(name).name, name) for name in folders])
         for link in re.findall(r'href="([^"]+)"', (tasks / 'index.html').read_text()):
             if '://' not in link:
                 self.assertTrue((tasks / link).is_file(), link)
         metadata = json.loads((tasks / 'downloads.json').read_text())
         self.assertEqual(set(metadata['cases']), {'cell_culture', 'box', 'bread', 'cloth', 'rope', 'shoelace', 'shuffle'})
-        transfer = tasks / 'cell_culture/transfer/config.json'
+        transfer = tasks / 'daily_life/cell_culture/transfer/config.json'
         self.assertEqual(json.loads(transfer.read_text())['task_id'], 'cell_culture')
         for name, case in metadata['cases'].items():
-            folder = tasks / name
+            folder = tasks / case['group'] / name
             asset = json.loads((folder / 'asset.json').read_text())
             self.assertEqual(asset['id'], name)
             self.assertEqual((folder / asset['asset_payloads']).resolve(), tasks / 'downloads.json')
             self.assertEqual(case['install_path'], name + '/replay')
-            manifest = tasks / case['files_manifest']
+            manifest = tasks / case['group'] / case['files_manifest']
             self.assertEqual(manifest, folder / 'replay/files.json')
             self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), case['files_manifest_sha256'])
             entries = {r['path'] for r in json.loads(manifest.read_text())['files']}
@@ -116,7 +117,7 @@ class RepositoryLayoutTests(unittest.TestCase):
     def test_audio_inputs_are_referenced_and_unique_per_task(self):
         tasks = ROOT / 'tasks'
         for task in ('selfdrop', 'tabledrop', 'shakebox'):
-            folder = tasks / task
+            folder = tasks / 'daily_life' / task
             files = {p for p in (folder / 'assets').iterdir() if p.is_file()}
             referenced = set()
             for config in (folder / 'configs').glob('*.json'):
@@ -139,11 +140,11 @@ class RepositoryLayoutTests(unittest.TestCase):
         sections = re.findall(r'^### (\w+)\n(.*?)(?=^##+ |\Z)', guide, re.M | re.S)
         self.assertCountEqual([key for key, _ in sections], paths.OWNER.keys())
         for name, owner in paths.OWNER.items():
-            scene = tasks / owner / 'tactile/scene.py'
+            scene = tasks / 'daily_life' / owner / 'tactile/scene.py'
             self.assertIn(name, scene.read_text())
             section = dict(sections)[name]
             self.assertIn(f'"$PY" -B tasks/tactile.py {name}`', section)
-            self.assertIn(f'({owner}/tactile/scene.py)', section)
+            self.assertIn(f'(daily_life/{owner}/tactile/scene.py)', section)
             archived = paths.output_folder(name, archived=True)
             self.assertEqual(archived, scene.parent / 'out' / name)
             self.assertEqual(json.loads((archived / 'summary.json').read_text())['scene'], name)
@@ -179,7 +180,7 @@ class RepositoryLayoutTests(unittest.TestCase):
     def test_scan_keeps_tracked_and_new_docs_but_skips_local_archive_links(self):
         with tempfile.TemporaryDirectory(prefix='local archive ') as tmp:
             root = Path(tmp).resolve()/'checkout'
-            parent = root/'tasks/basketball'
+            parent = root/'tasks/Olympics/basketball'
             archive = parent/'last_exam'
             archive.mkdir(parents=True)
             external = root.parent/'old notes.md'
@@ -199,8 +200,8 @@ class RepositoryLayoutTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')
         paths = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(paths)
-        first = ROOT/'tasks/selfdrop'
-        second = ROOT/'tasks/tabledrop'
+        first = ROOT/'tasks/daily_life/selfdrop'
+        second = ROOT/'tasks/daily_life/tabledrop'
         case = 'drop_left_s0'
         pattern = 'drop_*_s*.json'
         with tempfile.TemporaryDirectory(prefix='scene inputs ') as out, patch.object(paths, 'OUT', out):
@@ -215,7 +216,7 @@ class RepositoryLayoutTests(unittest.TestCase):
             self.assertEqual(paths.scene_config(first, case), generated)
             self.assertEqual(paths.scene_names(first, pattern), [case])
             self.assertEqual(paths.scene_config(second, case), second/'configs'/f'{case}.json')
-            nested = paths.scene_config(ROOT/'tasks/basketball/audio', 'spin', generate=True)
+            nested = paths.scene_config(ROOT/'tasks/Olympics/basketball/audio', 'spin', generate=True)
             self.assertEqual(nested, Path(out).resolve()/'basketball/audio/inputs/spin.json')
             for invalid in ('', '.', '..', '../escape', 'nested/input'):
                 with self.assertRaises(ValueError):
@@ -249,7 +250,7 @@ class RepositoryLayoutTests(unittest.TestCase):
             folder = Path(out)/'tabledrop/out'
             folder.mkdir(parents=True)
             for name in names:
-                views.paths.scene_config(ROOT/'tasks/tabledrop', name, generate=True).write_text('{}')
+                views.paths.scene_config(ROOT/'tasks/daily_life/tabledrop', name, generate=True).write_text('{}')
                 (folder/f'{name}.wav').write_text(name)
             with patch.object(views, 'mux', mux):
                 views.main()
@@ -267,7 +268,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('layout_paths', ROOT/'String_World/paths.py')
         paths = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(paths)
-        values = {'mass': 0.12, 'gravity': [0, 0, -9.81], 'file': '../../tasks/harp/configs/av_pluck_A1.json'}
+        values = {'mass': 0.12, 'gravity': [0, 0, -9.81], 'file': '../../tasks/daily_life/harp/configs/av_pluck_A1.json'}
         resolved = paths.resolve_paths(values)
         self.assertEqual(resolved['mass'], values['mass'])
         self.assertEqual(resolved['gravity'], values['gravity'])
@@ -277,7 +278,7 @@ class RepositoryLayoutTests(unittest.TestCase):
         env.pop('SW_CS_RUN', None)
         command = 'source "$1"; printf "%s\\n" "$SW_REPO" "$SW_BT" "$SW_RENDERING" "$SW_OUT" "$SW_FEM" "$SW_CS_RUN" "$SW_PY"'
         output = subprocess.check_output(['bash', '-c', command, 'paths', str(ROOT/'String_World/env.sh')], cwd='/tmp', env=env, text=True).splitlines()
-        self.assertEqual(output, [str(ROOT), str(ROOT/'tasks'), str(ROOT/'Rendering/harness/bimanual'), env['SW_OUT'], env['STRING_WORLD_FEM'], env['STRING_WORLD_FEM']+'/build/release/cs_run', env['SW_PY']])
+        self.assertEqual(output, [str(ROOT), str(ROOT/'tasks/daily_life'), str(ROOT/'Rendering/harness/bimanual'), env['SW_OUT'], env['STRING_WORLD_FEM'], env['STRING_WORLD_FEM']+'/build/release/cs_run', env['SW_PY']])
         with patch.dict(os.environ, env, clear=True):
             spec = importlib.util.spec_from_file_location('bimanual_paths', ROOT/'String_World/paths.py')
             bimanual_paths = importlib.util.module_from_spec(spec)
@@ -368,6 +369,14 @@ class RepositoryLayoutTests(unittest.TestCase):
                      any(x.startswith('out') for x in parts))):
                 self.assertEqual(snapshot.get(path), expected.pop(path), path)
                 self.assertFalse((ROOT / path).exists(), path)
+        # Resolve the historical pre-group paths only after checking the archived trees.
+        def grouped(path):
+            if not path.startswith('tasks/'):
+                return path
+            group = 'Olympics' if path.startswith('tasks/basketball/') else 'daily_life'
+            return 'tasks/' + group + '/' + path[6:]
+
+        expected = {grouped(path): sha for path, sha in expected.items()}
         for path in expected:
             self.assertTrue((ROOT/path).is_file(), path)
         result = subprocess.run(['git', '-C', str(ROOT), 'hash-object', '--stdin-paths'], input='\n'.join(expected)+'\n', capture_output=True, text=True, check=True)

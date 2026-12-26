@@ -16,6 +16,7 @@ import wave
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from String_World.paths import task_group
 from tasks import realtime
 from tasks.runtime import BINARY, PINS, ROOT, Runtime, external
 from tasks.tactile_paths import OWNER
@@ -148,16 +149,16 @@ def trajectory(args, py, work):
             replay = args.replay_root / case / "replay"
     if key == "bread":
         name = "knife"
-        cmd = py + ["tasks/bread/knife.py", str(replay), "tasks/bread/knife.json"]
+        cmd = py + ["tasks/daily_life/bread/knife.py", str(replay), "tasks/daily_life/bread/knife.json"]
         if args.bundled_scenes:
             cmd.append("--archive-positions")
     elif key == "paper_plane":
         name = "flight"
-        cmd = py + ["tasks/paper_plane/flight.py", "tasks/paper_plane/flight.json"]
+        cmd = py + ["tasks/daily_life/paper_plane/flight.py", "tasks/daily_life/paper_plane/flight.json"]
     elif key in {"harp", "shuffle"}:
         cmd = py + ["tasks/recorded_fem.py", key]
     else:
-        cmd = py + [f"tasks/{key}/trajectory.py"]
+        cmd = py + [f"tasks/{task_group(key)}/{key}/trajectory.py"]
     cmd.extend(["--out", str(work)])
     if key in {"water_pour", "shuffle"}:
         cmd.extend(["--source", str(replay / "native_sources")])
@@ -175,7 +176,7 @@ def plan(args, env, work):
     """List commands and required outputs relative to a fresh per-run directory."""
     key, variant = args.task, args.variant
     py = [env["SW_PY"], "-B"]
-    folder = f"tasks/{key}"
+    folder = f"tasks/{task_group(key)}/{key}"
     density = (["--per-cell", str(args.per_cell)] if args.per_cell is not None else [])
     if variant == "trajectory":
         return trajectory(args, py, work)
@@ -234,7 +235,7 @@ def plan(args, env, work):
             commands.extend([solve, check + ["--run", run, "--out", str(work / "timing.json")]])
             expected.extend(["timing.json", "run/stats.csv", "motion_comparison.json"])
             if key == "harp":
-                commands += [py + [f"{source}/tool/analyze_harp.py", run, "--notes", "tasks/harp/arpeggio.json",
+                commands += [py + [f"{source}/tool/analyze_harp.py", run, "--notes", "tasks/daily_life/harp/arpeggio.json",
                                    "--settle", "0.3", "--channel", "1"],
                              py + [f"{source}/tool/harp_sound.py", run, "--out", str(work / "performance.wav"),
                                    "--report", str(work / "sound.json")]]
@@ -251,9 +252,9 @@ def plan(args, env, work):
         expected = recipe.inputs if args.prepare else recipe.results
         return [["bash", "-e", f"{folder}/run.sh", s] for s in stages.split()], expected.split()
     if variant == "audio":
-        commands = [["bash", "tasks/basketball/audio/make_set.sh", "bb"]]
+        commands = [["bash", "tasks/Olympics/basketball/audio/make_set.sh", "bb"]]
         if args.prepare:
-            commands = [py + ["tasks/basketball/audio/gen_dribble.py", "--name", "bb"]]
+            commands = [py + ["tasks/Olympics/basketball/audio/gen_dribble.py", "--name", "bb"]]
         expected = ["basketball/audio/inputs/bb.json"]
         if not args.prepare:
             expected += ["basketball/audio/out/bb_shoot.json", "basketball/audio/out/bb_labels.json",
@@ -261,7 +262,7 @@ def plan(args, env, work):
         return commands, expected
     if variant == "probes":
         names = ["tension", "thickness", "count", "two_strings", "vibration", "loudness", "slip_off"]
-        commands = [["bash", "tasks/harp/tactile/probes/run.sh", name,
+        commands = [["bash", "tasks/daily_life/harp/tactile/probes/run.sh", name,
                     "prepare" if args.prepare else "measure"] for name in names]
         inputs = [f"harp/tactile/probes/inputs/{name}.json" for name in names]
         traces = [f"harp/tactile/out/task_{name}_tacmap.npz" for name in names]
@@ -329,12 +330,12 @@ def plan(args, env, work):
         root = args.replay_root
         commands = replay_inputs(args, py, key)
         if variant == "pour":
-            folder = "tasks/cell_culture/pour"
+            folder = "tasks/daily_life/cell_culture/pour"
             env["SW_CELL_CULTURE_REPLAY"] = str(root / key / "replay")
             commands += [py + [f"{folder}/check.py", "inputs", str(work / "inputs.json")]]
             robot = args.task == "water_pour"
             expected = ["inputs.json"]
-            measure = py + ["tasks/water_pour/measure.py", str(root / key / "replay/native_sources")]
+            measure = py + ["tasks/daily_life/water_pour/measure.py", str(root / key / "replay/native_sources")]
             if robot:
                 commands.append(measure + [str(work / "clock.json")])
                 expected.append("clock.json")
@@ -353,12 +354,12 @@ def plan(args, env, work):
                 # the original lattice. Keep all solver samples and cup checks.
                 if not density:
                     commands.append(measure + [str(work / "transport.json"), "--run", env["RUN"]])
-                    commands.append(py + ["tasks/water_pour/trajectory.py", "--source",
+                    commands.append(py + ["tasks/daily_life/water_pour/trajectory.py", "--source",
                                           str(root / key / "replay/native_sources"), "--out", str(work),
                                           "--run", env["RUN"]])
                     expected.extend(["transport.json", "flow_comparison.json"])
                 if args.wall_tick is not None:
-                    commands.append(py + ["tasks/water_pour/check_window.py", "--source",
+                    commands.append(py + ["tasks/daily_life/water_pour/check_window.py", "--source",
                                           str(root / key / "replay/native_sources"), "--run", env["RUN"],
                                           "--tick", str(args.wall_tick), "--out", str(work / "wall.json")])
                     expected.extend(["cell_culture/pour/run/wall.npy", "wall.json"])
@@ -422,7 +423,7 @@ def inspect_outputs(args, work, patterns):
             if file.suffix == ".json":
                 data = json.loads(file.read_text())
                 if file.name == "reference.json" and args.variant == "film" and not args.prepare:
-                    shot = json.loads((ROOT / "tasks" / args.task / "shot.json").read_text())
+                    shot = json.loads((ROOT / "tasks" / task_group(args.task) / args.task / "shot.json").read_text())
                     if (data.get("verified_reference") is not True or data.get("solver_steps") != 0
                             or any(data.get(k) != shot[k] for k in ("clip", "frames", "fps", "sha256",
                                                                      "decoded_sha256", "frame_sha256", "panel_sha256"))):
@@ -469,7 +470,7 @@ def check_capture(task, data):
                 or round(max(heights), 6) != data.get("max_height_error_mm")):
             raise ValueError("Incomplete basketball kinematics or excessive height error")
     elif task == "surgery":
-        scene = json.loads((ROOT / "tasks/surgery/replay/scene.json").read_text())
+        scene = json.loads((ROOT / "tasks/daily_life/surgery/replay/scene.json").read_text())
         if (tuple(data.get(k) for k in ("frames", "fps", "nodes", "parts")) != (15284, 24, 988, 243)
                 or data.get("trace_sha256") != scene["traceHash"]):
             raise ValueError("Incomplete surgery capture or incorrect trace")
@@ -480,7 +481,7 @@ def check_capture(task, data):
 def check_performance(name, data):
     if name not in {"analysis.json", "notes_analysis.json"}:
         return
-    score = json.loads((ROOT / "tasks/harp/arpeggio.json").read_text())["notes"]
+    score = json.loads((ROOT / "tasks/daily_life/harp/arpeggio.json").read_text())["notes"]
     events = [(hand, item["note"], item["t_pluck"]) for hand in ("left", "right") for item in score[hand]]
     if name == "notes_analysis.json":
         actual = [(row["hand"], row["note"], row["t"]) for row in data]
@@ -676,8 +677,8 @@ def main(argv=None):
         print(json.dumps(versions, indent=2))
         return
     receipt["runtime"] = versions
-    sources = {Path(__file__).resolve(), ROOT / "tasks/runtime.py", ROOT / "tasks" / args.task / "README.md"}
-    task = ROOT / "tasks" / args.task
+    sources = {Path(__file__).resolve(), ROOT / "tasks/runtime.py", ROOT / "tasks" / task_group(args.task) / args.task / "README.md"}
+    task = ROOT / "tasks" / task_group(args.task) / args.task
     if args.realtime:
         sources.add(ROOT / "tasks/realtime.py")
         if engine.profile == "mpm":
@@ -685,7 +686,7 @@ def main(argv=None):
             sources.update(mpm.glob("*.py"))
             if args.task == "water_pour":
                 sources.update((mpm / "extensions").glob("*.py"))
-                sources.add(ROOT / "tasks/cell_culture/pour/configs/pour.json")
+                sources.add(ROOT / "tasks/daily_life/cell_culture/pour/configs/pour.json")
     # Include controllers imported by shell recipes even when they are absent
     # from the top-level command line. Offline numerical readers use a subset.
     if args.variant not in {"trajectory", "film", "recording"}:
@@ -703,11 +704,11 @@ def main(argv=None):
             sources.update((task / "configs").glob("av_pluck_*.json"))
     if args.bundled_scenes:
         case = "cell_culture" if args.task == "water_pour" else args.task
-        sources.add(ROOT / "tasks" / case / "replay/files.json")
+        sources.add(ROOT / "tasks/daily_life" / case / "replay/files.json")
     sources.update(path for path in task.glob("*.json") if path.name in {
         "shot.json", "flight.json", "observations.json", "arpeggio.json", "knife.json", "flow.json"})
     if args.task == "water_pour" and args.variant in {"trajectory", "film", "robot"}:
-        sources.update((ROOT / "tasks/water_pour/measure.py", ROOT / "tasks/cell_culture/pour/sampling.py"))
+        sources.update((ROOT / "tasks/daily_life/water_pour/measure.py", ROOT / "tasks/daily_life/cell_culture/pour/sampling.py"))
     if args.task == "paper_plane":
         sources.update((task / "flight.py", task / "loads.py", task / "dryer.py", task / "housing.json"))
         aero = ROOT / "String_World/solvers/AERO"
@@ -737,13 +738,13 @@ def main(argv=None):
         else:
             sources.add(ROOT / "String_World/harness/measurements/surface_gap.py")
     if args.variant == "pour" or args.task == "water_pour" and args.variant == "robot":
-        sources.update((ROOT / "tasks/cell_culture/pour").glob("*.py"))
+        sources.update((ROOT / "tasks/daily_life/cell_culture/pour").glob("*.py"))
     if args.wall_tick is not None:
         sources.add(ROOT / "String_World/harness/measurements/cup_path.py")
     if args.variant == "pour" or args.task == "water_pour" and args.variant in {"trajectory", "robot"}:
         sources.update((ROOT / "String_World/harness/measurements/cup.py",
-                        ROOT / "tasks/cell_culture/pour/containment.py",
-                        ROOT / "tasks/cell_culture/pour/out/run/run.json"))
+                        ROOT / "tasks/daily_life/cell_culture/pour/containment.py",
+                        ROOT / "tasks/daily_life/cell_culture/pour/out/run/run.json"))
     if args.task in SEGMENTED or args.reuse_device:
         sources.update(ROOT / "String_World/harness/fem" / name
                        for name in ("segments.py", "segment_driver.py", "segments.cpp", "segments.cmake"))

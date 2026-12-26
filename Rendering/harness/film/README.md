@@ -15,7 +15,7 @@ clips in memory and checks the aligned and time-shifted samples.
 
 For a simulated deformable mesh, [registration.py](registration.py) aligns
 corresponding vertices with a recorded pose using only a proper rotation and
-translation. The [paper-plane example](../../../tasks/paper_plane/README.md#place-a-deformed-sheet-on-the-recorded-path)
+translation. The [paper-plane example](../../../tasks/daily_life/paper_plane/README.md#place-a-deformed-sheet-on-the-recorded-path)
 keeps both sets of positions and compares their projected outlines. Use
 the original solver positions for physical measurements.
 
@@ -87,15 +87,15 @@ Both estimates only cover segments that generated probes in bounds.
 ### Camera tracks
 
 The [numeric camera reader](camera.py) uses the task presets for
-[cards](../../../tasks/shuffle/camera.json), [snow](../../../tasks/snowball/camera.json)
-and [the harp room](../../../tasks/harp/camera.json). It interpolates position,
+[cards](../../../tasks/daily_life/shuffle/camera.json), [snow](../../../tasks/daily_life/snowball/camera.json)
+and [the harp room](../../../tasks/daily_life/harp/camera.json). It interpolates position,
 target, focus point, focal length, aperture and shift with smoothstep on
 the 30 Hz edit clock. These are the recorded presets. Command-line lens
 overrides and later edits may affect the final appearance.
 
-The [air trajectory](../../../tasks/paper_plane/README.md) supplies a
+The [air trajectory](../../../tasks/daily_life/paper_plane/README.md) supplies a
 projection for each of 393 recorded camera samples. The [liquid
-trajectory](../../../tasks/water_pour/README.md#compare-the-estimated-camera-against-the-published-clip)
+trajectory](../../../tasks/daily_life/water_pour/README.md#compare-the-estimated-camera-against-the-published-clip)
 uses 215 estimated views across 347 layers. Its contour check reads the
 published clip and compares displaced control samples. Keep these fitted
 views separate from original production controls.
@@ -104,8 +104,8 @@ In `trajectory.npz`, multiply `camera_projection[f]` by the homogeneous point
 `[x, y, z, 1]` in world metres. Divide the first two coordinates by the
 positive third coordinate to obtain pixel coordinates from the top left
 of the 1280 × 720 frame. The projection includes the shift. The sensor is
-36 mm wide. See `shot_camera` in the [knife reader](../../../tasks/bread/README.md)
-and `camera` in the [plane reader](../../../tasks/paper_plane/README.md)
+36 mm wide. See `shot_camera` in the [knife reader](../../../tasks/daily_life/bread/README.md)
+and `camera` in the [plane reader](../../../tasks/daily_life/paper_plane/README.md)
 for their separate clocks and layouts. A liquid display mask alone cannot
 recover the liquid camera.
 
@@ -117,7 +117,7 @@ During the slow motion from F234 to F392, output frame `f` maps to simulation ti
 
 ### Pouring water · Transmission and particles
 
-Use [the water task](../../../tasks/water_pour/README.md#compare-a-fresh-pour-in-the-original-views)
+Use [the water task](../../../tasks/daily_life/water_pour/README.md#compare-a-fresh-pour-in-the-original-views)
 to compare a new particle cloud with the recording at the same cameras.
 [Projected distance](particles.py) compares sorted coordinates in eight
 directions. It remains defined when particles change order or the two
@@ -131,13 +131,13 @@ Read signed distances and crossing records separately at the cup wall. The vorti
 
 Use a low angle to preserve the white edges and gaps between cards. Keep the wrists near the top of the image. Start with the printed surfaces of all 54 cards. Map nodal contact force `F` onto a fixed logarithmic range of `0.02–3 N` with `clamp(log(F / 0.02) / log(3 / 0.02), 0, 1)`. Assign the lowest color to values below the lower bound. Normalize the simulation nodes before interpolating onto the subdivided mesh. Both faces share the scalar.
 
-The lower-left side view shows the exclusion zone and the lower-right curve tracks minimum separation. Check spacing, contact thickness and edge–face intersections together. Read peaks from the original field wherever colors saturate. See [shuffle](../../../tasks/shuffle/README.md).
+The lower-left side view shows the exclusion zone and the lower-right curve tracks minimum separation. Check spacing, contact thickness and edge–face intersections together. Read peaks from the original field wherever colors saturate. See [shuffle](../../../tasks/daily_life/shuffle/README.md).
 
 ### Bread · Grain and damage near the cut
 
 Use distinct particle colors for crust and crumb. Drive fine grains with neighborhood weights from the rest state to keep crumbs aligned with the recorded motion. Track the blade and light the cut from the side. Cap the color scale at a historical broken-neighbor fraction of 0.40. Fade in over fractions of 0.015–0.07 and fade out 14–24 mm from the cutting plane so the intact loaf retains its material.
 
-Log cut depth, resultant blade force and broken-neighbor fraction independently. The original inspection found a few crumbs overlapping the tool, so this image cannot establish zero penetration. See [bread](../../../tasks/bread/README.md).
+Log cut depth, resultant blade force and broken-neighbor fraction independently. The original inspection found a few crumbs overlapping the tool, so this image cannot establish zero penetration. See [bread](../../../tasks/daily_life/bread/README.md).
 
 ### Packing snow · Fine detail that follows the material
 
@@ -149,7 +149,7 @@ Read normal gap changes, slip and plastic volume ratio from the underlying recor
 
 Sweep an octagonal tube along each sampled string centerline. Begin with the string colors and switch to `|x − x₀|`, capped at 6 mm by default. Maintain contrast against the wood so the point where the fingertip leaves the string is easy to see.
 
-The shape cache runs at 50 Hz. The default clip starts at source frame 36, so output frame `f` maps to source position `36 + 50 f / 30`. Estimate pitch from the high-rate acoustic signal, compare the fundamental with `√(T/μ)/(2L)` and check drift at the fixed ends separately. The 30 fps pictures show only the motion envelope. See [harp](../../../tasks/harp/README.md) and [string modes](../../../String_World/sensors/audio/string_modes.py).
+The shape cache runs at 50 Hz. The default clip starts at source frame 36, so output frame `f` maps to source position `36 + 50 f / 30`. Estimate pitch from the high-rate acoustic signal, compare the fundamental with `√(T/μ)/(2L)` and check drift at the fixed ends separately. The 30 fps pictures show only the motion envelope. See [harp](../../../tasks/daily_life/harp/README.md) and [string modes](../../../String_World/sensors/audio/string_modes.py).
 
 <a id="replay"></a>
 ## Choosing a shot
@@ -157,10 +157,10 @@ The shape cache runs at 50 Hz. The default clip starts at source frame 36, so ou
 | Question | How to check | Starting point |
 | --- | --- | --- |
 | Is motion aligned? | Read the root pose, joints and object transforms from one state. Lock the camera for the start, contact and release frames, then orbit to inspect occlusions. | [MuJoCo and Blender replay](../replay/README.md) · [WebGL 2](../../viewers/mesh.js) |
-| When does the gripper make contact? | Cut from the full scene to the equipment, contact and a return view. For surgery, keep full-body and detail views tied to the grip-force trace by frame number. | [Surgery viewer](../../../tasks/surgery/README.md) |
-| Is the shirt bunching under the arm? | Check the cuffs, shoulders and print from the front, then inspect the underarm from below and to the side. Turn off the fabric normal map and inspect the silhouette. | [Cloth](../../../tasks/cloth/README.md) · [Track the fabric](#fabric-check) |
-| Does the red liquid change color? | Lock transmission, absorption and exposure. Keep the Sharpa hand, bench and background. Use a separate diagnostic render for false-color speed. | [Cell culture](../../../tasks/cell_culture/README.md) · [Reflections and transmission](#glass-check) |
-| Does the ball slip or a foot slide? | Keep body, feet and hoop in a wide shot and check release and entry from the side. Share the ball trajectory and source frames across cameras. Label source rate and playback speed in slow motion. | [Basketball](../../../tasks/basketball/README.md) · [Film chapter](https://excitedbutter.github.io/STRING_web/?chapter=olympics) |
+| When does the gripper make contact? | Cut from the full scene to the equipment, contact and a return view. For surgery, keep full-body and detail views tied to the grip-force trace by frame number. | [Surgery viewer](../../../tasks/daily_life/surgery/README.md) |
+| Is the shirt bunching under the arm? | Check the cuffs, shoulders and print from the front, then inspect the underarm from below and to the side. Turn off the fabric normal map and inspect the silhouette. | [Cloth](../../../tasks/daily_life/cloth/README.md) · [Track the fabric](#fabric-check) |
+| Does the red liquid change color? | Lock transmission, absorption and exposure. Keep the Sharpa hand, bench and background. Use a separate diagnostic render for false-color speed. | [Cell culture](../../../tasks/daily_life/cell_culture/README.md) · [Reflections and transmission](#glass-check) |
+| Does the ball slip or a foot slide? | Keep body, feet and hoop in a wide shot and check release and entry from the side. Share the ball trajectory and source frames across cameras. Label source rate and playback speed in slow motion. | [Basketball](../../../tasks/Olympics/basketball/README.md) · [Film chapter](https://excitedbutter.github.io/STRING_web/?chapter=olympics) |
 | Do touch and sound match the image? | Match finger identity and timestamp to the hand close-up. Map source events to audio samples before muxing. Identify Foley and solver-generated acoustics separately. | [Touch](../tactile/README.md) · [Audio](../audio/Audio_for_Embodied_Manipulation.md) |
 | Is a comparison fair? | Keep each column, lens and crop consistent. Show human demonstrations, simulation and hardware, then trial count, success rate and duration. Phase-align the motion and report statistics from independent records. | [Results](https://excitedbutter.github.io/STRING_web/?chapter=results) |
 
@@ -243,7 +243,7 @@ export SW_OUT="$HOME/string-results/listening"
 bash Rendering/harness/audio/selfdrop_controls.sh
 ```
 
-Compare the `_mute`, `_mono` and `_swap` files under `$SW_OUT/selfdrop/out_ablation/`. Originals live in [selfdrop/out](../../../tasks/selfdrop/out/). The room-acoustics and robot versions go to `out_phys_ablation` and `out_robot_ablation` respectively.
+Compare the `_mute`, `_mono` and `_swap` files under `$SW_OUT/selfdrop/out_ablation/`. Originals live in [selfdrop/out](../../../tasks/daily_life/selfdrop/out/). The room-acoustics and robot versions go to `out_phys_ablation` and `out_robot_ablation` respectively.
 
 ## Compositing and review
 

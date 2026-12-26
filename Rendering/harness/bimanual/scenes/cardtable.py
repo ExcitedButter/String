@@ -17,7 +17,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-HERE = str(_sw_root / "tasks/cardtable"); sys.path.insert(0, HERE)
+HERE = str(_sw_root / "tasks/daily_life/cardtable"); sys.path.insert(0, HERE)
 import cpt_paths as CPT                          # noqa: E402  runs root, render-audit output root; puts common/ on sys.path
 FEM = CPT.SP.FEM
 OUTD = CPT.AUDIT                                 # output root (the original wrote next to this script in render_audit/cardpyr_table)

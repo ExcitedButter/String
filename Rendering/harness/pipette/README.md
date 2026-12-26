@@ -4,7 +4,7 @@
 Cycles. It shows the tube, the BOMEX beaker, the left hand and the water on a curved
 studio backdrop, at the replay's own timing. It reads a folder holding
 `cell_culture/replay/`: `tasks` itself (the recorded water), or the folder
-`tasks/cell_culture/pour/mesh_pipette.py` builds (the same replay with its water
+`tasks/daily_life/cell_culture/pour/mesh_pipette.py` builds (the same replay with its water
 rebuilt from the re-simulated run). The meshes and poses are used as they are. Only
 the scene around them differs from [replay/blender_replay.py](../replay/README.md): the
 room, worktop and racks are left out, four area lights replace the Lab rig's, and the
@@ -12,8 +12,8 @@ water has its own dyed or clear material. The Lab glass, metal and plastic mater
 are kept.
 
 The task, its settings and the camera preset are in
-[tasks/cell_culture/pour](../../../tasks/cell_culture/pour/README.md). From the repository root,
-after `bash tasks/cell_culture/pour/run.sh mesh` (or `simulate mesh`):
+[tasks/daily_life/cell_culture/pour](../../../tasks/daily_life/cell_culture/pour/README.md). From the repository root,
+after `bash tasks/daily_life/cell_culture/pour/run.sh mesh` (or `simulate mesh`):
 
 ```sh
 blender -b --factory-startup -P Rendering/harness/pipette/render_pipette_closeup.py -- \

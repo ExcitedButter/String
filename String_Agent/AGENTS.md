@@ -83,6 +83,6 @@ intervals for evidence-only Events. After exploration use
 `induce-physical-schema` for candidate experience and `use-physical-schema`
 to assess relevance. Keep provenance and validation through
 `event-input`, `event-log`, `schema-input` and `schema-save`. Authorized
-records belong with their replay assets in `../tasks/<id>/`.
+records belong with their replay assets in `../tasks/<group>/<id>/`.
 No automatic use for training, new task evidence or scientific adoption.
 See [Events and Schemas](harness/docs/EVENTS.md).

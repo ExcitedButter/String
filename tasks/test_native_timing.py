@@ -84,7 +84,7 @@ class NativeTiming(unittest.TestCase):
         output = self.base / "water solve"
         env = dict(os.environ, SW_PY=str(probe), RUN=str(output))
         process = subprocess.run(simulate, cwd=run.ROOT, env=env, capture_output=True, check=True)
-        recipe = json.loads((run.ROOT / "tasks/cell_culture/pour/configs/pour.json").read_text())["run"]
+        recipe = json.loads((run.ROOT / "tasks/daily_life/cell_culture/pour/configs/pour.json").read_text())["run"]
         self.assertEqual(process.stdout.decode().split("\0")[:-1],
                          [str(run.ROOT / recipe["script"]), "--out", str(output), *recipe["args"],
                           "--quarter-ticks", "8521", "8865", "--per-cell", "1"])
@@ -92,7 +92,7 @@ class NativeTiming(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "requires the numerical task environment")
     def test_snow_preserves_the_entire_solver_command(self):
         from String_World.harness.mpm.trajectory import sampling
-        original = json.loads((run.ROOT / "tasks/snowball/scene.json").read_text())
+        original = json.loads((run.ROOT / "tasks/daily_life/snowball/scene.json").read_text())
         self.assertEqual(original["args"][original["args"].index("--per-cell") + 1], "3")
         for density in (1, 2, 3):
             expected = copy.deepcopy(original)
@@ -106,7 +106,7 @@ class NativeTiming(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("scipy"),
                          "the water observations require NumPy and SciPy")
     def test_water_volume_and_surface_tension(self):
-        from tasks.cell_culture.pour.check import check_sampling, HERE, REFERENCE, timing
+        from tasks.daily_life.cell_culture.pour.check import check_sampling, HERE, REFERENCE, timing
         check_sampling(REFERENCE, 2)
         measured = timing(HERE / "out/run", REFERENCE["summary"], REFERENCE["dt"], REFERENCE["n_particles"])
         self.assertEqual(measured["simulated_s"], 22)
@@ -164,7 +164,7 @@ class NativeTiming(unittest.TestCase):
         commands, expected = run.plan(args, engine.environment(self.base), self.base)
         (self.base / "logs").mkdir()
         (self.base / "logs/01.log").write_text("checked\n")
-        flags = json.loads((run.ROOT / "tasks/snowball/scene.json").read_text())["args"]
+        flags = json.loads((run.ROOT / "tasks/daily_life/snowball/scene.json").read_text())["args"]
         flags[flags.index("--per-cell") + 1] = "1"
         (self.base / "inputs.json").write_text(json.dumps(dict(per_cell=1, solver_args=flags)))
         data = dict(task=args.task, variant=args.variant, status="prepared", preparation=True,

@@ -14,7 +14,7 @@ import trimesh
 
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tasks/cell_culture/transfer"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tasks/daily_life/cell_culture/transfer"))
 from catalog_library import export_scene_photos, photo_paths
 from prepare import external_output, sha256
 

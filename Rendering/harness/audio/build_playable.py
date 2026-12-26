@@ -10,7 +10,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import json, os, wave, sys
 import numpy as np
-HERE = _sw_root / "tasks/harp"; OUT = sys.argv[1]
+HERE = _sw_root / "tasks/daily_life/harp"; OUT = sys.argv[1]
 os.makedirs(f"{OUT}/snd", exist_ok=True)
 L = _sw.load_json(_sw.FEM + '/asset/harp/harp_layout.json')
 man = []

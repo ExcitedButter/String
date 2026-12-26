@@ -19,7 +19,7 @@ ap.add_argument("--gpu", default="1"); ap.add_argument("--fps", type=float, defa
 ap.add_argument("--base", type=float, nargs=3, default=[0.46, -0.30, 0.84], help="the left arm's base relative to the dribbling spot (m): beside the ball, so the stand stays clear of the dribble as it drifts")
 ap.add_argument("--cam", type=float, nargs=7, default=[0, -7.0, 5.0, 0, -1.3, 0.4, 42.0], help="camera position, target, fov in the listener's frame")
 a = ap.parse_args(); os.environ.update(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu, EGL_DEVICE=a.gpu)
-HERE = str(_sw_root / "tasks/basketball/audio"); FEM = (_sw.FEM); sys.path.insert(0, os.path.join(_sw.ROOT, "Rendering", "harness", "audio", "robot"))
+HERE = str(_sw_root / "tasks/Olympics/basketball/audio"); FEM = (_sw.FEM); sys.path.insert(0, os.path.join(_sw.ROOT, "Rendering", "harness", "audio", "robot"))
 from robotviz import Rig, SceneView, BASE_X                                    # noqa: E402
 import imageio.v2 as iio                                                        # noqa: E402
 from PIL import ImageDraw                                                       # noqa: E402

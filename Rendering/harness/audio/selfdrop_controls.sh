@@ -2,7 +2,7 @@
 # Create listening controls outside the checkout. Optionally stage seed 0 in a page folder.
 set -eo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../../../String_World/env.sh"
-here="$SW_REPO/tasks/selfdrop"
+here="$SW_REPO/tasks/daily_life/selfdrop"
 source "$SW_REPO/Rendering/harness/audio/stereo.sh"
 base="$SW_OUT/selfdrop"
 declare -A pages=([out]=videos [out_phys]=videos_phys [out_robot]=videos_robot)

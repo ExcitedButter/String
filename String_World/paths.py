@@ -7,10 +7,10 @@ import sys
 ROOT = str(Path(__file__).resolve().parents[1])
 SOLVER = os.environ.get("SW_SOLVER", str(Path(ROOT) / "String_World"))
 FEM = os.environ.get("STRING_WORLD_FEM", str(Path(SOLVER) / "solvers/FEM"))
-AUDIO = str(Path(ROOT) / "tasks")
-TACTILE_FEM = str(Path(ROOT) / "tasks/harp/tactile")
+AUDIO = str(Path(ROOT) / "tasks/daily_life")
+TACTILE_FEM = str(Path(ROOT) / "tasks/daily_life/harp/tactile")
 TACTILE_MUJOCO = str(Path(ROOT) / "Rendering/harness/tactile")
-BIMANUAL = str(Path(ROOT) / "tasks")
+BIMANUAL = str(Path(ROOT) / "tasks/daily_life")
 RENDERING = str(Path(ROOT) / "Rendering/harness/bimanual")
 OUT = os.environ.get("SW_OUT", str(Path(ROOT).parent / "String_World_runs"))
 FEM_OUTPUT = os.environ.get("SW_FEM_OUTPUT", str(Path(OUT) / "fem"))
@@ -32,8 +32,13 @@ _python = Path(SOLVER) / "env/bin/python"
 PY = os.environ.get("SW_PY", str(_python) if os.access(_python, os.X_OK) else sys.executable)
 
 
+def task_group(name):
+    """Group a stable ID without changing its external run directory."""
+    return "Olympics" if Path(name).parts[0] == "basketball" else "daily_life"
+
+
 def task_dir(name):
-    return str(Path(ROOT) / "tasks" / name)
+    return str(Path(ROOT) / "tasks" / task_group(name) / name)
 
 
 def out(name, *parts, make=True):
@@ -47,10 +52,11 @@ def out(name, *parts, make=True):
 
 
 def task_output(directory, kind="out", *, create=True):
-    """Runtime outputs mirror tasks/<id>/ under SW_OUT, never source data."""
+    """Runtime outputs use the stable task ID under SW_OUT, never source data."""
     relative = Path(directory).resolve().relative_to(ROOT)
     if relative.parts and relative.parts[0] == "tasks":
-        relative = Path(*relative.parts[1:])
+        grouped = len(relative.parts) > 1 and relative.parts[1] in {"daily_life", "Olympics"}
+        relative = Path(*relative.parts[2 if grouped else 1:])
     elif not relative.parts or relative.parts[0] != "Rendering":
         raise ValueError("Expected a task or rendering directory")
     return out(relative, kind, make=create)

@@ -105,7 +105,7 @@ def verify_experience():
     check(set(downloads["cases"]) == set(REPLAYS), "Changed replay inventory")
     counts = {}
     for name in REPLAYS:
-        task = ROOT / "tasks" / name
+        task = ROOT / "tasks/daily_life" / name
         records = task / "experience"
         events = read(records / "event-index.json")
         schemas = load_schema_collection(records / "schemas")["schemas"]

@@ -2,10 +2,22 @@
 
 [Task directory and run status](#task-directory) · [Run one task](#run-a-task) · [Check a group](#check-a-group-of-tasks)
 
-Each directory is one task ID. Seeds, controls, sensor variants, presets and
+Each task has one stable ID inside a group directory. Seeds, controls, sensor variants, presets and
 recorded evidence stay with their owner. Shared numerical code lives in
 [STRING World](../String_World/README.md), robot control in [STRING Agent](../String_Agent/README.md)
 and presentation in [Rendering](../Rendering/README.md).
+
+## Video library
+
+[Daily Life](daily_life/README.md) has 36 tasks. [Olympics](Olympics/README.md)
+has one basketball task with five clips (A1–A5). The [video index](videos.json)
+lists 41 MP4 files with their source, material, method, frame count and SHA-256.
+The other group directories are reserved for completed releases.
+
+A clip can show recorded motion, an earlier simulation or a reference scene.
+The review below counts completed runs separately. The arm comparison uses
+three 90-frame MuJoCo trajectories. The other selections come from existing
+project footage. The four impact and localization clips retain their sound.
 
 ## Run a task
 
@@ -64,9 +76,9 @@ safety report](../SAFETY_CHECK.md) for measured outcomes and limitations.
 | [Fingertip sensing](TACTILE.md) | `button_press`, `pinch_slip`, `push_t`, `screw_cap`, plus `--variant tactile` for `rope`, `cell_culture` and `shoelace` |
 | [Bimanual contact](BIMANUAL.md) | 15 task-specific policies with explicit solver builds and controls |
 | [Impact and string audio](AUDIO.md) | `selfdrop`, `tabledrop`, `clutter`, `shakebox`, `harp`. Use `harp --variant all47` for isolated notes or `harp --variant performance` for the arpeggio. |
-| Humanoid control in [basketball](basketball/README.md) | Recorded kinematics or `--variant controls` for a walk and set shot |
-| [Robot arm](robot_arm_lab/README.md) | Model import, joint limits and kinematics |
-| Filament contact in [surgery](surgery/README.md) | Three-arm recording and 132-interval friction experiment. Use `--variant recording` for the recorded capture alone. |
+| Humanoid control in [basketball](Olympics/basketball/README.md) | Recorded kinematics or `--variant controls` for a walk and set shot |
+| [Robot arm](daily_life/robot_arm_lab/README.md) | Model import, joint limits and kinematics |
+| Filament contact in [surgery](daily_life/surgery/README.md) | Three-arm recording and 132-interval friction experiment. Use `--variant recording` for the recorded capture alone. |
 
 ## Six STRING World shots
 
@@ -161,12 +173,12 @@ solver steps. Run the experiments below for independent dynamics.
 
 | ID | View | Numerical or recorded variant |
 | --- | --- | --- |
-| [`paper_plane`](paper_plane/README.md) | Dryer blowing across a held and released plane | `coupled`, `shell` control |
-| [`water_pour`](water_pour/README.md) | Grasped tube pouring into a beaker | `robot` for physics, `scripted` for the isolated tube |
-| [`shuffle`](shuffle/README.md) | Two hands and 54 playing cards | `contact` for positions and nodal forces, `simulation` for stock FEM, `recording` for surfaces |
-| [`bread`](bread/README.md) | Knife cutting a loaf | `trajectory` for the shot, `recording` for the full sequence, `tear` for a different experiment |
-| [`snowball`](snowball/README.md) | Snow compacted between two palms | `simulation` for the MPM scene |
-| [`harp`](harp/README.md) | Two-hand arpeggio | `performance`, individual plucks under `simulation` or `all47` |
+| [`paper_plane`](daily_life/paper_plane/README.md) | Dryer blowing across a held and released plane | `coupled`, `shell` control |
+| [`water_pour`](daily_life/water_pour/README.md) | Grasped tube pouring into a beaker | `robot` for physics, `scripted` for the isolated tube |
+| [`shuffle`](daily_life/shuffle/README.md) | Two hands and 54 playing cards | `contact` for positions and nodal forces, `simulation` for stock FEM, `recording` for surfaces |
+| [`bread`](daily_life/bread/README.md) | Knife cutting a loaf | `trajectory` for the shot, `recording` for the full sequence, `tear` for a different experiment |
+| [`snowball`](daily_life/snowball/README.md) | Snow compacted between two palms | `simulation` for the MPM scene |
+| [`harp`](daily_life/harp/README.md) | Two-hand arpeggio | `performance`, individual plucks under `simulation` or `all47` |
 
 ### Recover the six scientific insets
 
@@ -189,12 +201,12 @@ not test shading, editing, text rasterization or equipment calibration.
 
 | Task | What the check recovers |
 | --- | --- |
-| [bread](bread/README.md#check-the-cut-across-the-blade) | Local stretch, separated bonds and proximity on a cross section |
-| [water_pour](water_pour/README.md#recover-the-beaker-section) | Glass clearance, velocities and the earlier vorticity panel. Check the [published Weber number](water_pour/README.md#recover-the-jet-cross-section) separately. |
-| [paper_plane](paper_plane/README.md#check-the-side-view-and-the-solver-residuals) | Normal speed, force directions and equivalent pressure |
-| [shuffle](shuffle/README.md#recover-the-deck-side-view) | Middle rows, near pairs and loaded cards |
-| [snowball](snowball/README.md#check-the-held-snow-and-nearby-hand-motion) | Packing, slip and estimated support |
-| [harp](harp/README.md#check-string-modes-and-support-forces) | Arc length, eight mode coefficients and endpoint slopes |
+| [bread](daily_life/bread/README.md#check-the-cut-across-the-blade) | Local stretch, separated bonds and proximity on a cross section |
+| [water_pour](daily_life/water_pour/README.md#recover-the-beaker-section) | Glass clearance, velocities and the earlier vorticity panel. Check the [published Weber number](daily_life/water_pour/README.md#recover-the-jet-cross-section) separately. |
+| [paper_plane](daily_life/paper_plane/README.md#check-the-side-view-and-the-solver-residuals) | Normal speed, force directions and equivalent pressure |
+| [shuffle](daily_life/shuffle/README.md#recover-the-deck-side-view) | Middle rows, near pairs and loaded cards |
+| [snowball](daily_life/snowball/README.md#check-the-held-snow-and-nearby-hand-motion) | Packing, slip and estimated support |
+| [harp](daily_life/harp/README.md#check-string-modes-and-support-forces) | Arc length, eight mode coefficients and endpoint slopes |
 
 ### Locate a physical sample in the feature
 
@@ -221,12 +233,12 @@ to that task's saved clock. Divide the feature frame by 30 for film time.
 
 | Task | Feature frames, inclusive | Source edit |
 | --- | ---: | --- |
-| [water_pour](water_pour/README.md#recover-the-jet-cross-section) | 426–640 | F0–119, with a wipe to F220–239 during the last 20 frames, then F240–334 |
-| [paper_plane](paper_plane/README.md#string-world-shot) | 686–1078 | All 393 frames |
-| [shuffle](shuffle/README.md#string-world-shot) | 1124–1483 | All 360 frames |
-| [bread](bread/README.md#string-world-shot) | 1529–1889 | All 361 frames, including 12 dual-layer frames |
-| [snowball](snowball/README.md#string-world-shot) | 1935–2275 | All 341 frames |
-| [harp](harp/README.md#string-world-shot) | 2321–2812 | A cubic time map shortens the room shot by 60 frames. All 208 graph samples remain. |
+| [water_pour](daily_life/water_pour/README.md#recover-the-jet-cross-section) | 426–640 | F0–119, with a wipe to F220–239 during the last 20 frames, then F240–334 |
+| [paper_plane](daily_life/paper_plane/README.md#string-world-shot) | 686–1078 | All 393 frames |
+| [shuffle](daily_life/shuffle/README.md#string-world-shot) | 1124–1483 | All 360 frames |
+| [bread](daily_life/bread/README.md#string-world-shot) | 1529–1889 | All 361 frames, including 12 dual-layer frames |
+| [snowball](daily_life/snowball/README.md#string-world-shot) | 1935–2275 | All 341 frames |
+| [harp](daily_life/harp/README.md#string-world-shot) | 2321–2812 | A cubic time map shortens the room shot by 60 frames. All 208 graph samples remain. |
 
 The map covers 2,162 scene frames. It skips the 426-frame introduction
 and five 45-frame camera moves. It indexes 886 panel samples, including
@@ -267,7 +279,7 @@ Use the latter when comparing meshes with different triangle sizes, such
 as the dryer's production housing and collision mesh. Compare each score
 with its two shifted controls. The liquid check samples the projected
 containers separately. See [probe geometry and limits](../Rendering/harness/film/README.md#contour-checks)
-and the [harp insert check](harp/README.md#check-the-sound-insert).
+and the [harp insert check](daily_life/harp/README.md#check-the-sound-insert).
 Use separate tests for forces, time integration and material accuracy.
 The command produces only JSON.
 
@@ -291,45 +303,45 @@ for contact errors, missed targets and other limitations.
 
 | Task | What you can do | Rerun | Earlier only | Unconfirmed |
 | --- | --- | --- | --- | --- |
-| [basketball](basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. | `recording` | `controls`, `olympics`, `audio` | — |
-| [battery](battery/README.md) | Seat a battery in a hand-held box using touch. | — | — | `simulation` |
-| [box](box/README.md) | Fold a paper box. | `recording` | — | — |
-| [bread](bread/README.md) | Cut and serve bread. | `recording`, `trajectory`, `film` | `tear` | — |
-| [buckle](buckle/README.md) | Release a stiff side-release buckle. | — | — | `simulation` |
-| [button](button/README.md) | Fasten a garment by passing a button through a buttonhole. | — | — | `simulation` |
-| [button_press](button_press/README.md) | Press a switch through its click point with a fingertip. | `tactile` | — | — |
-| [cardtable](cardtable/README.md) | Balance two cards in an A-frame. | — | — | `simulation` |
-| [cats_cradle](cats_cradle/README.md) | Form a cat’s cradle with an elastic band. | — | `simulation` | — |
-| [cell_culture](cell_culture/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. | `recording`, `tactile` | `pour` | — |
-| [childcap](childcap/README.md) | Open a child-resistant cap with two hands. | — | — | `simulation` |
-| [cloth](cloth/README.md) | Fold a T-shirt. | `recording` | — | — |
-| [clutter](clutter/README.md) | Identify which occluded object fell last. | — | `simulation` | — |
-| [envelope](envelope/README.md) | Insert a letter into an envelope. | — | `simulation` | — |
-| [harp](harp/README.md) | Pluck a harp string and inspect sound, vibration and tactile signals. | `trajectory`, `film` | `simulation`, `all47`, `probes`, `performance` | — |
-| [jenga](jenga/README.md) | Find loose blocks by touch and pull them out. | — | — | `simulation` |
-| [keylock](keylock/README.md) | Open a lock with a key. | — | `simulation` | — |
-| [lockpick](lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. | — | — | `simulation` |
-| [necklace](necklace/README.md) | Fasten a necklace. | — | — | `simulation` |
-| [nut](nut/README.md) | Thread a nut onto a bolt. | — | `simulation` | — |
-| [onesheet](onesheet/README.md) | Lift a single sheet from a stack. | — | — | `simulation` |
-| [pageturn](pageturn/README.md) | Turn one page by touch. | — | — | `simulation` |
-| [paper_plane](paper_plane/README.md) | Release a folded paper plane across a 12 m/s dryer jet. | `trajectory`, `film` | `shell` | `coupled` |
-| [pinch_slip](pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. | `tactile` | — | — |
-| [push_t](push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. | `tactile` | — | — |
-| [robot_arm_lab](robot_arm_lab/README.md) | Design an arm in the browser and check its motion in MuJoCo. | `kinematics` | — | — |
-| [rope](rope/README.md) | Knot a rope or inspect contact during a twirl. | `recording`, `tactile` | — | — |
-| [screw_cap](screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. | `tactile` | — | — |
-| [selfdrop](selfdrop/README.md) | Localize a ball that falls toward the robot, out of view. | — | `simulation` | — |
-| [sewing](sewing/README.md) | Sew a running stitch. | — | — | `simulation` |
-| [shakebox](shakebox/README.md) | Tell a loose object from a fixed one by shaking the box. | — | `simulation` | — |
-| [shoelace](shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. | `recording`, `tactile` | — | — |
-| [shuffle](shuffle/README.md) | Shuffle cards. | `recording`, `trajectory`, `film` | `simulation`, `contact` | — |
-| [snowball](snowball/README.md) | Compact loose snow with two hands and lift the ball. | `trajectory`, `film` | — | `simulation` |
-| [surgery](surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. | `recording` | `friction` | — |
-| [tabledrop](tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. | — | `simulation` | — |
-| [water_pour](water_pour/README.md) | Pour water from a moving tube and check particle transport. | `trajectory`, `film` | `robot`, `scripted` | — |
+| [basketball](Olympics/basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. | `recording` | `controls`, `olympics`, `audio` | — |
+| [battery](daily_life/battery/README.md) | Seat a battery in a hand-held box using touch. | — | — | `simulation` |
+| [box](daily_life/box/README.md) | Fold a paper box. | `recording` | — | — |
+| [bread](daily_life/bread/README.md) | Cut and serve bread. | `recording`, `trajectory`, `film` | `tear` | — |
+| [buckle](daily_life/buckle/README.md) | Release a stiff side-release buckle. | — | — | `simulation` |
+| [button](daily_life/button/README.md) | Fasten a garment by passing a button through a buttonhole. | — | — | `simulation` |
+| [button_press](daily_life/button_press/README.md) | Press a switch through its click point with a fingertip. | `tactile` | — | — |
+| [cardtable](daily_life/cardtable/README.md) | Balance two cards in an A-frame. | — | — | `simulation` |
+| [cats_cradle](daily_life/cats_cradle/README.md) | Form a cat’s cradle with an elastic band. | — | `simulation` | — |
+| [cell_culture](daily_life/cell_culture/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. | `recording`, `tactile` | `pour` | — |
+| [childcap](daily_life/childcap/README.md) | Open a child-resistant cap with two hands. | — | — | `simulation` |
+| [cloth](daily_life/cloth/README.md) | Fold a T-shirt. | `recording` | — | — |
+| [clutter](daily_life/clutter/README.md) | Identify which occluded object fell last. | — | `simulation` | — |
+| [envelope](daily_life/envelope/README.md) | Insert a letter into an envelope. | — | `simulation` | — |
+| [harp](daily_life/harp/README.md) | Pluck a harp string and inspect sound, vibration and tactile signals. | `trajectory`, `film` | `simulation`, `all47`, `probes`, `performance` | — |
+| [jenga](daily_life/jenga/README.md) | Find loose blocks by touch and pull them out. | — | — | `simulation` |
+| [keylock](daily_life/keylock/README.md) | Open a lock with a key. | — | `simulation` | — |
+| [lockpick](daily_life/lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. | — | — | `simulation` |
+| [necklace](daily_life/necklace/README.md) | Fasten a necklace. | — | — | `simulation` |
+| [nut](daily_life/nut/README.md) | Thread a nut onto a bolt. | — | `simulation` | — |
+| [onesheet](daily_life/onesheet/README.md) | Lift a single sheet from a stack. | — | — | `simulation` |
+| [pageturn](daily_life/pageturn/README.md) | Turn one page by touch. | — | — | `simulation` |
+| [paper_plane](daily_life/paper_plane/README.md) | Release a folded paper plane across a 12 m/s dryer jet. | `trajectory`, `film` | `shell` | `coupled` |
+| [pinch_slip](daily_life/pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. | `tactile` | — | — |
+| [push_t](daily_life/push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. | `tactile` | — | — |
+| [robot_arm_lab](daily_life/robot_arm_lab/README.md) | Design an arm in the browser and check its motion in MuJoCo. | `kinematics` | — | — |
+| [rope](daily_life/rope/README.md) | Knot a rope or inspect contact during a twirl. | `recording`, `tactile` | — | — |
+| [screw_cap](daily_life/screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. | `tactile` | — | — |
+| [selfdrop](daily_life/selfdrop/README.md) | Localize a ball that falls toward the robot, out of view. | — | `simulation` | — |
+| [sewing](daily_life/sewing/README.md) | Sew a running stitch. | — | — | `simulation` |
+| [shakebox](daily_life/shakebox/README.md) | Tell a loose object from a fixed one by shaking the box. | — | `simulation` | — |
+| [shoelace](daily_life/shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. | `recording`, `tactile` | — | — |
+| [shuffle](daily_life/shuffle/README.md) | Shuffle cards. | `recording`, `trajectory`, `film` | `simulation`, `contact` | — |
+| [snowball](daily_life/snowball/README.md) | Compact loose snow with two hands and lift the ball. | `trajectory`, `film` | — | `simulation` |
+| [surgery](daily_life/surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. | `recording` | `friction` | — |
+| [tabledrop](daily_life/tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. | — | `simulation` | — |
+| [water_pour](daily_life/water_pour/README.md) | Pour water from a moving tube and check particle transport. | `trajectory`, `film` | `robot`, `scripted` | — |
 
-[Two-arm setup](BIMANUAL.md) · [Audio](AUDIO.md) · [Touch](TACTILE.md) · [Basketball controls](basketball/CONTROLS.md) · [Repository overview](../README.md)
+[Two-arm setup](BIMANUAL.md) · [Audio](AUDIO.md) · [Touch](TACTILE.md) · [Basketball controls](Olympics/basketball/CONTROLS.md) · [Repository overview](../README.md)
 
 The shared solver lives in [String World](../String_World/README.md).
 [Rendering](../Rendering/README.md) provides the common viewers and camera tools.
@@ -342,13 +354,13 @@ Each of these seven tasks owns its replay manifest and `experience/` records. Ge
 
 | Object | Events | Candidate Schemas | History review |
 |---|---:|---:|---|
-| rope | 27 | 6 | [Records](rope/experience/README.md) · [Coverage](rope/experience/HISTORY.md) |
-| cloth | 12 | 4 | [Records](cloth/experience/README.md) · [Coverage](cloth/experience/HISTORY.md) |
-| shuffle | 7 | 3 | [Records](shuffle/experience/README.md) · [Coverage](shuffle/experience/HISTORY.md) |
-| bread | 9 | 5 | [Records](bread/experience/README.md) · [Coverage](bread/experience/HISTORY.md) |
-| [Cell culture](cell_culture/README.md) (pipette) | 18 | 9 | [Records](cell_culture/experience/README.md) · [Coverage](cell_culture/experience/HISTORY.md) |
-| shoelace | 16 | 5 | [Records](shoelace/experience/README.md) · [Coverage](shoelace/experience/HISTORY.md) |
-| box | 16 | 9 | [Records](box/experience/README.md) |
+| rope | 27 | 6 | [Records](daily_life/rope/experience/README.md) · [Coverage](daily_life/rope/experience/HISTORY.md) |
+| cloth | 12 | 4 | [Records](daily_life/cloth/experience/README.md) · [Coverage](daily_life/cloth/experience/HISTORY.md) |
+| shuffle | 7 | 3 | [Records](daily_life/shuffle/experience/README.md) · [Coverage](daily_life/shuffle/experience/HISTORY.md) |
+| bread | 9 | 5 | [Records](daily_life/bread/experience/README.md) · [Coverage](daily_life/bread/experience/HISTORY.md) |
+| [Cell culture](daily_life/cell_culture/README.md) (pipette) | 18 | 9 | [Records](daily_life/cell_culture/experience/README.md) · [Coverage](daily_life/cell_culture/experience/HISTORY.md) |
+| shoelace | 16 | 5 | [Records](daily_life/shoelace/experience/README.md) · [Coverage](daily_life/shoelace/experience/HISTORY.md) |
+| box | 16 | 9 | [Records](daily_life/box/experience/README.md) |
 
 The 2026-11-16 six-object revision reviewed original Harness histories and retained failures, revisions, model/source boundaries and explicit exclusions. Counts reflect distinct evidence, not one Schema per object or per phase. See each HISTORY.md; full indexing is not a claim that every raw value was semantically interpreted.
 
@@ -367,7 +379,7 @@ and [historical verification](../Rendering/harness/replay/verification/).
 
 ## Individual Schema files
 
-Each candidate is stored in `tasks/<case>/experience/schemas/<schema_id>.json`.
+Each candidate is stored in `tasks/daily_life/<case>/experience/schemas/<schema_id>.json`.
 There is no aggregate `schemas.json` or Schema index file. Shared method notes,
 update records and unassigned Events live in `experience/schema-notes.json`,
 without Schema bodies. The readable report links each candidate to its own file.

@@ -16,7 +16,7 @@ bash String_Agent/harness.sh query contact_timing String_Agent/harness/examples/
 The example follows a right-hand impact, a floor bounce and a left-hand catch.
 [Contact timing](contact_timing.py) adds loads from all pads in the same
 group at each solver tick, splits separate impacts and integrates normal
-impulse. The [dribble scorer](../../../tasks/basketball/drills/score.py) decides
+impulse. The [dribble scorer](../../../tasks/Olympics/basketball/drills/score.py) decides
 which bodies belong to each group and which impulses count.
 
 For a missed catch, check these relationships before retuning the drive.
@@ -31,10 +31,10 @@ For a missed catch, check these relationships before retuning the drive.
 4. For shots, check last hand contact, free flight and rim passage separately.
    Keep the original approach and compare the changed release on a fresh run.
 
-[Basketball](../../../tasks/basketball/README.md) contains the scene and
-recordings. [Drills](../../../tasks/basketball/drills/README.md),
-[shots](../../../tasks/basketball/shot/README.md) and
-[one-on-one play](../../../tasks/basketball/olympics/README.md) share this package.
+[Basketball](../../../tasks/Olympics/basketball/README.md) contains the scene and
+recordings. [Drills](../../../tasks/Olympics/basketball/drills/README.md),
+[shots](../../../tasks/Olympics/basketball/shot/README.md) and
+[one-on-one play](../../../tasks/Olympics/basketball/olympics/README.md) share this package.
 
 ## Reuse the controller
 

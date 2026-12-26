@@ -56,7 +56,7 @@ def pour_transition():
 
 
 def spec(task):
-    return json.loads((ROOT / "tasks" / task / "shot.json").read_text())
+    return json.loads((ROOT / "tasks/daily_life" / task / "shot.json").read_text())
 
 
 def physical_times(task, data, count):

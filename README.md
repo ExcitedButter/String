@@ -10,6 +10,10 @@
 
 </div>
 
+## Task videos
+
+[Daily Life · 36 tasks](tasks/daily_life/README.md) · [Olympics · 5 basketball clips](tasks/Olympics/README.md) · [Run status](tasks/README.md#task-directory)
+
 ## Overview
 
 STRING watches one human demonstration, rehearses the task in simulation and uses the physical measurements to plan what the robot does.
@@ -144,7 +148,7 @@ The command prints the run directory. Read `receipt.json`, the stage logs and `f
 
 | You are adding | It goes in |
 | --- | --- |
-| A new task, scene, policy or camera preset | `tasks/<id>/`, with its own README and a line in the [task directory](tasks/README.md#task-directory) |
+| A new task, scene, policy or camera preset | `tasks/<group>/<id>/`, with its own README and a line in the [task directory](tasks/README.md#task-directory) |
 | Reusable physics, contact, materials or sensor models | [`String_World/`](String_World/README.md) |
 | Agent workflow | [`String_Agent/`](String_Agent/README.md) |
 | A shared renderer | [`Rendering/`](Rendering/README.md) |
@@ -178,12 +182,12 @@ There are **six scenes**, one for each solver. The table gives the resolution of
 
 | Scene | Solver | Resolution | Cost per step | Seconds of computation per simulated second |
 | --- | --- | --- | ---: | ---: |
-| [Harp](tasks/harp/README.md) | Prestressed strings | 7,401 string nodes | 38.5 ms | 19.3 |
-| [Snowball](tasks/snowball/README.md) | Granular MPM | 570k particles, 192³ grid | 1.53 ms | 31.2 |
-| [Water pour](tasks/water_pour/README.md) | Weakly compressible MPM | 161k particles, 244 × 134 × 213 grid | 1.25 ms | 59.5 |
-| [Card shuffle](tasks/shuffle/README.md) | Thin-shell FEM | 54 cards, 5,670 vertices | 355 ms | 177.5 |
-| [Bread](tasks/bread/README.md) | CD-MPM | 903k particles | 7.61 ms | 217.4 |
-| [Paper plane](tasks/paper_plane/README.md) | Air on a grid + thin-shell FEM | 1.10M air DOF | 102.7 ms | 802.3 |
+| [Harp](tasks/daily_life/harp/README.md) | Prestressed strings | 7,401 string nodes | 38.5 ms | 19.3 |
+| [Snowball](tasks/daily_life/snowball/README.md) | Granular MPM | 570k particles, 192³ grid | 1.53 ms | 31.2 |
+| [Water pour](tasks/daily_life/water_pour/README.md) | Weakly compressible MPM | 161k particles, 244 × 134 × 213 grid | 1.25 ms | 59.5 |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) | Thin-shell FEM | 54 cards, 5,670 vertices | 355 ms | 177.5 |
+| [Bread](tasks/daily_life/bread/README.md) | CD-MPM | 903k particles | 7.61 ms | 217.4 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) | Air on a grid + thin-shell FEM | 1.10M air DOF | 102.7 ms | 802.3 |
 
 No scene reaches real time at these resolutions yet, and fewer particles alone do not get there. In **eight further runs** on one H100, four for water and four for snow, the particle count was lowered while the grid stayed the same.
 

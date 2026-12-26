@@ -9,7 +9,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from tasks.water_pour.measure import Beaker, observations
+from tasks.daily_life.water_pour.measure import Beaker, observations
 
 
 def require(condition, reason):
@@ -52,9 +52,9 @@ class Records:
 
 
 def air(records, spec):
-    from tasks.paper_plane.flight import keys, mesh
-    from tasks.paper_plane.loads import reference
-    ref = json.loads((REPO / "tasks/paper_plane/flight.json").read_text())
+    from tasks.daily_life.paper_plane.flight import keys, mesh
+    from tasks.daily_life.paper_plane.loads import reference
+    ref = json.loads((REPO / "tasks/daily_life/paper_plane/flight.json").read_text())
     position, rotation, labels = keys(ref)
     xyz, topology = mesh()
     dryer, dryer_faces = mesh("dryer_rig")
@@ -135,8 +135,8 @@ def cards(records, spec):
 
 
 def bread(records, spec):
-    from tasks.bread.knife import check_fields, field_history
-    history, readings = field_history(json.loads((REPO / "tasks/bread/knife.json").read_text()))
+    from tasks.daily_life.bread.knife import check_fields, field_history
+    history, readings = field_history(json.loads((REPO / "tasks/daily_life/bread/knife.json").read_text()))
     with np.load(records.shot("data/v7/run.npz"), allow_pickle=False) as run:
         checked(run["pos"], (157, 72915, 3), "bread motion")
         require(np.all(np.diff(run["T"]) > 0) and np.all(np.diff(run["sel"]) > 0), "Nonmonotone cut motion")

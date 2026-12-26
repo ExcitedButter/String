@@ -29,7 +29,7 @@ import imageio.v2 as iio                         # noqa: E402
 import warp as wp                                # noqa: E402
 from newton.viewer import ViewerGL               # noqa: E402
 from PIL import Image                            # noqa: E402
-HERE = SP.out("necklace", make=False); sys.path.insert(0, str(_sw_root / "tasks/necklace")); sys.path.insert(0, SP.COMMON)
+HERE = SP.out("necklace", make=False); sys.path.insert(0, str(_sw_root / "tasks/daily_life/necklace")); sys.path.insert(0, SP.COMMON)
 import nk_scene as S                             # noqa: E402
 ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--every", type=int, default=2); ap.add_argument("--panel", type=int, nargs=2, default=[640, 440]); ap.add_argument("--ss", type=int, default=2); ap.add_argument("--frames", default=None)

@@ -21,7 +21,7 @@ from matplotlib import font_manager
 from PIL import Image, ImageDraw
 from scipy.spatial import ConvexHull
 import imageio.v2 as imageio
-HERE = str(_sw_root / "tasks/harp/tactile/probes"); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)
+HERE = str(_sw_root / "tasks/daily_life/harp/tactile/probes"); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)
 from Rendering.harness.tactile.fem import crop, CMAP, VMAX
 FEM = os.environ.get("STRING_WORLD_FEM", (_sw.FEM))
 for f in ("Helvetica", "Liberation Sans", "Arial"):

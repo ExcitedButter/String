@@ -8,7 +8,8 @@ if str(_sw_root) not in _sys.path:
     _sys.path.insert(0, str(_sw_root))
 from String_World import paths as _sw
 import json, wave, sys, numpy as np
-R = (_sw.AUDIO)
+R = _sw.AUDIO
+COURT = _sw.task_dir("basketball")
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2).T / 32768; return x, w.getframerate()
 def centroid(x, fs):
@@ -31,9 +32,9 @@ for scene, lab, key in (("tabledrop", "labels.json", "impacts"), ("clutter", "la
                 if abs(lab_itd) > 0.05: tot += 1; sign += np.sign(m) == np.sign(lab_itd)
         print(f"{scene:10s} {ver:8s} centroid {np.mean(cen):6.0f} Hz | measured-vs-label ITD: median abs error {np.median(np.abs(err)):.3f} ms, sign right {sign}/{tot} | early-to-late level {np.mean(d):+.1f} dB")
 for ver in ("out", "out_phys"):
-    L = _sw.load_json(f"{R}/basketball/audio/{ver}/bb_labels.json")["clips"]; row = []
+    L = _sw.load_json(f"{COURT}/audio/{ver}/bb_labels.json")["clips"]; row = []
     for c in L:
-        x, fs = rd(f"{R}/basketball/audio/{ver}/{c['file']}"); ms = [itd(x, fs, t + 3.4 / 343 - 0.002, 0.02) for t in c["bounce_times_s"]]; row.append("%d:%+.2f(%+.2f)" % (c["azimuth_deg"], np.median(ms), c["itd_ms_right_ear_leads"]))
+        x, fs = rd(f"{COURT}/audio/{ver}/{c['file']}"); ms = [itd(x, fs, t + 3.4 / 343 - 0.002, 0.02) for t in c["bounce_times_s"]]; row.append("%d:%+.2f(%+.2f)" % (c["azimuth_deg"], np.median(ms), c["itd_ms_right_ear_leads"]))
     print(f"basketball {ver:8s} centroid {centroid(x, fs):5.0f} Hz | measured ITD per bearing (label): " + " ".join(row))
 for ver in ("out", "out_phys"):
     x, fs = rd(f"{R}/shakebox/{ver}/shake_loose.wav"); y, _ = rd(f"{R}/shakebox/{ver}/shake_fixed.wav")

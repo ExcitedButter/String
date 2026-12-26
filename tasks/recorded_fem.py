@@ -24,10 +24,10 @@ def main():
     if (args.source is not None) != (args.task == "shuffle"):
         p.error("Only shuffle requires --source pointing to its verified native_sources folder")
     if args.task == "shuffle":
-        from tasks.shuffle.motion import recover
+        from tasks.daily_life.shuffle.motion import recover
         values, report = recover(args.source, args.records_root, args.prepare)
     else:
-        from tasks.harp.motion import recover
+        from tasks.daily_life.harp.motion import recover
         values, report = recover(args.records_root, args.prepare)
     for key, value in values.items():
         a = np.asarray(value)

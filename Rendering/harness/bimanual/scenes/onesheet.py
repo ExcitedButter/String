@@ -15,7 +15,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-_CODE = str(_sw_root / "tasks/onesheet")                            # this task's code (one_scene.py)
+_CODE = str(_sw_root / "tasks/daily_life/onesheet")                            # this task's code (one_scene.py)
 SP = _sw
 sys.path.insert(0, SP.COMMON)
 FEM = SP.FEM

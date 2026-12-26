@@ -6,14 +6,14 @@ import sys
 import tempfile
 import unittest
 
-TASKS = Path(__file__).resolve().parent
-sys.path.insert(0, str(TASKS.parent))
+TASKS = Path(__file__).resolve().parent / "daily_life"
+sys.path.insert(0, str(TASKS.parents[1]))
 
 
 @unittest.skipUnless(find_spec("numpy"), "numerical signal checks")
 class SensorChecks(unittest.TestCase):
     def test_archived_pluck_direction_and_duration_for_all_47_notes(self):
-        from tasks.harp.make_pluck import scene
+        from tasks.daily_life.harp.make_pluck import scene
         cases = sorted((TASKS / "harp/configs").glob("av_pluck_*.json"))
         self.assertEqual(len(cases), 47)
         for case in cases:
@@ -62,7 +62,7 @@ class SensorChecks(unittest.TestCase):
 
     def test_reject_reusing_source_as_new_measurement(self):
         from tasks.check_audio import audit
-        from tasks.harp.tactile.compare import compare
+        from tasks.daily_life.harp.tactile.compare import compare
         with self.assertRaisesRegex(ValueError, "independently"):
             audit("selfdrop", TASKS)
         with self.assertRaisesRegex(ValueError, "independently"):
@@ -94,7 +94,7 @@ class SensorChecks(unittest.TestCase):
     def test_contact_mask_and_changed_measurements(self):
         import numpy as np
         from unittest.mock import patch
-        from tasks.harp.tactile import compare
+        from tasks.daily_life.harp.tactile import compare
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "out").mkdir()

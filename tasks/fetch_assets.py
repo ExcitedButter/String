@@ -3,7 +3,7 @@
 No simulation, shell commands, or automatic environment installation.
 Public downloads work without credentials. GH_TOKEN/GITHUB_TOKEN is optional.
 Offline input: --from-dir /directory/containing/release-assets.
-A case may name its own release_tag and install_path (relative to tasks/);
+A case may name its own release_tag and install_path (relative to its group);
 cases with in_all false (task payloads) install only when named.
 Use --root to store payloads in another task tree. Normal online installs
 hold only one checked release part at a time, plus the staged files.
@@ -168,14 +168,15 @@ def release_parts(parts, cache, args, assets, token):
 
 
 def install(case, row, args, assets, token):
-    manifest = ROOT / relative_path(row["files_manifest"])
+    repository = ROOT / relative_path(row["group"]) if "group" in row else ROOT
+    manifest = repository / relative_path(row["files_manifest"])
     no_symlink_parents(manifest, ROOT)
     if sha(manifest) != row["files_manifest_sha256"]:
         raise ValueError("File manifest changed: " + case)
     files = json.loads(manifest.read_text())["files"]
-    root = Path(getattr(args, "root", None) or ROOT).expanduser().resolve()
+    root = Path(getattr(args, "root", None) or repository).expanduser().resolve()
     relative = relative_path(row.get("install_path", case + "/replay"))
-    source_root = ROOT / relative
+    source_root = repository / relative
     dest = root / relative
     overrides = row.get("repository_overrides", {})
     installed = [{**r, **overrides.get(r["path"], {})} for r in files]
@@ -257,7 +258,7 @@ def main():
     p.add_argument("--from-dir", type=Path)
     p.add_argument("--keep-downloads", action="store_true")
     p.add_argument(
-        "--root", type=Path, help="Install or verify under this task root (default: checkout tasks/)"
+        "--root", type=Path, help="Install or verify under this task root (default: checkout tasks/daily_life/)"
     )
     a = p.parse_args()
     meta = json.loads((ROOT / "downloads.json").read_text())

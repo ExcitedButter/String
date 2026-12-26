@@ -57,7 +57,7 @@ settling, free flight, bounce, air divergence, fixed supports and controls.
 ## Comparing other scenes
 
 For the 71-axis robot with two Sharpa hands, see the [native basketball
-timings](../../../tasks/basketball/README.md#benchmark-a-generated-trial). They
+timings](../../../tasks/Olympics/basketball/README.md#benchmark-a-generated-trial). They
 compare three integrations on the same commands, including missed deadlines
 and trajectory drift. A 1 ms preview changed the walking dribble by metres.
 

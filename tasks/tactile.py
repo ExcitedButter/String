@@ -18,7 +18,7 @@ def run():
     if "all" in args.names and len(args.names) != 1:
         parser.error("choose all or individual scenes")
     for name in (OWNER if args.names == ["all"] else args.names):
-        scene = import_module(f"tasks.{OWNER[name]}.tactile.scene")
+        scene = import_module(f"tasks.daily_life.{OWNER[name]}.tactile.scene")
         scene.SCENES[name]()
 
 

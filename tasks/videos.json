@@ -1,0 +1,905 @@
+{
+  "box": {
+    "task": "box",
+    "group": "daily_life",
+    "title": "Fold a paper box",
+    "description": "Two grippers crease the walls of a flat carton and fold the flaps inward.",
+    "categories": [
+      "Paper folding",
+      "Bimanual manipulation"
+    ],
+    "materials": [
+      "Paperboard"
+    ],
+    "solver": [
+      "Recorded mesh replay"
+    ],
+    "evidence": "Recorded replay",
+    "video": "daily_life/box/video.mp4",
+    "frames": 900,
+    "sha256": "41ba08215ad63b79aca5d30c0390ab334dbdab7a423d868b0fb03655e11d6362",
+    "source": "published/media/refresh/calibrated_box_sim_rigfix_20261119_cloth_edge.mp4"
+  },
+  "bread": {
+    "task": "bread",
+    "group": "daily_life",
+    "title": "Cut a slice of bread",
+    "description": "One gripper steadies the loaf as a blade cuts through the crust and separates a slice.",
+    "categories": [
+      "Cutting",
+      "Fracture"
+    ],
+    "materials": [
+      "Bread",
+      "Steel blade"
+    ],
+    "solver": [
+      "Recorded fracture fields"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/bread/video.mp4",
+    "frames": 361,
+    "sha256": "4828285cff1c1644b8784a9e7de0583813304a3ad0c0442241a390d8e26aa032",
+    "source": "published/media/w2/bread.mp4"
+  },
+  "cloth": {
+    "task": "cloth",
+    "group": "daily_life",
+    "title": "Fold a T-shirt",
+    "description": "Two arms lift the fabric at its edges and fold the sleeves and body onto the table.",
+    "categories": [
+      "Cloth manipulation",
+      "Folding"
+    ],
+    "materials": [
+      "Knit fabric"
+    ],
+    "solver": [
+      "Recorded mesh replay"
+    ],
+    "evidence": "Recorded replay",
+    "video": "daily_life/cloth/video.mp4",
+    "frames": 900,
+    "sha256": "56354dab2263ae9f63808a172bd3e0cda4ecaba6542b0370d857fbbb372bb470",
+    "source": "published/media/refresh/calibrated_tshirt_sim_rigfix_20261119_cloth_reference_view.webm"
+  },
+  "rope": {
+    "task": "rope",
+    "group": "daily_life",
+    "title": "Tie a rope knot",
+    "description": "The grippers cross two sections of rope and draw one end through the loop.",
+    "categories": [
+      "Knot tying",
+      "Flexible objects"
+    ],
+    "materials": [
+      "Braided cord"
+    ],
+    "solver": [
+      "Recorded mesh replay"
+    ],
+    "evidence": "Recorded replay",
+    "video": "daily_life/rope/video.mp4",
+    "frames": 900,
+    "sha256": "2112b04ecf0d68fbab142a45a74e918115145c01731c99037a1f0d645ca16c1d",
+    "source": "published/media/refresh/calibrated_rope_sim_rigfix_20261119_cloth_edge.mp4"
+  },
+  "shoelace": {
+    "task": "shoelace",
+    "group": "daily_life",
+    "title": "Tie a shoelace",
+    "description": "Two grippers cross the laces, form loops and pull them apart to tighten the bow.",
+    "categories": [
+      "Knot tying",
+      "Bimanual manipulation"
+    ],
+    "materials": [
+      "Laces",
+      "Shoe upper"
+    ],
+    "solver": [
+      "Recorded mesh replay"
+    ],
+    "evidence": "Recorded replay",
+    "video": "daily_life/shoelace/video.mp4",
+    "frames": 900,
+    "sha256": "e4888ecfab786714922ff045f3133dcab6310ff3fa086255594aa93a04efc063",
+    "source": "published/media/refresh/calibrated_shoelace_sim_rigfix_20261119_left_eyelet.mp4"
+  },
+  "shuffle": {
+    "task": "shuffle",
+    "group": "daily_life",
+    "title": "Shuffle playing cards",
+    "description": "Two stacks bend under the fingers and interleave as the cards spring back.",
+    "categories": [
+      "Bending",
+      "Multi-body contact"
+    ],
+    "materials": [
+      "Card stock"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/shuffle/video.mp4",
+    "frames": 360,
+    "sha256": "dcc9e622068350eb82edc4f069da8c0f5f07991b983039683bc2cca0bf81af41",
+    "source": "published/media/w2/cards.mp4"
+  },
+  "cell_culture": {
+    "task": "cell_culture",
+    "group": "daily_life",
+    "title": "Handle a pipette",
+    "description": "A robot moves a handheld tool across a benchtop while the view tracks its tip and the liquid surface.",
+    "categories": [
+      "Tool handling",
+      "Liquid motion"
+    ],
+    "materials": [
+      "Rigid plastic",
+      "Liquid"
+    ],
+    "solver": [
+      "Recorded mesh replay"
+    ],
+    "evidence": "Recorded replay",
+    "video": "daily_life/cell_culture/video.mp4",
+    "frames": 900,
+    "sha256": "5cab6fb216fd0a8b3dc520dc30c3e21dc18480d3555c7ace5878c74f5abadf68",
+    "source": "published/media/refresh/calibrated_pipette_sim_rigfix_20261119_real_layout_checked_liquid.mp4"
+  },
+  "battery": {
+    "task": "battery",
+    "group": "daily_life",
+    "title": "Insert a battery",
+    "description": "One hand steadies the holder while the other presses a cell against a spring contact.",
+    "categories": [
+      "Assembly",
+      "Tactile feedback"
+    ],
+    "materials": [
+      "Battery casing",
+      "Metal spring",
+      "Plastic"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/battery/video.mp4",
+    "frames": 339,
+    "sha256": "6e9140a39c9b47738d7840b774488e7b3a53f6e0bb2986416c1921d4b97e4cf2",
+    "source": "daily_life/battery/videos/battery_closed_close_1x.mp4"
+  },
+  "buckle": {
+    "task": "buckle",
+    "group": "daily_life",
+    "title": "Release a buckle",
+    "description": "Fingers squeeze the flexible side tabs while the hands pull the two halves apart.",
+    "categories": [
+      "Release",
+      "Bimanual manipulation"
+    ],
+    "materials": [
+      "Flexible plastic",
+      "Webbing"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/buckle/video.mp4",
+    "frames": 341,
+    "sha256": "4e0683bf6f21f5b1c339fde66175974b5adef2dfcee25cca2802ef52c3c12d8e",
+    "source": "daily_life/buckle/videos/buckle_closed_close_1x.mp4"
+  },
+  "button": {
+    "task": "button",
+    "group": "daily_life",
+    "title": "Fasten a button",
+    "description": "The hands guide a button through a slit while holding the fabric under tension.",
+    "categories": [
+      "Fastening",
+      "Cloth manipulation"
+    ],
+    "materials": [
+      "Fabric",
+      "Rigid button"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/button/video.mp4",
+    "frames": 258,
+    "sha256": "a1468a832053aef34e119586e850e6c81f9005e57695c9ef1e0a657fb6e51bda",
+    "source": "daily_life/button/videos/button_closed_close_2x.mp4"
+  },
+  "cardtable": {
+    "task": "cardtable",
+    "group": "daily_life",
+    "title": "Balance two cards",
+    "description": "The hands incline two cards and bring their top edges together to form an A-frame.",
+    "categories": [
+      "Balancing",
+      "Contact"
+    ],
+    "materials": [
+      "Card stock"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/cardtable/video.mp4",
+    "frames": 339,
+    "sha256": "041ca3cd8aa17d4b19391fd7ed4e65ca7a745d49cdfd040f5cb1ee9f4bc4cddd",
+    "source": "daily_life/cardtable/videos/cardtable_closed_close_1x.mp4"
+  },
+  "cats_cradle": {
+    "task": "cats_cradle",
+    "group": "daily_life",
+    "title": "Make a cat’s cradle",
+    "description": "The fingers stretch a continuous elastic loop and cross its strands into a new pattern.",
+    "categories": [
+      "String manipulation",
+      "Tension"
+    ],
+    "materials": [
+      "Elastic cord"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/cats_cradle/video.mp4",
+    "frames": 599,
+    "sha256": "a33eec1d1b18c6fb7c42f4bba71c54c3196da047db817e4f48a90750a04ec459",
+    "source": "daily_life/cats_cradle/videos/cradle_scripted_close_1x.mp4"
+  },
+  "childcap": {
+    "task": "childcap",
+    "group": "daily_life",
+    "title": "Open a safety cap",
+    "description": "One hand holds the container while the other presses and turns the cap.",
+    "categories": [
+      "Opening",
+      "Coupled motion"
+    ],
+    "materials": [
+      "Plastic cap",
+      "Rigid container"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/childcap/video.mp4",
+    "frames": 372,
+    "sha256": "193279fd922e8efe53f1314d3cd4438fb0711060b6d99ef489c5680f2dc2b231",
+    "source": "daily_life/childcap/videos/childcap_closed_close_3x.mp4"
+  },
+  "envelope": {
+    "task": "envelope",
+    "group": "daily_life",
+    "title": "Insert a letter",
+    "description": "The hands guide a sheet past the lip of an envelope while keeping its leading edge flat.",
+    "categories": [
+      "Insertion",
+      "Paper handling"
+    ],
+    "materials": [
+      "Paper",
+      "Envelope"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/envelope/video.mp4",
+    "frames": 287,
+    "sha256": "32cba904b1db76ded8006e81fed3f90ed6391a3b371af4c332931d9596ee97fd",
+    "source": "daily_life/envelope/videos/envelope_scripted_close_1x.mp4"
+  },
+  "jenga": {
+    "task": "jenga",
+    "group": "daily_life",
+    "title": "Remove a loose block",
+    "description": "Fingertips probe a stacked tower and draw out a loose block without disturbing its neighbors.",
+    "categories": [
+      "Balancing",
+      "Tactile feedback"
+    ],
+    "materials": [
+      "Wooden blocks"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/jenga/video.mp4",
+    "frames": 288,
+    "sha256": "4a2b229e2145ffa4539fcb8779bea9c2cc7f6eb3b797876a3a6238b0fede4ccc",
+    "source": "daily_life/jenga/videos/jenga_closed_close_6x.mp4"
+  },
+  "keylock": {
+    "task": "keylock",
+    "group": "daily_life",
+    "title": "Turn a key in a lock",
+    "description": "One hand steadies the lock as the other aligns, inserts and rotates the key.",
+    "categories": [
+      "Insertion",
+      "Rotation"
+    ],
+    "materials": [
+      "Metal key",
+      "Lock body"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/keylock/video.mp4",
+    "frames": 200,
+    "sha256": "dec574c29df6afd8cf79de9ce0842ae616071a01635444a2cb1e8278038c69dd",
+    "source": "daily_life/keylock/videos/keylock_scripted_close_1x.mp4"
+  },
+  "lockpick": {
+    "task": "lockpick",
+    "group": "daily_life",
+    "title": "Inspect a simulated lock",
+    "description": "A close-up shows the contact between a slender tool and a modeled lock assembly.",
+    "categories": [
+      "Tool handling",
+      "Contact"
+    ],
+    "materials": [
+      "Metal parts",
+      "Springs"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/lockpick/video.mp4",
+    "frames": 370,
+    "sha256": "437f83dc68c2441fabbc793d93a521361905d54b15ce8c242e22f627e2cff395",
+    "source": "daily_life/lockpick/videos/lockpick_closed_close_2x.mp4"
+  },
+  "necklace": {
+    "task": "necklace",
+    "group": "daily_life",
+    "title": "Fasten a necklace",
+    "description": "The hands bring the ends of a hanging chain together and engage its clasp.",
+    "categories": [
+      "Fastening",
+      "Flexible objects"
+    ],
+    "materials": [
+      "Metal chain",
+      "Clasp"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/necklace/video.mp4",
+    "frames": 235,
+    "sha256": "1b2ad3fb767d68ba636cb54a23785cb826d47c2b33bb31b61f61ed2843cf2e79",
+    "source": "daily_life/necklace/videos/necklace_scripted_close_2x.mp4"
+  },
+  "nut": {
+    "task": "nut",
+    "group": "daily_life",
+    "title": "Thread a nut",
+    "description": "The fingers align the nut with a bolt and turn it along the thread.",
+    "categories": [
+      "Assembly",
+      "Rotation"
+    ],
+    "materials": [
+      "Metal nut",
+      "Threaded bolt"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/nut/video.mp4",
+    "frames": 410,
+    "sha256": "66db7090eb1b8064a4feaa55efadea7c3d830840f03dc4885c6026f8b34f9022",
+    "source": "daily_life/nut/videos/nut_scripted_close_1x.mp4"
+  },
+  "onesheet": {
+    "task": "onesheet",
+    "group": "daily_life",
+    "title": "Lift one sheet",
+    "description": "The fingers separate the top sheet from the stack and lift its edge.",
+    "categories": [
+      "Separation",
+      "Paper handling"
+    ],
+    "materials": [
+      "Stacked paper"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/onesheet/video.mp4",
+    "frames": 260,
+    "sha256": "1e564d15c84831c1b9528cd7d7042a6800e30dc2cfc48dccc1ee083fc6027f55",
+    "source": "daily_life/onesheet/videos/onesheet_closed_close_1x.mp4"
+  },
+  "pageturn": {
+    "task": "pageturn",
+    "group": "daily_life",
+    "title": "Turn a page",
+    "description": "A fingertip raises the edge of a thin page and sweeps it across the spine.",
+    "categories": [
+      "Paper handling",
+      "Tactile feedback"
+    ],
+    "materials": [
+      "Paper",
+      "Book binding"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/pageturn/video.mp4",
+    "frames": 375,
+    "sha256": "6636b64c0b771d28946720f893eef011cfd37522219b42ccd585b72c3cd74288",
+    "source": "daily_life/pageturn/videos/pageturn_closed_close_2x.mp4"
+  },
+  "sewing": {
+    "task": "sewing",
+    "group": "daily_life",
+    "title": "Sew a running stitch",
+    "description": "The hands guide a needle through fabric and draw the thread through after it.",
+    "categories": [
+      "Sewing",
+      "Tool handling"
+    ],
+    "materials": [
+      "Fabric",
+      "Thread",
+      "Needle"
+    ],
+    "solver": [
+      "STRING FEM"
+    ],
+    "evidence": "Reference video",
+    "video": "daily_life/sewing/video.mp4",
+    "frames": 409,
+    "sha256": "24920319b86c8df82c68533829c387b807dddcb9aab55470337cc9d9a862883b",
+    "source": "daily_life/sewing/videos/sewing_scripted_close_3x.mp4"
+  },
+  "button_press": {
+    "task": "button_press",
+    "group": "daily_life",
+    "title": "Press a switch",
+    "description": "A fingertip depresses a switch while contact maps show the change in pressure at the click.",
+    "categories": [
+      "Tactile sensing",
+      "Actuation"
+    ],
+    "materials": [
+      "Switch",
+      "Finger pad"
+    ],
+    "solver": [
+      "MuJoCo"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/button_press/video.mp4",
+    "frames": 500,
+    "sha256": "f2e8166d40be3496bbf74c84329311635fc66455feb7934b5afbccf0989cf6e9",
+    "source": "daily_life/button_press/tactile/out/button_click/button_click.mp4"
+  },
+  "pinch_slip": {
+    "task": "pinch_slip",
+    "group": "daily_life",
+    "title": "Detect slip in a pinch",
+    "description": "Two fingertips hold an object as the grip changes and the contact patches begin to slide.",
+    "categories": [
+      "Tactile sensing",
+      "Slip"
+    ],
+    "materials": [
+      "Rigid object",
+      "Finger pads"
+    ],
+    "solver": [
+      "MuJoCo"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/pinch_slip/video.mp4",
+    "frames": 280,
+    "sha256": "89fbd9f1e92fb8f9c515505a69ed20a5f88544ff72c182ea4728dbdc9a1267de",
+    "source": "daily_life/pinch_slip/tactile/out/pinch_slip/pinch_slip.mp4"
+  },
+  "push_t": {
+    "task": "push_t",
+    "group": "daily_life",
+    "title": "Push a T-shaped block",
+    "description": "An off-center push moves and rotates a block while the fingertip pressure shifts.",
+    "categories": [
+      "Planar pushing",
+      "Tactile sensing"
+    ],
+    "materials": [
+      "Rigid block",
+      "Tabletop"
+    ],
+    "solver": [
+      "MuJoCo"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/push_t/video.mp4",
+    "frames": 200,
+    "sha256": "f5d98192becacbd0d94efcd596f689a0e6fd1fde674a29803a9f889c631af8fe",
+    "source": "daily_life/push_t/tactile/out/push_t_off_centre/push_t_off_centre.mp4"
+  },
+  "screw_cap": {
+    "task": "screw_cap",
+    "group": "daily_life",
+    "title": "Unscrew a winged cap",
+    "description": "Fingers turn a cap by its wings as contact moves across the fingertips.",
+    "categories": [
+      "Rotation",
+      "Tactile sensing"
+    ],
+    "materials": [
+      "Winged cap",
+      "Finger pads"
+    ],
+    "solver": [
+      "MuJoCo"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/screw_cap/video.mp4",
+    "frames": 250,
+    "sha256": "c1986ac60f6319fbad439285662e22fd22bdaa87be5396bc045b6501ea571678",
+    "source": "daily_life/screw_cap/tactile/out/cap_unscrew/cap_unscrew.mp4"
+  },
+  "selfdrop": {
+    "task": "selfdrop",
+    "group": "daily_life",
+    "title": "Locate a falling ball",
+    "description": "A ball falls out of view. Listen for the direction of its impacts near the robot.",
+    "categories": [
+      "Sound localization",
+      "Impact"
+    ],
+    "materials": [
+      "Ball",
+      "Rigid floor"
+    ],
+    "solver": [
+      "STRING FEM",
+      "Acoustic model"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/selfdrop/video.mp4",
+    "frames": 191,
+    "sha256": "8e1b4b4a8de29da5a298ed9a15801907d9d043c42944e483e539f834fd36048a",
+    "source": "daily_life/selfdrop/out_robot/drop_left_s0_front.mp4"
+  },
+  "tabledrop": {
+    "task": "tabledrop",
+    "group": "daily_life",
+    "title": "Track a ball beyond the table",
+    "description": "A ball rolls off the far edge of a table. Its later impacts reveal where it traveled.",
+    "categories": [
+      "Sound localization",
+      "Rolling"
+    ],
+    "materials": [
+      "Ball",
+      "Tabletop",
+      "Floor"
+    ],
+    "solver": [
+      "STRING FEM",
+      "Acoustic model"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/tabledrop/video.mp4",
+    "frames": 171,
+    "sha256": "9605f8b67bafd96ee8076319d130590e4b3d7fcc75d2e1ab3e5be29298c09b4b",
+    "source": "daily_life/tabledrop/out_robot/drop_back_s0_front.mp4"
+  },
+  "clutter": {
+    "task": "clutter",
+    "group": "daily_life",
+    "title": "Identify the last object to fall",
+    "description": "Several objects fall behind an obstruction. Compare the sounds to infer their order.",
+    "categories": [
+      "Auditory perception",
+      "Impact"
+    ],
+    "materials": [
+      "Rigid objects",
+      "Screen"
+    ],
+    "solver": [
+      "STRING FEM",
+      "Acoustic model"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/clutter/video.mp4",
+    "frames": 241,
+    "sha256": "f59f516cfdc145ccf1471f88f3612930499718e0bead9430524d5451f9f81a98",
+    "source": "daily_life/clutter/out_robot/acc_LFR_front.mp4"
+  },
+  "shakebox": {
+    "task": "shakebox",
+    "group": "daily_life",
+    "title": "Listen inside a box",
+    "description": "The robot shakes a container to test whether a part can move freely inside.",
+    "categories": [
+      "Auditory perception",
+      "Vibration"
+    ],
+    "materials": [
+      "Rigid box",
+      "Loose insert"
+    ],
+    "solver": [
+      "STRING FEM",
+      "Acoustic model"
+    ],
+    "evidence": "Archived simulation",
+    "video": "daily_life/shakebox/video.mp4",
+    "frames": 151,
+    "sha256": "5f8fbcb23fe8b1226716c021a8e6df34ded7e6889c12adc3325c08bbcce956fb",
+    "source": "daily_life/shakebox/out_robot/shake_loose_cut.mp4"
+  },
+  "harp": {
+    "task": "harp",
+    "group": "daily_life",
+    "title": "Pluck a harp string",
+    "description": "A fingertip deflects a string and releases it. The view follows the resulting vibration.",
+    "categories": [
+      "Vibration",
+      "String contact"
+    ],
+    "materials": [
+      "Tensioned strings",
+      "Soundboard"
+    ],
+    "solver": [
+      "STRING FEM",
+      "Acoustic model"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/harp/video.mp4",
+    "frames": 552,
+    "sha256": "80742b4461f0bd0c38a0929b70866956376c704bf4a5a92e3ae648d2f1edff72",
+    "source": "published/media/w2/harp.mp4"
+  },
+  "paper_plane": {
+    "task": "paper_plane",
+    "group": "daily_life",
+    "title": "Launch a paper plane",
+    "description": "A gripper releases a folded plane into a cross-flow. The view traces the air around the wings.",
+    "categories": [
+      "Aerodynamics",
+      "Thin shells"
+    ],
+    "materials": [
+      "Folded paper",
+      "Air"
+    ],
+    "solver": [
+      "STRING AERO"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/paper_plane/video.mp4",
+    "frames": 393,
+    "sha256": "f6e98ff78db5e9b1122a52ac8013f62d8570b5e3a221b2cf11a51b9bfdc3a4ca",
+    "source": "published/media/w2/air.mp4"
+  },
+  "snowball": {
+    "task": "snowball",
+    "group": "daily_life",
+    "title": "Shape a snowball",
+    "description": "Two hands compress loose snow and change their grip around the compacted ball.",
+    "categories": [
+      "Granular media",
+      "Compaction"
+    ],
+    "materials": [
+      "Snow grains"
+    ],
+    "solver": [
+      "STRING MPM"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/snowball/video.mp4",
+    "frames": 341,
+    "sha256": "e2758e126cb9711f779c42016e01e15c7a709e41e72d401e4a5c9bf0e082eb70",
+    "source": "published/media/w2/snow.mp4"
+  },
+  "water_pour": {
+    "task": "water_pour",
+    "group": "daily_life",
+    "title": "Pour water into a beaker",
+    "description": "A moving tube tilts above a beaker. Follow the stream from the rim to the receiving vessel.",
+    "categories": [
+      "Fluid transport",
+      "Pouring"
+    ],
+    "materials": [
+      "Water",
+      "Rigid vessels"
+    ],
+    "solver": [
+      "STRING MPM"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/water_pour/video.mp4",
+    "frames": 335,
+    "sha256": "8a7a43e2a2b545e76758dee8ce0ae2495c30cc8008c87a188a79bcdff68e51ed",
+    "source": "published/media/w2/liquid.mp4"
+  },
+  "robot_arm_lab": {
+    "task": "robot_arm_lab",
+    "group": "daily_life",
+    "title": "Compare robot arm motion",
+    "description": "A custom six-axis arm, a Franka Panda and a Lite 6 follow joint targets from their home poses.",
+    "categories": [
+      "Kinematics",
+      "Joint control"
+    ],
+    "materials": [
+      "Rigid links",
+      "Rotary joints"
+    ],
+    "solver": [
+      "MuJoCo 3.7.0"
+    ],
+    "evidence": "Simulation",
+    "video": "daily_life/robot_arm_lab/video.mp4",
+    "frames": 270,
+    "sha256": "060f8ebb14332d896059a9dd92af82553bb10d77def73627300c8b30abddfda3",
+    "source": "MuJoCo 3.7.0 · verify.py trajectory for custom, panda and lite6"
+  },
+  "surgery": {
+    "task": "surgery",
+    "group": "daily_life",
+    "title": "Coordinate three robotic arms",
+    "description": "Three simulated arms manipulate a flexible strand and a curved tool over a synthetic insert.",
+    "categories": [
+      "Filament contact",
+      "Multi-arm control"
+    ],
+    "materials": [
+      "Thread",
+      "Curved tool",
+      "Synthetic pad"
+    ],
+    "solver": [
+      "Recorded motion",
+      "STRING FEM contact study"
+    ],
+    "evidence": "Film excerpt",
+    "video": "daily_life/surgery/video.mp4",
+    "frames": 360,
+    "sha256": "aebf50fed72d440d3d2bcfdf629d12823fb3f62759ca1b8b6a56edd239497def",
+    "source": "published/media/abd/b12.mp4"
+  },
+  "A1": {
+    "task": "basketball",
+    "group": "Olympics",
+    "title": "Between-the-legs pull-up",
+    "description": "The G1 switches hands under the leg, plants both feet and rises for a jump shot.",
+    "categories": [
+      "Basketball",
+      "Jump shooting"
+    ],
+    "materials": [
+      "Basketball",
+      "Court surface"
+    ],
+    "solver": [
+      "MuJoCo kinematic replay"
+    ],
+    "evidence": "Kinematic replay",
+    "video": "Olympics/basketball/videos/A1.mp4",
+    "frames": 234,
+    "sha256": "678036af0c2c3738fc68929675ecd11e76541b93cbcbb983d035928289ed5c1a",
+    "source": "published/media/abd/a1.mp4"
+  },
+  "A2": {
+    "task": "basketball",
+    "group": "Olympics",
+    "title": "Crossover to layup",
+    "description": "A change of direction leads into a two-step approach and a one-handed finish.",
+    "categories": [
+      "Basketball",
+      "Layup"
+    ],
+    "materials": [
+      "Basketball",
+      "Court surface"
+    ],
+    "solver": [
+      "MuJoCo kinematic replay"
+    ],
+    "evidence": "Kinematic replay",
+    "video": "Olympics/basketball/videos/A2.mp4",
+    "frames": 291,
+    "sha256": "2dc144614e1a653bf7a448ed49bded1587a7cc85f43bda95f1b436d366b787fb",
+    "source": "published/media/abd/a2.mp4"
+  },
+  "A3": {
+    "task": "basketball",
+    "group": "Olympics",
+    "title": "Double crossover",
+    "description": "The robot links a front crossover to a between-the-legs change of hand.",
+    "categories": [
+      "Basketball",
+      "Ball handling"
+    ],
+    "materials": [
+      "Basketball",
+      "Court surface"
+    ],
+    "solver": [
+      "MuJoCo kinematic replay"
+    ],
+    "evidence": "Kinematic replay",
+    "video": "Olympics/basketball/videos/A3.mp4",
+    "frames": 164,
+    "sha256": "813be0f43d71f5d08896e226998cb5329081583986b7166420d9a648accbd1ff",
+    "source": "published/media/abd/a3.mp4"
+  },
+  "A4": {
+    "task": "basketball",
+    "group": "Olympics",
+    "title": "Drive into a jump shot",
+    "description": "The robot changes hands while moving, gathers the ball and jumps into a shot.",
+    "categories": [
+      "Basketball",
+      "Locomotion"
+    ],
+    "materials": [
+      "Basketball",
+      "Court surface"
+    ],
+    "solver": [
+      "MuJoCo kinematic replay"
+    ],
+    "evidence": "Kinematic replay",
+    "video": "Olympics/basketball/videos/A4.mp4",
+    "frames": 476,
+    "sha256": "d1b974bb888c3dc3739353b265752422dd6fa567cdfba6326ace2e77381ee06a",
+    "source": "published/media/abd/a4.mp4"
+  },
+  "A5": {
+    "task": "basketball",
+    "group": "Olympics",
+    "title": "Running dribble",
+    "description": "The robot keeps the ball bouncing in time with its stride as it runs down the court.",
+    "categories": [
+      "Basketball",
+      "Locomotion"
+    ],
+    "materials": [
+      "Basketball",
+      "Court surface"
+    ],
+    "solver": [
+      "MuJoCo kinematic replay"
+    ],
+    "evidence": "Kinematic replay",
+    "video": "Olympics/basketball/videos/A5.mp4",
+    "frames": 259,
+    "sha256": "029a3adc6025e82d7b2ae0761125476040158f70f04312b24276b3ceb05728c6",
+    "source": "published/media/abd/a5.mp4"
+  }
+}

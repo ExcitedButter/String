@@ -136,7 +136,7 @@ class ReceiptTests(unittest.TestCase):
             self.assertEqual(audit.inspect(self.receipt, True)["status"], status)
 
     def test_pluck_gate_checks_events_and_spectra(self):
-        score = json.loads((run.ROOT / "tasks/harp/arpeggio.json").read_text())["notes"]
+        score = json.loads((run.ROOT / "tasks/daily_life/harp/arpeggio.json").read_text())["notes"]
         rows = [dict(hand=hand, note=note["note"], t=note["t_pluck"], force_N=1, target_mm=2)
                 for hand in ("left", "right") for note in score[hand]]
         spectra = {r["note"]: dict(f0=294., peak=1., T60=4., fmax=2., amp_mm=1., cents=0.) for r in rows}

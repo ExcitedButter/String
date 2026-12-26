@@ -8,7 +8,7 @@ import time
 
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tasks/basketball"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tasks/Olympics/basketball"))
 from court import FPS, HZ, JOINTS, LINKS, ROOT, TASKS, opponent, poses, schedule, scene
 
 

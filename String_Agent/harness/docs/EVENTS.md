@@ -29,4 +29,4 @@ Each object's `experience/` contains the following.
 
 `schema-input --prior` accepts a `schemas/` directory, a single schema or a historical batch. A directory freezes all member files and shared notes. `schema-save` splits a batch `response.json` into individual records.
 
-For each of the seven curated cases, `../../tasks/<case>/asset.json` describes the replay and its validation status. The model, trajectories and `experience/` belong to the same object. Overlay separately distributed large trajectories at the matching paths. Path descriptions alone cannot verify replay. Use [use-physical-schema](../../.agents/skills/use-physical-schema/SKILL.md) to assess transfer to the current task.
+For each of the seven curated cases, `../../tasks/daily_life/<case>/asset.json` describes the replay and its validation status. The model, trajectories and `experience/` belong to the same object. Overlay separately distributed large trajectories at the matching paths. Path descriptions alone cannot verify replay. Use [use-physical-schema](../../.agents/skills/use-physical-schema/SKILL.md) to assess transfer to the current task.

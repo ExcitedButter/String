@@ -24,7 +24,7 @@ geometry, rendered in Blender/Cycles in the look of the String World Lab renders
    - It builds the scene from the bread Lab package rig: lights, world, exposure, worktop photo and curtains (see
      below).
    - It moves the capture (rig centimetres) into the Lab frame: `p_lab = 0.01 * p_cm + shift`.
-   - It applies the task json (`tasks/<id>/render_presets/`) and renders 1280x720, 64 samples, denoised.
+   - It applies the task json (`tasks/<group>/<id>/render_presets/`) and renders 1280x720, 64 samples, denoised.
 3. **Encode** with `encode_from1.sh <png_dir> <video>`: 25 fps H.264, CRF 18.
    - **Frame 0 of every capture holds the renderer's warm-up pose** (home pose, fingertips floating). Encoding, and
      the render chunks, start from frame 1.
@@ -38,7 +38,7 @@ A test frame on CPU at 640 px and 8 samples takes about 9 s.
 
 ## Where the Lab look comes from: the bread Lab package
 
-`lab_render.py --lab` defaults to `<repo>/tasks/bread/replay`, the final asset of the bread object in this
+`lab_render.py --lab` defaults to `<repo>/tasks/daily_life/bread/replay`, the final asset of the bread object in this
 repository. It reads:
 
 - `rendering/rig-0000.blend`: the original Lab rig. It provides the two area lights, the "Lab ambient" world and the
@@ -55,7 +55,7 @@ Only `objects.json` and `materials.json` (with `frames.json`, `manifest.json`, `
 python tasks/fetch_assets.py bread          # SHA-checked; the numerical task and rendering harness share this asset
 ```
 
-## Task json (`tasks/<id>/render_presets/<task>.json`, `<task>_wide.json`, `<task>_cut.json`)
+## Task json (`tasks/<group>/<id>/render_presets/<task>.json`, `<task>_wide.json`, `<task>_cut.json`)
 
 Each file sets the camera, which drawn meshes to hide, and materials by mesh-name regex. Keys:
 
@@ -137,4 +137,4 @@ card table runs. Set `SW_OUT` to the completed numerical trial directory.
 | `render_all.sh` | all 130-frame chunks of the given views of one capture, then the encode (replaces the queue scripts) |
 | `encode_from1.sh` | PNG sequence -> 25 fps H.264 from frame 1 (used for the page videos) |
 | `encode_all.sh` | first-batch encoder of every `png/*_close`, `png/*_wide` (from frame 0) |
-| `tasks/<id>/render_presets/*.json` | 34 task files: close, wide (and cut) views of lockpick, childcap, onesheet, jenga, battery, buckle, keylock, nut, envelope, necklace, sewing, button, pageturn, cardtable, cradle |
+| `tasks/<group>/<id>/render_presets/*.json` | 34 task files: close, wide (and cut) views of lockpick, childcap, onesheet, jenga, battery, buckle, keylock, nut, envelope, necklace, sewing, button, pageturn, cardtable, cradle |

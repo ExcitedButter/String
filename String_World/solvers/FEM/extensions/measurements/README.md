@@ -3,7 +3,7 @@
 The [contact patch](contact_forces.diff) adds sampled forces to a separate
 build of the pinned solver. The [builder](../../../../harness/fem/build.py)
 applies the patch only to the copy in `$SW_OUT/build/fem/contact`. Select
-`shuffle --variant contact` using the [task launcher](../../../../../tasks/shuffle/README.md).
+`shuffle --variant contact` using the [task launcher](../../../../../tasks/daily_life/shuffle/README.md).
 
 The optional `--contact-samples FIRST STRIDE` arguments to `cs_run` refer to
 accepted steps, starting at one. For example, `11 10` samples steps 11, 21,

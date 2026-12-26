@@ -23,7 +23,7 @@ if str(_sw_root) not in _sys.path:
 from String_World import paths as _sw
 import argparse, json, os, re, sys
 import numpy as np
-CODE = str(_sw_root / "tasks/buckle")                              # this task folder (bk_geom, bk_scene, bk_signals, tools/)
+CODE = str(_sw_root / "tasks/daily_life/buckle")                              # this task folder (bk_geom, bk_scene, bk_signals, tools/)
 SP = _sw
 FEM = SP.FEM
 HERE = SP.out("render_audit", "buckle")                                       # outputs of this renderer: $SW_OUT/render_audit/buckle

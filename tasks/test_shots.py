@@ -15,14 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from Rendering.harness.film import check_clip
 from tasks import run, shot_archive
-from tasks.cell_culture.pour.sampling import integration_step, sample_steps
+from tasks.daily_life.cell_culture.pour.sampling import integration_step, sample_steps
 
 
 class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "harp feature mix")
     def test_harp_mix_alignment(self):
         import numpy as np
-        from tasks.harp.check_mix import similarity
+        from tasks.daily_life.harp.check_mix import similarity
 
         voice = np.zeros(500)
         voice[120:124] = [-.1, .3, -.4, .2]
@@ -82,7 +82,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "liquid jet")
     def test_jet_station_and_stress_ratio(self):
         import numpy as np
-        from tasks.water_pour.jet import compare, projected, scales, section
+        from tasks.daily_life.water_pour.jet import compare, projected, scales, section
 
         points = np.array([[0., 0., 55.], [0., 0., 75.], [33., 0., 62.],
                            [2., 2., 60.], [3., 4., 66.], [4., 6., 72.]])
@@ -101,7 +101,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "tracer projections")
     def test_tracer_cleanup_and_profile_distance(self):
         import numpy as np
-        from tasks.paper_plane.jet import remove_specks
+        from tasks.daily_life.paper_plane.jet import remove_specks
         from String_World.harness.aero.tracer import profile_distance, project_cells
 
         original = np.array([[.07, .07, 0., .1], [0., 0., .02, 0.],
@@ -143,9 +143,9 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "analytical inset checks")
     def test_inset_force_modes_clock_and_vorticity(self):
         import numpy as np
-        from tasks.harp.inset import profile
-        from tasks.snowball.inset import acceleration
-        from tasks.water_pour.inset import compare_curl
+        from tasks.daily_life.harp.inset import profile
+        from tasks.daily_life.snowball.inset import acceleration
+        from tasks.daily_life.water_pour.inset import compare_curl
 
         distance = np.linspace(0., 1., 101)
         harp = profile(distance, 2*np.sin(np.pi * distance), 100.)
@@ -188,7 +188,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "W2 water station")
     def test_projected_water_keeps_sparse_counts(self):
         import numpy as np
-        from tasks.water_pour.projection import compare_points, summary
+        from tasks.daily_life.water_pour.projection import compare_points, summary
 
         camera = np.eye(3, 4)
         points = np.tile([0., 0., 1.], (20, 1))
@@ -223,7 +223,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "saved geometry")
     def test_sheet_samples_require_matching_clocks_and_topology(self):
         import numpy as np
-        from tasks.paper_plane.register import load_samples
+        from tasks.daily_life.paper_plane.register import load_samples
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "sample.npz"
             frame, times, triangles = [0, 1], [0., .012], [[0, 1, 2]]
@@ -237,7 +237,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "paper mesh export")
     def test_portable_sheet_verifies_time_precision_geometry_and_full_path(self):
         import numpy as np
-        from tasks.paper_plane.flight import export_sheet, saved_clock, simulation_reader
+        from tasks.daily_life.paper_plane.flight import export_sheet, saved_clock, simulation_reader
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -292,7 +292,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("scipy"), "knife cross section")
     def test_knife_slice_distinguishes_inside_and_near(self):
         import numpy as np
-        from tasks.bread.inset import cross_section, proximity
+        from tasks.daily_life.bread.inset import cross_section, proximity
         section = np.array([[0., 0.], [1., 1.], [1., 4.], [-1., 4.], [-1., 1.]])
         rails = np.stack([np.column_stack([np.full(5, v), section]) for v in [-1., 1.]])
         cut = cross_section(rails, np.zeros(3), np.array([1., 0., 0.]))
@@ -334,9 +334,9 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "housing and grip geometry")
     def test_dryer_housing_is_distinct_from_the_static_collider(self):
         import numpy as np
-        from tasks.paper_plane.dryer import SPEC, frame, housing
-        from tasks.paper_plane.flight import mesh
-        from tasks.paper_plane.grip import depth
+        from tasks.daily_life.paper_plane.dryer import SPEC, frame, housing
+        from tasks.daily_life.paper_plane.flight import mesh
+        from tasks.daily_life.paper_plane.grip import depth
 
         spec = json.loads(SPEC.read_text())
         v = housing()
@@ -359,7 +359,7 @@ class Shots(unittest.TestCase):
         from scipy.spatial.transform import Rotation
         from Rendering.harness.film.sampling import evaluate_poses, pose_curves
         from String_World.harness.measurements.rigid_clearance import motion_limits, clearance_grid
-        from tasks.bread.clearance import minimum_height
+        from tasks.daily_life.bread.clearance import minimum_height
 
         poses = np.tile(np.eye(4), (3, 2, 1, 1))
         poses[:, 0, :3, :3] = Rotation.from_euler("y", [[0], [160], [225]], degrees=True).as_matrix()
@@ -387,7 +387,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy") and find_spec("scipy"), "numerical reconstruction")
     def test_snow_display_layers_and_modes_are_independent(self):
         import numpy as np
-        from tasks.snowball.display import counts
+        from tasks.daily_life.snowball.display import counts
 
         self.assertEqual(counts(17, np.array([0, 1, 2, 3]), np.array([1, 1, 0, 1]),
                                 np.array([0, 1, 1, 0])), [17, 2, 2, 3, 2])
@@ -395,7 +395,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "numerical reconstruction")
     def test_plane_interpolation_respects_saved_geometry(self):
         import numpy as np
-        from tasks.paper_plane.flight import at_shot_time
+        from tasks.daily_life.paper_plane.flight import at_shot_time
 
         points = np.arange(12, dtype=float).reshape(2, 2, 3)
         self.assertTrue(np.array_equal(at_shot_time(points.__getitem__, .005, .005), points[1]))
@@ -407,9 +407,9 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "numerical reconstruction")
     def test_plane_control_uses_its_own_clock_and_never_extends_the_last_pose(self):
         import numpy as np
-        from tasks.paper_plane import flight
+        from tasks.daily_life.paper_plane import flight
 
-        spec = json.loads((ROOT / "tasks/paper_plane/flight.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/paper_plane/flight.json").read_text())
         with tempfile.TemporaryDirectory() as folder:
             run = Path(folder)
             config = run / "resolved_config.json"
@@ -439,10 +439,10 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "sheet forces")
     def test_free_fall_has_no_force_direction_but_still_has_speed(self):
         import numpy as np
-        from tasks.paper_plane import flight, loads
+        from tasks.daily_life.paper_plane import flight, loads
 
         vertices, triangles = flight.mesh()
-        spec = json.loads((ROOT / "tasks/paper_plane/flight.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/paper_plane/flight.json").read_text())
         positions, rotations, _ = flight.keys(spec)
         meshes = [vertices + [t, 0, 3 - .5 * 9.81 * t**2] for t in np.arange(101) / 50]
         result = loads.compare(vertices, triangles, positions, rotations, meshes)
@@ -489,7 +489,7 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "particle tracking requires numpy")
     def test_snow_carry_follows_the_picked_group_at_phase_ends(self):
         import numpy as np
-        from tasks.snowball.carry import MARKERS, track
+        from tasks.daily_life.snowball.carry import MARKERS, track
 
         phases = np.repeat(np.asarray(MARKERS), 2)
         phases = np.pad(phases, (0, 1977 - len(phases)), mode="edge")
@@ -564,8 +564,8 @@ class Shots(unittest.TestCase):
     @unittest.skipUnless(find_spec("numpy"), "Numerical shot readers need NumPy")
     def test_harp_and_card_timing_and_numeric_fields(self):
         import numpy as np
-        from tasks.harp.motion import clock as harp_clock, recover
-        from tasks.shuffle.motion import clock, readouts, interpolate
+        from tasks.daily_life.harp.motion import clock as harp_clock, recover
+        from tasks.daily_life.shuffle.motion import clock, readouts, interpolate
 
         t = harp_clock()
         self.assertEqual((t["room_state"][0], t["room_state"][-1]), (36, 609))
@@ -575,17 +575,17 @@ class Shots(unittest.TestCase):
         _, time, state = clock()
         np.testing.assert_allclose(time[[0, 192, 288]], [.5, .85, 1.65])
         self.assertAlmostEqual(state[288], 81.4)
-        values = json.loads((ROOT / "tasks/shuffle/observations.json").read_text())["field"]
-        expected = json.loads((ROOT / "tasks/shuffle/shot.json").read_text())["panel_frames"]
+        values = json.loads((ROOT / "tasks/daily_life/shuffle/observations.json").read_text())["field"]
+        expected = json.loads((ROOT / "tasks/daily_life/shuffle/shot.json").read_text())["panel_frames"]
         self.assertEqual(readouts(np.array(values)), expected)
         with self.assertRaises(ValueError):
             interpolate(np.asarray([-1.]), np.arange(2), np.ones((2, 3, 3)))
 
     @unittest.skipUnless(find_spec("numpy"), "Load estimate needs NumPy")
     def test_air_load_matches_all_157_displayed_values(self):
-        from tasks.paper_plane import flight, loads
+        from tasks.daily_life.paper_plane import flight, loads
 
-        spec = json.loads((ROOT / "tasks/paper_plane/flight.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/paper_plane/flight.json").read_text())
         positions, rotations, _ = flight.keys(spec)
         values = loads.reference(*flight.mesh(), positions, rotations)
         self.assertEqual(values.shape, (157, 5))
@@ -597,7 +597,7 @@ class Shots(unittest.TestCase):
         total = 0
         readouts = 0
         for task in sorted(run.FILM):
-            spec = json.loads((ROOT / "tasks" / task / "shot.json").read_text())
+            spec = json.loads((ROOT / "tasks/daily_life" / task / "shot.json").read_text())
             self.assertEqual(spec["task"], task)
             self.assertIn(spec["task_variant"], run.VARIANTS[task])
             self.assertNotEqual(spec["task_variant"], "film")
@@ -614,7 +614,7 @@ class Shots(unittest.TestCase):
         self.assertEqual(readouts, 894)
 
     def test_rejects_dropped_and_changed_panel_reading(self):
-        spec = json.loads((ROOT / "tasks/bread/shot.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/bread/shot.json").read_text())
         spec["panel_frames"][1][2] = "3.0 N"
         with self.assertRaisesRegex(ValueError, "panel"):
             check_clip.inspect(spec)
@@ -623,7 +623,7 @@ class Shots(unittest.TestCase):
             check_clip.inspect(spec)
 
     def test_invalid_clock_anchor_or_source_is_rejected_before_decoding(self):
-        spec = json.loads((ROOT / "tasks/paper_plane/shot.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/paper_plane/shot.json").read_text())
         for item in ({"fps": 60}, {"edition": 11}, {"field_frame": spec["frames"]},
                      {"records_sha256": ""}, {"frame_sha256": {}}, {"clip": "../air"}):
             with self.assertRaises(ValueError):
@@ -648,7 +648,7 @@ class Shots(unittest.TestCase):
         for step, (frame, q) in extra.items():
             target = steps[frame] + (steps[frame + 1] - steps[frame]) * q / 4
             self.assertLessEqual(abs(step - target), .5)
-        rows = json.loads((ROOT / "tasks/water_pour/observations.json").read_text())["samples"]
+        rows = json.loads((ROOT / "tasks/daily_life/water_pour/observations.json").read_text())["samples"]
         self.assertEqual([r[0] for r in rows if r[0] % 4], [4 * k + q for k, q in extra.values()])
         self.assertEqual([r[0] // 4 for r in rows if not r[0] % 4], list(range(2090, 2217)))
         self.assertEqual(rows[197][:2], [8677, 79395])
@@ -657,7 +657,7 @@ class Shots(unittest.TestCase):
                 sample_steps(clock, 1, 3)
 
     def test_knife_selector_and_overlap(self):
-        spec = json.loads((ROOT / "tasks/bread/knife.json").read_text())
+        spec = json.loads((ROOT / "tasks/daily_life/bread/knife.json").read_text())
         self.assertEqual(len(spec["key_indices"]), 157)
         self.assertEqual(sorted(set(spec["key_indices"])), spec["key_indices"])
         self.assertEqual(sorted(spec["w2_link_for_native"]), list(range(72)))
@@ -735,7 +735,7 @@ class Sampling(unittest.TestCase):
     def test_plane_contours_use_native_and_exported_time_steps(self):
         import numpy as np
         from tasks.check_views import plane_samples
-        from tasks.paper_plane.flight import export_sheet
+        from tasks.daily_life.paper_plane.flight import export_sheet
 
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
@@ -747,7 +747,7 @@ class Sampling(unittest.TestCase):
                 (base / "resolved_config.json").write_text(json.dumps(dict(simulation=cfg)))
                 def sample(i):
                     return np.full((3, 3), float(i))
-                with patch("tasks.paper_plane.flight.native_reader", return_value=sample):
+                with patch("tasks.daily_life.paper_plane.flight.native_reader", return_value=sample):
                     native = plane_samples(track, base)
                 np.testing.assert_allclose(native[:, 0, 0], track["time_s"] / dt)
                 sheet = base / f"sheet-{steps}.npz"
@@ -762,7 +762,7 @@ class Sampling(unittest.TestCase):
 
     def test_compact_water_window_preserves_bits_and_detects_altered_interior(self):
         import numpy as np
-        from tasks.water_pour.check_window import export_window, read_window
+        from tasks.daily_life.water_pour.check_window import export_window, read_window
 
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder) / "window.npz"
@@ -787,7 +787,7 @@ class Sampling(unittest.TestCase):
     def test_display_marker_distinguishes_exterior_from_escape(self):
         import numpy as np
         from String_World.harness.measurements.cup import Cup
-        from tasks.water_pour.inset import marker_history
+        from tasks.daily_life.water_pour.inset import marker_history
 
         marks = {90: [(30, "wall", -0.2), (30, "base", -3.)], 4: [(30, "base", -3.)]}
         local = np.array([[[.014, 0., .006], [.008, 0., .006]],
@@ -804,7 +804,7 @@ class Sampling(unittest.TestCase):
 
     def test_snow_drift_matches_ids_without_fitting_a_translation(self):
         import numpy as np
-        from tasks.snowball.carry import drift
+        from tasks.daily_life.snowball.carry import drift
 
         base = np.zeros((2, 3))
         def load(i):
@@ -820,7 +820,7 @@ class Sampling(unittest.TestCase):
     def test_solver_substeps_can_disagree_with_local_chords(self):
         import numpy as np
         from String_World.harness.measurements.cup_path import CupPath
-        from tasks.water_pour.check_window import trace
+        from tasks.daily_life.water_pour.check_window import trace
 
         points = np.array([[[.009, 0, .009], [0, 0, .007]],
                            [[.011, 0, .012], [0, 0, -.001]],
@@ -885,7 +885,7 @@ class Sampling(unittest.TestCase):
     def test_blade_sides_and_interpolated_crossing(self):
         import numpy as np
         from Rendering.harness.film.sampling import Samples, pose_curves
-        from tasks.bread.contact import Blade, examine, inspect_crossings
+        from tasks.daily_life.bread.contact import Blade, examine, inspect_crossings
 
         section = np.array([[0., .01, 0.], [0., .005, -.001], [0., 0., -.001],
                             [0., 0., .001], [0., .005, .001]])
@@ -913,21 +913,21 @@ class Sampling(unittest.TestCase):
 
     def test_crust_exposure_and_layer_selection(self):
         import numpy as np
-        from tasks.bread.knife import clocks
-        from tasks.bread.material import layer_index, ramp, smooth
+        from tasks.daily_life.bread.knife import clocks
+        from tasks.daily_life.bread.material import layer_index, ramp, smooth
 
         np.testing.assert_allclose(smooth(0, .6, np.array([-np.inf, 0., .3, .6, np.inf])),
                                    [0., 0., .5, 1., 1.])
         np.testing.assert_allclose(ramp(np.array([0., .08*2.25, .4, .9])),
                                    [[.015, .02, .22], [.05, .62, .55], [.8, .06, .03], [.8, .06, .03]])
-        f, layers, t = clocks(json.loads((ROOT/"tasks/bread/knife.json").read_text()))
+        f, layers, t = clocks(json.loads((ROOT/"tasks/daily_life/bread/knife.json").read_text()))
         self.assertNotEqual(t[layer_index(252, True, f, layers)], t[layer_index(252, False, f, layers)])
         with self.assertRaises(ValueError):
             layer_index(289, False, f, layers)
 
     def test_harp_insert_keeps_the_published_clock_and_note_boundaries(self):
         import numpy as np
-        from tasks.harp.check_insert import rises, timing
+        from tasks.daily_life.harp.check_insert import rises, timing
 
         pulse = np.zeros((20, 2))
         pulse[[2, 4, 13], 1] = 3.
@@ -981,7 +981,7 @@ class Sampling(unittest.TestCase):
 
     def test_reference_projection_rejects_dryer_shift(self):
         import numpy as np
-        from tasks.paper_plane.flight import check_projection
+        from tasks.daily_life.paper_plane.flight import check_projection
 
         c = np.array([[100., 0, 100, 0], [0., 100, 100, 0], [0., 0., 1, 0]])
         points = np.array([[0., -.1, 1.], [0., .1, 1.]])
@@ -996,7 +996,7 @@ class Sampling(unittest.TestCase):
     def test_liquid_camera_reuses_the_estimate_for_equal_source_times(self):
         import numpy as np
         from Rendering.harness.film.camera import project
-        from tasks.water_pour.trajectory import clock, fitted_camera
+        from tasks.daily_life.water_pour.trajectory import clock, fitted_camera
 
         frame, layer, source = clock()
         result = fitted_camera(source)
@@ -1015,9 +1015,9 @@ class Sampling(unittest.TestCase):
 
     def test_air_projection_uses_both_edit_clocks(self):
         import numpy as np
-        from tasks.paper_plane.flight import display_clock, keys
+        from tasks.daily_life.paper_plane.flight import display_clock, keys
 
-        position, rotation, _ = keys(json.loads((ROOT / "tasks/paper_plane/flight.json").read_text()))
+        position, rotation, _ = keys(json.loads((ROOT / "tasks/daily_life/paper_plane/flight.json").read_text()))
         _, _, frames, times, _, _, _, projection = display_clock(position, rotation)
         self.assertEqual(projection.shape, (393, 3, 4))
         self.assertAlmostEqual(times[frames == 315][0], 1.285)
@@ -1029,7 +1029,7 @@ class Sampling(unittest.TestCase):
         from Rendering.harness.film.camera import camera, matrices, sample_keys
 
         for task, n in {"snowball": 341, "shuffle": 360, "harp": 345}.items():
-            motion = camera(ROOT / "tasks" / task / "camera.json", n)
+            motion = camera(ROOT / "tasks/daily_life" / task / "camera.json", n)
             p = motion["camera_projection"]
             self.assertEqual(p.shape, (n, 3, 4))
             eye = np.column_stack([motion["camera_eye_m"], np.ones(n)])
@@ -1049,7 +1049,7 @@ class Sampling(unittest.TestCase):
         import numpy as np
         from scipy.ndimage import gaussian_filter
         from Rendering.harness.film.particles import volume_fraction
-        from tasks.water_pour.visibility import select
+        from tasks.daily_life.water_pour.visibility import select
 
         inside, fraction = volume_fraction([[16.1, 16, 16], [0, 2, 2], [16.3, 16, 16]],
                                            [[0]*3, [32]*3], 1, .25, 1)
@@ -1063,7 +1063,7 @@ class Sampling(unittest.TestCase):
 
     def test_capture_times_survive_roundoff_at_half_steps(self):
         import numpy as np
-        from tasks.cell_culture.pour.containment import instants
+        from tasks.daily_life.cell_culture.pour.containment import instants
 
         source = np.array([0., 1602 / 48000 - 2e-9, 3201 / 48000])
         at = instants(source, range(9))
@@ -1134,7 +1134,7 @@ class Sampling(unittest.TestCase):
     def test_bread_core_and_depth_use_local_geometry(self):
         import numpy as np
         from Rendering.harness.film.sampling import fit_rotation
-        from tasks.bread.playback import depth
+        from tasks.daily_life.bread.playback import depth
 
         points = np.array([[0., 0., .02], [.005, 0., .03], [.007, 0., .06]])
         z90 = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])

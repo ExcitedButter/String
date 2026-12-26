@@ -59,11 +59,11 @@ def verify(folder):
 
 
 def main():
-    owners = {p.parent.name for p in ROOT.glob("*/experience") if p.is_dir()}
+    owners = {p.parent.name for p in ROOT.glob("daily_life/*/experience") if p.is_dir()}
     expected = set(json.loads((ROOT / "downloads.json").read_text())["cases"])
     if owners != expected or not owners:
         raise ValueError(f"Experience and replay inventories differ {sorted(owners ^ expected)}")
-    total = sum(verify(ROOT / name / "experience") for name in sorted(owners))
+    total = sum(verify(ROOT / "daily_life" / name / "experience") for name in sorted(owners))
     if total != 298:
         raise ValueError(f"Expected 298 numerical references, found {total}")
     print(json.dumps(dict(passed=True, numeric_checks=total, objects=len(owners))))

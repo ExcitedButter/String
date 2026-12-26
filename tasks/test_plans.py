@@ -33,7 +33,7 @@ class Plans(unittest.TestCase):
             card_surface('{"args":{"ye":100,"dz":0}}')
 
     def test_frozen_string_solver_without_retuning(self):
-        from tasks.harp.check_solver import evaluate, frozen_solver
+        from tasks.daily_life.harp.check_solver import evaluate, frozen_solver
 
         row = evaluate("A4", frozen_solver())
         self.assertTrue(row["passed"])

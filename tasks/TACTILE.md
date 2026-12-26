@@ -3,8 +3,8 @@
 A tactile sensor measures touch. The [sensor models](../String_World/sensors/tactile/README.md)
 share maps and geometric conventions. Each backend uses a different source of force.
 
-- [FEM harp sensing](harp/tactile/README.md) reconstructs elastic normal forces from a completed run.
-- [Seven FEM string probes](harp/tactile/probes/README.md) isolate tension, diameter, count, contact, vibration, loudness and slip.
+- [FEM harp sensing](daily_life/harp/tactile/README.md) reconstructs elastic normal forces from a completed run.
+- [Seven FEM string probes](daily_life/harp/tactile/probes/README.md) isolate tension, diameter, count, contact, vibration, loudness and slip.
 - [Ten MuJoCo scenes](#the-scenes) use the Wave hand and direct contact-force readout.
 
 ## Run a MuJoCo task
@@ -106,68 +106,68 @@ the paths of the original run.
 ### push_t_centred
 
 Run `"$PY" -B tasks/tactile.py push_t_centred`.
-The [index finger](push_t/tactile/scene.py) pushes the middle of
+The [index finger](daily_life/push_t/tactile/scene.py) pushes the middle of
 the T against planar viscous resistance. Check that the T slides straight
 and that contact stays near the centre of the pad.
 
 ### push_t_off_centre
 
 Run `"$PY" -B tasks/tactile.py push_t_off_centre`.
-The [same push](push_t/tactile/scene.py) is offset by 34 mm.
+The [same push](daily_life/push_t/tactile/scene.py) is offset by 34 mm.
 Compare the contact location and T orientation with the centred run. The
 archived trajectory shows a 55-degree turn.
 
 ### cap_unscrew
 
 Run `"$PY" -B tasks/tactile.py cap_unscrew`.
-The [cap model](screw_cap/tactile/scene.py) resists the index
+The [cap model](daily_life/screw_cap/tactile/scene.py) resists the index
 finger with 0.03 N m through the first 15 degrees. Compare the force peak
 and subsequent drop with the angle where the wing breaks free.
 
 ### cap_tighten
 
 Run `"$PY" -B tasks/tactile.py cap_tighten`.
-The [cap](screw_cap/tactile/scene.py) seats at 34 degrees.
+The [cap](daily_life/screw_cap/tactile/scene.py) seats at 34 degrees.
 Inspect the force increase at the stop. The finger follows a position target.
 
 ### pipette_first_stop
 
 Run `"$PY" -B tasks/tactile.py pipette_first_stop`.
-The [plunger model](cell_culture/tactile/scene.py) stops at 9.8 mm.
+The [plunger model](daily_life/cell_culture/tactile/scene.py) stops at 9.8 mm.
 Compare thumb force with compression of the 110 N/m spring. Only the dry
 mechanics of the hand and plunger are simulated here.
 
 ### pipette_second_stop
 
 Run `"$PY" -B tasks/tactile.py pipette_second_stop`.
-The [second trace](cell_culture/tactile/scene.py) reaches 12.8 mm.
+The [second trace](daily_life/cell_culture/tactile/scene.py) reaches 12.8 mm.
 Compare it with the first trace where the second spring engages at 10 mm.
 
 ### button_click
 
 Run `"$PY" -B tasks/tactile.py button_click`.
-The [button](button_press/tactile/scene.py) has a scripted snap
+The [button](daily_life/button_press/tactile/scene.py) has a scripted snap
 dome. Inspect the force dropping from 0.9 to 0.3 N at the click and the pad
 image as the key bottoms out. The archived map almost saturates.
 
 ### lace_pull
 
 Run `"$PY" -B tasks/tactile.py lace_pull`.
-An initial weld sets up a [thumb and index grasp](shoelace/tactile/scene.py).
+An initial weld sets up a [thumb and index grasp](daily_life/shoelace/tactile/scene.py).
 The hand pulls against a 110 N/m spring. Watch the lace slip near 1 N.
-The [shoelace task](shoelace/README.md) has the separate tying replay.
+The [shoelace task](daily_life/shoelace/README.md) has the separate tying replay.
 
 ### rope_twirl
 
 Run `"$PY" -B tasks/tactile.py rope_twirl`.
-The hand [swings a 20 g bob](rope/tactile/scene.py) at 1.25 Hz.
+The hand [swings a 20 g bob](daily_life/rope/tactile/scene.py) at 1.25 Hz.
 Compare thumb and index forces with the 45 mm swing. The first frames include
 the transient from the initial weld and hook.
 
 ### pinch_slip
 
 Run `"$PY" -B tasks/tactile.py pinch_slip`.
-The hand [lifts a 100 g plate](pinch_slip/tactile/scene.py)
+The hand [lifts a 100 g plate](daily_life/pinch_slip/tactile/scene.py)
 by 28 mm and opens. Compare height and normal and tangential forces as the
 plate slips. The map measures indentation. Shear requires a separate readout.
 

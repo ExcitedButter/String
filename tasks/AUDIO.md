@@ -84,7 +84,7 @@ error of a direct-path fit, so inspect the individual events in the report.
 * **Harp** measures a spectral peak near the nominal note in each isolated
   pluck. Flag deviations above 10 cents. The soundboard can change the
   strongest peak. For the performance, see [the separate score and timeline
-  checks](harp/README.md).
+  checks](daily_life/harp/README.md).
 
 These are screening thresholds for the recorded scenes. They do not establish
 perceptual accuracy, room transfer or absolute force calibration.
@@ -93,12 +93,12 @@ perceptual accuracy, room transfer or absolute force calibration.
 
 | Task | Arguments after `tasks/run.py` | What to check |
 | --- | --- | --- |
-| [harp](harp/README.md) | `harp`, `harp --variant all47`, `harp --variant performance` | A4, 47 individual plucks or a continuous arpeggio. Inspect contact, frequency, decay and endpoint motion. |
-| [shakebox](shakebox/README.md) | `shakebox` | Compare the loose and fixed trajectories and both impact lists. |
-| [basketball](basketball/audio/) | `basketball --variant audio` | Verify the prescribed dribble, seven listener bearings and the stereo labels. The simplified head model omits the pinna. |
-| [tabledrop](tabledrop/README.md) | `tabledrop` | Check the landing points and direction labels of nine trials. |
-| [selfdrop](selfdrop/README.md) | `selfdrop` | Check the impact time, position and stereo direction of nine trials. Robot motion is prescribed. |
-| [clutter](clutter/README.md) | `clutter` | Compare the labeled impact order and trajectories for all six permutations. |
+| [harp](daily_life/harp/README.md) | `harp`, `harp --variant all47`, `harp --variant performance` | A4, 47 individual plucks or a continuous arpeggio. Inspect contact, frequency, decay and endpoint motion. |
+| [shakebox](daily_life/shakebox/README.md) | `shakebox` | Compare the loose and fixed trajectories and both impact lists. |
+| [basketball](Olympics/basketball/audio/) | `basketball --variant audio` | Verify the prescribed dribble, seven listener bearings and the stereo labels. The simplified head model omits the pinna. |
+| [tabledrop](daily_life/tabledrop/README.md) | `tabledrop` | Check the landing points and direction labels of nine trials. |
+| [selfdrop](daily_life/selfdrop/README.md) | `selfdrop` | Check the impact time, position and stereo direction of nine trials. Robot motion is prescribed. |
+| [clutter](daily_life/clutter/README.md) | `clutter` | Compare the labeled impact order and trajectories for all six permutations. |
 
 ## Evidence and scope
 
@@ -106,7 +106,7 @@ Use the WAV files and their neighboring JSON measurements for analysis. A
 nonempty WAV by itself cannot establish pitch or direction accuracy. A
 matching trajectory also leaves microphone placement, room response and
 perceptual evaluation to be checked separately. The isolated harp-pluck
-study and the two-hand [STRING World shot](harp/shot.json) use different
+study and the two-hand [STRING World shot](daily_life/harp/shot.json) use different
 motions. The latter has no audio stream in its published reference clip.
 
 The imported audio scenes come from wx83’s `audio_signal_out` and

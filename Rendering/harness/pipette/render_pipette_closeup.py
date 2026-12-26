@@ -6,7 +6,7 @@ and the water only, on a seamless studio backdrop, at the replay's own timing.
         --output $SW_OUT/cell_culture/pour/closeup --width 1920 --height 1080 --samples 256
 
 `--root` is a folder holding cell_culture/replay/: tasks itself (the recorded water),
-or the folder tasks/cell_culture/pour/mesh_pipette.py builds (the same replay, its water
+or the folder tasks/daily_life/cell_culture/pour/mesh_pipette.py builds (the same replay, its water
 rebuilt from a run_pipette.py run). Frames are display frames of frames.json (a comma
 list; A:B for a range, inclusive); each is written as <output>/<frame>.png with a JSON
 note of its setup. The meshes and poses are the replay's, untouched; only the scene
@@ -14,7 +14,7 @@ around them differs from Rendering/harness/replay/blender_replay.py: the room, w
 and every object outside the pour are left out, a curved backdrop replaces them, area
 lights replace the Lab rig's, and the water gets its own material (the Lab glass, metal
 and plastic materials are kept). Camera and look presets belong to the task:
-tasks/cell_culture/pour/render_presets/.
+tasks/daily_life/cell_culture/pour/render_presets/.
 
 Water looks (--water):
   clear  refracting water with a light tint (absorption density D, colour C),

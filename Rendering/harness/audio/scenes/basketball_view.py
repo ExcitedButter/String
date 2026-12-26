@@ -12,7 +12,7 @@ from String_World import paths as _sw
 import json, os, subprocess, sys, shutil
 import tempfile
 import numpy as np
-HERE = str(_sw_root / "tasks/basketball/audio"); FEM = (_sw.FEM)
+HERE = str(_sw_root / "tasks/Olympics/basketball/audio"); FEM = (_sw.FEM)
 name, az = sys.argv[1], float(sys.argv[2]); gpu = sys.argv[3] if len(sys.argv) > 3 else "1"
 c = _sw.load_json(_sw.scene_config(HERE, name)); d = c["_dribble"]; n = c["simulation"]["frames"]; every = 40
 src = f"{_sw.FEM_OUTPUT}/{name}"; tag = f"{name}_az{int(round(az)):03d}"

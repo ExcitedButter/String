@@ -8,7 +8,7 @@ Apply nested AGENTS.md files in the directories you edit.
 
 - Keep exactly four code areas: `tasks/`, `String_World/`,
   `String_Agent/`, `Rendering/`. Do not add root-level task directories.
-- Give each task one folder in `tasks/<id>/` with a README and a stable ID.
+- Give each task one folder in `tasks/<group>/<id>/` with a README and a stable ID.
   Keep the directory in `tasks/README.md` up to date. Put related scenarios,
   seeds, views, controller variants and sensor data inside the same folder.
 - Reusable physics, contact, materials, force/sensor models, acoustics and solver

@@ -10,12 +10,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tasks.bread import inset as bread
-from tasks.harp import inset as harp
-from tasks.paper_plane import inset as paper_plane
-from tasks.shuffle import inset as shuffle
-from tasks.snowball import inset as snowball
-from tasks.water_pour import inset as water_pour
+from tasks.daily_life.bread import inset as bread
+from tasks.daily_life.harp import inset as harp
+from tasks.daily_life.paper_plane import inset as paper_plane
+from tasks.daily_life.shuffle import inset as shuffle
+from tasks.daily_life.snowball import inset as snowball
+from tasks.daily_life.water_pour import inset as water_pour
 
 MODULES = {
     "bread": bread,
@@ -35,7 +35,7 @@ def run(key, records, output, water_run=None, comparison=()):
             "compare": comparison,
         }
     result, arrays = MODULES[key].recover(records, **options)
-    shot = json.loads((ROOT / "tasks" / key / "shot.json").read_text())
+    shot = json.loads((ROOT / "tasks/daily_life" / key / "shot.json").read_text())
     if result["readouts"] != len(shot["panel_frames"]) or result["solver_steps"] != 0:
         raise ValueError(f"{key} clock mismatch")
     target = output / key

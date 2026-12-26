@@ -18,7 +18,7 @@ ap.add_argument("--gpu", default="1"); ap.add_argument("--fps", type=float, defa
 ap.add_argument("--robot", action="store_true", help="draw two YAM arms with Sharpa hands on a stand at the near edge; the right hand works over the tray (drawn, not simulated)")
 a = ap.parse_args()
 os.environ.update(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu, EGL_DEVICE=a.gpu)
-HERE = str(_sw_root / "tasks/clutter"); FEM = (_sw.FEM)
+HERE = str(_sw_root / "tasks/daily_life/clutter"); FEM = (_sw.FEM)
 sys.path[:0] = [f"{FEM}/tool/render", f"{FEM}/tool/robot"]
 import render_triview as rt                                                    # noqa: E402
 from render_triview import look_at, read_frame_gl, disable_distance_fog        # noqa: E402

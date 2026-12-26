@@ -25,7 +25,7 @@ def archive_level(work, receipt):
     task, variant = receipt["task"], receipt["variant"]
     if receipt["preparation"] or variant not in {"film", "trajectory"}:
         return False
-    shot = json.loads((run.ROOT / "tasks" / task / "shot.json").read_text())
+    shot = json.loads((run.ROOT / "tasks/daily_life" / task / "shot.json").read_text())
     if variant == "film":
         if "records.json" not in receipt["outputs"]:
             return False
@@ -91,7 +91,7 @@ def sampling_command(command):
     if not any(arg == "--per-cell" or arg.startswith("--per-cell=") for arg in command):
         return None
     args = list(command[1:])
-    if args[:3] == ["-B", "tasks/cell_culture/pour/check.py", "result"]:
+    if args[:3] == ["-B", "tasks/daily_life/cell_culture/pour/check.py", "result"]:
         args[3] = Path(args[3]).name
     return args
 
@@ -105,7 +105,7 @@ def verify_benchmark(work, receipt):
         raise ValueError("Native timing disagrees with the run")
     if task == "snowball":
         inputs = json.loads((work / "inputs.json").read_text())
-        flags = json.loads((run.ROOT / "tasks/snowball/scene.json").read_text())["args"]
+        flags = json.loads((run.ROOT / "tasks/daily_life/snowball/scene.json").read_text())["args"]
         flags[flags.index("--per-cell") + 1] = str(benchmark["per_cell"])
         if inputs["per_cell"] != benchmark["per_cell"] or inputs["solver_args"] != flags:
             raise ValueError("Snowball sampling or solver arguments changed")
@@ -242,7 +242,7 @@ def summarize(entries):
     targets = {(k, v) for k, vs in run.VARIANTS.items() for v in vs}
     defaults = {(k, vs[0]) for k, vs in run.VARIANTS.items()}
     refs = {(k, "film") for k in run.FILM}
-    shots = {(k, json.loads((run.ROOT / "tasks" / k / "shot.json").read_text())["task_variant"])
+    shots = {(k, json.loads((run.ROOT / "tasks/daily_life" / k / "shot.json").read_text())["task_variant"])
              for k in run.FILM}
     reference = [e for e in entries if not e.get("sampling_changed")]
     done = {(e["task"], e["variant"]) for e in reference if e["status"] == "completed"}

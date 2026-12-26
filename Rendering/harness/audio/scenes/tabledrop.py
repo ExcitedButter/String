@@ -20,7 +20,7 @@ ap.add_argument("--robot", action="store_true", help="draw two YAM arms with Sha
 ap.add_argument("--rig-origin", type=float, nargs=3, default=None, help="where the rig stands (m); default: on the table, 0.19 m from its near edge")
 a = ap.parse_args()
 os.environ.update(CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=a.gpu, EGL_DEVICE=a.gpu)
-HERE = str(_sw_root / "tasks/tabledrop"); FEM = (_sw.FEM)
+HERE = str(_sw_root / "tasks/daily_life/tabledrop"); FEM = (_sw.FEM)
 sys.path[:0] = [f"{FEM}/tool/render", f"{FEM}/tool/robot"]
 import render_triview as rt                                                    # noqa: E402 (sets up headless EGL)
 from render_triview import look_at, read_frame_gl, disable_distance_fog        # noqa: E402

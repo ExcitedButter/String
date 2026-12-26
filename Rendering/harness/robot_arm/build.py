@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-TASK = ROOT / "tasks/robot_arm_lab"
+TASK = ROOT / "tasks/daily_life/robot_arm_lab"
 sys.path.insert(0, str(TASK))
 from assets import LOCK, fetch
 from models import model_inputs

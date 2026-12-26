@@ -135,28 +135,28 @@ The [paper](https://arxiv.org/abs/2611.39251) reports 20 real-robot trials per t
 
 | Task | Robot success | Available here |
 | --- | ---: | --- |
-| Knot a rope | 65% | [Rope records](tasks/rope/experience/README.md) and `rope` replay |
-| Tie a shoelace | 25% | [Shoelace records](tasks/shoelace/experience/README.md) and `shoelace` replay |
-| Fold a T-shirt | 60% | [Cloth records](tasks/cloth/experience/README.md) and `cloth` replay |
-| Shuffle cards | 80% | [Shuffle records](tasks/shuffle/experience/README.md) and `shuffle` replay |
+| Knot a rope | 65% | [Rope records](tasks/daily_life/rope/experience/README.md) and `rope` replay |
+| Tie a shoelace | 25% | [Shoelace records](tasks/daily_life/shoelace/experience/README.md) and `shoelace` replay |
+| Fold a T-shirt | 60% | [Cloth records](tasks/daily_life/cloth/experience/README.md) and `cloth` replay |
+| Shuffle cards | 80% | [Shuffle records](tasks/daily_life/shuffle/experience/README.md) and `shuffle` replay |
 | Fold a paper plane | 30% | [Shell model and plastic bending](String_World/solvers/FEM/README.md) · no separate folding replay |
-| Fold a paper box | 40% | [Box records](tasks/box/experience/README.md) and `box` replay |
-| Use a pipette | 40% | [Pipette records](tasks/cell_culture/experience/README.md) and `cell_culture` replay |
-| Cut and serve bread | 65% | [Bread records](tasks/bread/experience/README.md) and `bread` replay |
+| Fold a paper box | 40% | [Box records](tasks/daily_life/box/experience/README.md) and `box` replay |
+| Use a pipette | 40% | [Pipette records](tasks/daily_life/cell_culture/experience/README.md) and `cell_culture` replay |
+| Cut and serve bread | 65% | [Bread records](tasks/daily_life/bread/experience/README.md) and `bread` replay |
 | Make a snowball | 65% | [MPM example](String_World/solvers/MPM/run_snowball.py) and [checks](String_World/solvers/MPM/check_snow.py) |
 | Fly a paper plane with a hair dryer | 30% | [Shell–air solver and launch scene](String_World/solvers/AERO/README.md) |
 | **Mean over ten tasks** | **50.0%** | [Evaluation and comparisons](https://excitedbutter.github.io/STRING_web/#results) |
 
-The task libraries contain selected simulation states and research records. They do not provide all 200 raw robot trials or a single command to reproduce the hardware study. The additional [humanoid](tasks/basketball/CONTROLS.md) and [robot arm](tasks/robot_arm_lab/README.md) examples are outside this ten-task average.
+The task libraries contain selected simulation states and research records. They do not provide all 200 raw robot trials or a single command to reproduce the hardware study. The additional [humanoid](tasks/Olympics/basketball/CONTROLS.md) and [robot arm](tasks/daily_life/robot_arm_lab/README.md) examples are outside this ten-task average.
 
 ### Follow one physical schema
 
-1. Start with the [bread history](tasks/bread/experience/HISTORY.md). The knife can finish the cut before a later attempt to lift the two pieces fails.
-2. Read [the candidate schema](tasks/bread/experience/schemas/bread_cut_not_sustained_carry.json). It identifies the evidence, diagnostic signals, known limits and transfer hypothesis.
-3. Follow its `event_id` values through the [event index](tasks/bread/experience/event-index.json). Inspect the referenced samples and their source time ranges.
+1. Start with the [bread history](tasks/daily_life/bread/experience/HISTORY.md). The knife can finish the cut before a later attempt to lift the two pieces fails.
+2. Read [the candidate schema](tasks/daily_life/bread/experience/schemas/bread_cut_not_sustained_carry.json). It identifies the evidence, diagnostic signals, known limits and transfer hypothesis.
+3. Follow its `event_id` values through the [event index](tasks/daily_life/bread/experience/event-index.json). Inspect the referenced samples and their source time ranges.
 4. Run `python3 -B tasks/verify_experience.py`. This checks stored references and numerical consistency. Whether the schema transfers to another object remains an experimental question.
 
-Each object also has a local HTML view under `tasks/<case>/experience/index.html`. Read about [how these records are formed](String_Agent/harness/docs/EVENTS.md) or browse the [complete object index](tasks/README.md#object-replay-and-experience-libraries).
+Each object also has a local HTML view under `tasks/daily_life/<case>/experience/index.html`. Read about [how these records are formed](String_Agent/harness/docs/EVENTS.md) or browse the [complete object index](tasks/README.md#object-replay-and-experience-libraries).
 
 ## Render a replay
 
@@ -230,7 +230,7 @@ Each backend has its own dependencies and entry points. Use the build specified 
 | Model snow, fracture or liquids | [MPM](String_World/solvers/MPM/README.md) and [material extensions](String_World/solvers/MPM/extensions/README.md) | Use the corresponding material and contact checks. |
 | Couple a paper plane to air | [AERO](String_World/solvers/AERO/README.md) | Check both the shell and air builds and their coupling. |
 | Work with sound and touch | [Acoustics](String_World/sensors/audio/README.md) and [tactile models](String_World/sensors/tactile/README.md) | Identify which signals come from native forces and which are reconstructed. |
-| Inspect a robot model | [Robotics](String_World/solvers/mujoco/README.md) and [arm bench](tasks/robot_arm_lab/README.md) | Compare browser and native poses. Keep synthetic checks separate from measured calibration. |
+| Inspect a robot model | [Robotics](String_World/solvers/mujoco/README.md) and [arm bench](tasks/daily_life/robot_arm_lab/README.md) | Compare browser and native poses. Keep synthetic checks separate from measured calibration. |
 
 ## Check a checkout
 
