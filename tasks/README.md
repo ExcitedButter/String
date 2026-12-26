@@ -1,5 +1,7 @@
 # Tasks
 
+[Task directory and run status](#task-directory) · [Run one task](#run-a-task) · [Check a group](#check-a-group-of-tasks)
+
 Each directory is one task ID. Seeds, controls, sensor variants, presets and
 recorded evidence stay with their owner. Shared numerical code lives in
 [STRING World](../String_World/README.md), robot control in [STRING Agent](../String_Agent/README.md)
@@ -271,45 +273,61 @@ The command produces only JSON.
 
 ## Task directory
 
-| Task | What you can do |
-| --- | --- |
-| [basketball](basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. |
-| [battery](battery/README.md) | Seat a battery in a hand-held box using touch. |
-| [box](box/README.md) | Fold a paper box. |
-| [bread](bread/README.md) | Cut and serve bread. |
-| [buckle](buckle/README.md) | Release a stiff side-release buckle. |
-| [button](button/README.md) | Fasten a garment by passing a button through a buttonhole. |
-| [button_press](button_press/README.md) | Press a switch through its click point with a fingertip. |
-| [cardtable](cardtable/README.md) | Balance two cards in an A-frame. |
-| [cats_cradle](cats_cradle/README.md) | Form a cat’s cradle with an elastic band. |
-| [cell_culture](cell_culture/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. |
-| [childcap](childcap/README.md) | Open a child-resistant cap with two hands. |
-| [cloth](cloth/README.md) | Fold a T-shirt. |
-| [clutter](clutter/README.md) | Identify which occluded object fell last. |
-| [envelope](envelope/README.md) | Insert a letter into an envelope. |
-| [harp](harp/README.md) | Pluck a harp string and inspect sound, vibration and tactile signals. |
-| [jenga](jenga/README.md) | Find loose blocks by touch and pull them out. |
-| [keylock](keylock/README.md) | Open a lock with a key. |
-| [lockpick](lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. |
-| [necklace](necklace/README.md) | Fasten a necklace. |
-| [nut](nut/README.md) | Thread a nut onto a bolt. |
-| [onesheet](onesheet/README.md) | Lift a single sheet from a stack. |
-| [pageturn](pageturn/README.md) | Turn one page by touch. |
-| [paper_plane](paper_plane/README.md) | Release a folded paper plane across a 12 m/s dryer jet. |
-| [pinch_slip](pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. |
-| [push_t](push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. |
-| [robot_arm_lab](robot_arm_lab/README.md) | Design an arm in the browser and check its motion in MuJoCo. |
-| [rope](rope/README.md) | Knot a rope or inspect contact during a twirl. |
-| [screw_cap](screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. |
-| [selfdrop](selfdrop/README.md) | Localize a ball that falls toward the robot, out of view. |
-| [sewing](sewing/README.md) | Sew a running stitch. |
-| [shakebox](shakebox/README.md) | Tell a loose object from a fixed one by shaking the box. |
-| [shoelace](shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. |
-| [shuffle](shuffle/README.md) | Shuffle cards. |
-| [snowball](snowball/README.md) | Compact loose snow with two hands and lift the ball. |
-| [surgery](surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. |
-| [tabledrop](tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. |
-| [water_pour](water_pour/README.md) | Pour water from a moving tube and check particle transport. |
+The [26 December 2026 review](../SAFETY_CHECK.md#逐项复查) covered **37 tasks and 65 variants**.
+For **24 tasks**, every variant has a completed run. Two have partial coverage.
+The paper plane's `coupled` run and the snowball's `simulation` still lack a
+verified completion. The remaining **11 tasks** have verified inputs and
+reference material but no complete run receipt.
+
+Use the names below with `--variant`. Each variant appears in one column.
+
+- **29 reruns** passed the output checks and matched the recorded source hashes.
+- **23 variants** have verified outputs from earlier runs only. At least one recorded source file has since changed.
+- **13 variants** have verified inputs. A complete run remains unconfirmed.
+
+A completed run covers its stated checks. A replay reads saved states, and
+a film check verifies a reference clip. See the [physical findings](../SAFETY_CHECK.md#逐项复查)
+for contact errors, missed targets and other limitations.
+
+| Task | What you can do | Rerun | Earlier only | Unconfirmed |
+| --- | --- | --- | --- | --- |
+| [basketball](basketball/README.md) | Replay the G1 and W02 clips, run ball handling and set shots, or localize a dribble by sound. | `recording` | `controls`, `olympics`, `audio` | — |
+| [battery](battery/README.md) | Seat a battery in a hand-held box using touch. | — | — | `simulation` |
+| [box](box/README.md) | Fold a paper box. | `recording` | — | — |
+| [bread](bread/README.md) | Cut and serve bread. | `recording`, `trajectory`, `film` | `tear` | — |
+| [buckle](buckle/README.md) | Release a stiff side-release buckle. | — | — | `simulation` |
+| [button](button/README.md) | Fasten a garment by passing a button through a buttonhole. | — | — | `simulation` |
+| [button_press](button_press/README.md) | Press a switch through its click point with a fingertip. | `tactile` | — | — |
+| [cardtable](cardtable/README.md) | Balance two cards in an A-frame. | — | — | `simulation` |
+| [cats_cradle](cats_cradle/README.md) | Form a cat’s cradle with an elastic band. | — | `simulation` | — |
+| [cell_culture](cell_culture/README.md) | Inspect the pipette transfer, pour, tactile stops and replay evidence. | `recording`, `tactile` | `pour` | — |
+| [childcap](childcap/README.md) | Open a child-resistant cap with two hands. | — | — | `simulation` |
+| [cloth](cloth/README.md) | Fold a T-shirt. | `recording` | — | — |
+| [clutter](clutter/README.md) | Identify which occluded object fell last. | — | `simulation` | — |
+| [envelope](envelope/README.md) | Insert a letter into an envelope. | — | `simulation` | — |
+| [harp](harp/README.md) | Pluck a harp string and inspect sound, vibration and tactile signals. | `trajectory`, `film` | `simulation`, `all47`, `probes`, `performance` | — |
+| [jenga](jenga/README.md) | Find loose blocks by touch and pull them out. | — | — | `simulation` |
+| [keylock](keylock/README.md) | Open a lock with a key. | — | `simulation` | — |
+| [lockpick](lockpick/README.md) | Inspect the simulated pin-tumbler manipulation task. | — | — | `simulation` |
+| [necklace](necklace/README.md) | Fasten a necklace. | — | — | `simulation` |
+| [nut](nut/README.md) | Thread a nut onto a bolt. | — | `simulation` | — |
+| [onesheet](onesheet/README.md) | Lift a single sheet from a stack. | — | — | `simulation` |
+| [pageturn](pageturn/README.md) | Turn one page by touch. | — | — | `simulation` |
+| [paper_plane](paper_plane/README.md) | Release a folded paper plane across a 12 m/s dryer jet. | `trajectory`, `film` | `shell` | `coupled` |
+| [pinch_slip](pinch_slip/README.md) | Inspect slip during a thumb and index finger pinch. | `tactile` | — | — |
+| [push_t](push_t/README.md) | Compare centred and off-centre pushes of a T-shaped block. | `tactile` | — | — |
+| [robot_arm_lab](robot_arm_lab/README.md) | Design an arm in the browser and check its motion in MuJoCo. | `kinematics` | — | — |
+| [rope](rope/README.md) | Knot a rope or inspect contact during a twirl. | `recording`, `tactile` | — | — |
+| [screw_cap](screw_cap/README.md) | Compare tightening and loosening a winged cap by touch. | `tactile` | — | — |
+| [selfdrop](selfdrop/README.md) | Localize a ball that falls toward the robot, out of view. | — | `simulation` | — |
+| [sewing](sewing/README.md) | Sew a running stitch. | — | — | `simulation` |
+| [shakebox](shakebox/README.md) | Tell a loose object from a fixed one by shaking the box. | — | `simulation` | — |
+| [shoelace](shoelace/README.md) | Tie a shoelace or inspect fingertip contact during a pull. | `recording`, `tactile` | — | — |
+| [shuffle](shuffle/README.md) | Shuffle cards. | `recording`, `trajectory`, `film` | `simulation`, `contact` | — |
+| [snowball](snowball/README.md) | Compact loose snow with two hands and lift the ball. | `trajectory`, `film` | — | `simulation` |
+| [surgery](surgery/README.md) | Inspect the three-arm recording frame by frame and restart the dry strand release experiment. | `recording` | `friction` | — |
+| [tabledrop](tabledrop/README.md) | Localize a ball after it rolls off the far edge of a table. | — | `simulation` | — |
+| [water_pour](water_pour/README.md) | Pour water from a moving tube and check particle transport. | `trajectory`, `film` | `robot`, `scripted` | — |
 
 [Two-arm setup](BIMANUAL.md) · [Audio](AUDIO.md) · [Touch](TACTILE.md) · [Basketball controls](basketball/CONTROLS.md) · [Repository overview](../README.md)
 

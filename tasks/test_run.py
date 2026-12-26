@@ -115,6 +115,24 @@ class Plans(unittest.TestCase):
             self.assertIn(f"tasks/run.py {key}\n", guide)
             self.assertIn("receipt.json", guide)
 
+    def test_review_lists_each_variant_once(self):
+        index = (runtime.ROOT / "tasks/README.md").read_text(encoding="utf-8")
+        section = index.split("## Task directory\n", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| [")]
+        self.assertEqual(len(rows), len(run.VARIANTS))
+        for row in rows:
+            task, goal, rerun, earlier, pending = (s.strip() for s in row.strip("|").split("|"))
+            key = task.split("]")[0].removeprefix("[")
+            with self.subTest(task=key):
+                self.assertIn(key, run.VARIANTS)
+                self.assertTrue(goal)
+                variants = []
+                for cell in (rerun, earlier, pending):
+                    if cell != "—":
+                        self.assertRegex(cell, r"^`\w+`(, `\w+`)*$")
+                        variants.extend(re.findall(r"`(\w+)`", cell))
+                self.assertCountEqual(variants, run.VARIANTS[key])
+
     def test_grouped_recipes_use_the_same_contract_as_single_tasks(self):
         for name, count in (("trajectories", 6), ("archive", 12), ("cpu", 65), ("all", 65)):
             flags = [name, "--out", str(self.base / "results"), "--setup", "--records-root", str(self.base)]

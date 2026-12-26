@@ -71,6 +71,20 @@ class RepositoryLayoutTests(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
             self.assertEqual(path.resolve(), path, path)
 
+    def test_tasks_include_source_or_data(self):
+        tasks = ROOT / 'tasks'
+        populated = set()
+        for path in repository_files(ROOT, ('tasks',), ''):
+            parts = path.relative_to(tasks).parts
+            if len(parts) < 2 or any(part.startswith(('.', '__')) for part in parts):
+                continue
+            if path.suffix.lower() in {'.md', '.rst', '.html'} or path.is_symlink():
+                continue
+            if path.is_file() and path.stat().st_size:
+                populated.add(parts[0])
+        declared = {path.parent.name for path in tasks.glob('*/README.md')}
+        self.assertEqual(declared - populated, set(), 'Tasks with no source or data')
+
     def test_task_directory_and_replay_links(self):
         tasks = ROOT / 'tasks'
         text = (tasks / 'README.md').read_text()

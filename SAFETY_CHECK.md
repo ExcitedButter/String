@@ -557,53 +557,59 @@ python3 -B "$bench" --preset fast --mode all --pace --seconds 600 --repeat 1 --s
 
 7 组公开回放共读取 6,300 帧，检查了 1,004,815 组可见网格和刚体姿态。每组均为 900 帧、30 Hz、0 个新动力学步。精确触觉测试使用固定版环境逐数组比较。各行任务名链接到该任务输入、命令、结果文件和历史条件。
 
-合并同一任务与入口的多次运行，**50/65 个入口**至少有一次完成收据，涉及 **24/37 个任务**。另行检查的运行中，收据声明的 307 个输出有 307 个通过大小和 SHA-256 复核。不能用一个入口的结果代替同一任务的其他入口。
+### 2026-12-26 运行记录复核
 
-- **本版**共 35 个。流程完成，收据所列源文件与本次检查一致。
-- **有改动**共 15 个。曾经完成，随后说明文档、调度程序或其他列入收据的源码有更新，保留旧结果和差异清单。
-- **未确认**共 15 个。没有通过当前审计的完整收据。包括未运行、仅准备、流程中断、旧命令和物理验收失败。单独做过的积分及分析列在同一行。
+按[任务索引](tasks/README.md#task-directory)逐入口统计，**52/65 个入口**有完整运行记录，覆盖 **26/37 个任务**。其中 24 个任务的全部入口都完成过。纸飞机的 `coupled` 和雪球的 `simulation` 仍待确认。另外 11 个任务有输入准备记录和参考资料，尚未核实完整运行。
+
+| 收据状态 | 入口数 | 核验范围 |
+| --- | ---: | --- |
+| 本次复跑 | 29 | 9 个录制回放、7 个触觉对照、6 个轨迹重建、6 个片段核对、1 个机械臂运动学检查。`tasks/audit.py --strict-source` 核对了 85 个输出，收据所列源文件与本次检出一致。 |
+| 历史完成 | 23 | 既有收据和输出通过核验，至少一个记录中的源文件已变更，可能涉及启动器或说明文档。 |
+| 未确认 | 13 | 仅确认准备完成。未完成、中断、旧命令、校验失败和改变采样密度的试验均不计入完整运行。 |
+
+初审记录了 50 个完成入口，覆盖 24 个任务。翻花绳和装信封在初审汇总后完成，复核时补计了两份收据。重复运行按任务和入口去重。记录中的 `running` 只说明收据未写入终态。物理验收、几何干涉和实机安全需单独判断。
 
 运行时向 `tasks/run.py` 传任务名和 `--variant` 后的入口名。`film` 只读已存在的片段。`recording` 和 `trajectory` 用于恢复存档。其余入口的积分与验收范围见各自说明。
 
-| 任务 | 完成收据与运行入口 | 本轮完成的复查 | 物理验收与边界 |
+| 任务 | 完成收据与运行入口 | 历次检查结果 | 物理验收与边界 |
 | --- | --- | --- | --- |
-| [basketball](tasks/basketball/README.md) | 本版 `controls`, `olympics`, `recording`。有改动 `audio` | 9 段录制共 2,915 姿态，身高偏差 ≤0.50 mm。5 个专项通过。另算行走运球和定点投篮 | 行走 9 步、11 次反弹。定点投篮检查 71 个轴、13,440 个时间样本。快速配置的球路漂移见速度表。另算 9 次运球，7 个听者角度的 63 次碰撞记录与 7 份基准 WAV 相同。标签总表多了合成方式说明。 |
+| [basketball](tasks/basketball/README.md) | 本次复跑 `recording`。历史完成 `controls`, `olympics`, `audio` | 9 段录制共 2,915 姿态，身高偏差 ≤0.50 mm。5 个专项通过。另算行走运球和定点投篮 | 行走 9 步、11 次反弹。定点投篮检查 71 个轴、13,440 个时间样本。快速配置的球路漂移见速度表。另算 9 次运球，7 个听者角度的 63 次碰撞记录与 7 份基准 WAV 相同。标签总表多了合成方式说明。 |
 | [battery](tasks/battery/README.md) | 未确认 `simulation` | 电池、盒子及弹片输入、种子与分支条件。源试验 v7n 已运行 6,420 步，v10n、v14n 分别从第 5,260、3,260 步分支 | v7n、v10n 均保留电池但没有扣响。v14n 第 5,640 步结束，扣响且保持。已逐帧重放两组控制指令。隐藏起点上的扣合与保持需另外比较。 |
-| [box](tasks/box/README.md) | 本版 `recording` | 折纸盒，152,100 组网格和位姿 | 回放通过。未重新求解折痕、接触与控制。 |
-| [bread](tasks/bread/README.md) | 本版 `film`, `recording`, `trajectory`。有改动 `tear` | 刀切回放 189,000 组，完整制作记录和刀具测量。另算 335 帧手撕，5/5 项通过 | 刀身与材料有重叠。刀切缺独立求解器。CD-MPM 单点材料测试通过，最大应力、能量及损伤误差约为 3.06×10⁻⁷、3.94×10⁻⁶、1.11×10⁻¹⁶。 |
+| [box](tasks/box/README.md) | 本次复跑 `recording` | 折纸盒，152,100 组网格和位姿 | 回放通过。未重新求解折痕、接触与控制。 |
+| [bread](tasks/bread/README.md) | 本次复跑 `recording`, `trajectory`, `film`。历史完成 `tear` | 刀切回放 189,000 组，完整制作记录和刀具测量。另算 335 帧手撕，5/5 项通过 | 刀身与材料有重叠。刀切缺独立求解器。CD-MPM 单点材料测试通过，最大应力、能量及损伤误差约为 3.06×10⁻⁷、3.94×10⁻⁶、1.11×10⁻¹⁶。 |
 | [buckle](tasks/buckle/README.md) | 未确认 `simulation` | 插扣源试验和闭环，各 7,410、7,290 步。首段与单独启动的检查点相同 | 1.35 倍刚度时两次探查后分离，两侧都已脱离，末点 −43.79 mm。与历史的 −44.01 mm、154 段有差异，本次 167 段。 |
 | [button](tasks/button/README.md) | 未确认 `simulation` | 生成手势和手部接触模型 | 需核对穿过扣眼和固定动作回放。 |
-| [button_press](tasks/button_press/README.md) | 本版 `tactile` | 按键触觉 1 场、500 帧 | 存档数组逐项相等。 |
+| [button_press](tasks/button_press/README.md) | 本次复跑 `tactile` | 按键触觉 1 场、500 帧 | 存档数组逐项相等。 |
 | [cardtable](tasks/cardtable/README.md) | 未确认 `simulation` | 双牌立架两种起始动作 | 需要检查松手后两张牌的支撑、滑移及保持时间。 |
-| [cats_cradle](tasks/cats_cradle/README.md) | 未确认 `simulation` | 翻花绳首轮 fd1 已完成 6,500 步，已产生 fd1r 的修正动作 | 取绳、换抓、第二阶段和真实间隙需连贯检查。 |
-| [cell_culture](tasks/cell_culture/README.md) | 本版 `recording`, `tactile`。有改动 `pour` | 110,215 组回放，移液器两档触觉共 500 帧。试管倒液两轮各 1,056,000 步、661 个状态 | 触觉逐项相同。首次算完后检查脚本出错，烧杯 39.05078 mL，保留失败收据。修正后全程完成，烧杯 39.05591 mL，较任务参考少 0.06201 mL。未见粒子从杯沿以下逸出。与影片另取的 127 个原始时刻比较，质心 RMS 差 0.629 mm。 |
+| [cats_cradle](tasks/cats_cradle/README.md) | 历史完成 `simulation` | 两阶段的 7 条命令全部完成。第二阶段末段 7–11 秒的 201 帧均通过绳形判据。 | 绳中心线至连杆表面最小间距 0.267 mm。按 0.6 mm 半径估算，最大重叠 0.333 mm。双手网格相交见下文。 |
+| [cell_culture](tasks/cell_culture/README.md) | 本次复跑 `recording`, `tactile`。历史完成 `pour` | 110,215 组回放，移液器两档触觉共 500 帧。试管倒液两轮各 1,056,000 步、661 个状态 | 触觉逐项相同。首次算完后检查脚本出错，烧杯 39.05078 mL，保留失败收据。修正后全程完成，烧杯 39.05591 mL，较任务参考少 0.06201 mL。未见粒子从杯沿以下逸出。与影片另取的 127 个原始时刻比较，质心 RMS 差 0.629 mm。 |
 | [childcap](tasks/childcap/README.md) | 未确认 `simulation` | 生成按压、旋转与反馈输入 | 需比较真实开盖与空转。 |
-| [cloth](tasks/cloth/README.md) | 本版 `recording` | 叠衣服，71,100 组回放 | 回放通过。布料接触和折叠策略待独立重算。 |
-| [clutter](tasks/clutter/README.md) | 有改动 `simulation` | 6 组遮挡落物，57,600 步，18 次首撞 | 顺序、最后位置和 6 份基准 WAV 全部匹配。修正基准事件多写的空接触时长字段后，从相同轨迹重新生成的标签与存档逐字节一致。 |
-| [envelope](tasks/envelope/README.md) | 未确认 `simulation` | 生成轨迹、手部模型和信封场景 | 需核对插入深度、留在信封内的比例和穿透。 |
-| [harp](tasks/harp/README.md) | 本版 `film`, `trajectory`。有改动 `all47`, `performance`, `probes`, `simulation` | A4、整段演奏、原记录和音轨对照。7 个触觉实验、两种演奏采样率、独立求解 47 根弦 | 修正拨弦方向后单音 47/47 与录音相同，34/47 主峰在标称值 ±10 音分内。完整演奏音频匹配，弦节点存在差异。触觉全曲 9/11，短时和独立受力试验各通过 11/11。 |
+| [cloth](tasks/cloth/README.md) | 本次复跑 `recording` | 叠衣服，71,100 组回放 | 回放通过。布料接触和折叠策略待独立重算。 |
+| [clutter](tasks/clutter/README.md) | 历史完成 `simulation` | 6 组遮挡落物，57,600 步，18 次首撞 | 顺序、最后位置和 6 份基准 WAV 全部匹配。修正基准事件多写的空接触时长字段后，从相同轨迹重新生成的标签与存档逐字节一致。 |
+| [envelope](tasks/envelope/README.md) | 历史完成 `simulation` | 6 个阶段完成。末帧信纸在信封内的比例为 100%，插入深度 109.56 mm。 | 每 5 帧抽查一次，共 116 个时刻。固定动作下最大检出穿透 0.22 mm。采样之间的峰值未确认。 |
+| [harp](tasks/harp/README.md) | 本次复跑 `trajectory`, `film`。历史完成 `simulation`, `all47`, `probes`, `performance` | A4、整段演奏、原记录和音轨对照。7 个触觉实验、两种演奏采样率、独立求解 47 根弦 | 修正拨弦方向后单音 47/47 与录音相同，34/47 主峰在标称值 ±10 音分内。完整演奏音频匹配，弦节点存在差异。触觉全曲 9/11，短时和独立受力试验各通过 11/11。 |
 | [jenga](tasks/jenga/README.md) | 未确认 `simulation` | 生成 5 套探测动作 | 需比较固定推动与触觉选择松动木块的结果。 |
-| [keylock](tasks/keylock/README.md) | 有改动 `simulation` | 独立 FEM 运行 4,000 步 | 锁芯转动 92.08°，锁舌移动 9.64 mm。每 4 个存档取样，最深 0.27 mm，低于 0.30 mm 阈值。未覆盖连续时刻。 |
+| [keylock](tasks/keylock/README.md) | 历史完成 `simulation` | 独立 FEM 运行 4,000 步 | 锁芯转动 92.08°，锁舌移动 9.64 mm。每 4 个存档取样，最深 0.27 mm，低于 0.30 mm 阈值。未覆盖连续时刻。 |
 | [lockpick](tasks/lockpick/README.md) | 未确认 `simulation` | 仿真输入及对照条件 | 仅记录仓库内模型的准备状态。 |
 | [necklace](tasks/necklace/README.md) | 未确认 `simulation` | 项链、双手及扣合动作输入 | 需检查链节相交和松手后的保持。 |
-| [nut](tasks/nut/README.md) | 本版 `simulation` | 双手交替推 8 次，检查 821 个存档状态 | 自 0.5 秒起转动 −720.0°，下移 20.003 mm，拟合导程 10.001 mm/圈。每隔两帧抽查，手指最大穿透 0.13 mm，未发现 ≥0.3 mm 的样本。 |
+| [nut](tasks/nut/README.md) | 历史完成 `simulation` | 双手交替推 8 次，检查 821 个存档状态 | 自 0.5 秒起转动 −720.0°，下移 20.003 mm，拟合导程 10.001 mm/圈。每隔两帧抽查，手指最大穿透 0.13 mm，未发现 ≥0.3 mm 的样本。 |
 | [onesheet](tasks/onesheet/README.md) | 未确认 `simulation` | 6 套起点均执行了闭环和开环的逆运动学与输入生成，共 12 组 | 需核对提起张数和开环对照。 |
 | [pageturn](tasks/pageturn/README.md) | 未确认 `simulation` | 准备翻页反馈输入 | 需检查单页翻过及其余页是否被带走。 |
-| [paper_plane](tasks/paper_plane/README.md) | 本版 `film`, `trajectory`。有改动 `shell`。未确认 `coupled` | 带风 18,720 个耦合子步，无空气 2,000 步。两组共 2,482 个纸面状态可独立复核 | 两组投掷通过。无空气提前 0.339 s 触地。带风组滑翔比、俯仰及飞行时长未通过。落地后另有 10 步达到耦合迭代上限。 |
-| [pinch_slip](tasks/pinch_slip/README.md) | 本版 `tactile` | 夹持滑动触觉 1 场、280 帧 | 存档数组逐项相等。 |
-| [push_t](tasks/push_t/README.md) | 本版 `tactile` | 居中及偏心推压触觉共 400 帧 | 两种条件的存档数组均逐项相等。 |
-| [robot_arm_lab](tasks/robot_arm_lab/README.md) | 本版 `kinematics` | 三套模型导入、末端位姿、关节限制和原生求解计时 | 只验证模型。未测实机延迟、执行器和浏览器端帧率。 |
-| [rope](tasks/rope/README.md) | 本版 `recording`, `tactile` | 打结回放 128,700 组，甩绳触觉 300 帧 | 回放及触觉重算通过，两者是不同场景。 |
-| [screw_cap](tasks/screw_cap/README.md) | 本版 `tactile` | 拧紧与拧松触觉共 500 帧 | 两个方向的数组均逐项相等。 |
-| [selfdrop](tasks/selfdrop/README.md) | 有改动 `simulation` | 3 个方向各 3 个种子。136,800 步重新求解，75 次碰撞 | 9 份基准 WAV 和标签均与存档逐字节相同。另行合成的房间音频现可重复，和旧录音有差异。 |
+| [paper_plane](tasks/paper_plane/README.md) | 本次复跑 `trajectory`, `film`。历史完成 `shell`。未确认 `coupled` | 带风 18,720 个耦合子步，无空气 2,000 步。两组共 2,482 个纸面状态可独立复核 | 两组投掷通过。无空气提前 0.339 s 触地。带风组滑翔比、俯仰及飞行时长未通过。落地后另有 10 步达到耦合迭代上限。 |
+| [pinch_slip](tasks/pinch_slip/README.md) | 本次复跑 `tactile` | 夹持滑动触觉 1 场、280 帧 | 存档数组逐项相等。 |
+| [push_t](tasks/push_t/README.md) | 本次复跑 `tactile` | 居中及偏心推压触觉共 400 帧 | 两种条件的存档数组均逐项相等。 |
+| [robot_arm_lab](tasks/robot_arm_lab/README.md) | 本次复跑 `kinematics` | 三套模型导入、末端位姿、关节限制和原生求解计时 | 只验证模型。未测实机延迟、执行器和浏览器端帧率。 |
+| [rope](tasks/rope/README.md) | 本次复跑 `recording`, `tactile` | 打结回放 128,700 组，甩绳触觉 300 帧 | 回放及触觉重算通过，两者是不同场景。 |
+| [screw_cap](tasks/screw_cap/README.md) | 本次复跑 `tactile` | 拧紧与拧松触觉共 500 帧 | 两个方向的数组均逐项相等。 |
+| [selfdrop](tasks/selfdrop/README.md) | 历史完成 `simulation` | 3 个方向各 3 个种子。136,800 步重新求解，75 次碰撞 | 9 份基准 WAV 和标签均与存档逐字节相同。另行合成的房间音频现可重复，和旧录音有差异。 |
 | [sewing](tasks/sewing/README.md) | 未确认 `simulation` | 生成针、线和操作场景 | 需检查穿针路径、针脚和线的接触。 |
-| [shakebox](tasks/shakebox/README.md) | 本版 `simulation` | 两组共 6,000 步。543 次碰撞对 0 次 | 基准 WAV 和事件完全匹配，活动件高 36.87 dB。房间模拟高 39.98 dB，只有固定件波形与旧录音相同。 |
-| [shoelace](tasks/shoelace/README.md) | 本版 `recording`, `tactile` | 系鞋带回放 138,600 组，拉带触觉 250 帧 | 回放及触觉重算通过。未独立重算完整系结动作。 |
-| [shuffle](tasks/shuffle/README.md) | 本版 `film`, `recording`, `simulation`, `trajectory`。有改动 `contact` | 215,100 组回放，两个 FEM 构建及逐对间距检查 | 原始位置和力匹配。插值后存在间距和交叉风险，见六段对照。 |
-| [snowball](tasks/snowball/README.md) | 本版 `film`, `trajectory`。未确认 `simulation` | 复原制作记录。独立 MPM 积分两次，各 1,977 帧 | 首轮 S3c 超限，次轮全部通过。19 个阶段的粒子跟随检查定位到末次换抓。另做双球材料试验，夹紧后未能提起雪粒。 |
-| [surgery](tasks/surgery/README.md) | 本版 `friction`, `recording` | 15,284 帧三臂记录、988 个节点、243 个部件。从末帧重算 24 个干态缝线摩擦试验，合计 2,565,120 步 | 528 个参考字段全匹配。18 组完全卸载，6 组仍有夹爪接触。提高时间分辨率会改变接触状态。 |
-| [tabledrop](tasks/tabledrop/README.md) | 有改动 `simulation` | 9 组、122,400 步。71 次碰撞与 9 份基准 WAV 均匹配，标签总表多一项合成方式说明 | 延时最大误差 0.01344 ms，8/9 末次撞击与路线类别相符。背后路线的一颗球最终向右偏。 |
-| [water_pour](tasks/water_pour/README.md) | 本版 `film`, `trajectory`。有改动 `robot`, `scripted` | 机械臂倒水 3 次各 1,056,000 步，原粒子记录、容器边界、原始步与机位。独立试管 109 帧、342,997 个粒子 | 独立试管末帧容器外粒子为 0。机械臂试验质量守恒检查通过，局部边界重叠待解决。 |
+| [shakebox](tasks/shakebox/README.md) | 历史完成 `simulation` | 两组共 6,000 步。543 次碰撞对 0 次 | 基准 WAV 和事件完全匹配，活动件高 36.87 dB。房间模拟高 39.98 dB，只有固定件波形与旧录音相同。 |
+| [shoelace](tasks/shoelace/README.md) | 本次复跑 `recording`, `tactile` | 系鞋带回放 138,600 组，拉带触觉 250 帧 | 回放及触觉重算通过。未独立重算完整系结动作。 |
+| [shuffle](tasks/shuffle/README.md) | 本次复跑 `recording`, `trajectory`, `film`。历史完成 `simulation`, `contact` | 215,100 组回放，两个 FEM 构建及逐对间距检查 | 原始位置和力匹配。插值后存在间距和交叉风险，见六段对照。 |
+| [snowball](tasks/snowball/README.md) | 本次复跑 `trajectory`, `film`。未确认 `simulation` | 复原制作记录。独立 MPM 积分两次，各 1,977 帧 | 首轮 S3c 超限，次轮全部通过。19 个阶段的粒子跟随检查定位到末次换抓。另做双球材料试验，夹紧后未能提起雪粒。 |
+| [surgery](tasks/surgery/README.md) | 本次复跑 `recording`。历史完成 `friction` | 15,284 帧三臂记录、988 个节点、243 个部件。从末帧重算 24 个干态缝线摩擦试验，合计 2,565,120 步 | 528 个参考字段全匹配。18 组完全卸载，6 组仍有夹爪接触。提高时间分辨率会改变接触状态。 |
+| [tabledrop](tasks/tabledrop/README.md) | 历史完成 `simulation` | 9 组、122,400 步。71 次碰撞与 9 份基准 WAV 均匹配，标签总表多一项合成方式说明 | 延时最大误差 0.01344 ms，8/9 末次撞击与路线类别相符。背后路线的一颗球最终向右偏。 |
+| [water_pour](tasks/water_pour/README.md) | 本次复跑 `trajectory`, `film`。历史完成 `robot`, `scripted` | 机械臂倒水 3 次各 1,056,000 步，原粒子记录、容器边界、原始步与机位。独立试管 109 帧、342,997 个粒子 | 独立试管末帧容器外粒子为 0。机械臂试验质量守恒检查通过，局部边界重叠待解决。 |
 
 ### 同一任务换目录能否重现
 
