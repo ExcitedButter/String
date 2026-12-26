@@ -66,7 +66,7 @@ The 1,477 original solver files are pinned by
 [String_World-solver-files.json](solvers/String_World-solver-files.json).
 The snapshot and licenses retain their original bytes. The historical README
 describes that snapshot. Current launchers, sensor models and additional solvers
-are checked separately. See [contributors](../README.md#contributors).
+are checked separately. See [license and provenance](../README.md#license-and-provenance).
 
 Run `python -B tasks/validate_repository.py` from the repository root to check
 source identities. Numerical changes also require physical regression tests.
