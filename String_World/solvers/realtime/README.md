@@ -16,8 +16,10 @@ Timing excludes setup, file output, rendering and audio.
   rest of each trajectory.
 - **FEM and AERO** use recorded solver step times. Each frame includes the
   steps through the next 1/30-second boundary. The harp run covers 22.54 s,
-  with a partial final frame omitted. Card shuffle and paper plane each
-  cover the first 0.4 s. Both exceeded the budget in this short test.
+  with a partial final frame omitted. The [native checks](../../harness/realtime/README.md)
+  cover all 7.26 s of card shuffling and all 2.40 s of paper flight and
+  landing. The shuffle has 217 complete frames. Its last partial frame is
+  checked separately and excluded from the mean and count.
 
 ## Settings
 
@@ -36,15 +38,16 @@ The mesh runs use the stock FEM and AERO executables with coarser inputs.
 - **Harp** retains all 47 strings. Each string uses one segment for every
   12 original segments, rounded up, with at least four nodes per string.
   The outer step is 2 ms. Audio capture is off.
-- **Card shuffle** retains all 54 cards and both held columns. Each card
-  has a 2 × 5 mesh. The solver step is 2 ms. We tested 6, 9, 10, 15 and
-  21 vertices per card. The 10-vertex run had the lowest mean step cost
-  per 30 Hz frame. All five runs missed every deadline.
-- **Paper plane** keeps the shell and air coupled. The finest air cells are
-  62.5 mm wide with one particle per seeded cell. The step is 1/600 s.
-  The run peaked at 3,666 air particles. Both this grid and the 31.25 mm
-  grid missed every deadline.
+- **Card shuffle** uses FEM with 54 deformable cards, both held columns
+  and four hand colliders. The reported run used a 2 × 5 mesh per card
+  and a 20 ms step. The first 0.4 s of every tested combination of 6, 9
+  or 10 vertices with 10 or 20 ms steps contained late frames. At 20 ms,
+  both smaller meshes stopped after 44 steps at the iteration limit.
+- **Paper plane** uses coupled AERO with a 168-vertex dart, a 31.25 mm
+  finest air grid and one particle per seeded cell. The 2,400 solver
+  steps each advanced 1 ms. All had an active interface. The 62.5 mm
+  grid lost coupling on 18 steps after landing and was excluded.
 
 The [native benchmark](benchmark.py) keeps the original grids and clocks.
-It does not include the experimental drivers used for the reduced settings.
+Use the separate [timing harness](../../harness/realtime/README.md) for the reduced FEM shuffle and AERO plane.
 See [native timings](TIMING.md) for the standard task measurements.

@@ -100,6 +100,10 @@ above for that question.
 
 ### Recompute the contact dynamics
 
+For [30 Hz timing](../../../String_World/harness/realtime/README.md), the
+separate FEM configuration uses 54 cards with 10 vertices each and retains
+both grips. The full-resolution simulation below uses 105 vertices per card.
+
 Run `--variant simulation` with the stock FEM executable for the [54-card scene](../../../String_World/solvers/FEM/app/config/hand_shuffle_phys.json).
 Check `inputs.json`, `run/stats.csv`, `run/x_*.npy` and `timing.json` for 3,630 steps of 2 ms, recorded contact and a complete shape cache. The published field uses G2 nodal forces. The stock run writes positions and solver totals. The 900-frame recording has its own timing.
 

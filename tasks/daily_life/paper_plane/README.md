@@ -32,6 +32,10 @@ Frames 234–392 restart at 1.06 s and advance at 1/360 s per picture.
 Read the local vertices, triangles, rotation and translation for each of the
 393 output frames. This is a rigid display track with zero solver steps.
 
+For [30 Hz timing](../../../String_World/harness/realtime/README.md), the
+separate AERO configuration couples a 168-vertex dart to a 31.25 mm grid.
+The timing run passed the throw check and missed the glide targets.
+
 The [scene](scene.py) uses the retained [two-arm rig](../../../String_World/solvers/AERO/app/config/aero/teaser_rig_h100.json).
 The dryer blows at 12 m/s. The throwing hand releases the plane at 1.05 s
 at 2.8 m/s. The 480 frames at 200 Hz cover 2.4 s. Read `inputs.json`,
