@@ -111,7 +111,7 @@ Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task direc
 
 ## Real-time requirements
 
-At **30 Hz**, every measured frame must finish within **33.33 ms**. We timed physics on one **NVIDIA H100 80 GB** using [reduced settings](String_World/solvers/realtime/README.md). Shuffle and paper plane use [reduced CUDA models](String_World/harness/realtime/README.md) over three full runs each. Their [stock solvers](String_World/solvers/realtime/README.md#stock-solver-comparison) still exceed the budget. Timings exclude setup, the first MPM warm-up frame, rendering and audio.
+At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We timed physics on one **NVIDIA H100 80 GB** with [reduced resolutions and adjusted time steps](String_World/solvers/realtime/README.md). Timings exclude the first MPM warm-up frame, rendering and audio.
 
 | Scene | 30 Hz | Resolution | Particles | Mean (ms/frame) | Late frames |
 | --- | :---: | --- | ---: | ---: | ---: |
@@ -119,8 +119,8 @@ At **30 Hz**, every measured frame must finish within **33.33 ms**. We timed phy
 | [Water pour](tasks/daily_life/water_pour/README.md) | **Pass** | 50³ | 504 | 27.82 | 0/659 |
 | [Snowball](tasks/daily_life/snowball/README.md) | **Pass** | 48³ | 2,652 | 23.25 | 0/1,976 |
 | [Harp](tasks/daily_life/harp/README.md) | **Pass** | 690 string nodes | — | 16.90 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) | **Pass** | 54 strips × 8 nodes | — | 10.72 | 0/651 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) | **Pass** | 40 mm air cells · 2 bending modes | — | 10.11 | 0/216 |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) (FEM, first 0.4 s) | Fail | 10 vertices per card | — | 877.02 | 12/12 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) (AERO, first 0.4 s) | Fail | 62.5 mm cells | 3,666 peak | 2,121.78 | 12/12 |
 
 ## How to contribute a task
 

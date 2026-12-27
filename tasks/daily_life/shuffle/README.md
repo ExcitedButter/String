@@ -4,13 +4,6 @@
 
 Shuffle cards. The task ID is `shuffle`.
 
-## Reduced 30 Hz benchmark
-
-The [CUDA timing experiment](../../../String_World/harness/realtime/README.md)
-uses 54 elastic strips and moving hand contacts.
-It runs separately from the task variants below. Read its `timing.json`
-for the frame budget and model checks.
-
 ## Reproduce
 
 Use Python 3.11 and `uv` from the repository root. See [dependencies and run options](../../../REPRODUCIBILITY.md#reproduce-one-task).
