@@ -7,7 +7,7 @@
 <a href="https://excitedbutter.github.io/STRING_web/#film"><img src="docs/media/readme/button-video.png" height="40" alt="Video"></a>&nbsp;
 <a href="#citation"><img src="docs/media/readme/button-bibtex.png" height="40" alt="BibTeX"></a>
 
-[Reproduce an example](#reproduce-an-example) · [Browse all 37 tasks](#browse-all-37-tasks) · [Real-time requirements](#real-time-requirements) · [Contribute a task](#how-to-contribute-a-task) · [License](#license-and-provenance) · [Citation](#citation)
+[Quick start with agent](#quick-start-with-agent) · [Reproduce an example](#reproduce-an-example) · [Browse all 37 tasks](#browse-all-37-tasks) · [Real-time requirements](#real-time-requirements) · [Contribute a task](#how-to-contribute-a-task) · [License](#license-and-provenance) · [Citation](#citation)
 
 </div>
 
@@ -67,15 +67,17 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 
 </div>
 
+## Quick start with agent
+
 <p align="center">
-  <a href="https://excitedbutter.github.io/STRING_web/media/refresh/calibrated_box_sim_rigfix_20261119_cloth_edge.mp4" title="Play the full 30-second video">
-    <img src="docs/media/readme/box.webp" width="624" alt="Two robot hands fold a paper box. Select the 3× preview to watch the full video.">
+  <a href="docs/media/readme/quick-start.mp4" title="Watch the 56-second Push-T demo. The recreated interface shows the actual command sequence at 2× speed.">
+    <img src="docs/media/readme/agent-demo.webp" width="736" alt="A coding agent runs two Push-T simulations, plots the block rotation and checks all 400 frames against the sensor archive. The video uses a recreated interface and recorded simulation data.">
   </a>
 </p>
 
 ## Reproduce an example
 
-[Folding a paper box](tasks/daily_life/box/README.md) is one of 12 simulated tasks in the [STRING paper](https://arxiv.org/abs/2611.39251). Replay it on a CPU with Git, Python 3.11 and [uv](https://github.com/astral-sh/uv).
+[Folding a paper box](tasks/daily_life/box/README.md) is one of 12 simulated tasks in the [STRING paper](https://arxiv.org/abs/2611.39251). Replay it on a CPU with Git, Python 3.11 and [uv](https://github.com/astral-sh/uv). [Watch the 30-second replay](https://excitedbutter.github.io/STRING_web/media/refresh/calibrated_box_sim_rigfix_20261119_cloth_edge.mp4).
 
 **1. Get the repository.**
 
