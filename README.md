@@ -70,7 +70,7 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 ## Quick start with agent
 
 <p align="center">
-  <a href="docs/media/readme/quick-start.mp4" title="Watch the 56-second Push-T demo. The recreated interface shows the actual command sequence at 2× speed.">
+  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@a69788decba2f0de18d3944b27f319716c841391/docs/media/readme/quick-start.mp4" title="Watch the 56-second Push-T demo. The recreated interface shows the actual command sequence at 2× speed.">
     <img src="docs/media/readme/agent-demo.webp" width="736" alt="A coding agent runs two Push-T simulations, plots the block rotation and checks all 400 frames against the sensor archive. The video uses a recreated interface and recorded simulation data.">
   </a>
 </p>
