@@ -52,7 +52,7 @@
 
 ## Additional repository demos
 
-These six entries retain their original task IDs and run records.
+These five entries retain their original task IDs and run records.
 
 | Demo | Task | Categories | Materials | Solver or playback |
 | --- | --- | --- | --- | --- |

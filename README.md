@@ -7,7 +7,7 @@
 <a href="https://excitedbutter.github.io/STRING_web/#film"><img src="docs/media/readme/button-video.png" height="40" alt="Video"></a>&nbsp;
 <a href="#citation"><img src="docs/media/readme/button-bibtex.png" height="40" alt="BibTeX"></a>
 
-[Ask a coding agent](#ask-a-coding-agent) · [Reproduce an example](#reproduce-an-example) · [Real-time requirements](#real-time-requirements) · [Contribute a task](#how-to-contribute-a-task) · [License](#license-and-provenance) · [Citation](#citation)
+[Reproduce an example](#reproduce-an-example) · [Browse all 37 tasks](#browse-all-37-tasks) · [Real-time requirements](#real-time-requirements) · [Contribute a task](#how-to-contribute-a-task) · [License](#license-and-provenance) · [Citation](#citation)
 
 </div>
 
@@ -19,7 +19,7 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 | --- | --- | --- |
 | **[STRING World](String_World/README.md)** | Simulates how robots interact with solids, cloth, fluids, grains, strings and air. | [Solvers](String_World/solvers/) · [Sensor models](String_World/sensors/README.md) |
 | **[STRING Agent](String_Agent/README.md)** | Plans robot actions and checks the results using motion, contact forces and sensor readings from STRING World. | [Humanoids](String_Agent/harness/humanoid/) · [Robot arms](String_Agent/harness/robot_arm/) |
-| **[Tasks](tasks/README.md)** | Explore 37 tasks and 65 variants across six categories. | [Browse by category](#browse-all-37-tasks) · [Run status](tasks/README.md#task-directory) |
+| **[Tasks](tasks/README.md)** | Explore 37 tasks and 65 variants in Daily Life, Biology and Olympics. | [Browse by category](#browse-all-37-tasks) · [Run status](tasks/README.md#task-directory) |
 | **[Rendering](Rendering/README.md)** | Draws the simulated scenes in WebGL or Blender. | [Studio](Rendering/harness/studio/README.md) · [Film examples](Rendering/harness/film/README.md) |
 
 <div align="center">
@@ -67,55 +67,15 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 
 </div>
 
-## Ask a coding agent
-
-Open this repository in your coding agent and try this prompt. The answer and plot below come from two [Push-T simulations](tasks/daily_life/tactile/push_t/README.md) on a CPU.
-
-**You**
-
-> How much does a T-shaped block turn if I push it 34 mm off centre? Run Push-T with a centred push for comparison, plot both runs and check the sensor data against the archive.
-
-**Agent**
-
-> The off-centre push turned the block **55.21° clockwise**. The centred push turned it just **0.02° counterclockwise**.
->
-> I ran `python3 -B tasks/run.py push_t --exact` and plotted the angle at each of the 200 frames per run. Both runs matched the archived sensor arrays exactly.
-
-![Top views of the initial and final block poses and measured rotation over four seconds](docs/media/readme/push-t.svg)
-
-Dashed outlines show where the block started. The arrows mark the two push locations.
-
-<details>
-<summary>Inspect the measurements behind the answer</summary>
-
-The run used Python 3.12.3 and MuJoCo 4.0.1. The [scene](tasks/daily_life/tactile/push_t/tactile/scene.py) records the block’s yaw in degrees in the `extra` array. The final values also agree with the joint angles in `states.npz`.
-
-After [running the example](#reproduce-an-example), open the printed run directory and use the task’s Python environment to read the final yaw, frame count and comparison result.
-
-```sh
-"$SW_OUT/envs/touch/bin/python" - <<'PYTHON'
-from pathlib import Path
-import json
-import numpy as np
-
-root = Path("push_t/tactile/out")
-for row in json.loads(Path("comparison.json").read_text()):
-    scene = row["scene"]
-    with np.load(root / scene / "tacmap.npz") as data:
-        print(scene, f"{data['extra'][-1]:+.2f}°", row["frames"], row["arrays_equal"])
-PYTHON
-```
-
-```text
-push_t_centred +0.02° 200 True
-push_t_off_centre -55.21° 200 True
-```
-
-</details>
+<p align="center">
+  <a href="https://excitedbutter.github.io/STRING_web/media/refresh/calibrated_box_sim_rigfix_20261119_cloth_edge.mp4" title="Play the full 30-second video">
+    <img src="docs/media/readme/box.webp" width="624" alt="Two robot hands fold a paper box. Select the 3× preview to watch the full video.">
+  </a>
+</p>
 
 ## Reproduce an example
 
-Run [Push-T](tasks/daily_life/tactile/push_t/README.md) on a CPU with Git, Python 3.12 and [uv](https://github.com/astral-sh/uv).
+[Folding a paper box](tasks/daily_life/box/README.md) is one of 12 simulated tasks in the [STRING paper](https://arxiv.org/abs/2611.39251). Replay it on a CPU with Git, Python 3.11 and [uv](https://github.com/astral-sh/uv).
 
 **1. Get the repository.**
 
@@ -124,33 +84,28 @@ git clone --depth 1 https://github.com/ExcitedButter/String.git
 cd String
 ```
 
-**2. Set up the task.** The runner installs the dependencies and hand model outside the checkout.
+**2. Set up the replay environment.**
 
 ```sh
 export SW_OUT="$HOME/string-runs"
-python3 -B tasks/run.py push_t --setup
+python3 -B tasks/run.py box --setup
 ```
 
-**3. Run both pushes and check the sensor data.**
+**3. Run the replay.** The first run downloads about 59 MB and verifies the recording.
 
 ```sh
-python3 -B tasks/run.py push_t --exact
+python3 -B tasks/run.py box
 ```
 
-Open `comparison.json` in the printed run directory. Look for `"arrays_equal": true` in both entries. For a comparison that reports differences without requiring an exact match, omit `--exact`.
+Open `frames.json` in the printed run directory. A complete replay has **900 frames at 30 fps** and **169 objects**. The reader checks recorded surfaces and poses, so `dynamics_steps` is zero.
 
 ### Browse all 37 tasks
 
-[Daily Life](tasks/daily_life/README.md) has 35 tasks. [Biology](tasks/biology/README.md) and [Olympics](tasks/Olympics/README.md) each have one. The six categories below group each task once by what it tests. Select a task for its inputs and commands.
-
-| Category | Tasks | Task guides |
-| --- | ---: | --- |
-| Object manipulation | 7 | [Fold a box](tasks/daily_life/box/README.md) · [Cut bread](tasks/daily_life/bread/README.md) · [Handle a pipette](tasks/daily_life/cell_culture/README.md) · [Fold a shirt](tasks/daily_life/cloth/README.md) · [Tie a knot](tasks/daily_life/rope/README.md) · [Tie a shoelace](tasks/daily_life/shoelace/README.md) · [Shuffle cards](tasks/daily_life/shuffle/README.md) |
-| Bimanual manipulation | 15 | [Insert a battery](tasks/daily_life/tactile/battery/README.md) · [Open a buckle](tasks/daily_life/tactile/buckle/README.md) · [Fasten a button](tasks/daily_life/tactile/button/README.md) · [Balance cards](tasks/daily_life/tactile/cardtable/README.md) · [Cat’s cradle](tasks/daily_life/tactile/cats_cradle/README.md) · [Open a safety cap](tasks/daily_life/tactile/childcap/README.md) · [Fill an envelope](tasks/daily_life/tactile/envelope/README.md) · [Pull a block](tasks/daily_life/tactile/jenga/README.md) · [Turn a key](tasks/daily_life/tactile/keylock/README.md) · [Inspect a lock](tasks/daily_life/tactile/lockpick/README.md) · [Fasten a necklace](tasks/daily_life/tactile/necklace/README.md) · [Thread a nut](tasks/daily_life/tactile/nut/README.md) · [Lift one sheet](tasks/daily_life/tactile/onesheet/README.md) · [Turn a page](tasks/daily_life/tactile/pageturn/README.md) · [Sew a stitch](tasks/daily_life/tactile/sewing/README.md) |
-| Tactile sensing | 4 | [Press a switch](tasks/daily_life/tactile/button_press/README.md) · [Detect slip](tasks/daily_life/tactile/pinch_slip/README.md) · [Push a T-block](tasks/daily_life/tactile/push_t/README.md) · [Turn a cap](tasks/daily_life/tactile/screw_cap/README.md) |
-| Sound | 5 | [Locate a falling ball](tasks/daily_life/selfdrop/README.md) · [Locate a ball rolling off a table](tasks/daily_life/tabledrop/README.md) · [Identify what fell last](tasks/daily_life/clutter/README.md) · [Shake a box](tasks/daily_life/shakebox/README.md) · [Play a harp](tasks/daily_life/harp/README.md) |
-| Multiphysics | 3 | [Fly a paper plane](tasks/daily_life/paper_plane/README.md) · [Shape a snowball](tasks/daily_life/snowball/README.md) · [Pour water](tasks/daily_life/water_pour/README.md) |
-| Robot control | 3 | [Play basketball](tasks/Olympics/basketball/README.md) · [Test a robot arm](tasks/daily_life/robot_arm_lab/README.md) · [Simulate suturing](tasks/biology/surgery/README.md) |
+| Collection | Task guides |
+| --- | --- |
+| **[Daily Life](tasks/daily_life/README.md)**<br>35 tasks | **[Precise Force Control](tasks/daily_life/precise_force_control/README.md)** (11)<br>[Tie a knot](tasks/daily_life/rope/README.md) · [Tie a shoelace](tasks/daily_life/shoelace/README.md) · [Fold a shirt](tasks/daily_life/cloth/README.md) · [Fold and fly a paper plane](tasks/daily_life/paper_plane/README.md) · [Fold a paper box](tasks/daily_life/box/README.md) · [Handle a pipette](tasks/daily_life/cell_culture/README.md) · [Pour water](tasks/daily_life/water_pour/README.md) · [Shuffle cards](tasks/daily_life/shuffle/README.md) · [Cut bread](tasks/daily_life/bread/README.md) · [Shape a snowball](tasks/daily_life/snowball/README.md) · [Play a harp](tasks/daily_life/harp/README.md)<br><br>**[Tactile](tasks/daily_life/tactile/README.md)** (19)<br>[Press a switch](tasks/daily_life/tactile/button_press/README.md) · [Detect slip](tasks/daily_life/tactile/pinch_slip/README.md) · [Push a T-block](tasks/daily_life/tactile/push_t/README.md) · [Turn a cap](tasks/daily_life/tactile/screw_cap/README.md) · [Insert a battery](tasks/daily_life/tactile/battery/README.md) · [Open a buckle](tasks/daily_life/tactile/buckle/README.md) · [Fasten a button](tasks/daily_life/tactile/button/README.md) · [Balance cards](tasks/daily_life/tactile/cardtable/README.md) · [Cat’s cradle](tasks/daily_life/tactile/cats_cradle/README.md) · [Open a safety cap](tasks/daily_life/tactile/childcap/README.md) · [Fill an envelope](tasks/daily_life/tactile/envelope/README.md) · [Pull a block](tasks/daily_life/tactile/jenga/README.md) · [Turn a key](tasks/daily_life/tactile/keylock/README.md) · [Inspect a lock](tasks/daily_life/tactile/lockpick/README.md) · [Fasten a necklace](tasks/daily_life/tactile/necklace/README.md) · [Thread a nut](tasks/daily_life/tactile/nut/README.md) · [Lift one sheet](tasks/daily_life/tactile/onesheet/README.md) · [Turn a page](tasks/daily_life/tactile/pageturn/README.md) · [Sew a stitch](tasks/daily_life/tactile/sewing/README.md)<br><br>**[Additional repository demos](tasks/daily_life/README.md#additional-repository-demos)** (5)<br>[Locate a falling ball](tasks/daily_life/selfdrop/README.md) · [Locate a ball rolling off a table](tasks/daily_life/tabledrop/README.md) · [Identify what fell last](tasks/daily_life/clutter/README.md) · [Shake a box](tasks/daily_life/shakebox/README.md) · [Test a robot arm](tasks/daily_life/robot_arm_lab/README.md) |
+| **[Biology](tasks/biology/README.md)**<br>1 task | [Robotic suturing](tasks/biology/surgery/README.md) |
+| **[Olympics](tasks/Olympics/README.md)**<br>1 task | [Play basketball](tasks/Olympics/basketball/README.md) |
 
 Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task directory](tasks/README.md#task-directory) lists 29 verified reruns and 23 earlier runs across 26 tasks. The [reproduction guide](REPRODUCIBILITY.md) covers GPU requirements and data downloads.
 
