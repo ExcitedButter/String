@@ -45,6 +45,13 @@ rendering and audio are excluded. Exit code 0 means all checks and deadlines
 passed, 1 means a valid report with a failed check or deadline, and 2 means
 invalid or missing data.
 
+Keep each run's original CSV files together. The checker compares each
+phase with the total step time in milliseconds. A phase longer than its
+step indicates inconsistent timing data, such as a total recorded in
+seconds. For AERO, each shell time in `stats.csv` must also match the
+corresponding `shell_ms` in `ledger.csv`. The 30 Hz test uses the total
+physics time, including the air solve.
+
 - **FEM** runs the full 7.26 s with 54 deformable cards. The default mesh keeps
   columns 0, 1, 6, 10 and 14 from both outer rows. Hand and grip keyframes
   advance every 20 ms. The held columns release at 1.10 and 0.90 s.

@@ -11,6 +11,22 @@ from String_World.harness.fem import check_run
 
 HZ = 30
 DURATION = {"shuffle": 7.26, "paper_plane": 2.4}
+FEM_PHASES = ("ms_elem_cache", "ms_gradient", "ms_assemble", "ms_pcg", "ms_line_search",
+              "ms_ccd", "ms_active_set", "ms_contact")
+
+
+def step_time(row, total_key, phases, step):
+    """Catch inconsistent units without double-counting overlapping timers."""
+    total = float(row[total_key])
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError(f"Invalid {total_key} at step {step}")
+    for key in phases:
+        ms = float(row[key])
+        if not math.isfinite(ms) or ms < 0:
+            raise ValueError(f"Invalid {key} at step {step}")
+        if ms > total and not math.isclose(ms, total, abs_tol=1e-6):
+            raise ValueError(f"{key} exceeds {total_key} at step {step}. Check timing units and input files.")
+    return total
 
 
 def frames(steps, duration):
@@ -44,7 +60,8 @@ def shuffle(folder, cfg):
                 penetration_check_enabled=cfg["logging"]["debug_check_penetration"])
     report = check_run.measure(folder, spec)
     with (folder / "stats.csv").open(newline="") as stream:
-        steps = [(dt * (i + 1), float(row["time_ms"])) for i, row in enumerate(csv.DictReader(stream))]
+        steps = [(dt * i, step_time(row, "time_ms", FEM_PHASES, i))
+                 for i, row in enumerate(csv.DictReader(stream), 1)]
     info = {k: report[k] for k in ("contact_steps", "capped_steps", "prescribed_hits")}
     return steps, info, not (report["capped_steps"] or report["prescribed_hits"])
 
@@ -69,16 +86,19 @@ def plane(folder, cfg):
     report = verify.check(folder)
     rows = verify.read(folder / "ledger.csv", ["t", "h", "total_ms", "n_interface", "J_norm",
                                                "shell_solves", *verify.PHASES])
+    shell = verify.read(folder / "stats.csv", ["frame", "time_ms"])
     steps, peak, impulses = [], 0, 0
     with (folder / "air_ledger.csv").open(newline="") as stream:
         air = csv.DictReader(line for line in stream if not line.startswith("#"))
-        for i, (row, gas) in enumerate(zip(rows, air, strict=True), 1):
+        for i, (row, gas, stats) in enumerate(zip(rows, air, shell, strict=True), 1):
+            if stats["frame"] != i - 1 or stats["time_ms"] != row["shell_ms"]:
+                raise ValueError(f"Shell statistics disagree with the coupling ledger at step {i}")
             if (int(gas["step"]) != i or int(gas["n_particles"]) < 0 or int(gas["n_leaf_cells"]) <= 0
                     or any(not math.isclose(float(gas[k]), row[k], abs_tol=1e-8) for k in ("t", "h"))
                     or row["shell_solves"] < 1
                     or min(row[k] for k in verify.PHASES) <= 0):
                 raise ValueError(f"Missing or inconsistent shell and air work at step {i}")
-            steps.append((row["t"] + row["h"], row["total_ms"]))
+            steps.append((row["t"] + row["h"], step_time(row, "total_ms", verify.PHASES, i)))
             peak = max(peak, int(gas["n_particles"]))
             impulses += int(row["n_interface"] > 0 and row["J_norm"] > 0)
     if not peak or not impulses:
