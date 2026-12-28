@@ -1,0 +1,13 @@
+{
+  "diameter_mm": null,
+  "clear_band_height_mm": null,
+  "finger_height_mm": null,
+  "min_opening_mm": null,
+  "max_opening_mm": null,
+  "left_clearance_mm": null,
+  "right_clearance_mm": null,
+  "left_thickness_mm": null,
+  "right_thickness_mm": null,
+  "uncertainty_mm": null,
+  "alignment_error_mm": null
+}

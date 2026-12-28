@@ -73,6 +73,8 @@ def parser():
     sub = s.add_parser("cases")
     sub.add_argument("terms", nargs="*")
     humanoid_parser(s)
+    from .sim2real import add_parser
+    add_parser(s)
     s.add_parser("capabilities")
     return p
 
@@ -83,6 +85,9 @@ def receipt_path(args):
         return None
     path = Path(args.out)
     if args.command == "new":
+        destination = args.directory
+    elif args.command in {"sim2real", "sim2real-read", "sim2real-check", "sim2real-photo", "sim2real-calibrate",
+                           "sim2real-inventory"}:
         destination = args.directory
     elif args.command == "humanoid":
         destination = getattr(args, "directory", getattr(args, "work", None))
@@ -140,6 +145,24 @@ def main(argv=None):
         elif args.command == "humanoid":
             from harness.humanoid.cli import dispatch
             result, code = dispatch(args)
+        elif args.command == "sim2real-inventory":
+            from .sim2real.w2_inventory import submit_inventory
+            result, code = submit_inventory(args)
+        elif args.command == "sim2real-calibrate":
+            from .sim2real.calibration import submit_review
+            result, code = submit_review(args)
+        elif args.command == "sim2real-photo":
+            from .sim2real.photo import submit_photo
+            result, code = submit_photo(args)
+        elif args.command == "sim2real-check":
+            from .sim2real.probe import submit_probe
+            result, code = submit_probe(args)
+        elif args.command == "sim2real-read":
+            from .sim2real.direct import submit_capture
+            result, code = submit_capture(args)
+        elif args.command == "sim2real":
+            from .sim2real import submit
+            result, code = submit(args)
         elif args.command == "run":
             from .runner import run_experiment
             result = run_experiment(read_json(args.spec), args.run_directory)

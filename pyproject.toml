@@ -11,6 +11,8 @@ dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
 mujoco = ["mujoco==3.3.7"]
+sim2real = ["scipy>=1.10"]
+ufactory = ["xarm-python-sdk==1.18.18"]
 humanoid = ["mujoco==3.7.0", "numpy>=1.24", "scipy>=1.10"]
 validation = ["PyYAML>=6", "tomli>=2; python_version < '3.11'"]
 
@@ -23,7 +25,7 @@ py-modules = ["h4d"]
 include-package-data = false
 packages = [
   "harness", "harness.humanoid", "harness.humanoid.actions", "harness.humanoid.authoring",
-  "harness.humanoid.feedback", "harness.manipulation", "harness.robot_arm", "harness.subagents",
+  "harness.humanoid.feedback", "harness.manipulation", "harness.robot_arm", "harness.sim2real", "harness.subagents",
   "String_World", "String_World.harness", "String_World.harness.adapters",
   "String_World.harness.measurements", "String_World.harness.self_evolution",
   "String_World.solvers.mujoco", "String_World.sensors.audio", "String_World.solvers.FEM.asset.harp",

@@ -18,7 +18,7 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 | Part | What it does | Where to start |
 | --- | --- | --- |
 | **[STRING World](String_World/README.md)** | Simulates how robots interact with solids, cloth, fluids, grains, strings and air. | [Solvers](String_World/solvers/) · [Sensor models](String_World/sensors/README.md) |
-| **[STRING Agent](String_Agent/README.md)** | Plans robot actions and checks the results using motion, contact forces and sensor readings from STRING World. | [Humanoids](String_Agent/harness/humanoid/) · [Robot arms](String_Agent/harness/robot_arm/) |
+| **[STRING Agent](String_Agent/README.md)** | Plans robot actions and checks the results using motion, contact forces and sensor readings from STRING World. | [Humanoids](String_Agent/harness/humanoid/) · [Robot arms](String_Agent/harness/robot_arm/) · [W2 sim-to-real](String_Agent/W2_sim2real/) · [Sim-to-real review](String_Agent/harness/sim2real/) · [Calibration](String_Agent/harness/sim2real/README.md#offline-calibration-review) · [Photo review](String_Agent/harness/sim2real/README.md#review-a-workstation-photo) · [Feedback monitor](String_Agent/harness/sim2real/README.md#monitor-fast-feedback) |
 | **[Tasks](tasks/README.md)** | Explore 37 tasks and 65 variants in Daily Life, Biology and Olympics. | [Browse by category](#browse-all-37-tasks) · [Run status](tasks/README.md#task-directory) |
 | **[Rendering](Rendering/README.md)** | Draws the simulated scenes in WebGL or Blender. | [Studio](Rendering/harness/studio/README.md) · [Film examples](Rendering/harness/film/README.md) |
 

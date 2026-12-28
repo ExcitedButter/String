@@ -1,0 +1,4 @@
+mcap==1.7.0
+pycapnp==2.3.0
+lz4==4.4.5
+zstandard==0.26.0

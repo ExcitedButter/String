@@ -8,6 +8,12 @@ The top-level shell and Python launchers expose the same command line.
 | --- | --- | --- |
 | [humanoid](harness/humanoid/) | Floating-base joint targets, balance, support and feedback | `cases basketball` |
 | [robot_arm](harness/robot_arm/) | UTRA 6-550 arm trajectory and timing review | `cases UTRA550` |
+| [W2 sim-to-real](W2_sim2real/) | Run synthetic checks for the W2 workcell | See the offline example |
+| [sim2real](harness/sim2real/README.md) | Review W2 or UTRA references and compare registered tool feedback offline | `sim2real --help` |
+| [Calibration review](harness/sim2real/README.md#offline-calibration-review) | Check tool measurements and camera observations offline | `sim2real-calibrate --help` |
+| [Workstation photo](harness/sim2real/README.md#review-a-workstation-photo) | Check orange regions and photo-specific notes offline | `sim2real-photo --help` |
+| [Arm diagnostics](harness/sim2real/README.md#monitor-fast-feedback) | Monitor UFACTORY feedback or query the two controllers without motion | `sim2real-read --monitor-seconds 15`, `sim2real-check --help` |
+| [W2 phase openings](harness/sim2real/README.md#w2-phase-openings) | Inspect independent first flange changes and query controller kinematics | `harness.sim2real.segments`, `harness.sim2real.solve_segments` |
 | [manipulation](harness/manipulation/) | Hand and cord IK, grasp release, shoelace and garment reasoning | `cases shoelace` |
 | [subagents](harness/subagents/) | Independent review roles and efficiency checks | [Review instructions](harness/subagents/README.md) |
 

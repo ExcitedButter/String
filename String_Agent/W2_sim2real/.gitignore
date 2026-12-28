@@ -1,0 +1,26 @@
+# Keep raw captures, workstation profiles and generated output outside Git.
+*.json
+!environment/robot-station.example.json
+!actions/tube_pick/measurements.json
+*.jsonl
+*.mcap
+*.log
+*.bin
+*.npz
+*.csv
+*.jpg
+*.png
+*.html
+*.zip
+*.pdf
+*.mp4
+*.mov
+*.yaml
+.env*
+**/python-env
+/calibration/inputs/
+/calibration/observations/
+/calibration/vkl/vk-schema
+/calibration/ufactory_reference/upstream/
+/real_robot/runs
+/scene/
