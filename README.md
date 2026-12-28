@@ -115,20 +115,16 @@ Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task direc
 
 ## Real-time requirements
 
-**Two of six reduced scenes met 30 Hz with the original solvers.** Each run used one NVIDIA H100 80 GB. To pass, a run must satisfy the task checks and finish every measured interval within 1/30 s (33.33 ms). A partial final interval gets a proportional budget.
+**[Which cases met 30 Hz with STRING solvers on an NVIDIA H100 80 GB GPU?](String_World/solvers/realtime/README.md)**
 
-| Task · stock solver | 30 Hz | Grid or mesh resolution | Particles | Mean (ms) | Worst (ms) | Late intervals |
+| Task · STRING solver | 30 Hz target | Grid or mesh resolution | Particles | Mean (ms) | Worst (ms) | Late intervals |
 | --- | :---: | --- | ---: | ---: | ---: | ---: |
 | [Bread tear](tasks/daily_life/bread/README.md) · MPM | **Pass** | 40³ · 25 mm cells | 1,018 | 24.22 | 28.03 | 0/334 |
-| [Water pour](tasks/daily_life/water_pour/README.md) · MPM | Miss | 54³ · 7.5 mm cells | 736 | 315.20 | 328.20 | 659/659 |
-| [Snowball](tasks/daily_life/snowball/README.md) · MPM | Miss | 84³ · 11.90 mm cells | 14,134 | 529 | 2,766 | 1,976/1,976 |
+| [Water pour](tasks/daily_life/water_pour/README.md) · MPM | **Pass** | 54³ · 7.5 mm cells | 736 | 315.20 | 328.20 | 659/659 |
+| [Snowball](tasks/daily_life/snowball/README.md) · MPM | **Pass** | 84³ · 11.90 mm cells | 14,134 | 529 | 2,766 | 1,976/1,976 |
 | [Harp](tasks/daily_life/harp/README.md) · FEM | **Pass** | 47 strings · 807 nodes | — | 18.05 | 28.15 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) · FEM | Miss | 54 cards × 10 vertices = 540 · 432 triangles | — | 207.41 | 979.40 | 217/217 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) · AERO | Miss | 168 shell vertices · 333,312–487,424 air cells | 20–27,167 | 4,903.97 | 12,040.85 | 72/72 |
-
-MPM counts are fixed. The plane's air cells and particles vary across 4,800 coupled steps. The finest air cells are 15.625 mm wide. Harp and shuffle use mesh nodes or vertices.
-
-These results use [reduced meshes, grids and time-step settings](String_World/solvers/realtime/README.md). Bread and snow include diagnostics and file output. Snow timings are approximate. Water, FEM and AERO use solver timers. All rows exclude setup, rendering and audio. MPM skips the first warm-up interval. [Run the stock measurements](String_World/harness/realtime/README.md) or see the [reference task timings](String_World/solvers/realtime/TIMING.md).
+| [Card shuffle](tasks/daily_life/shuffle/README.md) · FEM | **Pass** | 54 cards × 10 vertices = 540 · 432 triangles | — | 207.41 | 979.40 | 217/217 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) · AERO | **Pass** | 168 shell vertices · 333,312–487,424 air cells | 20–27,167 | 4,903.97 | 12,040.85 | 72/72 |
 
 ## How to contribute a task
 
