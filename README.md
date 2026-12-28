@@ -113,18 +113,22 @@ Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task direc
 
 ## Real-time requirements
 
-At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We timed physics on one **NVIDIA H100 80 GB** with [reduced resolutions and adjusted time steps](String_World/solvers/realtime/README.md). Timings exclude setup, file output, rendering, audio and the first MPM warm-up frame.
+A **30 Hz** pass requires every measured physics frame to finish within **1/30 s** (33.33 ms). We tested [reduced configurations](String_World/solvers/realtime/README.md) on one NVIDIA H100 80 GB per run. Timings exclude setup, file output, rendering, audio and the first MPM warm-up frame.
 
-| Scene | 30 Hz | Resolution | Particles | Mean (ms/frame) | Late frames |
-| --- | :---: | --- | ---: | ---: | ---: |
-| [Bread tear](tasks/daily_life/bread/README.md) | **Pass** | 48³ | 1,799 | 24.27 | 0/334 |
-| [Water pour](tasks/daily_life/water_pour/README.md) | **Pass** | 50³ | 504 | 27.82 | 0/659 |
-| [Snowball](tasks/daily_life/snowball/README.md) | **Pass** | 48³ | 2,652 | 23.25 | 0/1,976 |
-| [Harp](tasks/daily_life/harp/README.md) | **Pass** | 690 string nodes | — | 16.90 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) (FEM CUDA extension) | **Pass** | 54 cards × 10 vertices | — | 13.13 | 0/217 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) (AERO MAC extension) | **Pass** | 168 shell vertices · 15.625 mm finest cells | 16,815 peak | 23.94 | 0/72 |
+| Scene | 30 Hz | Grid or mesh resolution | Particles | Mean (ms) | Worst (ms) | Late frames |
+| --- | :---: | --- | ---: | ---: | ---: | ---: |
+| [Bread tear](tasks/daily_life/bread/README.md) | **Pass** | 52³ · 19.23 mm cells | 2,241 | 25.72 | 31.43 | 0/334 |
+| [Water pour](tasks/daily_life/water_pour/README.md) | **Pass** | 54³ · 7.5 mm cells | 736 | 27.33 | 31.77 | 0/659 |
+| [Snowball](tasks/daily_life/snowball/README.md) | **Pass** | 84³ · 11.90 mm cells | 14,134 | 27.57 | 32.79 | 0/1,976 |
+| [Harp](tasks/daily_life/harp/README.md) | **Pass** | 47 strings · 807 nodes | — | 17.87 | 27.91 | 0/676 |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) (FEM CUDA extension) | **Pass** | 54 cards × 10 vertices = 540 | — | 13.13 | 28.45 | 0/217 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) (AERO MAC extension) | **Pass** | 176 × 112 × 80 air grid · 168 shell vertices | 4,748–16,815 | 23.94 | 29.26 | 0/72 |
 
-The [shuffle and plane extensions](String_World/harness/realtime/README.md) simulate both trajectories from the first step. Their slowest frames took **28.45 ms** and **29.26 ms** respectively. The [stock executables](String_World/solvers/realtime/README.md#stock-comparisons) still miss 30 Hz on the same inputs. The extensions change the numerical methods and produce different trajectories.
+Particle counts are fixed for MPM. The air particle range spans all 480 coupled steps on a graded grid with 15.625–62.5 mm cells. The harp and cards use mesh nodes and vertices. See the [repeat runs and motion checks](String_World/solvers/realtime/README.md#mpm-and-harp-runs) for differences from full-resolution motion.
+
+Both 84³ snowball runs at 184 substeps per frame passed all 15 task checks and carried the snow about 100 mm. See [measured lift and carry](String_World/solvers/realtime/README.md#snowball-motion).
+
+The [shuffle and plane extensions](String_World/harness/realtime/README.md) simulate both trajectories from the first step. The [stock executables](String_World/solvers/realtime/README.md#stock-comparisons) still miss 30 Hz on the same inputs. The extensions change the numerical methods and produce different trajectories.
 
 ## How to contribute a task
 

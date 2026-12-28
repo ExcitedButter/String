@@ -155,6 +155,12 @@ The frame clock uses the entire coupled step, including all air work.
 peak linear residual ratio for each step. The checker reconstructs the
 duration from those timestamps and rejects overlap or missing rows.
 
+The deck check reports the number of cards, vertices per card, total card
+vertices and triangles. These counts exclude the hand colliders. The air
+timing report gives the finest cell width in metres (`finest_cell_m`) and
+the minimum and peak particle counts across all coupled steps. The MAC
+report also includes the three grid dimensions in `grid_cells`.
+
 For the MAC extension the checker also matches wall counts, subdivision,
 particle counts and grid dimensions. It checks both Robin projections,
 the final prescribed projection, stored-velocity divergence, substep CFL,

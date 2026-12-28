@@ -168,7 +168,8 @@ def check(folder, reference=None):
               and error <= 2 * np.finfo(np.float32).eps)
     final = stack(x[:n], tri, cards)
     final["max_center_motion_last_100ms_m"] = float(np.linalg.norm(centers[-1]-centers[-6], axis=1).max())
-    report = dict(saves=364, card_pairs=tested, intersections=overlaps, below_clearance=short, closest=closest,
+    report = dict(cards=len(cards), card_vertices=n, vertices_per_card=n // len(cards), card_triangles=len(tri),
+                  saves=364, card_pairs=tested, intersections=overlaps, below_clearance=short, closest=closest,
                   min_hand_gap_m=hand_min, min_floor_gap_m=floor_min, peak_stretch_change=stretch,
                   max_prescribed_error_m=error, final_stack=final, passed=bool(passed and final["interleaved"]))
     if reference:

@@ -183,7 +183,7 @@ def mac_diagnostics(folder, cfg, steps, outlets):
                     probe[k] = min(probe[k], float(air[k]))
     if second_half or not all(math.isfinite(v) and v > 0 for v in probe.values()):
         raise ValueError("Incomplete subdivision or absent downstream flow after the ramp")
-    info.update(peak=peaks, peak_robin_predictor=peak_prediction,
+    info.update(grid_cells=dims, peak=peaks, peak_robin_predictor=peak_prediction,
                 minimum_post_ramp_probe=probe, split_windows=len(steps)-cfg["simulation"]["frames"])
     return info
 
@@ -214,7 +214,7 @@ def plane(folder, cfg):
     rows = verify.read(folder / "ledger.csv", ["t", "h", "total_ms", "n_interface", "J_norm",
                                                "shell_solves", *verify.PHASES])
     shell = verify.read(folder / "stats.csv", ["frame", "time_ms"])
-    steps, peak, impulses = [], 0, 0
+    steps, particles, impulses = [], [], 0
     with (folder / "air_ledger.csv").open(newline="") as stream:
         air = csv.DictReader(line for line in stream if not line.startswith("#"))
         for i, (row, gas, stats) in enumerate(zip(rows, air, shell, strict=True), 1):
@@ -231,11 +231,12 @@ def plane(folder, cfg):
             if row["t"] >= .1:
                 min_peak = min(min_peak, speed)
             steps.append((row["t"] + row["h"], step_time(row, "total_ms", verify.PHASES, i)))
-            peak = max(peak, int(gas["n_particles"]))
+            particles.append(int(gas["n_particles"]))
             impulses += int(row["n_interface"] > 0 and row["J_norm"] > 0)
-    if not peak or not impulses:
+    if not any(particles) or not impulses:
         raise ValueError("No seeded air particles or interface impulses")
-    info = dict(peak_particles=peak, impulse_steps=impulses, convergence_events=len(report["convergence_events"]))
+    info = dict(finest_cell_m=meta["dx_band"], min_particles=min(particles), peak_particles=max(particles),
+                impulse_steps=impulses, convergence_events=len(report["convergence_events"]))
     if not math.isfinite(min_peak):
         raise ValueError("Missing post-ramp air velocities")
     jet = outlet_cells > 0 and min_peak >= 12 - 1e-5

@@ -10,8 +10,8 @@ the regular task variants.
 
 ## Timing
 
-Each complete 30 Hz frame has a budget of 1/30 second. Mean time and late
-frame count cover the same frames. A frame is late if it exceeds that budget.
+Each complete 30 Hz frame has a budget of 1/30 second. A frame is late if
+it exceeds that budget. The mean, maximum and late count cover the same frames.
 Timing excludes setup, file output, rendering and audio.
 
 - **MPM** uses synchronized wall time on the 30 Hz motion clock. The first
@@ -19,34 +19,119 @@ Timing excludes setup, file output, rendering and audio.
   rest of each trajectory.
 - **FEM and AERO** use recorded solver step times. Each frame includes the
   steps through the next 1/30-second boundary. The harp run covers 22.54 s,
-  with a partial final frame omitted. The [timing checks](../../harness/realtime/README.md)
+  with a partial final frame timed separately. The [timing checks](../../harness/realtime/README.md)
   cover all 7.26 s of card shuffling and all 2.40 s of paper flight and
   landing. The shuffle has 217 complete frames. Its last partial frame is
   checked separately and excluded from the mean and count.
 
 ## Settings
 
-The experimental MPM runs use Warp 1.16, CUDA graphs, active grid tiles and
-time steps adjusted for the grid. Sample counts below are per cell axis.
-The harp uses the stock FEM executable.
+The experimental MPM drivers use Warp 1.16, CUDA graphs and active grid
+tiles. They sample twice along each cell axis. The transfer, grid velocity,
+capillarity, contact and tile recycling kernels use 64 threads per block
+where applicable. Other launches retain their original block sizes.
+The reduced MPM and harp runs used separate experimental drivers.
+`tasks/run.py --realtime` uses the [native settings](TIMING.md).
 
-- **Bread tear** uses two samples and 198 substeps per frame in the two-hand
-  tear task. The damage model uses the reference softening length.
-  The knife-cutting clip in the overview is a separate scene.
-- **Water pour** uses two samples, 8.5 mm cells and about 236 substeps per frame.
-- **Snowball** uses two samples and 114 substeps per frame. The driver
-  skips hand spheres outside each grid node’s reach over the next frame.
-  The substep lasts 292.4 µs, compared with 195.4 µs at the default
-  time step for the same 48³ grid.
-- **Harp** retains all 47 strings. Each string uses one segment for every
-  12 original segments, rounded up, with at least four nodes per string.
-  The outer step is 2 ms. Audio capture is off.
+- **Bread tear** uses a 52³ grid, 2,241 particles and 214 substeps per frame.
+  The damage model uses the reference softening length. The knife-cutting
+  clip in the overview is a separate scene.
+- **Water pour** uses a 54³ grid, 736 particles and 7.5 mm cells. The
+  source motion clock maps to a repeating sequence of 268, 266 and 267
+  substeps at 8,010 steps per second. The 660 frames span 22 s exactly.
+- **Snowball** uses an 84³ grid, 14,134 particles and 184 substeps per
+  frame (181.16 µs each). The driver skips hand spheres outside each
+  grid node’s reach over the next frame.
+- **Harp** uses the stock FEM executable with all 47 strings and 807 nodes.
+  Each string uses one segment for every 10 original segments, rounded
+  up, with at least four nodes per string. The outer step is 2 ms.
+  Audio capture is off.
 - **Card shuffle** uses 54 deformable cards, each with a 2 × 5 mesh, two
-  held columns and a 4 ms step. Both hands and both thumbs follow the
-  supplied motion. The two grip columns release at 0.90 and 1.10 s.
+  held columns and a 4 ms step. The deck has 540 vertices and 432 triangles.
+  Both hands and both thumbs follow the supplied motion. The two grip
+  columns release at 0.90 and 1.10 s.
 - **Paper plane** uses a 168-vertex folded dart and a moving, graded
-  176 × 112 × 80 air grid. The two-way solve advances up to 5 ms at a time.
-  The tested flight took 480 coupled steps with no split intervals.
+  176 × 112 × 80 air grid (1,576,960 cells). The two-way solve advances up
+  to 5 ms at a time. The flight took 480 coupled steps with no split
+  intervals. Air particle counts ranged from 4,748 to 16,815.
+
+## MPM and harp runs
+
+| Run | Mean ms/frame | Worst ms/frame | Late frames |
+| --- | ---: | ---: | ---: |
+| Bread tear | 25.72 | 31.43 | 0/334 |
+| Bread tear repeat | 25.91 | 31.29 | 0/334 |
+| Water pour | 27.33 | 31.77 | 0/659 |
+| Water pour repeat | 26.91 | 30.97 | 0/659 |
+| Snowball 84³ | 27.57 | 32.79 | 0/1,976 |
+| Snowball 84³ repeat | 27.55 | 32.51 | 0/1,976 |
+| Snowball 80³ | 25.99 | 31.50 | 0/1,976 |
+| Snowball 80³ repeat | 26.07 | 31.15 | 0/1,976 |
+| Harp | 17.87 | 27.91 | 0/676 |
+| Harp repeat | 17.84 | 27.81 | 0/676 |
+
+Both bread runs passed all five tear checks and produced two major
+fragments. On the same 52³ grid the default 256-thread launches missed
+5 of 334 deadlines. At 54³ with 64 threads, one frame took 35.45 ms.
+
+Both water runs used a 54³ solver grid after material initialization.
+The 54 × 37 × 48 box in the startup log precedes the grid allocation
+in `set_parameters_dict`. The [cup check](../../harness/measurements/cup.py)
+counts particle centers below the moving rim. All 736 ended in the beaker.
+Across 661 sampled states per run we detected no exits below either rim.
+At initialization 23 particle centers overlapped the tube wall or floor.
+Compared with the three [full-density runs](TIMING.md#water-with-surface-tension), the
+beaker first reached half the water five motion frames later. The largest
+difference in the fraction inside at matching frame indices ranged from
+29.8 to 30.2 percentage points across the six comparisons.
+
+Both harp runs completed 11,270 steps with contact on 1,147 steps.
+All 94 string ends stayed fixed at the 11 saved states. The partial
+tail took 2.50 ms in each run against a 6.67 ms budget.
+
+### Snowball motion
+
+The snow driver accumulates particle mass and momentum on the grid in
+double precision, then casts the sums back to single precision before
+normalization. While the GPU advances a frame, the CPU prepares the next
+prescribed hand pose and collision bounds. Each boundary update still
+precedes its own frame.
+
+The snow timing includes hand kinematics, boundary updates, grid and
+particle steps, synchronization and particle readback. Offline diagnostics
+use hand clearance values from the same prescribed joint trajectory.
+Two native reference runs gave identical clearance arrays. The driver
+recomputes the snow motion from the initial mound.
+
+The [native motion comparison](TIMING.md#snowball) follows the median
+position of the picked particles. Lift is the change in height from
+frame 1,664 to 1,694. Carry is the change along y from 1,694 to 1,754.
+
+| Measurement | Lift (mm) | Carry along y (mm) |
+| --- | ---: | ---: |
+| Hand collision spheres | 92.82 | −100.00 |
+| Snowball 84³ | 89.84 | −100.06 |
+| Snowball 84³ repeat | 89.92 | −100.01 |
+| Snowball 80³ | 105.54 | −100.19 |
+| Snowball 80³ repeat | 105.54 | −100.19 |
+
+All four runs passed the 15 native checks. Each repeat used a different
+H100. At 84³ the final particle states differed slightly. The final
+aspect ratios were 1.81 and 1.80 against a limit of 2.0. The final
+displacement errors were 93.96 and 93.92 mm against a 100 mm limit.
+That check compares the largest fragment at the end with the initial
+pickup, over a longer interval than the carry in the table.
+
+At 80³ with 12,180 particles and 180 substeps per frame, final particle
+positions and velocities were byte-identical across the two runs.
+The aspect ratio was 1.23 and the displacement error was 62.18 mm.
+
+We also tested single-precision accumulation. The 81³ grid at 193
+substeps missed roundness on repeat. At 84³ and 200 substeps, both
+runs met every deadline but the repeat missed the displacement and
+roundness limits. At 56³ a run passed all 15 checks while the picked
+snow moved less than 1 mm vertically and along y between frames 1,664
+and 1,754. We therefore report the pickup and carry motion separately.
 
 ## Complete extension runs
 
@@ -158,8 +243,8 @@ all six combinations of 6, 9 or 10 vertices and 10 or 20 ms steps missed
 deadlines in the first 0.4 s. Both smaller 20 ms cases stopped at the
 iteration limit after 44 steps.
 
-The stock AERO solver selected 0.5 ms from its CFL policy. It peaked at
-27,167 particles and passed the flight tests with 1.085 s in flight and
+The stock AERO solver selected 0.5 ms from its CFL policy. It used 20 to
+27,167 air particles and passed the flight tests with 1.085 s in flight and
 a glide ratio of 3.407. The two solutions use different air discretizations,
 step policies and coupling algorithms. At 481 matching sample times their
 mass centers differed by 0.143 m on average. The difference was 0.013 mm
