@@ -1,6 +1,7 @@
 """Generate reduced FEM and AERO timing cases in a fresh external directory."""
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -80,6 +81,22 @@ def absolute_assets(node, base):
             absolute_assets(child, base)
 
 
+def harp(scene, solver, out):
+    """Coarsen each string independently, keeping both endpoints and the contact rig."""
+    absolute_assets(scene["colliders"], solver / "asset")
+    strings = scene["strings"]
+    data = json.loads((solver / "asset" / strings["file"]).read_text())
+    for string in data["strings"]:
+        string["n"] = max(4, 1 + math.ceil((string["n"] - 1) / 10))
+    if len(data["strings"]) != 47 or sum(s["n"] for s in data["strings"]) != 807:
+        raise ValueError("Unexpected harp resolution")
+    path = out / "harp_strings.json"
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    strings["file"] = str(path)
+    strings["audio"]["rate"] = 0
+    scene["simulation"].update(save_every=1127, checkpoint_every=11270)
+
+
 def folded_dart(scene, solver, out):
     """Generate AERO's ten-panel dart and transfer the original strip poses."""
     tools = solver / "tool/plane"
@@ -132,10 +149,10 @@ def prepare(task, out, coarse_shell=False, card_vertices=None, step_ms=None, air
     if optimized:
         if (card_vertices is not None or step_ms is not None or coarse_shell
                 or air_level is not None or air_dump_stride is not None):
-            raise ValueError("Use --optimized without mesh, grid, dump or step overrides")
+            raise ValueError("Use the measured preset without mesh, grid, dump or step overrides")
         if task == "shuffle":
             card_vertices, step_ms = 10, 4
-        else:
+        elif task == "paper_plane":
             coarse_shell, air_level, air_dump_stride = True, 3, 0
     if task != "shuffle" and (card_vertices is not None or step_ms is not None):
         raise ValueError("Card resolution and step size apply only to shuffle")
@@ -145,21 +162,25 @@ def prepare(task, out, coarse_shell=False, card_vertices=None, step_ms=None, air
         raise ValueError("Air grid and shell options apply only to paper_plane")
     if out.is_relative_to(Path(paths.ROOT)):
         raise ValueError("Choose a directory outside the checkout")
-    if task == "shuffle":
-        solver, file = Path(paths.FEM), "hand_shuffle_phys.json"
+    if task in ("shuffle", "harp"):
+        solver = Path(paths.FEM)
+        file = "harp_play.json" if task == "harp" else "hand_shuffle_phys.json"
     else:
         solver, file = SOLVERS / "AERO", "aero/teaser_rig_h100.json"
     scene = json.loads((solver / "app/config" / file).read_text())
-    absolute_assets(scene, solver / "asset")
     out.mkdir(parents=True, exist_ok=False)
-    if optimized:
+    if task == "harp":
+        harp(scene, solver, out)
+    else:
+        absolute_assets(scene, solver / "asset")
+    if optimized and task != "harp":
         # Refresh the active set and duals after each Newton direction.
         scene["newton"]["inner_max_iters"] = 1
         scene["logging"]["debug_check_penetration"] = True
-        scene["logging"]["timing"] = False  # CUDA graphs use synchronized step timers.
+        scene["logging"]["timing"] = False
     if task == "shuffle":
         deck(scene, out, card_vertices or 10, step_ms or 20)
-    else:
+    elif task == "paper_plane":
         if coarse_shell:
             folded_dart(scene, solver, out)
         grid = scene["air"]["scene"]
@@ -177,12 +198,13 @@ def prepare(task, out, coarse_shell=False, card_vertices=None, step_ms=None, air
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("shuffle", "paper_plane"))
+    parser.add_argument("task", choices=("harp", "shuffle", "paper_plane"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--coarse-shell", action="store_true", help="Generate the 168-node AERO dart")
     parser.add_argument("--card-vertices", type=int, choices=(6, 9, 10), help="Nodes per card (default 10)")
     parser.add_argument("--step-ms", type=int, choices=(10, 20), help="FEM integration step (default 20)")
-    parser.add_argument("--optimized", action="store_true", help="Use the measured settings for the CUDA extension")
+    parser.add_argument("--measured", "--optimized", dest="optimized", action="store_true",
+                        help="Prepare the measured input settings. Does not select a solver.")
     parser.add_argument("--air-dump-stride", type=int, help="Air snapshots every N output frames (0 disables)")
     parser.add_argument("--air-level", type=int, choices=(1, 2, 3), help="AERO fine grid level (default 1)")
     args = parser.parse_args()

@@ -59,8 +59,14 @@ lowest particle count.
 
 | Task | Grid nodes | Steps per simulated second | Logical writes for grid clearing alone |
 | --- | ---: | ---: | ---: |
-| Water | 244 × 134 × 213 | 48,000 | 9.36 TB |
+| Water | 244³ | 48,000 | 19.52 TB |
 | Snow | 192³ | 682 × 30 | 4.05 TB |
+
+The [water task](../../../tasks/daily_life/cell_culture/pour/run_pipette.py)
+reports a 244 × 134 × 213 box before loading the material. The pinned
+[`set_parameters_dict`](../MPM/mpm_solver_warp.py) then resets all three
+dimensions to `n_grid` and allocates cubic grid arrays. The table counts
+the nodes reached by `zero_grid` after this reset.
 
 For scale, [NVIDIA lists 1.792 TB/s of memory bandwidth for the RTX 5090](https://www.nvidia.com/en-us/geforce/news/rtx-50-series-graphics-cards-gpu-laptop-announcements/).
 Caching and compression can change actual traffic. These logical byte counts

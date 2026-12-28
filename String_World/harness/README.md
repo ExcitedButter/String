@@ -11,7 +11,7 @@ in [STRING Agent](../../String_Agent/README.md) and display code is in
 | [mpm](mpm/) | Check particle trajectories, material response and saved solver clocks |
 | [fem](fem/) | Build stock and patched FEM, generate common geometry and run contact segments and audio batches |
 | [measurements](measurements/) | Calculate geometry, loads, material response and energy from physical observations |
-| [realtime](realtime/README.md) | Check every 30 Hz deadline of full FEM shuffle and coupled AERO plane runs |
+| [realtime](realtime/README.md) | Measure the six reduced tasks at 30 Hz with the original MPM, FEM and AERO solvers |
 | [self_evolution](self_evolution/README.md) | Propose a numerical method, test it against an independent reference and resume or verify the trial history |
 
 Start with `bash String_World/harness.sh build-fem --help` or

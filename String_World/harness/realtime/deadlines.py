@@ -1,4 +1,4 @@
-"""Check complete FEM shuffle and coupled AERO plane outputs on a 30 Hz clock."""
+"""Check complete FEM and coupled AERO outputs on a 30 Hz clock."""
 import argparse
 import csv
 import json
@@ -6,11 +6,13 @@ import math
 from pathlib import Path
 import statistics
 
+import numpy as np
+
 from String_World.harness.aero import verify
 from String_World.harness.fem import check_run
 
 HZ = 30
-DURATION = {"shuffle": 7.26, "paper_plane": 2.4}
+DURATION = {"harp": 22.54, "shuffle": 7.26, "paper_plane": 2.4}
 FEM_PHASES = ("ms_elem_cache", "ms_gradient", "ms_assemble", "ms_pcg", "ms_line_search",
               "ms_ccd", "ms_active_set", "ms_contact")
 
@@ -65,6 +67,35 @@ def audit_shell(folder, cfg, steps):
                 raise ValueError(f"Invalid shell clock or linear residual at step {i}")
             peak, end = max(peak, ratio), stop
     return {"peak_pcg_ratio": peak, "clock_span_ms": end / 1e6}
+
+
+def harp(folder, cfg):
+    sim, strings = cfg["simulation"], cfg["strings"]
+    data = json.loads(Path(strings["file"]).read_text())
+    counts = [s["n"] for s in data["strings"]]
+    if (len(counts) != 47 or sum(counts) != 807 or min(counts) < 4
+            or sim["dt"] != .002 or sim["frames"] != 11270 or sim["save_every"] != 1127
+            or set(strings["colliders"]) != {"hand_left", "hand_right"} or strings["audio"]["rate"]):
+        raise ValueError("Expected the reduced two-hand harp with its full motion clock")
+    spec = dict(steps=sim["frames"], dt_s=sim["dt"], strings=len(counts),
+                save_every=sim["save_every"], penetration_check_enabled=cfg["logging"]["debug_check_penetration"])
+    report = check_run.measure(folder, spec)
+    offsets = np.cumsum([0, *counts])
+    ends = np.r_[offsets[:-1], offsets[1:] - 1]
+    initial = np.load(folder / "strings_0.npy", allow_pickle=False)
+    if initial.shape != (sum(counts), 3):
+        raise ValueError("Wrong harp node count")
+    for path in folder.glob("strings_*.npy"):
+        points = np.load(path, allow_pickle=False)
+        if not np.array_equal(points[ends], initial[ends]):
+            raise ValueError(f"Moving harp anchor in {path.name}")
+    with (folder / "stats.csv").open(newline="") as stream:
+        steps = [(sim["dt"] * i, step_time(row, "time_ms", FEM_PHASES, i))
+                 for i, row in enumerate(csv.DictReader(stream), 1)]
+    failures = ("capped_steps", "prescribed_hits", "inversion_limited_steps")
+    info = {k: report[k] for k in (*failures, "contact_steps", "snapshots")}
+    info.update(strings=len(counts), nodes=sum(counts))
+    return steps, info, not any(report[k] for k in failures)
 
 
 def shuffle(folder, cfg):
@@ -214,7 +245,7 @@ def plane(folder, cfg):
     rows = verify.read(folder / "ledger.csv", ["t", "h", "total_ms", "n_interface", "J_norm",
                                                "shell_solves", *verify.PHASES])
     shell = verify.read(folder / "stats.csv", ["frame", "time_ms"])
-    steps, particles, impulses = [], [], 0
+    steps, particles, cells, impulses = [], [], [], 0
     with (folder / "air_ledger.csv").open(newline="") as stream:
         air = csv.DictReader(line for line in stream if not line.startswith("#"))
         for i, (row, gas, stats) in enumerate(zip(rows, air, shell, strict=True), 1):
@@ -232,10 +263,12 @@ def plane(folder, cfg):
                 min_peak = min(min_peak, speed)
             steps.append((row["t"] + row["h"], step_time(row, "total_ms", verify.PHASES, i)))
             particles.append(int(gas["n_particles"]))
+            cells.append(int(gas["n_leaf_cells"]))
             impulses += int(row["n_interface"] > 0 and row["J_norm"] > 0)
     if not any(particles) or not impulses:
         raise ValueError("No seeded air particles or interface impulses")
     info = dict(finest_cell_m=meta["dx_band"], min_particles=min(particles), peak_particles=max(particles),
+                min_leaf_cells=min(cells), peak_leaf_cells=max(cells),
                 impulse_steps=impulses, convergence_events=len(report["convergence_events"]))
     if not math.isfinite(min_peak):
         raise ValueError("Missing post-ramp air velocities")
@@ -246,10 +279,8 @@ def plane(folder, cfg):
     return steps, info, bool(report["stop_test"]) and not report["convergence_events"] and jet
 
 
-def evaluate(task, folder):
-    cfg = json.loads((folder / "resolved_config.json").read_text())
+def shell_run(task, folder, cfg, seconds):
     sim, contact = cfg["simulation"], cfg["contact"]
-    seconds = DURATION[task]
     if (not math.isclose(sim["dt"] * sim["frames"], seconds, abs_tol=1e-8)
             or not contact["enable"] or not contact["friction"]["enable"]):
         raise ValueError("A complete native trajectory with contact and friction is required")
@@ -262,11 +293,25 @@ def evaluate(task, folder):
             or not 0 < newton["increment_velocity_tol"] <= tolerance):
         raise ValueError("Unexpected material, linear solve or relaxed convergence checks")
     solver, checker = ("FEM", shuffle) if task == "shuffle" else ("AERO", plane)
-    steps, detail, valid = checker(folder, cfg)
+    return solver, checker(folder, cfg)
+
+
+def evaluate(task, folder, *, stock_only=False):
+    cfg = json.loads((folder / "resolved_config.json").read_text())
+    extension = "realtime" in cfg or (folder / "audit.csv").exists()
+    if extension and (stock_only or task == "harp"):
+        raise ValueError("Extension output cannot be used for a stock solver measurement")
+    seconds = DURATION[task]
+    if task == "harp":
+        solver, result = "FEM", harp(folder, cfg)
+    else:
+        solver, result = shell_run(task, folder, cfg, seconds)
+    steps, detail, valid = result
     costs, tail = frames(steps, seconds)
     late = sum(ms > 1000 / HZ for ms in costs)
     tail_budget = max(0., 1000 * (seconds - len(costs) / HZ))
-    return dict(task=task, solver=solver, steps=len(steps), seconds=seconds, frames=len(costs),
+    return dict(task=task, solver=solver, extension=extension, steps=len(steps),
+                seconds=seconds, frames=len(costs),
                 late=late, mean_ms=statistics.mean(costs), worst_ms=max(costs), tail_ms=tail,
                 tail_budget_ms=tail_budget, checks_ok=valid, passed=valid and not late and tail <= tail_budget,
                 **detail), costs
@@ -276,10 +321,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=DURATION)
     parser.add_argument("run", type=Path)
+    parser.add_argument("--stock-only", action="store_true", help="Reject extension configurations and audit files")
     parser.add_argument("--per-frame", action="store_true", help="Include the individual frame costs")
     args = parser.parse_args()
     try:
-        result, timings = evaluate(args.task, args.run)
+        result, timings = evaluate(args.task, args.run, stock_only=args.stock_only)
     except (ValueError, OSError, KeyError, TypeError, IndexError, csv.Error) as error:
         parser.error(str(error))
     if args.per_frame:
