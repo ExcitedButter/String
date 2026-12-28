@@ -113,7 +113,7 @@ Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task direc
 
 ## Real-time requirements
 
-At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We timed physics on one **NVIDIA H100 80 GB** with [reduced resolutions and adjusted time steps](String_World/solvers/realtime/README.md). Timings exclude the first MPM warm-up frame, rendering and audio.
+At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We timed physics on one **NVIDIA H100 80 GB** with [reduced resolutions and adjusted time steps](String_World/solvers/realtime/README.md). Timings exclude setup, file output, rendering, audio and the first MPM warm-up frame.
 
 | Scene | 30 Hz | Resolution | Particles | Mean (ms/frame) | Late frames |
 | --- | :---: | --- | ---: | ---: | ---: |
@@ -121,8 +121,10 @@ At **30 Hz**, every measured frame must finish within **33.33 ms** to pass. We t
 | [Water pour](tasks/daily_life/water_pour/README.md) | **Pass** | 50³ | 504 | 27.82 | 0/659 |
 | [Snowball](tasks/daily_life/snowball/README.md) | **Pass** | 48³ | 2,652 | 23.25 | 0/1,976 |
 | [Harp](tasks/daily_life/harp/README.md) | **Pass** | 690 string nodes | — | 16.90 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) (FEM) | Fail | 54 cards × 10 vertices | — | 1,105.32 | 211/217 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) (AERO) | Fail | 168 shell vertices · 31.25 mm cells | 12,642 peak | 3,541.74 | 72/72 |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) (FEM CUDA extension) | **Pass** | 54 cards × 10 vertices | — | 13.13 | 0/217 |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) (AERO MAC extension) | **Pass** | 168 shell vertices · 15.625 mm finest cells | 16,815 peak | 23.94 | 0/72 |
+
+The [shuffle and plane extensions](String_World/harness/realtime/README.md) simulate both trajectories from the first step. Their slowest frames took **28.45 ms** and **29.26 ms** respectively. The [stock executables](String_World/solvers/realtime/README.md#stock-comparisons) still miss 30 Hz on the same inputs. The extensions change the numerical methods and produce different trajectories.
 
 ## How to contribute a task
 
