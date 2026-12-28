@@ -22,3 +22,20 @@ pose. See the [frame map](replay/frames.json) and [Events and Schemas](experienc
 This measures playback integrity. A physical trial requires a separate experiment.
 
 Read `receipt.json` and `logs/` in the printed run directory.
+
+## Measure the lid angle
+
+After the replay, run the [angle calculation](lid_angle.py) with the recording
+environment to reproduce the plot in the [agent demo](../../../README.md#quick-start-with-agent).
+
+```sh
+"$SW_OUT/envs/recording/bin/python" -B tasks/daily_life/box/lid_angle.py \
+  "$SW_OUT/replays/box/replay" > "$SW_OUT/box-angle.csv"
+```
+
+The script averages triangle normals by area for the lid and base at each
+recorded pose. The opening angle is 180° for a flat blank and 0° when
+the lid lies parallel to the base with its inner face down. It first
+drops below 10° at zero-based frame 522 (17.40 s) and stays below that
+threshold to the end. This is a geometric measurement. It does not test
+whether the lid has latched.

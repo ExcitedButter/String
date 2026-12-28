@@ -70,10 +70,12 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 ## Quick start with agent
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@a69788decba2f0de18d3944b27f319716c841391/docs/media/readme/quick-start.mp4" title="Watch the 56-second Push-T demo. The recreated interface shows the actual command sequence at 2× speed.">
-    <img src="docs/media/readme/agent-demo.webp" width="736" alt="A coding agent runs two Push-T simulations, plots the block rotation and checks all 400 frames against the sensor archive. The video uses a recreated interface and recorded simulation data.">
+  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@3232aa70e4053f64b1dadab43a25727cf5466e27/docs/media/readme/quick-start.mp4" title="Watch the 46-second paper box demo">
+    <img src="docs/media/readme/agent-demo.webp" width="800" alt="Two robot hands fold a paper box. A plot tracks the lid angle through the 900-frame recording. Click to play the full demo.">
   </a>
 </p>
+
+**When does the lid angle first fall below 10°?** In the [paper box replay](tasks/daily_life/box/README.md), it happens at **17.40 s**. The video recreates the agent interface and plots the [measured angle](tasks/daily_life/box/README.md#measure-the-lid-angle) alongside the recording.
 
 ## Reproduce an example
 
