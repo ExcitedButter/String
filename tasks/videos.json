@@ -916,28 +916,6 @@
     "sha256": "5587850adbb4d3071c219b8e3a72e7b77fd49029c3a82356d90221a526add9aa",
     "source": "STRING v22 · thread · 60 fps"
   },
-  "droplet_generation": {
-    "demo": "W2",
-    "task": "droplet_generation",
-    "group": "biology",
-    "title": "Droplet Generation",
-    "description": "Two animated robot arms move among empty props on a laboratory bench.",
-    "categories": [
-      "Bimanual motion",
-      "Animation"
-    ],
-    "materials": [
-      "Empty props"
-    ],
-    "solver": [
-      "Rendered playback"
-    ],
-    "evidence": "Animation only",
-    "video": "biology/droplet_generation/video.mp4",
-    "frames": 2016,
-    "sha256": "ab331e4487f780d5bedc2961a7f85cf3a8a80c648e87998e08d24612f74c8bd2",
-    "source": "White Lab W2 · 24 fps"
-  },
   "A1": {
     "demo": "Demo 01",
     "task": "basketball",

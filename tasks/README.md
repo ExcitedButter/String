@@ -13,11 +13,10 @@ and presentation in [Rendering](../Rendering/README.md).
 [Precise Force Control](daily_life/precise_force_control/README.md) (01–13)
 and [Tactile](daily_life/tactile/README.md) (14–32). The first includes a
 link to the archived dressing video. Five more Daily Life demos follow.
-[Biology](biology/README.md) includes [Demo 12 · Suturing on a mouse model](biology/surgery/README.md)
-and [W2 · Droplet Generation](biology/droplet_generation/README.md) (animation only).
+[Biology](biology/README.md) includes [Demo 12 · Suturing on a mouse model](biology/surgery/README.md).
 [Olympics](Olympics/README.md)
 has one basketball task with five clips (A1–A5). The [video index](videos.json)
-lists 43 demos and five alternate replays with source paths, frame
+lists 42 numbered demos and five alternate replays with source paths, frame
 counts and SHA-256 checksums. Folding and launching a paper plane share one
 task ID. Demo numbers identify videos within a collection. Use stable task IDs
 for commands and run records.
