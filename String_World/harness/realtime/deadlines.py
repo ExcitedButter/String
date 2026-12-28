@@ -45,6 +45,28 @@ def frames(steps, duration):
     return costs, cost
 
 
+def audit_shell(folder, cfg, steps):
+    """Independently reconstruct all recorded step costs and check every PCG exit."""
+    if (not cfg["logging"]["debug_check_penetration"] or cfg["contact"]["K_min"] != 2
+            or cfg["newton"]["inner_max_iters"] != 1):
+        raise ValueError("Expected per-step penetration checks and the measured Newton schedule")
+    stats = verify.read(folder / "stats.csv", ["frame", "hit_cap", "prescribed_hits", "max_penetration",
+                                               "stall_adaptations", "inner_newton", "pcg_iters_total", "energy"])
+    peak, end = 0., 0
+    tolerance = cfg["linear_solver"]["rel_tol"]
+    with (folder / "audit.csv").open(newline="") as stream:
+        for i, (row, (_, cost), solver) in enumerate(zip(csv.DictReader(stream), steps, stats, strict=True)):
+            start, stop = int(row["begin_ns"]), int(row["end_ns"])
+            ratio = float(row["max_pcg_ratio"])
+            if (solver["frame"] != i or solver["hit_cap"] or solver["prescribed_hits"] or solver["max_penetration"]
+                    or solver["stall_adaptations"] or solver["inner_newton"] < 2 or solver["pcg_iters_total"] < 1
+                    or int(row["frame"]) != i or start < end or stop <= start or not 0 <= ratio <= tolerance
+                    or not math.isclose(cost, (stop - start) / 1e6, rel_tol=1e-10)):
+                raise ValueError(f"Invalid shell clock or linear residual at step {i}")
+            peak, end = max(peak, ratio), stop
+    return {"peak_pcg_ratio": peak, "clock_span_ms": end / 1e6}
+
+
 def shuffle(folder, cfg):
     bodies, sim = cfg["bodies"], cfg["simulation"]
     if ({b["name"] for b in bodies} != {f"card_{side}{i:02}" for side in "LR" for i in range(27)}
@@ -63,7 +85,107 @@ def shuffle(folder, cfg):
         steps = [(dt * i, step_time(row, "time_ms", FEM_PHASES, i))
                  for i, row in enumerate(csv.DictReader(stream), 1)]
     info = {k: report[k] for k in ("contact_steps", "capped_steps", "prescribed_hits")}
+    if "realtime" in cfg or (folder / "audit.csv").exists():
+        ext = cfg["realtime"]
+        if (ext["backend"] != "FEM shell" or dt != .004 or sim["save_every"] != 5
+                or ext["ipc_hessian_weight"] != .75 or ext["velocity_predictor"] != 0):
+            raise ValueError("Unexpected shuffle extension or output clock")
+        info.update(audit_shell(folder, cfg, steps))
     return steps, info, not (report["capped_steps"] or report["prescribed_hits"])
+
+
+def dryer_cells(grid, dx):
+    """Count transverse cell centres inside the rig's x-directed cylinder."""
+    dryer, = grid["box"]["solids"]
+    if (dryer["shape"] != "cylinder" or dryer["axis"] != [1, 0, 0]
+            or dryer["center"] != [.8, 1, 1] or dryer["radius"] != .02 or dryer["length"] != .15
+            or dryer["outlet"]["speed"] != 12 or dryer["outlet"]["ramp"] != .1 or not dryer["intake"]):
+        raise ValueError("Unexpected dryer geometry or boundary conditions")
+    if grid["fine_level"] not in (1, 2, 3, 4) or not math.isclose(dx, 1 / (8 * 2 ** grid["fine_level"])):
+        raise ValueError("Air ledger and configured fine spacing disagree")
+    _, y, z = dryer["center"]
+    r = dryer["radius"]
+
+    def offsets(c):
+        return [(i + .5) * dx - c for i in range(math.floor((c-r)/dx), math.ceil((c+r)/dx))]
+
+    return sum(a*a + b*b <= r*r for a in offsets(y) for b in offsets(z))
+
+
+def mac_diagnostics(folder, cfg, steps, outlets):
+    """Cross-check the extension's full-box projection, transport, jet and substeps."""
+    info = audit_shell(folder, cfg, steps)
+    dt = cfg["simulation"]["dt"]
+    grid = cfg["air"]["scene"]
+    dims = cfg["realtime"]["grid_cells"]
+    ext = cfg["realtime"]
+    if (ext["backend"] != "AERO MAC" or dims != [176, 112, 80]
+            or ext["robin_projections"] != 2 or ext["flip_fraction"] != .25
+            or ext["ipc_hessian_weight"] != 0 or ext["velocity_predictor"] != 1 or ext["anticipation"] != .14
+            or grid["box"]["particles_per_cell"] != 1 or grid["fine_level"] != 3
+            or grid["coarse_level"] != 1 or outlets != 4 or dt != .005
+            or not cfg["simulation"]["save_bgeo"] or cfg["simulation"]["save_every"] != 1
+            or not grid["box"]["solids"][0]["dye"] or cfg["air"]["driver"]["cfl"] != .5):
+        raise ValueError("Unexpected MAC grid, air transport or surface output settings")
+    columns = ("t h n_walls n_components n_pockets n_sub step_policy window wall_move_cells sheet_cells "
+               "J_norm dv r_p r_d shell_solves sweeps shell_newton shell_pcg_iters K_min rel_tol "
+               "poisson_iters_min poisson_iters_mean poisson_iters_max commit_iters "
+               "increment_velocity_tol poisson_resid_max total_ms").split()
+    ledger = verify.read(folder / "ledger.csv", [*columns, *verify.PHASES])
+    bounds = dict(poisson_l2=1e-6, float_div_rel=1e-5, sub_cfl=.500001, jet_error=1e-6,
+                  boundary_error=5e-8, net_flux=1e-10)
+    peaks = dict.fromkeys([*bounds, "wall_move_cells"], 0.)
+    probe = dict.fromkeys(["downstream_m_s", "dye"], math.inf)
+    peak_prediction = 0.
+    second_half = False
+    with (folder / "air_ledger.csv").open(newline="") as stream:
+        gas = csv.DictReader(line for line in stream if not line.startswith("#"))
+        for i, (row, air) in enumerate(zip(ledger, gas, strict=True)):
+            parts = row["n_sub"]
+            if (parts not in (1, 2) or (second_half and parts != 2) or row["step_policy"] != 3
+                    or row["window"] != dt or row["h"] * parts != dt
+                    or not 0 <= row["wall_move_cells"] <= 1 or not 0 <= row["sheet_cells"] <= 1):
+                raise ValueError(f"Invalid MAC motion or subdivision at step {i}")
+            second_half = not second_half and parts == 2
+            if (row["n_components"] != 1 or row["n_pockets"] or row["n_walls"] != int(air["n_walls"])
+                    or int(air["n_leaf_cells"]) != math.prod(dims) or int(air["n_outlet"]) != outlets
+                    or int(air["n_particles"]) <= 0 or int(air["n_solid_faces"]) <= outlets
+                    or row["J_norm"] <= 0 or row["shell_solves"] != row["sweeps"]
+                    or not 0 < row["shell_pcg_iters"] <= row["shell_newton"]
+                    or row["K_min"] != cfg["contact"]["K_min"]
+                    or row["rel_tol"] != cfg["linear_solver"]["rel_tol"]
+                    or row["increment_velocity_tol"] != cfg["newton"]["increment_velocity_tol"]
+                    or row["poisson_resid_max"] > 1e-6
+                    or sum(row[k] for k in verify.PHASES) > row["total_ms"] + 1e-6):
+                raise ValueError(f"Inconsistent coupled work at step {i}")
+            # Two Robin solves at the implicit shell velocity, followed by
+            # a third projection with that velocity prescribed.
+            k0, k1 = int(air["first_iters"]), int(air["second_iters"])
+            first = float(air["robin_predictor"])
+            tol = cfg["coupling"]["eps_a"] + cfg["coupling"]["eps_r"] * row["dv"]
+            if (not 0 <= first <= tol or not 1 <= row["commit_iters"] <= 15
+                    or not 1 <= row["poisson_iters_min"] <= min(k0, k1) <= max(k0, k1) <= row["poisson_iters_max"] <= 15
+                    or (row["sweeps"] == 1 and row["poisson_iters_mean"] != .5 * (k0 + k1))
+                    or not abs(row["r_p"] - first) - 1e-12 <= row["r_d"] <= row["r_p"] + first + 1e-12):
+                raise ValueError(f"Inconsistent Robin projections at step {i}")
+            peak_prediction = max(peak_prediction, first)
+            peaks["wall_move_cells"] = max(peaks["wall_move_cells"], row["wall_move_cells"])
+            for k, limit in bounds.items():
+                value = abs(float(air[k])) if k == "net_flux" else float(air[k])
+                if not 0 <= value <= limit:
+                    raise ValueError(f"Invalid {k} at step {i}")
+                peaks[k] = max(peaks[k], value)
+            if (not math.isfinite(float(air["div_l2"])) or float(air["div_l2"]) < 0
+                    or not math.isfinite(float(air["downstream_m_s"])) or not 0 <= float(air["dye"]) <= 1):
+                raise ValueError(f"Invalid divergence or jet probe at step {i}")
+            if row["t"] >= .1:
+                for k in probe:
+                    probe[k] = min(probe[k], float(air[k]))
+    if second_half or not all(math.isfinite(v) and v > 0 for v in probe.values()):
+        raise ValueError("Incomplete subdivision or absent downstream flow after the ramp")
+    info.update(peak=peaks, peak_robin_predictor=peak_prediction,
+                minimum_post_ramp_probe=probe, split_windows=len(steps)-cfg["simulation"]["frames"])
+    return info
 
 
 def plane(folder, cfg):
@@ -76,7 +198,12 @@ def plane(folder, cfg):
             or not cfg["air"]["scene"]["box"]["solids"]):
         raise ValueError("Expected the held paper shell, nose weight and coupled jet")
     with (folder / "air_ledger.csv").open() as stream:
-        floor = next((float(line.split()[2]) for line in stream if line.startswith("# floor_z ")), None)
+        meta = {fields[1]: float(fields[2]) for line in stream if line.startswith(("# floor_z ", "# dx_band "))
+                for fields in [line.split()]}
+    floor = meta.get("floor_z")
+    grid = cfg["air"]["scene"]
+    outlet_cells = dryer_cells(grid, meta["dx_band"])
+    min_peak = math.inf
     if floor is None or not math.isclose(floor, cfg["planes"][0]["point"][2], abs_tol=1e-9):
         raise ValueError("The air grid and contact plane must have the same floor")
     gaps = [int(r["step"]) for r in verify.read(folder / "ledger.csv", ["step", "sweeps", "n_interface"])
@@ -98,13 +225,24 @@ def plane(folder, cfg):
                     or row["shell_solves"] < 1
                     or min(row[k] for k in verify.PHASES) <= 0):
                 raise ValueError(f"Missing or inconsistent shell and air work at step {i}")
+            speed = float(gas["max_speed"])
+            if not math.isfinite(speed) or speed < 0:
+                raise ValueError("Invalid maximum air speed")
+            if row["t"] >= .1:
+                min_peak = min(min_peak, speed)
             steps.append((row["t"] + row["h"], step_time(row, "total_ms", verify.PHASES, i)))
             peak = max(peak, int(gas["n_particles"]))
             impulses += int(row["n_interface"] > 0 and row["J_norm"] > 0)
     if not peak or not impulses:
         raise ValueError("No seeded air particles or interface impulses")
     info = dict(peak_particles=peak, impulse_steps=impulses, convergence_events=len(report["convergence_events"]))
-    return steps, info, bool(report["stop_test"]) and not report["convergence_events"]
+    if not math.isfinite(min_peak):
+        raise ValueError("Missing post-ramp air velocities")
+    jet = outlet_cells > 0 and min_peak >= 12 - 1e-5
+    info.update(outlet_cells=outlet_cells, minimum_post_ramp_max_speed=min_peak, jet_ok=jet)
+    if "realtime" in cfg or (folder / "audit.csv").exists():
+        info.update(mac_diagnostics(folder, cfg, steps, outlet_cells))
+    return steps, info, bool(report["stop_test"]) and not report["convergence_events"] and jet
 
 
 def evaluate(task, folder):
