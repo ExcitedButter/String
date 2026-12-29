@@ -26,7 +26,7 @@ Read `receipt.json` and `logs/` in the printed run directory.
 ## Measure the lid angle
 
 After the replay, run the [angle calculation](lid_angle.py) with the recording
-environment to reproduce the plot in the [agent demo](../../../README.md#quick-start-with-agent).
+environment to export the opening angle for each frame.
 
 ```sh
 "$SW_OUT/envs/recording/bin/python" -B tasks/daily_life/box/lid_angle.py \

@@ -70,12 +70,10 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 ## Quick start with agent
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@3232aa70e4053f64b1dadab43a25727cf5466e27/docs/media/readme/quick-start.mp4" title="Watch the 46-second paper box demo">
-    <img src="docs/media/readme/agent-demo.webp" width="800" alt="Two robot hands fold a paper box. A plot tracks the lid angle through the 900-frame recording. Click to play the full demo.">
+  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@00f481b53517719188f653a1c84fc95d1f30b38b/docs/media/readme/quick-start.mp4" title="Watch Quick Start Variation">
+    <img src="docs/media/readme/agent-demo.webp" width="800" alt="An animated STRING interface shows a human shoelace demonstration and a robot simulation replay. Click to play the 25-second video.">
   </a>
 </p>
-
-**When does the lid angle first fall below 10°?** In the [paper box replay](tasks/daily_life/box/README.md), it happens at **17.40 s**. The video recreates the agent interface and plots the [measured angle](tasks/daily_life/box/README.md#measure-the-lid-angle) alongside the recording.
 
 ## Reproduce an example
 
@@ -113,18 +111,18 @@ Open `frames.json` in the printed run directory. A complete replay has **900 fra
 
 Run `python3 -B tasks/run.py --list` to see all **65 variants**. The [task directory](tasks/README.md#task-directory) lists 29 verified reruns and 23 earlier runs across 26 tasks. The [reproduction guide](REPRODUCIBILITY.md) covers GPU requirements and data downloads.
 
-## Real-time requirements
+<a name="real-time-requirements"></a>
 
-**[Which cases met 30 Hz with STRING solvers on an NVIDIA H100 80 GB GPU?](String_World/solvers/realtime/README.md)**
+## 6 cases across all material states · 30 Hz tests with STRING solvers on an NVIDIA H100 80 GB GPU
 
-| Task · STRING solver | 30 Hz target | Grid or mesh resolution | Particles | Mean (ms) | Worst (ms) | Late intervals |
-| --- | :---: | --- | ---: | ---: | ---: | ---: |
-| [Bread tear](tasks/daily_life/bread/README.md) · MPM | **Pass** | 40³ · 25 mm cells | 1,018 | 24.22 | 28.03 | 0/334 |
-| [Water pour](tasks/daily_life/water_pour/README.md) · MPM | **Pass** | 54³ · 7.5 mm cells | 736 | 315.20 | 328.20 | 659/659 |
-| [Snowball](tasks/daily_life/snowball/README.md) · MPM | **Pass** | 84³ · 11.90 mm cells | 14,134 | 529 | 2,766 | 1,976/1,976 |
-| [Harp](tasks/daily_life/harp/README.md) · FEM | **Pass** | 47 strings · 807 nodes | — | 18.05 | 28.15 | 0/676 |
-| [Card shuffle](tasks/daily_life/shuffle/README.md) · FEM | **Pass** | 54 cards × 10 vertices = 540 · 432 triangles | — | 207.41 | 979.40 | 217/217 |
-| [Paper plane](tasks/daily_life/paper_plane/README.md) · AERO | **Pass** | 168 shell vertices · 333,312–487,424 air cells | 20–27,167 | 4,903.97 | 12,040.85 | 72/72 |
+| Task · STRING solver | 30 Hz target | Grid or mesh resolution | Particles |
+| --- | :---: | --- | ---: |
+| [Bread tear](tasks/daily_life/bread/README.md) · MPM | **Pass** | 40³ · 25 mm cells | 1,018 |
+| [Water pour](tasks/daily_life/water_pour/README.md) · MPM | **Pass** | 54³ · 7.5 mm cells | 736 |
+| [Snowball](tasks/daily_life/snowball/README.md) · MPM | **Pass** | 84³ · 11.90 mm cells | 14,134 |
+| [Harp](tasks/daily_life/harp/README.md) · FEM | **Pass** | 47 strings · 807 nodes | — |
+| [Card shuffle](tasks/daily_life/shuffle/README.md) · FEM | **Pass** | 54 cards × 10 vertices = 540 · 432 triangles | — |
+| [Paper plane](tasks/daily_life/paper_plane/README.md) · AERO | **Pass** | 168 shell vertices · 333,312–487,424 air cells | 20–27,167 |
 
 ## How to contribute a task
 
