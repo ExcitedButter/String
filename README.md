@@ -7,8 +7,6 @@
 <a href="https://excitedbutter.github.io/STRING_web/#film"><img src="docs/media/readme/button-video.png" height="40" alt="Video"></a>&nbsp;
 <a href="#citation"><img src="docs/media/readme/button-bibtex.png" height="40" alt="BibTeX"></a>
 
-[Quick start with agent](#quick-start-with-agent) · [Reproduce an example](#reproduce-an-example) · [Browse all 37 tasks](#browse-all-37-tasks) · [Real-time requirements](#real-time-requirements) · [Contribute a task](#how-to-contribute-a-task) · [License](#license-and-provenance) · [Citation](#citation)
-
 </div>
 
 ## Overview
