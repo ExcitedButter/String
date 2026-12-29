@@ -70,8 +70,8 @@ STRING watches one human demonstration, rehearses the task in simulation and use
 ## Quick start with agent
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@00f481b53517719188f653a1c84fc95d1f30b38b/docs/media/readme/quick-start.mp4" title="Watch Quick Start Variation">
-    <img src="docs/media/readme/agent-demo.webp" width="800" alt="An animated STRING interface shows a human shoelace demonstration and a robot simulation replay. Click to play the 25-second video.">
+  <a href="https://cdn.jsdelivr.net/gh/ExcitedButter/String@89a62b6c4cc9cb0e2998a25118a8de4f97b5da60/docs/media/readme/quick-start.mp4" title="Watch Quick Start Demo">
+    <img src="docs/media/readme/agent-demo.webp" width="800" alt="The STRING logo fades into an animated Astra interface. A robot repeats a shoelace demonstration in simulation. Click to play the 25-second video.">
   </a>
 </p>
 
